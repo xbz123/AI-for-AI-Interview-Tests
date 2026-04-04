@@ -112,7 +112,10 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({ onEndMeeting, ove
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    // const settingsButtonRef = useRef<HTMLButtonElement>(null);
+    // Captures data from onCaptureAndProcess before the React state flush so
+    // handleWhatToSay() can access it even in React 18 concurrent mode (where
+    // a plain setTimeout(0) may fire before setAttachedContext flushes).
+    const pendingCaptureRef = useRef<{ path: string; preview: string } | null>(null);
 
     // Latent Context State (Screenshots attached but not sent)
     const [attachedContext, setAttachedContext] = useState<Array<{ path: string, preview: string }>>([]);
@@ -745,8 +748,15 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({ onEndMeeting, ove
         setIsProcessing(true);
         analytics.trackCommandExecuted('what_to_say');
 
-        // Capture and clear attached image context
-        const currentAttachments = attachedContext;
+        // Capture and clear attached image context.
+        // Also merge in any screenshot from the capture-and-process shortcut that
+        // arrived via pendingCaptureRef before the React state flush (React 18 fix).
+        const pending = pendingCaptureRef.current;
+        let currentAttachments = attachedContext;
+        if (pending && !currentAttachments.some(s => s.path === pending.path)) {
+            currentAttachments = [...currentAttachments, pending].slice(-5);
+        }
+
         if (currentAttachments.length > 0) {
             setAttachedContext([]);
             // Show the attached image in chat
@@ -1820,14 +1830,29 @@ Provide only the answer, nothing else.`;
         if (!window.electronAPI.onCaptureAndProcess) return;
         const unsubscribe = window.electronAPI.onCaptureAndProcess((data) => {
             setIsExpanded(true);
+
+            // Store screenshot in a stable ref BEFORE updating React state.
+            // This fixes the React 18 concurrent mode timing race where setTimeout(0)
+            // could fire before setAttachedContext had flushed, leaving handleWhatToSay
+            // with an empty attachedContext and causing silent failures.
+            pendingCaptureRef.current = data;
+
             setAttachedContext(prev => {
                 if (prev.some(s => s.path === data.path)) return prev;
                 return [...prev, data].slice(-5);
             });
-            // Wait one tick for React to flush the state update before triggering analysis
-            setTimeout(() => {
-                handlersRef.current.handleWhatToSay();
-            }, 0);
+
+            // Use requestAnimationFrame so we wait for at least one paint cycle —
+            // more reliable than setTimeout(0) under React 18 concurrent scheduling.
+            // The ref guarantees handleWhatToSay has the screenshot regardless of
+            // whether the state update has flushed yet.
+            requestAnimationFrame(() => {
+                try {
+                    handlersRef.current.handleWhatToSay();
+                } finally {
+                    pendingCaptureRef.current = null;
+                }
+            });
         });
         return unsubscribe;
     }, []);
