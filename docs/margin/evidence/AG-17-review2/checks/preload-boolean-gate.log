@@ -1,0 +1,32 @@
+✔ a typed question streams the mock answer into the overlay (5868.944416ms)
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (1158.9625ms)
+✔ while an answer streams, a typed question is held back and a new stream request supersedes it (3316.644167ms)
+✔ a screenshot question sends the fixture image to the model (455.055666ms)
+✔ a provider error is shown and the next question still works (1622.771ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13383.073666
+
+✖ failing tests:
+
+test at tests/margin/answer-regression.test.mjs:162:1
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (1158.9625ms)
+  AssertionError [ERR_ASSERTION]: a done of the old stream ended the new one
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:204:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
