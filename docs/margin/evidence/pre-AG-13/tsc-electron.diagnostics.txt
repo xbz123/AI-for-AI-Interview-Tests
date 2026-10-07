@@ -1,0 +1,13 @@
+electron/IntelligenceEngine.ts error TS2345: Argument of type 'SessionTracker' is not assignable to parameter of type 'PreparedContextSession'. ×1
+electron/LLMHelper.ts error TS7011: Function expression, which lacks return-type annotation, implicitly has an 'any' return type. ×1
+electron/ipcHandlers.ts error TS2339: Property 'error' does not exist on type '{ ok: true; } | { ok: false; error: string; }'. ×2
+electron/ipcHandlers.ts error TS2339: Property 'sendModelChanged' does not exist on type 'AppState'. ×2
+electron/main.ts error TS2339: Property 'setIgnoreBlur' does not exist on type 'ModelSelectorWindowHelper'. ×2
+electron/test/erp-1hour-real.test.ts error TS2367: This comparison appears to be unintentional because the types 'PromptTier' and '"error"' have no overlap. ×1
+electron/test/erp-3hour-stress.test.ts error TS2322: Type 'boolean' is not assignable to type 'string | number'. ×5
+electron/test/erp-3hour-stress.test.ts error TS2741: Property 'description' is missing in type '{ id: string; name: string; run: () => Promise<TestResult>; }' but required in type 'TestCase'. ×12
+electron/test/input-fuzzing.test.ts error TS2345: Argument of type '{ pass: boolean; error?: string; handler: string; label: string; }' is not assignable to parameter of type '{ handler: string; label: string; pass: boolean; error?: string; sqlInjection: boolean; }'. ×1
+electron/test/modes-live-response-eval.ts error TS2352: Conversion of type 'typeof import("/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/llm/prompts")' to type 'PromptModule' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first. ×1
+electron/test/modes-live-response-eval.ts error TS2352: Conversion of type 'typeof import("/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/llm/tinyPrompts")' to type 'Record<string, string>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first. ×1
+electron/utils/preparedTranscriptContext.ts error TS2345: Argument of type 'PreparedContextItem[]' is not assignable to parameter of type 'ContextItem[]'. ×1
+electron/utils/preparedTranscriptContext.ts error TS2345: Argument of type '{ role: string; text: string; timestamp: number; }[]' is not assignable to parameter of type 'TranscriptTurn[]'. ×1
