@@ -1,0 +1,128 @@
+[SessionTracker] addAssistantMessage called { length: 44 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+▶ buildPreparedTranscriptContext
+  ✔ includes interim interviewer text alongside final turns (13.901375ms)
+  ✖ includes the recent assistant responses block only when asked to (2.65625ms)
+  ✔ returns empty string for empty session (negative) (0.257042ms)
+✖ buildPreparedTranscriptContext (17.5285ms)
+[LLMHelper] generateMeetingSummary called. Context length: 30
+[LLMHelper] Estimated tokens: 8
+[LLMHelper] Attempting Groq for summary...
+[LLMHelper] ✅ Groq summary generated successfully.
+[LLMHelper] generateMeetingSummary called. Context length: 30
+[LLMHelper] generateMeetingSummary called. Context length: 30
+[LLMHelper] generateMeetingSummary called. Context length: 30
+[LLMHelper] Calling gemini-test...
+[LLMHelper] chatWithGemini called { messageLength: 60, imageCount: 0, hasContext: true }
+[LLMHelper] Critical Error in chatWithGemini: Error: send-stub-reached
+    at Object.stream (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:166:85)
+    at /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:77240:51
+    at LLMHelper.withRetry (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:157:24)
+    at LLMHelper.generateWithClaude (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:77239:12)
+    at async LLMHelper.chatWithGemini (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:76904:16)
+    at async sendWith (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:168:22)
+    at async TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:206:19)
+    at async Test.run (node:internal/test_runner/test:1208:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+[LLMHelper] chatWithGemini called { messageLength: 60, imageCount: 0, hasContext: true }
+[LLMHelper] Critical Error in chatWithGemini: ProviderScopeError: Provider claude blocked by data scope policy: transcript
+    at assertProviderDataScopes (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:75230:11)
+    at LLMHelper.assertOutboundScopes (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:76020:5)
+    at LLMHelper.generateWithClaude (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:77218:10)
+    at LLMHelper.chatWithGemini (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:76904:27)
+    at ask (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:205:30)
+    at sendWith (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:168:28)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:209:24)
+    at async Test.run (node:internal/test_runner/test:1208:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+  provider: 'claude',
+  deniedScopes: [ 'transcript' ]
+}
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: send-stub-reached
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: send-stub-reached
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] 🔄 Structured generation rotation 2/3 after 1000ms backoff...
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: send-stub-reached
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: send-stub-reached
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: send-stub-reached
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: send-stub-reached
+[LLMHelper] 🔄 Structured generation rotation 3/3 after 2000ms backoff...
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] 🔄 Structured generation rotation 2/3 after 1000ms backoff...
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] 🔄 Structured generation rotation 3/3 after 2000ms backoff...
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] ⚠️ Structured generation: Gemini Pro (gemini-3.1-pro-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] ⚠️ Structured generation: Gemini Flash (gemini-3.1-flash-lite-preview) failed: Provider gemini blocked by data scope policy: transcript
+[LLMHelper] 🧠 Structured generation: trying Gemini Pro (gemini-3.1-pro-preview)...
+[LLMHelper] 🧠 Structured generation: trying Gemini Flash (gemini-3.1-flash-lite-preview)...
+[LLMHelper] Initial gemini-test call failed: send-stub-reached
+[LLMHelper] 🚀 Triggering Speculative Parallel Retry (Flash + Pro)...
+[LLMHelper] ⚠️ All parallel attempts failed. Trying Flash one last time...
+[LLMHelper] Both parallel retry attempts failed.
+[LLMHelper] Final retry failed.
+[LLMHelper] 🚀 Mode-specific Groq stream starting...
+[LLMHelper] ⚠️ Groq mode-specific failed: send-stub-reached, falling back to Gemini
+(node:80399) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ transcript scope denial omits transcript from cloud calls (1.812625ms)
+✔ LLMHelper infers auxiliary context scopes before cloud routing (0.423208ms)
+✔ routeLLMProviders marks cloud providers unavailable when a scope is denied (2.165958ms)
+✔ meeting summaries send the transcript only when both transcript and post_call_summary are allowed (74.72975ms)
+✔ Codex CLI (generate) does not start when the transcript scope is denied (0.70225ms)
+✔ Codex CLI (stream) does not start when the transcript scope is denied (0.355625ms)
+✔ Claude sends nothing when the transcript or screenshot scope is denied (0.710958ms)
+✔ Groq multimodal sends nothing when the transcript or screenshot scope is denied (1.706833ms)
+✔ Gemini contents sends nothing when the transcript or screenshot scope is denied (0.543542ms)
+✔ chatWithGemini with Claude selected does not send a transcript-bearing message when transcripts are denied (7.035917ms)
+✔ every cloud send in LLMHelper.ts is preceded by a scope check in its method (1.856708ms)
+✔ generateContentStructured (Gemini Pro and Flash branches) sends nothing when the transcript scope is denied (0.940916ms)
+✔ generateWithPro sends nothing when the transcript scope is denied (0.201333ms)
+✔ generateWithFlash sends nothing when the transcript scope is denied (0.134917ms)
+✔ generateWithFallback (robust Gemini client) sends nothing when the transcript scope is denied (0.247791ms)
+✔ streamWithGroqOrGemini (Groq branch) sends nothing when the transcript scope is denied (0.219833ms)
+✔ streamChat refuses a request whose declared scope is denied, before anything is sent (0.934625ms)
+✔ WhatToAnswer sends earlier answers only while profile_history is allowed (8.780875ms)
+ℹ tests 21
+ℹ suites 1
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.692083
+
+✖ failing tests:
+
+test at electron/services/__tests__/IntelligenceEnginePreparedContext.test.mjs:58:3
+✖ includes the recent assistant responses block only when asked to (2.65625ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /RECENT ASSISTANT RESPONSES/. Input:
+  
+  '[INTERVIEWER]: what would you change first?\n' +
+    '[INTERVIEWER]: and after that?\n' +
+    '[ASSISTANT]: prior_answer_sentinel: start with the cache.\n' +
+    '\n' +
+    '[RECENT ASSISTANT RESPONSES]\n' +
+    '- PRIOR_ANSWER_SENTINEL: start with the cache.'
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/IntelligenceEnginePreparedContext.test.mjs:68:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[INTERVIEWER]: what would you change first?\n[INTERVIEWER]: and after that?\n[ASSISTANT]: prior_answer_sentinel: start with the cache.\n\n[RECENT ASSISTANT RESPONSES]\n- PRIOR_ANSWER_SENTINEL: start with the cache.',
+    expected: /RECENT ASSISTANT RESPONSES/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
