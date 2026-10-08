@@ -1,0 +1,23 @@
+✔ a meeting is saved with a mock summary, survives a restart, and stays deleted (7799.505542ms)
+✔ with the Transcripts data scope off, the meeting is saved and nothing is sent for its title or summary (675.702708ms)
+✔ the meeting chat follows the post_call_summary and profile_history scopes (5243.214084ms)
+✖ a meeting edit that fails to save is rolled back and reported (10441.832542ms)
+✔ startup recovery of an unprocessed meeting follows the profile_history scope (7477.318167ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32285.121833
+
+✖ failing tests:
+
+test at tests/margin/meeting-storage.test.mjs:352:1
+✖ a meeting edit that fails to save is rolled back and reported (10441.832542ms)
+  Error: timed out waiting for the notice
+      at waitFor (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/meeting-storage.test.mjs:70:38)
+      at async TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/meeting-storage.test.mjs:398:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

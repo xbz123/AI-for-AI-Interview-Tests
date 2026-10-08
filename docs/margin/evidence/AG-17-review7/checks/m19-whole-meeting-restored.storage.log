@@ -1,0 +1,34 @@
+✔ a meeting is saved with a mock summary, survives a restart, and stays deleted (4216.278541ms)
+✔ with the Transcripts data scope off, the meeting is saved and nothing is sent for its title or summary (582.973375ms)
+✔ the meeting chat follows the post_call_summary and profile_history scopes (5159.760583ms)
+✖ a meeting edit that fails to save is rolled back and reported (1594.048041ms)
+✔ startup recovery of an unprocessed meeting follows the profile_history scope (7311.446084ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19316.013125
+
+✖ failing tests:
+
+test at tests/margin/meeting-storage.test.mjs:352:1
+✖ a meeting edit that fails to save is rolled back and reported (1594.048041ms)
+  AssertionError [ERR_ASSERTION]: the other row was not remounted
+  + actual - expected
+  
+  + undefined
+  - 'kept'
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/meeting-storage.test.mjs:423:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'kept',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
