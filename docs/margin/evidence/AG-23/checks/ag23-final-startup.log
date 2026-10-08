@@ -1,0 +1,24 @@
+COMMAND: node scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs
+EXIT: 1
+✖ the app starts, opens the launcher and settings, stays up, and quits cleanly (721.274375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1033.789125
+
+✖ failing tests:
+
+test at tests/margin/startup-smoke.test.mjs:35:1
+✖ the app starts, opens the launcher and settings, stays up, and quits cleanly (721.274375ms)
+  Error: Process failed to launch!
+      at waitForLine (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:42440:21)
+      at Electron.launch (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:42633:36)
+      at async ElectronDispatcher.launch (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:50945:37)
+      at async _ProgressController.run (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:12974:27)
+      at async ElectronDispatcher._runCommand (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:24019:18)
+      at async DispatcherConnection.dispatch (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/playwright-core/lib/coreBundle.js:24253:27)
+
