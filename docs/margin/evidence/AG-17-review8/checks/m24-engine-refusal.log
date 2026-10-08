@@ -1,0 +1,33 @@
+mutation: m24-engine-refusal
+replacements: 10
+command: node scripts/margin/isolation/run-node.mjs --test --test-reporter=tap --test-name-pattern=WhatToSay emits electron/services/__tests__/ScopeLocalFallback.test.mjs
+exit: 1
+signal: null
+TAP version 13
+# (node:24387) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: WhatToSay emits the refusal and rejects without a fabricated answer
+not ok 1 - WhatToSay emits the refusal and rejects without a fabricated answer
+  ---
+  duration_ms: 708.386583
+  type: 'test'
+  location: '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:296:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ScopeLocalFallback.test.mjs:308:3)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3967.178083
+

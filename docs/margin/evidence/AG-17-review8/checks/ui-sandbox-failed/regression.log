@@ -1,0 +1,128 @@
+✖ a typed question streams the mock answer into the overlay (1781.8905ms)
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.528959ms)
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.056916ms)
+✖ a screenshot question sends the fixture image to the model (0.046042ms)
+✖ a provider error is shown and the next question still works (0.04725ms)
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.045792ms)
+✖ /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs (0.576167ms)
+ℹ Error: Test hook "before" at tests/margin/answer-regression.test.mjs:107:6 generated asynchronous activity after the test ended. This activity created the error "Error: Process failed to launch!" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ Error: Test hook "before" at tests/margin/answer-regression.test.mjs:107:6 generated asynchronous activity after the test ended. This activity created the error "Error: Process failed to launch!" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ Error: Test hook "before" at tests/margin/answer-regression.test.mjs:107:6 generated asynchronous activity after the test ended. This activity created the error "Error: Process failed to launch!" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.231209
+
+✖ failing tests:
+
+test at tests/margin/answer-regression.test.mjs:145:1
+✖ a typed question streams the mock answer into the overlay (1781.8905ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:163:1
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.528959ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:223:1
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.056916ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:247:1
+✖ a screenshot question sends the fixture image to the model (0.046042ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:261:1
+✖ a provider error is shown and the next question still works (0.04725ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:292:1
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.045792ms)
+  electron.launch: Process failed to launch!
+  Call log:
+    - <launching> /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --inspect=0 --remote-debugging-port=0 -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs -r /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/record-main-errors.cjs /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration --use-mock-keychain --host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1 --disable-background-networking --no-proxy-server
+    - <launched> pid=25710
+    - [pid=25710] <kill>
+    - [pid=25710] <will force kill>
+    - [pid=25710] exception while trying to kill process: Error: kill EPERM
+    - [pid=25710] <process did exit: exitCode=null, signal=SIGABRT>
+    - [pid=25710] starting temporary directories cleanup
+    - [pid=25710] finished temporary directories cleanup
+  
+      at async launchApp (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/launch-app.mjs:46:15)
+      at async TestContext.<anonymous> (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:113:29)
+
+test at tests/margin/answer-regression.test.mjs:131:6
+✖ /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs (0.576167ms)
+  Error: isolation log missing: /var/folders/1k/d8x0x94s27g81fbsdbnhsfy00000gn/T/margin-isolation-node-9QLFPy/tmp/margin-isolation-regression-4QGrbg/isolation.jsonl (the guard did not load or could not write)
+      at readGuardLog (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/env.mjs:54:42)
+      at readBlocked (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/env.mjs:65:10)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/tests/margin/answer-regression.test.mjs:134:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+      at async Test.runHook (node:internal/test_runner/test:1117:9)
+      at async after (node:internal/test_runner/test:1159:9)
+      at async Test.run (node:internal/test_runner/test:1227:7)
