@@ -1,0 +1,2617 @@
+﹣ non-stealth cold launch stays on accessory until the disguised window is painted (2.988417ms) # startup activation policy deferred to AG-61 (PLAN.md AG-17)
+✔ native enumeration is synchronous, validates rows and excludes private capture aggregates only (38.879708ms)
+✔ missing native module, malformed results and enumeration exceptions yield empty lists (22.891458ms)
+✔ existing IPC consumers return the synchronous native inventory (45.754667ms)
+✔ selection uses exact IDs, not names; missing selections fall back on both channels (27.623ms)
+✔ audio and STT status channels target meeting surfaces (2.936333ms)
+✔ device-selection-applied targets settings surfaces only (0.581ms)
+✔ quitting prevents both route polling and direct reconstruction (83.616541ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: same-device-id
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Chunk #1: 1920 bytes from Rust
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Initialized wrapper. Device ID: same-mic-id
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ SystemAudioCapture restart after stop must not reuse a torn-down native monitor (3.183083ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ MicrophoneCapture restart after stop must not reuse a torn-down native monitor (2.889125ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: test-mic
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[SystemAudioCapture] Initialized (lazy). Device ID: test-output
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ MicrophoneCapture.stop() returns a Promise that resolves after native teardown (2.994625ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: idempotent-test
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ SystemAudioCapture.stop() returns a Promise that resolves after native teardown (1.0975ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: destroy-await-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ stop() is idempotent: two concurrent stop() calls return the same in-flight promise (0.804834ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: fire-and-forget-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ destroy() awaits stop() before removing listeners (1.133625ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+✔ Promise<void> shape: stop() can be safely fire-and-forget (no unhandled-rejection regression) (2.094958ms)
+✔ a route probe from the stopped epoch cannot populate the next session (85.896042ms)
+✔ production shutdown cancels the route interval and releases both captures (25.683875ms)
+✔ Aliyun: bounded queue, protocol order, drain, revocation and stale sockets (119.114167ms)
+✔ Doubao: bounded queue, protocol order, drain, revocation and stale sockets (27.386291ms)
+✔ production endMeeting joins an in-flight permission probe before releasing capture (41.819375ms)
+✔ forward-log-to-file validates types, scrubs control characters, caps length, rate-limits, and tags sender (2.061792ms)
+✔ main routes global-shortcut events only to launcher and overlay surfaces (1.5205ms)
+✔ ipcHandlers.ts declares VALID_INTERFACE_THEMES Set with exactly the three valid keys (2.116292ms)
+✔ 'interface-theme:set' handler rejects values not in VALID_INTERFACE_THEMES (0.157625ms)
+✔ guard returns BEFORE BrowserWindow.getAllWindows().forEach broadcast (0.184833ms)
+✔ ipcHandlers.ts allowlist matches src/lib/meetingInterfaceTheme.ts source of truth (0.50525ms)
+✔ send-style IPC registrations use safeOn to avoid listener accumulation (1.592292ms)
+✔ ipcHandlers tracks active gemini chat streams by sender id (1.416917ms)
+✔ gemini-chat-stream handler supersedes only the current sender and passes signal to streamChat (0.742125ms)
+✔ gemini-chat-stream-stop handler aborts only the requesting sender stream (0.345291ms)
+✔ preload exposes cancelChatStream mapped to ipcRenderer.send("gemini-chat-stream-stop") (0.389583ms)
+✔ preload ElectronAPI interface and src/types/electron.d.ts both type cancelChatStream (7.29625ms)
+✔ abort revokes PCM and speech callbacks immediately even while joining a pending reconfigure (96.868334ms)
+✔ native release barriers also cover route changes during microphone replacement (34.185875ms)
+✔ a superseded begin cannot clear the new init or allocate late captures (61.045917ms)
+✔ begin is deferred and starts mic before system and either STT channel (15.341834ms)
+✔ abort during a pending permission probe joins init and removes late captures (22.994417ms)
+✔ detachment clears ownership synchronously and gates the next begin on native release (11.929583ms)
+✔ a replaced capture cannot write late PCM into the live STT channel (13.109917ms)
+✔ route change and system recovery share one rebuild owner (11.566834ms)
+✔ STT reconfiguration requests serialize while both channels remain independently wired (26.539584ms)
+✔ stop while enumeration is pending cannot create captures or report a stale device (12.506833ms)
+✔ newer reconfigure supersedes a pending lookup before any old capture is created (24.929292ms)
+✔ low-rate PCM is forwarded without enumeration or automatic device switching; retired PCM is ignored (20.384792ms)
+✔ reconfigure releases a route rebuild that claimed the slot during enumeration (21.286292ms)
+✔ reconfigure releases a recovery capture that claimed the slot during enumeration (19.217417ms)
+✔ stop waits for an intervening capture release and prevents a late replacement (13.025458ms)
+✔ reconfigure releases a second capture claimed during the first release (16.643583ms)
+✔ adjacent duplicate starts join while start-stop-start keeps its order (8.715125ms)
+✔ failed transitions are reported without poisoning cleanup or a later start (1.255208ms)
+✔ missing STT configuration fails before permission, captures, or meeting state changes (53.653834ms)
+✔ a declined provider factory stays absent without inventing a configured provider (71.156833ms)
+✔ retired provider errors cannot crash or re-enter the session (19.743208ms)
+✔ interleaved provider item IDs retain identity and monotone revisions (20.707791ms)
+✔ equal-text unkeyed final utterances are distinct; channels stay distinct (21.44875ms)
+✔ stop accepts trailing finals, releases listeners, and restart excludes stale provider (67.50325ms)
+✔ reconfigure changes provider identity and detaches old listeners (8.712083ms)
+✔ cancel while provider stop hangs is bounded and blocks late events (58.728ms)
+✔ provider stub item IDs link interim and final events (18.34ms)
+✔ finalize and stop share one bounded drain budget (36.138416ms)
+✔ drain reports provider failure without inventing a timeout (16.320083ms)
+✔ stable IDs accept final corrections while duplicate and stale interim events are ignored (17.140916ms)
+✔ queued callback from a replaced provider cannot enter the same session (20.768833ms)
+✔ Aliyun mock stub sentence IDs reach session for interim, final and corrected final (13.1745ms)
+✔ Doubao mock stub start-time identity keeps final corrections in one segment (13.699417ms)
+✔ replacement mic uses the same PCM, format and speech-end wiring; old mic is inert (191.111125ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: mic-device-id
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Pre-warm failed (next start() will retry): Error: simulated pre-warm cpal init failure
+    at new MicrophoneCaptureCtor (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/MicrophoneCapturePreWarmFailed.test.mjs:68:19)
+    at /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/MicrophoneCapture.js:455:24
+✔ MicrophoneCapture emits pre_warm_failed when deferred pre-warm constructor throws (5.479542ms)
+✔ AppState sends model-changed only to current model listeners (2.209041ms)
+✔ model-changed call sites use the targeted helper (0.406875ms)
+✔ mega-effect anchored on onNativeAudioConnected is the expected ~1434-1807 block (1.023125ms)
+✔ mega-effect dep array does not include expansion state (0.149459ms)
+✔ mega-effect body does NOT read bare isExpanded (only isExpandedRef.current is OK) (0.306208ms)
+✔ SonioxStreamingSTT: handshake/buffer/reconnect revocation, with an allowed audio control (96.941667ms)
+✔ OpenAIStreamingSTT: handshake/buffer/reconnect revocation, with an allowed audio control (131.80325ms)
+✖ OpenAI normal Stop drains the accumulator; discard does not (25.979083ms)
+✔ RestSTT: queued REST upload does not run after discard (21.583542ms)
+✔ OpenAIStreamingSTT: queued REST upload does not run after discard (40.62725ms)
+✔ AppState revokes both old senders before a capture-stop failure or pipeline wait (190.534166ms)
+✔ AppState returns null for unknown, none or unconfigured providers (85.130459ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: default-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Initialized wrapper. Device ID: destroy-no-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ default stop() pre-warms — constructor count increments by exactly 1 after teardown (4.222334ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: disable-prewarm-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ destroy() does NOT pre-warm (1.756084ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: ordering-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ disablePreWarm() before stop() suppresses the pre-warm (2.65225ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Initialized wrapper. Device ID: start-races-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Monitor not initialized. Re-initializing...
+[MicrophoneCapture] Starting native capture...
+✔ pre-warm is queued, not run, during the synchronous portion of stop() (0.800542ms)
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ start() racing pre-warm: a fast start() before the .then() fires constructs its own native instance, and the pre-warm then skips (1.29075ms)
+✔ flushAndUpload guards on isActive at entry (1.14925ms)
+✔ re-arm setInterval block is itself gated on this.isActive (defense in depth) (0.255583ms)
+✔ stop() clears safetyNetTimer before any further flush logic (0.436417ms)
+✔ WindowHelper.setContentProtection contains the dedupe comparison (2.853541ms)
+✔ WindowHelper.setContentProtection has an early-return guard before the native call (0.76375ms)
+✔ SettingsWindowHelper.setContentProtection contains the dedupe comparison (0.153208ms)
+✔ SettingsWindowHelper.setContentProtection has an early-return guard before the native call (0.4015ms)
+✔ ModelSelectorWindowHelper.setContentProtection contains the dedupe comparison (0.07725ms)
+✔ ModelSelectorWindowHelper.setContentProtection has an early-return guard before the native call (0.063208ms)
+✔ SettingsWindowHelper anchors off the deterministic main window, not getAllWindows iteration order (1.338833ms)
+✔ main requests the single-instance lock once (1.160041ms)
+✔ the lock is taken before the first await of startup and a losing instance exits (0.377125ms)
+✔ SonioxStreamingSTT declares pendingRestartTimer field (1.295167ms)
+✔ setSampleRate uses scheduleRestart() instead of synchronous stop()+start() (0.495833ms)
+✔ setRecognitionLanguage uses scheduleRestart() instead of synchronous stop()+start() (0.396084ms)
+✔ scheduleRestart() debounces at 250ms and bails when no longer active (0.479625ms)
+✔ start() cancels pendingRestartTimer to prevent leftover restarts firing into a fresh session (0.363375ms)
+✔ clearTimers() clears pendingRestartTimer alongside reconnectTimer and keepAliveTimer (0.414084ms)
+✔ stop before the deferred initialization tick never acquires a capture (88.27075ms)
+✔ production health watchdogs are disarmed before native destroy on stop and replacement (117.83425ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: orphan-test-output
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Failed to start: Error: simulated CoreAudio Tap init failure
+    at Object.start (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:58:23)
+    at SystemAudioCapture.start (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/SystemAudioCapture.js:383:20)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:112:9)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Test.start (node:internal/test_runner/test:1096:17)
+    at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+[SystemAudioCapture] Initialized (lazy). Device ID: retry-after-failed-start
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+✔ SystemAudioCapture.start() failure must stop the orphaned native monitor (3.897208ms)
+[SystemAudioCapture] Failed to start: Error: simulated CoreAudio Tap init failure
+    at Object.start (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:58:23)
+    at SystemAudioCapture.start (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/SystemAudioCapture.js:383:20)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:173:9)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ After failed start + orphan cleanup, a retry start() constructs a fresh native instance (6.166666ms)
+✔ route switch joins an already-running recovery rather than opening another native handle (92.432958ms)
+✔ clearImmediate semantics match the patch: a queued flush is cancellable, and a re-arm after flush still fires (3.974833ms)
+✔ intelligence token batch flush cancels its pending setImmediate so trailing tokens cannot land after a final answer (0.553333ms)
+✔ partials coalesce independently per speaker and preserve the latest payload (46.120333ms)
+✔ final emits synchronously and cancels an unsent partial (4.51875ms)
+✔ clear cancels pending timers and permits a clean next session (27.075208ms)
+▶ OpenAITranscriptTurnCoalescer
+  ✔ does not emit final on word-level completed events until speech_stopped (0.84275ms)
+  ✔ accumulates deltas into one partial preview string (0.092ms)
+  ✔ speech_started flushes orphan turn from prior utterance (0.075042ms)
+  ✔ flush emits pending text without speech_stopped (stop()/finalize path) (0.069917ms)
+  ✔ reset clears all pending state (0.063542ms)
+✔ OpenAITranscriptTurnCoalescer (1.935083ms)
+▶ CodeSanityCheck — subtraction-as-tuple (FINDING-012)
+  ✔ flags `complement = target, num` inside a python code block (2.65325ms)
+  ✔ does NOT flag the correct `complement = target - num` form (0.226834ms)
+  ✔ flags the bug across several variable names (diff, remainder, needed) (0.129292ms)
+  ✔ does NOT flag prose containing the word "tuple" outside a code fence (4.567458ms)
+✔ CodeSanityCheck — subtraction-as-tuple (FINDING-012) (9.095667ms)
+▶ CodeSanityCheck — assignment-in-conditional
+  ✔ flags `if x = target:` inside a code block (0.189542ms)
+  ✔ does NOT flag `if x == target:` or `if (x === target)` (0.100625ms)
+✔ CodeSanityCheck — assignment-in-conditional (0.385625ms)
+▶ CodeSanityCheck — narration-level tuple bug
+  ✔ flags dry-run prose that reads "calculate 9, 7 = 2" (0.197708ms)
+  ✔ does NOT flag correct narration "calculate 9 - 7 = 2" (0.08ms)
+✔ CodeSanityCheck — narration-level tuple bug (0.373583ms)
+▶ CodeSanityCheck — empty / non-code answers
+  ✔ returns ok for empty string and non-string input (0.966ms)
+  ✔ returns ok for an answer without any code blocks (0.120542ms)
+✔ CodeSanityCheck — empty / non-code answers (1.147667ms)
+▶ CodeSanityCheck — prompt invariant exists in SHARED_CODING_RULES
+  ✔ SHARED_CODING_RULES contains the anti-pattern guidance for two-sum tuple bug (4.496ms)
+✔ CodeSanityCheck — prompt invariant exists in SHARED_CODING_RULES (4.547708ms)
+✔ formatSummaryAsBlock escapes transcript-derived summary fields (3.2475ms)
+▶ IdentityGuard — TINY_CORE carries the name-claim guard
+  ✔ TINY_CORE contains marker: IDENTITY GUARD (0.795458ms)
+  ✔ TINY_CORE contains marker: "Margin" (0.074209ms)
+  ✔ TINY_CORE contains marker: NEVER (0.057167ms)
+  ✔ TINY_CORE explicitly forbids "I'm Margin" as a self-introduction (0.063167ms)
+✔ IdentityGuard — TINY_CORE carries the name-claim guard (1.726708ms)
+▶ IdentityGuard — every first-person tiny prompt inherits the guard
+  ✔ TINY_ANSWER_PROMPT includes the IDENTITY GUARD block (0.08325ms)
+  ✔ TINY_WHAT_TO_ANSWER_PROMPT includes the IDENTITY GUARD block (0.055416ms)
+✔ IdentityGuard — every first-person tiny prompt inherits the guard (0.211875ms)
+▶ IdentityGuard — full-tier prompts.ts retains the rule
+  ✔ UNIVERSAL_WHAT_TO_ANSWER_PROMPT contains the name-confusion rule (0.093917ms)
+✔ IdentityGuard — full-tier prompts.ts retains the rule (0.177542ms)
+▶ IdentityGuard — prompts name Margin and no creator
+  ✔ no exported prompt carries the upstream assistant or creator name (0.431375ms)
+  ✔ identity answers name Margin (0.139625ms)
+✔ IdentityGuard — prompts name Margin and no creator (0.648084ms)
+✔ PlannerDecision stays silent for low-confidence non-visual triggers (3.011458ms)
+✔ PlannerDecision stays silent during cooldown (0.155875ms)
+✔ PlannerDecision routes answerable questions to answer (0.429375ms)
+✔ PlannerDecision routes explicit recap requests to recap (0.920167ms)
+✔ PlannerDecision routes follow-up question requests (0.17675ms)
+✔ PlannerDecision routes clarify requests (0.149167ms)
+✔ PlannerDecision routes incomplete technical restatements to clarify (0.244041ms)
+✔ PlannerDecision still answers complete restated technical questions (0.21625ms)
+✔ PlannerDecision routes strategy and visual problem context to brainstorm (0.188708ms)
+✔ routeLLMProviders returns deterministic text fallback order with availability (4.076541ms)
+✔ routeLLMProviders omits DeepSeek from multimodal fallback (text-only provider) (0.210833ms)
+✔ routeLLMProviders marks DeepSeek missing_api_key when key absent (0.167042ms)
+✔ routeLLMProviders returns multimodal fallback order (0.92325ms)
+✔ routeLLMProviders marks missing providers unavailable with reasons (0.161292ms)
+✔ routeLLMProviders reports disabled Groq distinctly from missing key (0.118833ms)
+✔ routeLLMProviders marks unsupported capabilities without dropping attempts (0.141208ms)
+✔ routeLLMProviders does not mutate input objects (0.121708ms)
+✔ ProviderRouter opens circuit after repeated provider failures and routes around it (0.357125ms)
+✔ ProviderRouter half-open retry is limited for rate-limit recovery (0.176625ms)
+✔ the default answer suffix is the General prompt without the shared prefix (1.178792ms)
+✔ the General prompt includes shared prompt-leakage and safety controls (0.1475ms)
+✔ the General prompt handles injected custom context and reference files (0.118792ms)
+✔ the General prompt prevents hallucination for absent file-specific claims (0.134917ms)
+✔ the General prompt carries its behavior contract without the retired profile blocks (0.270625ms)
+✔ code hint examples avoid named problems and em dashes (0.167875ms)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] created cached/test for model=gemini-test (7000 chars)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+(node:49058) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ single response preserves completed (STOP) (1.622042ms)
+✔ single response preserves incomplete (MAX_TOKENS) (0.114292ms)
+✔ single response preserves incomplete (no finish) (0.104625ms)
+✔ single response preserves empty (STOP) (0.079ms)
+✔ single response preserves refused (SAFETY) (0.112625ms)
+✔ single response preserves refused (no finish) (0.0885ms)
+✔ stream separates system and user/image data, filters thoughts and preserves real finish (0.991958ms)
+✔ final scope refusal retains the original object and never sends (0.451459ms)
+✔ cancel before start and late response cannot produce deltas (0.402167ms)
+✔ Gemini legacy streams never turn partial failure/refusal/incomplete into success or another provider (6.417833ms)
+✔ selected vision entry preserves terminal results and partial text without a backup send (2.498541ms)
+✔ actual prompt wrappers propagate terminal results without adding a fallback answer; engine rejects instead of returning an answer (24.261792ms)
+✔ empty primary is terminal even with a valid explicit backup configured (0.93275ms)
+✔ cache guard refusal is not swallowed and a stale cache can fall back to system without cachedContent (0.78225ms)
+✔ suggestion and screenshot wrappers reach the physical Gemini entry with separated content (1.404792ms)
+✔ context scopes survive limiter wait and denied context is omitted before Gemini sending (1.008708ms)
+✔ real Gemini SDK loopback: one 503 send, STOP/partial status and transport cancellation (45.611708ms)
+✔ AG33 a written task uses 180 seconds and has no interview first-token deadline (2.222625ms)
+✔ AG33 an abort before an attempt preserves its terminal classification and never sends (0.624708ms)
+✔ AG33 cancellation between attempts preserves status and does not open the backup (1.333667ms)
+✔ AG33 explicit server image rejection is terminal even with a transient HTTP status (0.393791ms)
+✔ backup before same-model retry (0.535167ms)
+✔ transient without backup (0.167291ms)
+✔ unavailable without backup (0.125959ms)
+✔ auth takes precedence over model code (0.102208ms)
+✔ ordinary 404 is terminal (0.283292ms)
+✔ Retry-After exceeds budget (0.260834ms)
+✔ empty never retries (0.172416ms)
+✔ refused never retries (0.0615ms)
+✔ incomplete never retries (0.051709ms)
+✔ any emitted content prevents retry; EOF is incomplete (0.460834ms)
+✔ explicit invalid cache recovers once on same target; second invalid reference ends task (0.219792ms)
+✔ task scope survives every lazy next and cancellation fences uncooperative preparation (0.332416ms)
+✔ TTFT starts at construction, not first next; total continues after visible text; background has no TTFT (0.758917ms)
+✔ user positive finite budgets are not arbitrarily capped at a day (0.079542ms)
+✔ Retry-After above the Node timer limit is not shortened to one millisecond (5.740375ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Groq Fast Text Mode: true
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+(node:49060) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG34 source snapshot has no API client/base URL and refuses unconfirmed backend images before auth read (9.963167ms)
+✔ AG34 preparedContents inline image screenshots scope: denied (5.488708ms)
+✔ AG34 preparedContents inline image screenshots scope: revoked-during-read (0.748209ms)
+✔ AG34 preparedContents inline image screenshots scope: allowed (21.564667ms)
+✔ AG34 Codex backup image confirmation cannot inherit primary confirmation (11.208917ms)
+✔ AG34 changing main/fast model invalidates only matching image bindings (0.223416ms)
+✔ AG34 equal normal/fast models still require their independent image confirmations (2.127917ms)
+✔ AG34 external same-account changed token recovers once within the real LLMHelper task (2.098083ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli:changed
+✔ AG34 consent change cancels auth-waiting task without late send (6.841709ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Groq Fast Text Mode: true
+✔ AG34 model change cancels auth-waiting task without late send (7.070792ms)
+[LLMHelper] Switched to Model: codex-cli
+✔ AG34 fast change cancels auth-waiting task without late send (13.485625ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli:gpt-5.4
+[LLMHelper] Switched to Model: gemini-new
+[LLMHelper] Switched to Model: gemini-a
+[LLMHelper] Switched to Model: gemini-a
+✔ AG34 policy change cancels auth-waiting task without late send (6.419167ms)
+✔ AG34 source getters/selectors and disabled/unconfirmed requests never read auth (2.494125ms)
+✔ AG33 actual Manager engine cancellation preserves session usage; explicit reset still clears it (0.16375ms)
+✔ chatWithGemini: transient failure uses only explicit backup and at most two sends (1.214ms)
+✔ generateContentStructured: transient failure uses only explicit backup and at most two sends (0.510292ms)
+✔ streamChat: transient failure uses only explicit backup and at most two sends (0.39975ms)
+✔ real answer interface: SAFETY terminates without backup (1.070833ms)
+✔ real answer interface: MAX_TOKENS terminates without backup (0.377375ms)
+✔ real answer interface: EMPTY terminates without backup (0.263958ms)
+✔ real answer interface: AUTH terminates without backup (0.305792ms)
+✔ real answer interface: CONFIG terminates without backup (0.292416ms)
+✔ real answer interface: PARTIAL terminates without backup (0.386167ms)
+✔ WhatToSay actual prompt entry sends every original image directly, with no generative preanalysis (0.5955ms)
+✔ snapshot survives hot client/model/backup changes during image preparation (0.707708ms)
+✔ permission revoked during limiter stops all later sends (1.631917ms)
+✔ permission revoked during image stops all later sends (0.322291ms)
+✔ permission revoked during cache stops all later sends (0.378417ms)
+✔ permission revoked during retry-after stops all later sends (0.310125ms)
+✔ explicit cache recovery valid: same model, full original content, only two sends (0.50125ms)
+✔ explicit cache recovery invalid: same model, full original content, only two sends (0.364208ms)
+✔ cancel aborts underlying generation before first text and ignores late results (0.336417ms)
+✔ switch aborts underlying generation before first text and ignores late results (0.308458ms)
+✔ consumer-return aborts underlying generation before first text and ignores late results (0.257709ms)
+✔ reselecting the same canonical target through qualified or raw model id keeps active transport alive (0.364917ms)
+✔ application quit cancels existing tasks and refuses all later generation entries before any send (0.277208ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 19 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ real OpenAI SDK loopback dropped socket is transient, with SDK retries disabled (40.0795ms)
+✔ model switch cannot select configured backup and preserves previous primary/task state (0.324292ms)
+✔ Groq fast mode preserves the explicitly selected model for both text and images (0.574708ms)
+✔ saved provider connection test ignores the answer backup and sends its own failed target only once (0.418834ms)
+✔ the configured answer backup can itself be connection-tested once without a primary/backup conflict (0.228666ms)
+✔ actual separately bundled Engine and LLMHelper share the supplied logical task and reset aborts its transport (7.038667ms)
+✔ actual debug ProcessingHelper shares the two-send budget: first-step retry false (0.945709ms)
+✔ actual debug ProcessingHelper shares the two-send budget: first-step retry true (0.527459ms)
+✔ AG33 actual ProcessingHelper late cancellation cannot clear the newer controller or publish the old result (0.656167ms)
+✔ AG33 actual Engine stores empty even without a visible partial (0.534916ms)
+✔ AG33 actual Engine stores refused even without a visible partial (0.395917ms)
+✔ AG33 actual Engine stores incomplete even without a visible partial (0.45675ms)
+✔ actual Engine TTFT clears only at displayed body, not a held sentinel prefix: visible false (1.873792ms)
+✔ actual Engine TTFT clears only at displayed body, not a held sentinel prefix: visible true (2.622916ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[LLMHelper] Switched to Model: gemini-next
+✔ AG33 Engine timeout releases its mode and allows the next assist request (4.152292ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ AG33 Engine model-switch releases its mode and allows the next assist request (1.50925ms)
+[SessionTracker] addAssistantMessage called { length: 12 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[LLMHelper] Switched to Model: codex-cli
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 1 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ AG33 old Engine finally cannot reset the newer active request mode (1.555417ms)
+✔ compression starts an independent background task inside an interview context and closes that supplied task (2.023375ms)
+✔ actual prompt entry snapshots language and prompt tier before assembly starts (1.924125ms)
+✔ image metadata reflects actual send and screenshot omission, not the validated input list (0.613625ms)
+✔ backup updates and selected provider reconfiguration reject identical targets without changing active state (0.230792ms)
+✔ explicit Codex selector clears stale API selection and snapshots its configured fast model (0.135625ms)
+✔ AG33 actual Engine preserves a legitimate short answer and its request metadata (0.9285ms)
+✔ AG33 outer cancellation fences late inner errors, held sentinel text and mode changes (8.637625ms)
+✔ AG33 shared written task records a second-step failure rather than first-step completion (0.608291ms)
+✔ AG33 unknown image capability needs exact target confirmation; primary confirmation does not authorize same-provider backup (0.716542ms)
+✔ AG33 custom endpoint with a vendor model ID remains unknown; known text-only model cannot be overridden (0.696583ms)
+✔ AG33 second-step timeout overwrites an earlier completed state and keeps the first-step send count (0.2615ms)
+[LLMHelper] Failed to process image: TypeError: Cannot read properties of undefined (reading 'createFromBuffer')
+    at decodeImage (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:83058:31)
+    at toJpeg (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:83063:10)
+    at LLMHelper.processImage (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:86847:31)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 14 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+✔ AG33 non-image data disguised as PNG fails real image decoding and never uploads raw bytes (17.516958ms)
+✔ AG33 CodeHint delegates images to the target-aware transport rather than answering with a model-name capability warning (1.865584ms)
+✔ AG33 partial cancellation records exact target and cancelled status in existing session usage (0.608542ms)
+(node:49061) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+✔ chat-completions preserves completed from actual protocol terminal (2.598917ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (0.234625ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (1.393875ms)
+✔ chat-completions preserves refused from actual protocol terminal (0.197875ms)
+✔ chat-completions preserves refused from actual protocol terminal (0.192708ms)
+✔ chat-completions preserves empty from actual protocol terminal (0.586333ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (0.240292ms)
+✔ chat-completions final scope and cancel checks happen before a physical send (2.248083ms)
+✔ chat-completions late response and consumer return abort the transport (0.617667ms)
+✔ responses preserves completed from actual protocol terminal (0.441334ms)
+✔ responses preserves incomplete from actual protocol terminal (0.117042ms)
+✔ responses preserves failed from actual protocol terminal (0.111208ms)
+✔ responses preserves refused from actual protocol terminal (0.113333ms)
+✔ responses preserves empty from actual protocol terminal (0.193ms)
+✔ responses preserves incomplete from actual protocol terminal (0.102875ms)
+✔ responses final scope and cancel checks happen before a physical send (0.257708ms)
+✔ responses late response and consumer return abort the transport (0.187125ms)
+✔ messages preserves completed from actual protocol terminal (0.335375ms)
+✔ messages preserves completed from actual protocol terminal (0.098833ms)
+✔ messages preserves incomplete from actual protocol terminal (0.263291ms)
+✔ messages preserves incomplete from actual protocol terminal (0.236666ms)
+✔ messages preserves incomplete from actual protocol terminal (0.187083ms)
+✔ messages preserves refused from actual protocol terminal (0.174958ms)
+✔ messages preserves empty from actual protocol terminal (0.144042ms)
+✔ messages preserves incomplete from actual protocol terminal (0.131375ms)
+✔ messages final scope and cancel checks happen before a physical send (0.425791ms)
+✔ messages late response and consumer return abort the transport (0.322458ms)
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+✔ real SDK text/image serialization, saved opaque target, test and model list share one API base (140.859208ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+✔ real OpenAI and Anthropic adapters disable SDK retry on 503 and never follow redirects (29.809792ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+✔ an explicitly selected custom model is the wire model, while connection tests retain the saved model (56.964334ms)
+✔ real three-protocol SDK terminal events remain incomplete/refused when the stream finishes normally (12.068959ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+✔ real SDK cancellation after the server receives the request suppresses all late deltas (13.430125ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+✔ Gemini custom target uses the same v1alpha prefix for generation, test and unfiltered model listing (8.666792ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-groq
+✔ structured generation never discovers an unselected OpenAI target, then uses explicitly selected Responses (14.036666ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-groq
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: old-model
+[GeminiPromptCache] created cache/new for model=test (6000 chars)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: same
+✔ legacy Groq environment host root keeps the SDK API prefix while saved API roots are used unchanged (17.160209ms)
+✔ hot configuration changes keep active provider, protocol and wire model together (3.188791ms)
+✔ saved Gemini base takes precedence over explicit environment base without adding a second API version (0.254417ms)
+✔ Gemini hot configuration clear never accepts an old in-flight cache (0.586583ms)
+✔ endpoint validation and explicit selection refuse wrong protocol, version and model ambiguity (2.926833ms)
+(node:49062) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ generateSuggestion sends custom notes and the transcript as user content, not in the system prompt (133.390583ms)
+✔ intent answer shapes require grounding for examples and behavioral stories (0.173167ms)
+✔ WhatToAnswerLLM sends the default answer prompt as system prompt and the transcript as user content (4.053291ms)
+✔ WhatToAnswerLLM assembles runtime intent, prior responses, and screen context as user content (0.503625ms)
+✔ WhatToAnswerLLM delegates attached images to the selected streamChat task (0.195625ms)
+[SettingsManager] Settings loaded successfully { keys: 1 }
+[SettingsManager] Settings loaded
+✔ build selection defaults to temp and rejects release outside CI (5.802375ms)
+✔ guard first-launch preflight uses the built identity before path setup (5.35075ms)
+✔ bootstrap precedes real credentials/storage imports and settings survive a restart (148.398ms)
+✔ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (162.81075ms)
+✔ recursive and directory operations refuse parents containing protected data (274.647416ms)
+✔ disguise restores the build name and leaves persisted paths in its own directory (66.558417ms)
+✖ generation policy persists independent deadlines and rejects invalid or identical targets without mutation (110.162875ms)
+✖ generation policy failed atomic save keeps old memory and disk deadlines (36.801625ms)
+✖ AG34 Codex alias and actual fast target equality are rejected before credential persistence (32.292541ms)
+✖ R3-1 changed effective origin requires an explicitly reentered nonempty key and leaves all stored selections untouched on refusal (39.953125ms)
+✖ R3-1 effective environment and development endpoints participate in origin comparison (31.61225ms)
+✖ R3-1 real save handler refuses origin changes and failed atomic saves before any runtime effect (19.875666ms)
+✖ AG33 primary and same-provider backup image confirmations survive restart independently and reset on endpoint/model changes (30.765542ms)
+✖ credential transaction rejects unavailable without losing memory or the old ciphertext (16.208709ms)
+✖ credential transaction rejects encrypt without losing memory or the old ciphertext (14.367958ms)
+✖ credential transaction rejects write without losing memory or the old ciphertext (31.652375ms)
+✖ credential transaction rejects rename without losing memory or the old ciphertext (16.986375ms)
+✖ credential transaction rejects decrypt without losing memory or the old ciphertext (11.87925ms)
+✖ credential transaction rejects parse without losing memory or the old ciphertext (14.496209ms)
+✖ credential transaction rejects read without losing memory or the old ciphertext (25.045959ms)
+✖ credential transaction rejects load-unavailable without losing memory or the old ciphertext (19.8525ms)
+✖ unreadable credentials are offered for discard only after a decrypt or parse failure (12.292459ms)
+✖ a failed backup during discard keeps the unreadable file and the save block (12.7555ms)
+✖ all 24 setters commit only after persistence and can be read after restart (11.874ms)
+✖ an exclusive-create collision never deletes the pre-existing temporary file (11.179667ms)
+✖ legacy plaintext is removed without being read or used as credentials (15.785333ms)
+✖ a warm instance clears old memory and stays locked until a successful reload (15.948834ms)
+✖ AG31 complete configuration saves key, endpoint, protocol, model and matching default atomically across restart (10.13325ms)
+✖ legacy default and raw switch input reach model UI as the canonical runtime selection (18.70225ms)
+✖ AG31 env-only startup retains explicit keys, saved slots bind their own keys, and unreadable storage never falls back (22.704583ms)
+✔ AG24: all active STT key removals discard only after a successful save (494.119291ms)
+✖ AG24: invalid region or STT endpoint never changes credentials (14.192209ms)
+✖ AG24: invalid configuration crosses real manager and IPC with no save or runtime change (10.546ms)
+✔ all saving IPC handlers return storage failure before runtime, events or window side effects (566.189541ms)
+✔ ProviderCard stops model Fetch while complete configuration is unsaved (6.907542ms)
+✔ IPC warns safely after a committed save fails to apply, and cancellation is not a write failure (80.488959ms)
+✔ recognition language applies only after its real manager setter succeeds (23.878333ms)
+✔ all credential preload callbacks preserve failure, warning and cancellation results (445.783333ms)
+✔ renderer save, remove and selection callbacks retain the previous UI on failure (244.987083ms)
+✔ all three STT Save/Remove callbacks distinguish connection validation from stored keys (208.360583ms)
+✔ renderer keeps Saved and displays a safe apply warning (22.796208ms)
+✔ renderer cannot report rollback when default-model refresh fails after a committed configuration save (10.417833ms)
+✔ all five LLM Save/Remove branches use their matching endpoint and show failure without clearing input (155.793ms)
+✔ detected-language save failure does not submit an unsaved language selection (16.847ms)
+✔ Fetch lists models without implicitly selecting or saving the first model (7.980625ms)
+✖ storage failures cross the real manager, IPC, preload and renderer without committing live state (12.735541ms)
+✖ a decrypt failure reaches settings, and only a confirmed discard crosses IPC and preload (29.970167ms)
+✖ AG-41a: CredentialsManager.getSttProvider() returns none for all retired providers (21.092459ms)
+✔ base URL override is honoured only for loopback http in unpackaged builds (1.203084ms)
+✔ base URL override is ignored in packaged builds (0.076583ms)
+✔ base URL override rejects anything that is not plain loopback http (0.081709ms)
+✔ screenshot fixture requires an unpackaged build and an existing file (0.090583ms)
+✔ outside Electron the wrappers fail closed (3.246584ms)
+✔ generated inventory, raster dimensions and ICNS/ICO structures are intact (184.326292ms)
+✔ inline logo renders the approved two-line glyph and resource references exist (244.659917ms)
+✔ tray uses generated 16pt/@2x files without resizing and restore uses packaged resources (93.26175ms)
+✖ generation is repeatable in synthetic directories and system iconutil decodes the ICNS (813.09425ms)
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":1,"unresolved":3,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":1,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":2,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":2,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+✔ collection preserves exact CRLF notice bytes and validates copied Resources (131.299458ms)
+✔ README license detection keeps all holders and original surrounding bytes (200.055417ms)
+✔ missing required and compatible optional candidates remain unresolved (384.001667ms)
+✔ installed version cannot borrow a different lock version integrity (94.17175ms)
+✔ cached remote notices require matching integrity and exact Git metadata (307.658333ms)
+✔ missing or substituted Chromium notice cannot pass package checks (230.753417ms)
+✔ known official repo mapping preserves a missing-repository crate cache offline (117.145291ms)
+✔ notice symlinks and escaped destinations fail closed (124.085208ms)
+✔ changed locks invalidate inventory and generated Cargo metadata is strict (260.784417ms)
+✔ summary regeneration preserves legal prose, ignores unlisted leftovers and includes mapped dev candidates (176.688708ms)
+✔ missing or duplicated inventory markers fail rather than overwrite legal prose (90.746042ms)
+✔ approved exact MIT metadata and standard terms remain a separate evidence category (694.903333ms)
+▶ metadata acceptance rejects unapproved identities and incomplete or changed evidence
+  ✔ npm: missing category cannot use the ordinary binding (132.975542ms)
+  ✔ npm: wrong package (63.887166ms)
+  ✔ npm: wrong version (110.816125ms)
+  ✔ npm: missing approval artifact pin (93.62275ms)
+  ✔ npm: changed approval artifact pin (88.98825ms)
+  ✔ npm: missing current artifact pin (137.507542ms)
+  ✔ npm: changed current artifact pin (79.7005ms)
+  ✔ npm: missing metadata pin (140.779209ms)
+  ✔ npm: changed metadata pin (85.826458ms)
+  ✔ npm: changed installed metadata bytes (142.248792ms)
+  ✔ npm: installed metadata is a file symlink (107.77425ms)
+  ✔ npm: changed original metadata even with updated container hashes (61.559791ms)
+  ✔ npm: metadata license mismatch (78.838375ms)
+  ✔ npm: missing original declaration (89.793375ms)
+  ✔ npm: missing SPDX hash (87.763667ms)
+  ✔ npm: missing SPDX Git blob (68.869333ms)
+  ✔ npm: changed SPDX Git blob (55.064209ms)
+  ✔ npm: changed SPDX reference (37.289666ms)
+  ✔ npm: replaced SPDX text with matching invented hashes (37.368583ms)
+  ✔ cargo: missing category cannot use the ordinary binding (59.165334ms)
+  ✔ cargo: wrong package (40.247167ms)
+  ✔ cargo: wrong version (47.918625ms)
+  ✔ cargo: missing approval artifact pin (38.459209ms)
+  ✔ cargo: changed approval artifact pin (40.110625ms)
+  ✔ cargo: missing current artifact pin (52.487916ms)
+  ✔ cargo: changed current artifact pin (49.324666ms)
+  ✔ cargo: missing metadata pin (46.702709ms)
+  ✔ cargo: changed metadata pin (47.820667ms)
+  ✔ cargo: changed installed metadata bytes (49.839458ms)
+  ✔ cargo: installed metadata is a file symlink (56.114042ms)
+  ✔ cargo: changed original metadata even with updated container hashes (47.729333ms)
+  ✔ cargo: metadata license mismatch (41.991542ms)
+  ✔ cargo: missing original declaration (37.321333ms)
+  ✔ cargo: missing SPDX hash (44.31725ms)
+  ✔ cargo: missing SPDX Git blob (52.174792ms)
+  ✔ cargo: changed SPDX Git blob (47.215875ms)
+  ✔ cargo: changed SPDX reference (45.430042ms)
+  ✔ cargo: replaced SPDX text with matching invented hashes (48.29025ms)
+✔ metadata acceptance rejects unapproved identities and incomplete or changed evidence (2596.870417ms)
+✔ metadata alone and a remaining unrelated missing notice cannot pass inventory checks (284.109625ms)
+✔ local supplemental notices keep verbatim bytes, reject changed inputs and bind the packaged inventory (84.527291ms)
+✔ real bootstrap protects import-time logs and all console exits including stdout/stderr (223.753833ms)
+✔ sanitizer load failure stays closed in every exit and critical handler (111.029708ms)
+✔ sanitizer call failure stays closed in every exit and critical handler (116.526667ms)
+✔ isolated preload never emits raw console arguments even with verbose forwarding (62.877833ms)
+✔ redactor suppresses arbitrary strings, errors, object keys and serialization hooks (6.950458ms)
+✔ main-world renderer protects business imports independently of preload (13.200542ms)
+✔ verbose toggling only forwards already-safe metadata (58.46375ms)
+✔ duplicate bundled installers keep one console boundary and controlled events (12.207208ms)
+✔ separate real build bundles share app events through the console marker (110.888083ms)
+✔ critical evidence rejects missing, extra and unknown events and has no payload-prefix trust (120.809709ms)
+✖ real log IPC uses identity logs and hostile forwarded payloads stay opaque (195.847792ms)
+✔ sink failures cannot expose data, throw or recurse through console (564.05275ms)
+✔ recursive inspectors and sinks are dropped without losing later safe events (11.556334ms)
+✔ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (138.48825ms)
+✔ links open externally only for https without userinfo, or macOS settings on macOS (27.232375ms)
+✔ window.open and navigation away from the app page are refused without opening the browser (5.991167ms)
+✔ the linker map separates linked crates, sysroot, vendored C and dead-stripped inputs (13.568959ms)
+✔ artifact files are used only when every BUILD-INFO sha256 matches (38.126167ms)
+✔ forbidden content matches shipped model locations and removed packages, not SDK resource names (2.351583ms)
+▶ B8: audio-capture-failed must reach BOTH launcher and overlay surfaces
+  ✔ sendAudioCaptureFailed routes via sendToMeetingSurfaces, NOT sendToOverlay (1.11275ms)
+  ✔ sendToMeetingSurfaces is defined and fans out to launcher AND overlay (0.290583ms)
+  ✔ sendToMeetingSurfaces de-dupes targets via a Set<window.id> (so the same window is not double-sent) (0.192917ms)
+  ✔ sendToMeetingSurfaces does NOT leak to settings / cropper / modelSelector surfaces (0.158792ms)
+  ✔ audio-capture-failed channel is never sent via a global broadcast (cross-check leak guard) (0.341583ms)
+✔ B8: audio-capture-failed must reach BOTH launcher and overlay surfaces (2.882708ms)
+✔ initialization slot clears after success and failure without leaking native handles (148.121208ms)
+▶ UX4: audio test probes system audio in parallel with the mic
+  ✔ 0. _startAudioTestImpl and stopAudioTest function bodies extract cleanly (0.886583ms)
+  ✔ 1. _startAudioTestImpl constructs a parallel SystemAudioCapture (0.178042ms)
+  ✔ 2. _startAudioTestImpl emits `audio-test-system-level` IPC events (0.067667ms)
+  ✔ 3. _startAudioTestImpl emits `audio-test-system-error` on probe failure (0.062ms)
+  ✔ 4. _startAudioTestImpl calls resolveMacScreenCaptureCapability BEFORE constructing the system probe (0.132167ms)
+  ✔ 5. stopAudioTest detaches both probes immediately and awaits both native releases (0.262209ms)
+  ✔ stopping while microphone permission is pending cannot create a late test capture (86.295ms)
+  ✔ 6. preload.ts exposes onAudioTestSystemLevel AND onAudioTestSystemError bridges (0.466333ms)
+  ✔ 7. electron.d.ts declares onAudioTestSystemLevel and onAudioTestSystemError type signatures (0.726375ms)
+  ✔ 8. SettingsOverlay.tsx subscribes to onAudioTestSystemLevel AND onAudioTestSystemError (0.52625ms)
+  ✔ 9. SettingsOverlay.tsx renders the literal "System Audio Level" label (0.545542ms)
+  ✔ 10. SettingsOverlay.tsx binds the level bar width to `systemAudioLevel` (0.928167ms)
+✔ UX4: audio test probes system audio in parallel with the mic (92.314042ms)
+▶ UX3: audio warning banner deep-links to the correct macOS System Settings pane
+  ✔ SystemAudioWarning type includes an optional `channel: 'system' | 'mic'` field (1.219125ms)
+  ✔ onSystemAudioPermissionDenied stamps `channel: 'system'` on setSystemAudioWarning (0.528709ms)
+  ✔ onAudioCaptureFailed forwards `payload.channel` to setSystemAudioWarning (0.455209ms)
+  ✔ banner JSX references the macOS Microphone deep-link URL literally (0.097042ms)
+  ✔ banner JSX references the macOS Screen Recording deep-link URL literally (0.084666ms)
+  ✔ banner JSX renders both "Open Mic Settings" and "Open Screen Settings" labels (0.175208ms)
+  ✔ NEGATIVE: no "Open Settings" literal is wired straight to toggleSettingsWindow without channel/deep-link gating (0.252625ms)
+✔ UX3: audio warning banner deep-links to the correct macOS System Settings pane (3.668ms)
+✔ migration 01 defaults retain main/fast models and disabled source (no path/sandbox/timeout) (6.28025ms)
+✔ enabled is strict boolean and current risk version is not inferred (0.79675ms)
+✔ migration 02 invalid tiers and efforts fail, rather than sandbox privilege options (0.383041ms)
+✔ migration 03 source default is no auth read (4.002ms)
+✔ migration 04 timeout belongs to logical task, not executable config (16.388209ms)
+✔ migration 05 no caller executable or compatible endpoint affects fixed request (6.42ms)
+✔ migration 06 legacy enabled without current confirmation has zero reads (0.186417ms)
+✔ migration 07 API-key auth mode is rejected (0.205125ms)
+✔ migration 08 whitespace/header-injection account is rejected (0.300083ms)
+✔ migration 09 fixed request preserves system/user separation and stream/store flags (1.400083ms)
+✔ migration 10 default tier/effort omit unclaimed API parameters (0.226583ms)
+✔ migration 11 explicit allowlisted tier/effort serialize without fallback (0.226958ms)
+✔ migration 12 image input becomes independent inline input, never CLI argv (0.134375ms)
+✔ flat text/image parts share one user message; history role order and instructions remain separate (0.18125ms)
+✔ migration 13 explicit completed delta stream succeeds (0.520792ms)
+✔ migration 14 plain text is not silently considered completed (3.298166ms)
+✔ migration 15 markdown/JSON-looking text stays literal model text (2.202666ms)
+✔ migration 16 lifecycle without explicit completion is incomplete (1.378417ms)
+✔ migration 17 only actual output-text deltas are emitted (1.984375ms)
+✔ migration 18 explicit remote failure is safe and not success (0.482625ms)
+✔ migration 19 terminal output_text field alone does not fabricate delta output (0.640208ms)
+✔ migration 20 split multibyte SSE frames reconstruct actual content (3.043292ms)
+✔ migration 21 empty explicit completion remains empty (2.585125ms)
+✔ migration 22 error envelope preserves only allowlisted safe classification (1.234541ms)
+✔ migration 23 no remote error means no synthetic error on success (0.307917ms)
+✔ migration 24 arbitrary remote message/code never enter errors (0.904ms)
+✔ migration 25 missing auth path never triggers discovery/CLI (6.63875ms)
+✔ migration 26 synthetic regular file read is bounded and readonly (13.045625ms)
+✔ migration 27 local status reports only local checks, not connection (0.678833ms)
+✔ migration 28 malformed/oversize/unsupported auth fails without alternate storage (0.648917ms)
+✔ migration 29 unavailable reader returns safe local status (0.342541ms)
+✔ migration 30 expired login requires external re-login, no refresh (0.245083ms)
+✔ migration 31 first-visible/total deadlines cannot acquire extra retry time (16.157458ms)
+✔ migration 32 pre-aborted request has zero reads and sends (0.219ms)
+✔ migration 33 in-flight abort cancels reader and ignores late text (12.463292ms)
+✔ migration 34 stream preabort likewise cannot read credentials (0.2ms)
+✔ migration 35 consumer close releases body without a late event (6.309709ms)
+✔ 401 recovery: changed (0.732542ms)
+✔ 401 recovery: unchanged (0.246041ms)
+✔ 401 recovery: account-changed (0.242667ms)
+✔ 401 recovery: expired (0.217417ms)
+✔ 401 recovery: revoked (0.172542ms)
+✔ second 401 cannot cause a third physical send/read (0.32025ms)
+✔ shared budget already consumed by first target permits no source recovery send (0.310291ms)
+✔ partial output prohibits replay even on transient network interruption (0.275583ms)
+✔ network classification preserves safe transient code but no raw secret/cause (0.231958ms)
+✔ 503 unsupported_image is terminal without backup (0.21475ms)
+✔ explicit model_not_found can switch backup; generic 404 cannot (0.404084ms)
+✔ HTTP 200 SSE response.failed safely classifies model_not_found (0.2885ms)
+✔ HTTP 200 SSE response.failed safely classifies SECRET (0.172167ms)
+✔ HTTP 200 SSE response.failed safely classifies unsupported_image (0.1605ms)
+✔ HTTP 200 SSE error safely classifies model_not_found (0.20825ms)
+✔ HTTP 200 SSE error safely classifies SECRET (0.148916ms)
+✔ HTTP 200 SSE error safely classifies unsupported_image (0.183916ms)
+✔ HTTP 200 SSE partial model_not_found never replays or switches backup (0.200541ms)
+✔ Retry-After exceeding shared remaining time terminates with one send (0.317625ms)
+✔ redirect response cannot leak token into another endpoint (0.289ms)
+✔ post-fetch live gate failure releases response body (0.242041ms)
+✔ symlink and oversized file fail closed (6.213666ms)
+✔ account claim mismatch and unknown expiry are not locally accepted (0.499875ms)
+✔ refusal and incomplete responses remain terminal non-success without extra send (0.8ms)
+▶ B5: dev-mode TCC bypass is opt-in (NATIVELY_DEV_BYPASS_SCREEN_TCC=1) only
+  ✔ isDevTccBypassEnabled() helper exists and checks BOTH !app.isPackaged AND the env flag (1.2135ms)
+  ✔ getMacScreenCaptureStatus calls isDevTccBypassEnabled() and has no bare !app.isPackaged early-return (0.418625ms)
+  ✔ resolveMacScreenCaptureCapability calls isDevTccBypassEnabled() and has no bare !app.isPackaged early-return (0.586083ms)
+  ✔ env var NATIVELY_DEV_BYPASS_SCREEN_TCC is documented somewhere in main.ts (0.104834ms)
+  ✔ no function in main.ts returns 'granted' solely on !app.isPackaged (global audit) (0.304208ms)
+  ✔ documentation block near isDevTccBypassEnabled mentions both 'granted' and the env-var name (0.176ms)
+✔ B5: dev-mode TCC bypass is opt-in (NATIVELY_DEV_BYPASS_SCREEN_TCC=1) only (3.709667ms)
+✔ every `mac-` PermissionReason has a defensive isMac fallback inside the helper (2.683875ms)
+✔ every call site that passes a `mac-` PermissionReason is gated on darwin (0.935666ms)
+✔ macOS build declares screen, microphone, and system audio usage descriptions (0.148458ms)
+✔ screen recording denied broadcasts are guarded by effective capability checks (0.377958ms)
+✔ no renderer file outside src/utils references x-apple.systempreferences without a darwin/isMac gate (59.548459ms)
+✖ R3-2 generate-code-hint validates selected queue once before generation and uses canonical symlinks (32.4905ms)
+✖ R3-2 generate-brainstorm validates selected queue once before generation and uses canonical symlinks (7.242334ms)
+✖ R3-2 what-to-say canonicalizes explicit images and never selects the screenshot queue (5.510875ms)
+✖ AG33 actual registered cancellation uses engine-only reset and keeps explicit reset semantics distinct (1.813042ms)
+✖ AG33 actual registered chat handler fixes written/interview task budgets and refuses unknown modes (1.710959ms)
+✖ AG33 real registered gemini-chat rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.653417ms)
+✖ AG33 real registered gemini-chat-stream rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.972167ms)
+✖ AG33 real registered generate-what-to-say rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (6.644292ms)
+✖ AG33 real registered generate-code-hint rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (8.903875ms)
+✖ AG33 real registered generate-brainstorm rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.556ms)
+✖ AG33 real registered analyze-image-file rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (12.784042ms)
+▶ ImeDetector module surface
+  ✔ exports both expected functions (0.923416ms)
+✔ ImeDetector module surface (1.591375ms)
+▶ shouldAutoEngageStealthTap: platform branching
+  ✔ returns true on win32 (no CGEventTap → gate irrelevant) (0.21875ms)
+  ✔ returns true on linux (no CGEventTap → gate irrelevant) (0.173708ms)
+  ✔ non-darwin path does NOT shell out to `defaults` (would 100ms-stall on every call) (0.986417ms)
+  ✔ darwin with only keyboard layouts: probes `defaults` once and allows auto-engage (0.29925ms)
+  ✔ darwin with an input method enabled: does not auto-engage (0.185958ms)
+  ✔ darwin probe failure fails open (auto-engage allowed) (0.118417ms)
+  ✔ darwin result is cached until refreshImeDetection(), then re-probed (M3) (0.154583ms)
+✔ shouldAutoEngageStealthTap: platform branching (2.365292ms)
+▶ refreshImeDetection: cache invalidation
+  ✔ does not throw when called with no prior probe (0.1915ms)
+  ✔ does not throw when called after a probe (0.141625ms)
+  ✔ repeated invalidation is safe (0.12025ms)
+  ✔ M3 contract: refresh + shouldAutoEngage still returns boolean on every platform (0.113834ms)
+✔ refreshImeDetection: cache invalidation (0.667583ms)
+▶ IPC wire-up sanity — the renderer + main code paths reference these exports
+  ✔ main.ts stealth-tap:refresh-ime handler still calls both ImeDetector exports (1.325416ms)
+✔ IPC wire-up sanity — the renderer + main code paths reference these exports (1.38125ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Code hint — question source: screenshot, transcript lines: 0, images: 1
+[SessionTracker] addAssistantMessage called { length: 12 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] code_hint stream aborted by new generation
+(node:49094) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ runCodeHint returns stream on cancellation, preserves its partial record and does not emit stale final result (12.475125ms)
+▶ SessionTracker — formatted context with interim transcript
+  ✔ getFormattedContextWithInterim includes pending interviewer partial (10.324542ms)
+  ✔ getFormattedContextWithInterim dedupes interim that matches last final (0.752042ms)
+✔ SessionTracker — formatted context with interim transcript (12.263667ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'coding',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 67 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 81 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+(node:49096) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ handleSuggestionTrigger stays silent for low confidence without emitting or storing history (6.548584ms)
+✔ handleSuggestionTrigger routes recap requests to recap executor (0.678625ms)
+✔ handleSuggestionTrigger routes answerable questions to what-to-say executor (5.515875ms)
+✔ handleSuggestionTrigger routes incomplete technical restatements to clarify executor (1.031292ms)
+✔ handleSuggestionTrigger still answers complete technical restatements (2.763917ms)
+[SessionTracker] addAssistantMessage called { length: 44 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+▶ buildPreparedTranscriptContext
+  ✔ includes interim interviewer text alongside final turns (12.276625ms)
+  ✔ includes the recent assistant responses block only when asked to (2.279708ms)
+  ✔ returns empty string for empty session (negative) (0.272542ms)
+✔ buildPreparedTranscriptContext (15.569208ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 1,
+  screenOcrAvailable: true,
+  screenOcrTextLength: 43
+}
+[SessionTracker] addAssistantMessage called { length: 49 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 28 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+✔ runWhatShouldISay passes screenContext and preserves imagePaths (16.713042ms)
+✔ runWhatShouldISay works without screenContext (0.848208ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 66 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 75 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+(node:49099) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ runWhatShouldISay suppresses nothing-actionable sentinel output (9.669708ms)
+✔ runWhatShouldISay suppresses nothing-to-capture sentinel output (0.548917ms)
+✔ runWhatShouldISay suppresses normalized sentinel variants (0.416459ms)
+✔ runWhatShouldISay does not suppress near-match real answers (0.689625ms)
+✔ runWhatShouldISay suppresses speculative sentinel output (0.438708ms)
+✔ runWhatShouldISay hides speculative real answers from renderer and history (0.333167ms)
+✔ runWhatShouldISay hides speculative fallback answers from renderer and history (0.415167ms)
+✔ runWhatShouldISay still emits and stores real answers (0.462708ms)
+✔ issue #252: audio-capture-failed handler does not reuse the screen-recording banner kind (3.023ms)
+✔ issue #252: system-audio-permission-denied handler tags its banner as screen-recording-permission (0.543167ms)
+✔ issue #252: banner title is not hardcoded to "Screen Recording Permission Denied" (2.525125ms)
+✔ issue #252: Open Settings button does not unconditionally fire x-apple.systempreferences (1.96675ms)
+✔ production stop clears draining and display state even when saving rejects (29.42925ms)
+✔ stopMeeting saves the finished transcript and usage once, without generating anything (3.537625ms)
+✔ an untitled meeting is saved as Untitled Session (0.606833ms)
+✔ short, never-retained, do-not-persist and failed saves leave no meeting id (1.48525ms)
+✔ production transcript ingress records interim and final text without triggering any answer engine (45.064ms)
+✔ Date.now().toString() collides when called twice in one tick (documents the bug) (1.1375ms)
+✔ genMessageId yields a unique id on every call within one tick (0.504208ms)
+✔ genMessageId stays unique across many synchronous setMessages bursts (0.1685ms)
+✔ a denied start can be cleaned up without saving an unrelated session (20.870375ms)
+✔ production Stop cancels answers, joins native release, drains finals, saves, then clears display (24.150333ms)
+✔ duplicate stops join and next start cannot overtake saving (17.8755ms)
+✔ sleep release precedes wake reconstruction and a stopped session cannot resurrect (20.39875ms)
+✔ shutdown joins active session tail and rejects a later start (51.729334ms)
+✔ native release failure still saves the tail but blocks reuse of the unreleased handle (12.227833ms)
+▶ B1: mic-channel audio-capture-failed must surface in the renderer
+  ✔ contains exactly one onAudioCaptureFailed subscription (0.906166ms)
+  ✔ handler body does NOT contain the regression sentinel `payload.channel !== 'system'` (0.472458ms)
+  ✔ handler body does NOT contain any `channel !== 'system'` comparison (loose catch) (0.25575ms)
+  ✔ handler still gates on `terminal` or `stuck` to avoid banner spam during transient recovery (0.267875ms)
+  ✔ handler calls setSystemAudioWarning with kind:'audio-capture-failure' (0.220917ms)
+  ✔ the gate and the setSystemAudioWarning call live within ~30 lines of each other (0.151291ms)
+✔ B1: mic-channel audio-capture-failed must surface in the renderer (3.121792ms)
+✔ mic recovery is bounded, reports terminal exhaustion once and ignores retired errors (120.809166ms)
+✔ auto recognition includes Russian as a detection alternate (1.024166ms)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Connecting WebSocket (model=gpt-4o-transcribe, attempt=1)...
+[OpenAIStreaming] WebSocket open — sending session config (model=gpt-4o-transcribe)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Connecting WebSocket (model=gpt-4o-transcribe, attempt=1)...
+[OpenAIStreaming] WebSocket open — sending session config (model=gpt-4o-transcribe)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop append failed (continuing to commit): Error: simulated ws.send failure on type=input_audio_buffer.append
+    at Object.send (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:67:23)
+    at _OpenAIStreamingSTT.stop (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/OpenAIStreamingSTT.js:20761:19)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:212:13)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7)
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize append failed (continuing to commit): Error: simulated ws.send failure on type=input_audio_buffer.append
+    at Object.send (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:67:23)
+    at _OpenAIStreamingSTT.finalize (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/OpenAIStreamingSTT.js:20833:17)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:223:13)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Session created — flushing ring buffer
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] WS closed (code=1006, reason=synthetic)
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Reconnecting WS to apply new API key
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] WS closed (code=1006, reason=late close after stop)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] WS closed (code=1006, reason=synthetic)
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Server error: auth failed for Bearer [REDACTED] rejected
+[OpenAIStreaming] Server error: unauthorized: sk-[REDACTED]
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Rate limit low: requests 50/1000 (5.0%, resets in 60s)
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Rate limit low: tokens 100/50000 (0.2%, resets in 60s)
+[OpenAIStreaming] Starting...
+[OpenAIStreaming] Rate limit low: tokens 100/50000 (0.2%, resets in 60s)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] WS closed (code=1006, reason=exhaust)
+[OpenAIStreaming][REST] Transferring 2048 ring-buffer bytes to REST accumulator
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Ring buffer evicted 6000000 bytes (cap=5760000). Session not yet ready — leading audio dropped.
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Server error: auth failed for Bearer [REDACTED] rejected
+▶ wire format
+  ✔ does not send OpenAI-Beta header (beta API removed) (3.889667ms)
+  ✔ sends the documented GA session.update transcription configuration (207.451084ms)
+  ✔ GA input audio is 24kHz PCM with the existing transcription model (32.006792ms)
+  ✔ handles GA transcript delta event name (0.428041ms)
+  ✔ handles GA transcript completed event name (0.398167ms)
+  ✔ does not send beta session.close to server (transcription intent has no such client event) (1.069875ms)
+  ✔ does not mark session.created as configured (0.589209ms)
+✔ wire format (247.790583ms)
+▶ lifecycle — unconditional commit
+  ✔ stop() commits even when pcmAccumulator is empty (0.639208ms)
+  ✔ finalize() commits even when pcmAccumulator is empty (0.209541ms)
+  ✔ stop() appends THEN commits when pcmAccumulator has audio (0.334417ms)
+  ✔ finalize() appends THEN commits when pcmAccumulator has audio (0.174875ms)
+  ✔ stop() commits even when append throws (data-loss prevention) (2.356459ms)
+  ✔ finalize() commits even when append throws (0.275083ms)
+✔ lifecycle — unconditional commit (4.465375ms)
+▶ race / late-arrival safety
+  ✔ inbound session.created waits for configuration acknowledgement without timers or audio (0.328416ms)
+  ✔ inbound session.updated sets isSessionReady (positive control) (0.244958ms)
+  ✔ late transcription_session.created arriving AFTER stop() does not leak keepAlive (0.162208ms)
+✔ race / late-arrival safety (0.799125ms)
+▶ timer ownership
+  ✔ _closeWs() clears reconnectTimer (no phantom reconnect after language change) (0.100625ms)
+  ✔ _closeWs() also clears connectionTimeoutTimer and sessionSetupTimer (0.061667ms)
+  ✔ _connectWs() clears stale connectionTimeoutTimer before re-arming (0.217292ms)
+✔ timer ownership (0.429208ms)
+▶ exhaustion error propagation
+  ✔ emits error when all WS models exhaust before REST fallback (0.26075ms)
+✔ exhaustion error propagation (0.288875ms)
+▶ setApiKey live rotation
+  ✔ setApiKey on active WS triggers close+reconnect with the new key in place (0.136666ms)
+  ✔ setApiKey on inactive instance does NOT reconnect (just stores the key) (0.051625ms)
+  ✔ setApiKey with same key is a no-op (no reconnect) (0.068291ms)
+✔ setApiKey live rotation (0.306292ms)
+▶ security — log scrubbing (case-insensitive)
+  ✔ scrubs lowercase bearer (proxies / lowercased headers) (0.222166ms)
+  ✔ scrubs sk-proj- project key variants (0.086166ms)
+✔ security — log scrubbing (case-insensitive) (0.345375ms)
+▶ lifecycle — post-stop safety
+  ✔ _handleWsClose is a no-op after stop() (no reconnect timer armed) (0.093833ms)
+  ✔ stop() clears restSafetyTimer when STT is in REST mode (0.107083ms)
+✔ lifecycle — post-stop safety (0.23275ms)
+▶ observability — rate_limits.updated
+  ✔ emits warning when a rate limit drops below 10% remaining (0.111542ms)
+  ✔ does not re-warn for the same limit name within a session (0.069917ms)
+  ✔ warns separately for different limit names (0.123167ms)
+  ✔ handles malformed entries gracefully (no throw) (0.067625ms)
+  ✔ start() resets the per-session warning dedup (0.216084ms)
+✔ observability — rate_limits.updated (0.721334ms)
+▶ fallback — ring-buffer transfer
+  ✔ WS exhaustion transfers ring-buffer bytes to REST accumulator (0.288125ms)
+✔ fallback — ring-buffer transfer (0.332541ms)
+▶ lifecycle — close behavior
+  ✔ _closeWs() never sends session.close on the wire (0.202ms)
+  ✔ _closeWs(graceful=true) flushes pcm + commit before closing (0.096625ms)
+  ✔ _closeWs() clears keepAliveTimer (no stale interval on reconnect) (0.0675ms)
+✔ lifecycle — close behavior (0.420833ms)
+▶ telemetry — ring buffer eviction
+  ✔ emits warning event on first eviction; subsequent evictions stay silent (0.625375ms)
+✔ telemetry — ring buffer eviction (0.64975ms)
+▶ security — log scrubbing
+  ✔ Bearer tokens in server error bodies are not propagated upstream (0.162208ms)
+✔ security — log scrubbing (0.183583ms)
+✔ sleep, resume, display changes and disposal invoke the production subscription functions (2.09275ms)
+✔ synchronous and asynchronous restart failures do not suppress shortcut recovery or escape as rejections (4.312334ms)
+✔ explicit HTTP/HTTPS endpoints survive; ambiguous URL syntax is rejected (1.3175ms)
+✔ Google speech universe domain rejects authority injection before any request (0.293875ms)
+✔ fetch wrapper is idempotent and preserves Request, signal, stream and receiver (1.054666ms)
+(node:49111) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ real fetch, axios and Gemini SDK refuse 307 instead of forwarding content (751.513ms)
+✖ known application HTTP/WS/SDK construction sites match the outbound inventory; additions require registration (382.2805ms)
+✔ fixed endpoint origins in transport modules match the documented provider inventory (55.825083ms)
+▶ PromptAssembler
+  ✔ transcript with prompt injection pattern is not acted upon (6.429084ms)
+  ✔ screen context block has UNTRUSTED_SCREEN trust level (0.435708ms)
+  ✔ token budget enforcement truncates lowest-priority blocks (0.26675ms)
+  ✔ assemble orders blocks by trust level (highest first) (0.321084ms)
+  ✔ escapeUserContent properly escapes XML characters (0.261333ms)
+  ✔ escapeUserContent escapes single quotes (0.217917ms)
+  ✔ assemble handles empty transcript without crashing (0.153791ms)
+  ✔ assemble handles empty priorResponses array (0.1475ms)
+  ✔ meeting history block is included and marked untrusted (0.204166ms)
+  ✔ intent context is included as developer policy before untrusted transcript (0.215292ms)
+  ✔ assemble sets metadata correctly (0.174375ms)
+✔ PromptAssembler (9.742959ms)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-backup: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+(node:49114) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LLM SDK construction and key updates preserve explicitly configured env endpoints (131.02475ms)
+✔ selected Gemini stream: image-preparation revocation prevents cache and generation (10.361375ms)
+✔ selected Gemini stream: cache allowed, inflight revocation and explicit expiry recovery (4.97ms)
+✔ selected Gemini nonstream: image-preparation revocation prevents cache and generation (1.010458ms)
+✔ selected Gemini nonstream: cache allowed, inflight revocation and explicit expiry recovery (1.991666ms)
+✔ assertProviderDataScopes throws ProviderScopeError when a denied scope is requested (1.891125ms)
+✔ assertProviderDataScopes is a no-op when scopes are allowed or unset (0.3195ms)
+✔ routeLLMProviders marks all providers unavailable when scope is denied (0.318209ms)
+✔ routeLLMProviders keeps providers available when scopes are allowed (0.260458ms)
+✔ selected gemini nonstream: final scope recheck after limiter wait (1.758375ms)
+✔ selected gemini stream: final scope recheck after limiter wait (4.438167ms)
+✔ selected groq nonstream: final scope recheck after limiter wait (0.919334ms)
+✔ selected groq stream: final scope recheck after limiter wait (1.278042ms)
+✔ selected openai nonstream: final scope recheck after limiter wait (0.898791ms)
+✔ selected openai stream: final scope recheck after limiter wait (0.72025ms)
+✔ selected claude nonstream: final scope recheck after limiter wait (0.794292ms)
+✔ selected claude stream: final scope recheck after limiter wait (1.194042ms)
+✔ selected deepseek nonstream: final scope recheck after limiter wait (0.96025ms)
+✔ selected deepseek stream: final scope recheck after limiter wait (0.606083ms)
+✔ generateContent: final send rechecks after limiter wait (0.662833ms)
+✔ fixed generateContent: retry uses current permissions, with allowed control (1.454625ms)
+✔ structured generation: limiter, same-model retry and explicit backup all recheck scopes (2.840917ms)
+✔ selected Groq stream: limiter and explicit Gemini backup preserve current permissions (3.259667ms)
+✔ SettingsManager exposes providerDataScopes setting (1.032833ms)
+✔ IPC handlers expose get/set provider-data-scopes and broadcast updates (0.752834ms)
+✔ preload and renderer types expose provider data scope controls (2.537959ms)
+✔ AIProvidersSettings renders cloud provider data scope controls wired to real IPC (0.484333ms)
+▶ RateLimiter
+  ✔ createProviderRateLimiters creates rate limiters for all providers (3.384875ms)
+  ✔ acquire() allows requests when tokens available (0.335625ms)
+  ✔ acquire() throws when queue is full (11.735125ms)
+  ✔ destroy() rejects all queued waiters (52.179416ms)
+✔ RateLimiter (68.735875ms)
+▶ CircuitBreaker
+  ✔ initial state is closed (3.38775ms)
+  ✔ recordSuccess resets failure count and closes circuit (0.20375ms)
+  ✔ circuit opens after threshold failures (0.123667ms)
+  ✔ canExecute returns false when open (0.127208ms)
+  ✔ circuit transitions to half-open after resetTimeout (61.33475ms)
+  ✔ half-open allows limited calls (0.337041ms)
+✔ CircuitBreaker (65.830042ms)
+▶ ProviderRouter
+  ✔ selectProvider defaults to groq (0.293959ms)
+  ✔ needsVision prefers vision-capable provider (0.148583ms)
+  ✔ preferLowLatency prefers fast provider (0.109958ms)
+  ✔ summary action prefers quality provider (0.092708ms)
+  ✔ down provider is skipped (0.082209ms)
+  ✔ mode-based routing selects appropriate provider (0.117ms)
+  ✔ recordSuccess and recordFailure update circuit breaker (0.10375ms)
+  ✔ getProviderHealth returns health status for all providers (0.0915ms)
+✔ ProviderRouter (1.143417ms)
+▶ Integration: RateLimiter wiring in LLMHelper
+  ✔ rate limiter acquire is called before provider request (mock test) (0.261041ms)
+✔ Integration: RateLimiter wiring in LLMHelper (0.299375ms)
+✔ arbitrary credential and user strings have no preview, pattern or minimum-length exception (4.919916ms)
+✔ objects stay opaque, including private property names and nested content (0.364417ms)
+✔ numbers, bigint, booleans, symbols and functions never print values or descriptions (0.148083ms)
+✔ Errors and cycles cannot disclose message, stack, cause or custom properties (0.138375ms)
+✔ hostile serializers, getters, revoked proxies and array proxies remain safe (0.184417ms)
+✔ production wake restores a full recovery budget and rejects pre-sleep delayed errors (38.206166ms)
+▶ Phase 9 — Retention & doNotPersist gate in MeetingPersistence
+  ✔ SettingsManager exposes meetingRetention setting (2.618916ms)
+  ✔ stopMeeting short-circuits when meetingRetention is never (0.90775ms)
+✔ Phase 9 — Retention & doNotPersist gate in MeetingPersistence (4.837625ms)
+✔ meeting retention IPC exposes get/set and broadcasts updates (1.916584ms)
+✔ preload and renderer types expose meeting retention controls (0.866125ms)
+✔ SettingsOverlay renders a real do-not-save meetings control (1.315625ms)
+✔ launcher startMeeting metadata carries doNotPersist when retention is never (0.445792ms)
+✔ partial updates replace in-progress tail without clearing committed segments (2.99625ms)
+✔ final matching in-progress preview does not duplicate segment (0.782209ms)
+✔ coalescer-style partial growth then speech_stopped final (0.093291ms)
+✔ final replaces prefix-matching in-progress partial (0.070708ms)
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[LLMHelper] Switched to Model: llama-3.3-70b-versatile
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: deepseek-v4-flash
+[LLMHelper] Switched to Model: llama-3.3-70b-versatile
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: deepseek-v4-flash
+(node:49130) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ routeLLMProviders marks cloud providers unavailable when a scope is denied (6.263333ms)
+✔ Codex login source (generate) refuses auth reads and sends when transcript scope is denied (217.982833ms)
+✔ Codex login source (stream) refuses auth reads and sends when transcript scope is denied (1.353625ms)
+✔ groq constructor: SDK cannot resend after scope revocation (12.654625ms)
+✔ openai constructor: SDK cannot resend after scope revocation (3.466292ms)
+✔ claude constructor: SDK cannot resend after scope revocation (6.442958ms)
+✔ deepseek constructor: SDK cannot resend after scope revocation (4.945375ms)
+✔ groq key update: SDK cannot resend after scope revocation (2.257208ms)
+✔ openai key update: SDK cannot resend after scope revocation (1.612ms)
+✔ claude key update: SDK cannot resend after scope revocation (1.332375ms)
+✔ deepseek key update: SDK cannot resend after scope revocation (1.29425ms)
+✔ vision denial is terminal without another send (0.582875ms)
+✔ Gemini explicit backup preserves refusal without a speculative sibling (0.801333ms)
+✔ Gemini explicit backup recovers a transient failure, while cancellation terminates it (0.741083ms)
+✔ an aborted Gemini collection cannot send after its cache wait (0.322125ms)
+✔ prompt wrappers propagate a refusal instead of inventing an answer (16.834208ms)
+✔ WhatToSay emits the refusal and rejects without a fabricated answer (3.043125ms)
+✔ default chat routing refuses transcript denial but can omit denied history (0.868958ms)
+✔ non-streaming chat: scope refusal stays terminal with an explicit backup (0.425792ms)
+✔ structured generation: scope refusal stays terminal with an explicit backup (0.307458ms)
+✔ streaming text: scope refusal stays terminal with an explicit backup (0.330292ms)
+✔ streaming images: scope refusal stays terminal with an explicit backup (0.395666ms)
+✔ selected content generation: scope refusal stays terminal with an explicit backup (0.326334ms)
+✔ selected Gemini preserves scope refusal at limiter wait 1 (0.318209ms)
+✔ selected Gemini preserves scope refusal at limiter wait 2 (0.36125ms)
+✔ Claude sends nothing when a declared transcript or screenshot scope is denied (0.842208ms)
+✔ Groq images sends nothing when a declared transcript or screenshot scope is denied (4.363708ms)
+✔ Gemini images sends nothing when a declared transcript or screenshot scope is denied (0.911541ms)
+✔ chatWithGemini with Claude selected does not send a transcript-bearing message when transcripts are denied (0.608083ms)
+✔ generateContentStructured refuses transcript denial at the actual send boundary (0.371541ms)
+✔ generateContent refuses transcript denial at the actual send boundary (0.329083ms)
+✔ streamChat selected model refuses transcript denial at the actual send boundary (1.757708ms)
+✔ streamChat refuses a request whose declared scope is denied, before anything is sent (0.79825ms)
+✔ WhatToAnswer sends earlier answers only while profile_history is allowed (0.555042ms)
+✔ the keyword fallback recognizes saved-meeting headings in a window-built context (0.073084ms)
+✔ streamChat keeps declared and inferred context scopes through the limiter and explicit backup (1.709417ms)
+✔ chatWithGemini keeps the scopes of its context for every send (0.4175ms)
+(node:49134) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ SessionTracker logs transcript and assistant message metadata without text snippets (4.861834ms)
+✔ IntelligenceEngine logs interim transcript metadata without text snippets (0.542875ms)
+✔ LLMHelper actual chat and stream paths never log prompt, context, system or response text (133.5275ms)
+✔ STT providers log transcript metadata without transcript text (3.528041ms)
+✔ IPC and meeting save logs avoid answer and LLM response snippets (6.439208ms)
+✔ each capture construction failure is visible and does not suppress the other channel (134.235916ms)
+✔ provider creation failure is visible while the other capture still starts (20.854125ms)
+✔ permission is rechecked with existing captures and denial releases the system side (133.262208ms)
+✔ skills:list and skills:open-folder handlers are registered in ipcHandlers.ts (3.079792ms)
+✔ preload exposes skillsRefresh / skillsOpenFolder on window.electronAPI (1.198291ms)
+✔ electron.d.ts declares SkillSummary and the two skills methods (3.734792ms)
+✔ SkillsSettings renderer guards against a missing bridge instead of silent optional-chain (0.751541ms)
+✖ every preload ipcRenderer.invoke channel has a matching ipcMain.handle registration (48.477542ms)
+✔ SkillsManager.listSkills() returns the builtin humanize-ai-text skill (15.306125ms)
+▶ UX1: startup mic permission banner (returning-user feedback)
+  ✔ initializeApp function exists in electron/main.ts (1.049875ms)
+  ✔ initializeApp body contains a call to getMediaAccessStatus('microphone') (1.001834ms)
+  ✔ the mic check lives inside the existing `if (process.platform === 'darwin')` startup TCC block (0.878ms)
+  ✔ the mic check emits sendAudioCaptureFailed with channel:'mic' AND terminal:true (1.107625ms)
+  ✔ the mic check handles BOTH 'denied' and 'restricted' statuses (1.658875ms)
+  ✔ the 'denied' branch uses formatPermissionMessage('mic-denied') (5.538291ms)
+  ✔ the mic check is wrapped in its own try/catch (independent of the outer screen-check try/catch) (2.10775ms)
+  ✔ NEGATIVE: the mic check is NOT nested inside an `else if (screenStatus === 'denied')` branch (0.645166ms)
+✔ UX1: startup mic permission banner (returning-user feedback) (15.007333ms)
+▶ blockInputFocus: ref-driven focus-blocking truth table
+  ✔ Windows (CGEventTap unavailable) does NOT block input focus — fixes #246 (0.895667ms)
+  ✔ Linux (CGEventTap unavailable) does NOT block input focus (0.074ms)
+  ✔ macOS with tap available DOES block focus (stealth invariant) (0.070541ms)
+  ✔ macOS with IME enabled (Pinyin/Hangul/Kanji) does NOT block focus — CJK composition path (0.059125ms)
+  ✔ macOS with tap loaded but Accessibility revoked at runtime does NOT block focus — fixes M1 (0.056875ms)
+  ✔ default-false safety: input clickable until IPC confirms availability (0.05825ms)
+  ✔ macOS with both refs false (worst case during boot) does NOT block focus (0.047416ms)
+✔ blockInputFocus: ref-driven focus-blocking truth table (2.08075ms)
+▶ mount-effect onMouseDown: ref-driven tap-engage truth table
+  ✔ Windows: does NOT fire stealthTapStart — M2 symmetry with blockInputFocus (0.116666ms)
+  ✔ macOS happy path: tap available, no IME, not yet active → fires start (0.835084ms)
+  ✔ macOS tap already active: does not re-fire start (would be a no-op anyway) (0.094334ms)
+  ✔ macOS with IME present: does not fire start (CJK composition would break) (0.062167ms)
+  ✔ symmetry: blockInputFocus and onMouseDown agree on every shape that isCgEventTapAvailable=false (0.082708ms)
+✔ mount-effect onMouseDown: ref-driven tap-engage truth table (1.32925ms)
+▶ NativelyInterface.tsx: guard implementation must keep checking both refs
+  ✔ isCgEventTapAvailableRef defaults to false (M1 safe default) (0.253ms)
+  ✔ blockInputFocus checks isCgEventTapAvailableRef before preventDefault (0.167792ms)
+  ✔ mount-effect onMouseDown checks isCgEventTapAvailableRef before stealthTapStart (M2) (0.279292ms)
+  ✔ stealthTapStart() failure is logged, not swallowed (m5) (0.177709ms)
+  ✔ onStealthTapState flips isCgEventTapAvailableRef to false on permission revoke and true on active (0.203125ms)
+  ✔ window.focus listener calls stealthTapRefreshIme (M3) (0.248208ms)
+✔ NativelyInterface.tsx: guard implementation must keep checking both refs (1.421208ms)
+▶ dead stealth IPCs are fully removed across renderer surface
+  ✔ no caller of stealthTapPermissionGranted, stealthTapRequestPermission, or stealthTapIsActive remains (82.34ms)
+✔ dead stealth IPCs are fully removed across renderer surface (82.389333ms)
+✔ registerStealthHandler pattern is idempotent across re-registration (1.135667ms)
+✔ registerStealthHandler pattern handles all six stealth-tap channels independently (0.133916ms)
+✔ raw ipcMain.handle pattern (without removeHandler) DOES throw — confirms our fake matches Electron semantics (0.22525ms)
+✔ every stealth-tap:* registration in main.ts goes through registerStealthHandler (1.644083ms)
+▶ B8b: stt-status and system-audio-permission-denied must reach BOTH launcher and overlay surfaces
+  ✔ sendSttStatus routes via sendToMeetingSurfaces, NOT sendToOverlay (2.372334ms)
+  ✔ sendSystemAudioPermissionDenied routes via sendToMeetingSurfaces, NOT sendToOverlay (0.344125ms)
+  ✔ channel-string invariance: literal channel names match preload.ts subscribers (0.662625ms)
+  ✔ no accidental broadcast leak: neither method uses this.broadcast or BrowserWindow.getAllWindows (0.521292ms)
+  ✔ subscriber side intact: NativelyInterface.tsx still subscribes to both channels (0.257167ms)
+  ✔ symmetry: all THREE user-facing diagnostic IPCs use sendToMeetingSurfaces (0.290667ms)
+✔ B8b: stt-status and system-audio-permission-denied must reach BOTH launcher and overlay surfaces (5.348042ms)
+✔ get-stored-credentials IPC does not return raw STT API keys (3.575292ms)
+✔ error fallback in get-stored-credentials does not return raw STT keys (0.76125ms)
+✔ renderer settings overlay does not rely on raw STT keys from IPC (1.09425ms)
+✔ STT key fields in IPC response follow masked or boolean-only pattern (0.721834ms)
+▶ B2: STT user/interviewer status must initialize to 'awaiting-audio'
+  ✔ NativelyInterface.tsx initializes sttUserStatus to 'awaiting-audio' (not 'connected') (1.345583ms)
+  ✔ NativelyInterface.tsx initializes sttInterviewerStatus to 'awaiting-audio' (not 'connected') (0.45925ms)
+  ✔ electron/main.ts SttStatusPayload state union includes 'awaiting-audio' (0.199792ms)
+  ✔ electron/preload.ts onSttStatusChanged state union includes 'awaiting-audio' (0.113583ms)
+  ✔ src/types/electron.d.ts onSttStatusChanged state union includes 'awaiting-audio' (0.099792ms)
+  ✔ electron/main.ts emits a sendSttStatus call with state:'awaiting-audio' at provider wire-up (0.311167ms)
+  ✔ NativelyInterface.tsx calls setSttUserStatus('awaiting-audio') and setSttInterviewerStatus('awaiting-audio') (meeting-end reset) (0.256792ms)
+  ✔ cross-file consistency: all four type unions contain 'awaiting-audio' (0.403167ms)
+✔ B2: STT user/interviewer status must initialize to 'awaiting-audio' (4.010667ms)
+✔ a stored local-whisper STT provider reads back as none (9.213792ms)
+✔ choosing a provider afterwards stores and returns it (10.784458ms)
+▶ B11 stuck-watchdog 12000ms regression — electron/main.ts
+  ✔ extractMethodBody finds both wire* bodies (0.839375ms)
+  ✔ wireSystemCapture declares `const STUCK_WATCHDOG_MS = 12000` (0.224542ms)
+  ✔ wireSystemCapture calls setTimeout(..., STUCK_WATCHDOG_MS) (0.147458ms)
+  ✔ wireMicCapture declares `const STUCK_WATCHDOG_MS = 12000` (0.066584ms)
+  ✔ wireMicCapture calls setTimeout(..., STUCK_WATCHDOG_MS) (0.071667ms)
+  ✔ neither wire* body uses `setTimeout(..., 8000)` literal (0.170709ms)
+  ✔ no `setTimeout(..., 8000)` anywhere inside the wire* function bodies (0.648208ms)
+  ✔ STUCK_WATCHDOG_MS value is >= 10000 in both bodies (0.526041ms)
+✔ B11 stuck-watchdog 12000ms regression — electron/main.ts (3.684833ms)
+✔ ipcHandlers.ts registers safeHandle('repair-tcc-permissions', ...) (1.328417ms)
+✔ repair-tcc-permissions handler uses execFile, NOT shell exec (0.266167ms)
+✔ handler invokes tccutil with exact capitalized 'Microphone' service name (0.085875ms)
+✔ handler invokes tccutil with exact capitalized 'ScreenCapture' service name (0.083875ms)
+✔ handler is gated on process.platform === 'darwin' with early-return (0.125917ms)
+✔ handler passes a timeout option to execFile to prevent indefinite hang (0.114417ms)
+✔ preload.ts exposes repairTccPermissions bridging 'repair-tcc-permissions' (0.204334ms)
+✔ electron.d.ts declares repairTccPermissions with ok:boolean and message:string (0.129417ms)
+✔ NativelyInterface.tsx renders a Repair Permissions button gated by isMac (0.215625ms)
+✔ renderer button calls window.electronAPI?.repairTccPermissions (0.229292ms)
+✔ NEGATIVE: ipcHandlers.ts has no lowercase tccutil service names near tccutil (0.91175ms)
+✔ package test discovery includes every Node test file in services and llm folders (6.537875ms)
+✔ off → on: changed, next=true, always broadcast (3.417584ms)
+✔ on → off: changed, next=false, always broadcast (0.162417ms)
+✔ REGRESSION RC-2: on → on (no-op) still broadcasts, no side-effects (0.141417ms)
+✔ REGRESSION RC-2: off → off (no-op) still broadcasts, no side-effects (0.120375ms)
+✔ broadcast is invariantly true across all four transitions (0.150375ms)
+✔ B10: wireSystemCapture zero-fill block contains no Math.abs (2.137416ms)
+✔ B10: wireSystemCapture computes peakToPeak as maxS - minS (0.215166ms)
+✔ B10: wireSystemCapture uses peakToPeak > 100 threshold (0.300791ms)
+✔ B10: wireMicCapture zero-fill block contains no Math.abs (0.21025ms)
+✔ B10: wireMicCapture computes peakToPeak as maxS - minS (0.205583ms)
+✔ B10: wireMicCapture uses peakToPeak > 100 threshold (0.157667ms)
+✔ B10: wireSystemCapture initializes minS=32767 and maxS=-32768 (int16 extremes) (0.431959ms)
+✔ B10: wireMicCapture initializes minS=32767 and maxS=-32768 (int16 extremes) (0.210542ms)
+✔ B10: legacy `> 8` zero-fill threshold no longer appears near zerofillLatched anywhere in main.ts (2.678209ms)
+✔ B10: wireSystemCapture zero-fill emits sendAudioCaptureFailed with channel="system" and mac-screen-recording-revoked-rebuild (0.264333ms)
+✔ B10: wireMicCapture zero-fill emits sendAudioCaptureFailed with channel="mic" and mic-zero-fill (0.115125ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure false (100.976958ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure true (44.104458ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure {"rename":true} (26.639042ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure false (26.693ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure true (27.001792ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure {"rename":true} (27.283167ms)
+✔ AG34 enabling requires current explicit confirmation, not legacy enabled (7.867875ms)
+✔ AG34 failed confirmation save publishes no consent and restart stays disabled (16.119667ms)
+✔ AG34 legacy writer counterexample: failed disk save must not publish enabled (9.074959ms)
+✔ AG34 consent and tier/effort survive restart; legacy enabled does not migrate consent (21.184292ms)
+✔ AG34 failed withdrawal stays closed live; later partial saves cannot silently restore consent (17.547375ms)
+✔ AG34 rename failure keeps old consent/model memory and disk (9.96125ms)
+▶ validateImagePath — macOS userData ordering (obs 2631)
+  ✔ allows screenshot path inside userData even though it starts with /Users/ (2.115791ms)
+  ✔ allows extra_screenshots path inside userData (2.130583ms)
+  ✔ blocks /Users/ path outside userData (0.417875ms)
+  ✔ blocks /etc/ regardless of userData (0.971625ms)
+  ✔ blocks path traversal even when prefix matches userData (0.081042ms)
+  ✔ blocks Windows drive paths (0.071125ms)
+  ✔ rejects empty / non-string input (0.068167ms)
+  ✔ blocks /etc/passwd via realpath resolution (1.383416ms)
+  ✔ blocks Unix home paths via realpath resolution (56.091083ms)
+  ✔ blocks /tmp arbitrary paths via realpath resolution (0.59675ms)
+✔ validateImagePath — macOS userData ordering (obs 2631) (64.916333ms)
+▶ overlayActionDedup
+  ✔ normalizeActionKey trims and lowercases (0.921542ms)
+  ✔ shouldDedupeOverlayAction returns false with no prior action (0.096042ms)
+  ✔ shouldDedupeOverlayAction returns true for same action inside window (0.070583ms)
+  ✔ shouldDedupeOverlayAction returns false for different actions (0.068875ms)
+  ✔ shouldDedupeOverlayAction returns false after window expires (0.062083ms)
+  ✔ collapseConsecutiveDuplicateSystemMessages removes adjacent duplicates (0.102125ms)
+  ✔ collapseConsecutiveDuplicateSystemMessages keeps non-adjacent duplicate what_to_answer (RC-D flood) (0.868458ms)
+✔ overlayActionDedup (3.034ms)
+✔ clarify placeholder does not clear messages (1.282125ms)
+✔ clarify finalize does not clear messages (0.432917ms)
+✔ clarify finalize updates last matching intent row only (0.315875ms)
+✔ what_to_answer finalize updates last row only (findLastIndex — RC-D) (0.313542ms)
+✔ what_to_answer finalize prefers explicit streamingMsgId over findLastIndex (Fix 3) (3.141333ms)
+✔ what_to_answer finalize appends when no prior system row (blank first click path) (0.099375ms)
+✔ RC-E: explicit streamingMsgId finalizes correct row when user message is between WTA rows (0.2025ms)
+✔ finalize appends with reserved streamingMsgId when row not yet mounted (0.110958ms)
+✔ finalize without streamingMsgId appends new row when no open stream exists (0.10625ms)
+✔ applyWhatToAnswerNullFeedback ignores stray late token after refs cleared (2.920416ms)
+✔ finalize-before-mount race resolves to a single row (E2E) (0.183042ms)
+✔ STT partial does not clear messages (1.079417ms)
+✔ STT final does not clear messages (0.105458ms)
+▶ overlaySubmitDedup
+  ✔ normalizeSubmitText trims and collapses whitespace (0.831625ms)
+  ✔ shouldDedupeManualSubmit returns false with no prior submit (0.093917ms)
+  ✔ shouldDedupeManualSubmit returns true for same text inside window (0.071042ms)
+  ✔ shouldDedupeManualSubmit returns false after window expires (0.063541ms)
+  ✔ shouldDedupeManualSubmit treats whitespace-normalized text as duplicate (0.061959ms)
+✔ overlaySubmitDedup (1.900167ms)
+✔ AG60a translation uses English source text when a Chinese entry is missing (45.861875ms)
+✔ AG60a language switching changes hook output and rejects unsupported languages (4.204292ms)
+✔ AG60a shared heading and card preserve content, native controls and text escaping (8.991917ms)
+✔ shouldFlushPreviousStream keeps same-intent tokens in one bubble (1.155208ms)
+✔ shouldFlushPreviousStream flushes when intent changes mid-stream (0.072375ms)
+✔ shouldFlushPreviousStream flushes chat stream when what_to_answer arrives (manual submit flood path) (0.059833ms)
+✔ shouldFlushPreviousStream does not flush when no active stream (0.059334ms)
+✔ hasActiveOpenStream treats placeholder (empty text) as active (0.070084ms)
+✔ same-intent stream keeps one bubble (no flush between tokens) (0.057292ms)
+✔ multi-token same-intent simulation produces exactly one streaming row (0.171791ms)
+✔ multi-token same-intent reuses placeholder row instead of appending (0.077416ms)
+✔ resolveStreamingMessageId reuses open placeholder id (0.082ms)
+✔ applyFirstStreamingToken updates existing row by id (0.113541ms)
+✔ applyFirstStreamingToken is idempotent against a pre-finalized row (0.068708ms)
+✔ applyFirstStreamingToken appends a new row when id differs from a pre-finalized row (collision-avoidance) (0.092167ms)
+✔ commitStreamingFlush writes buffered tokens onto placeholder row (0.076458ms)
+✔ pre-wired placeholder stream keeps one bubble with visible text after flush (0.0915ms)
+✔ tokens visible in one bubble — no duplicate rows during pre-wired stream (0.060292ms)
+✔ discardStreamingBufferWhenNoMsgId clears buffered text when msgId unset (RC-C flushToken) (0.063667ms)
+✔ deferred first token + sync finalize must yield one what_to_answer row (RC-C repro) (0.180625ms)
+✔ findLastIndex finalize + deferred first token must not add a third what_to_answer row (RC-D repro) (0.078ms)
+✔ pre-wired what_to_answer placeholder + sync finalize stays one row (control) (0.080333ms)
+✔ RC-F: late WTA finalize ignored when chat placeholder active after manual submit (0.090958ms)
+✔ seal-orphans pattern: orphan same-intent row gets isStreaming=false and a new reservedId row is appended (0.12725ms)
+✔ cross-intent finalize does not clobber different-intent placeholder (0.171667ms)
+✔ shouldAcceptIntelligenceIpc rejects late WTA when chat stream is open (0.151459ms)
+✔ null invoke with open WTA placeholder updates one row with feedback (RC-A UI path) (1.091083ms)
+✔ null invoke without placeholder appends new system row (0.132792ms)
+✔ null invoke ignores sealed what_to_answer rows (negative: no duplicate) (0.08625ms)
+ℹ tests 940
+ℹ suites 51
+ℹ pass 894
+ℹ fail 45
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 8386.856958
+
+✖ failing tests:
+
+test at electron/audio/__tests__/OutboundSttRevocation.test.mjs:90:1
+✖ OpenAI normal Stop drains the accumulator; discard does not (25.979083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/OutboundSttRevocation.test.mjs:97:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:27:1
+✖ generation policy persists independent deadlines and rejects invalid or identical targets without mutation (110.162875ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:48:1
+✖ generation policy failed atomic save keeps old memory and disk deadlines (36.801625ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:56:1
+✖ AG34 Codex alias and actual fast target equality are rejected before credential persistence (32.292541ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:123:1
+✖ R3-1 changed effective origin requires an explicitly reentered nonempty key and leaves all stored selections untouched on refusal (39.953125ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:146:1
+✖ R3-1 effective environment and development endpoints participate in origin comparison (31.61225ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:171:1
+✖ R3-1 real save handler refuses origin changes and failed atomic saves before any runtime effect (19.875666ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:193:1
+✖ AG33 primary and same-provider backup image confirmations survive restart independently and reset on endpoint/model changes (30.765542ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects unavailable without losing memory or the old ciphertext (16.208709ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects encrypt without losing memory or the old ciphertext (14.367958ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects write without losing memory or the old ciphertext (31.652375ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects rename without losing memory or the old ciphertext (16.986375ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects decrypt without losing memory or the old ciphertext (11.87925ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects parse without losing memory or the old ciphertext (14.496209ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects read without losing memory or the old ciphertext (25.045959ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:212:3
+✖ credential transaction rejects load-unavailable without losing memory or the old ciphertext (19.8525ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:234:1
+✖ unreadable credentials are offered for discard only after a decrypt or parse failure (12.292459ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:267:1
+✖ a failed backup during discard keeps the unreadable file and the save block (12.7555ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:280:1
+✖ all 24 setters commit only after persistence and can be read after restart (11.874ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:311:1
+✖ an exclusive-create collision never deletes the pre-existing temporary file (11.179667ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:324:1
+✖ legacy plaintext is removed without being read or used as credentials (15.785333ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:337:1
+✖ a warm instance clears old memory and stays locked until a successful reload (15.948834ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:384:1
+✖ AG31 complete configuration saves key, endpoint, protocol, model and matching default atomically across restart (10.13325ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:419:1
+✖ legacy default and raw switch input reach model UI as the canonical runtime selection (18.70225ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:440:1
+✖ AG31 env-only startup retains explicit keys, saved slots bind their own keys, and unreadable storage never falls back (22.704583ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:493:1
+✖ AG24: invalid region or STT endpoint never changes credentials (14.192209ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:503:1
+✖ AG24: invalid configuration crosses real manager and IPC with no save or runtime change (10.546ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:751:1
+✖ storage failures cross the real manager, IPC, preload and renderer without committing live state (12.735541ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:782:1
+✖ a decrypt failure reaches settings, and only a confirmed discard crosses IPC and preload (29.970167ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:815:1
+✖ AG-41a: CredentialsManager.getSttProvider() returns none for all retired providers (21.092459ms)
+  node:internal/modules/cjs/loader:1478
+    throw err;
+    ^
+  
+  Error: Cannot find module '../utils/validateSttBaseUrl'
+  Require stack:
+  - /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+      at Module._load (node:internal/modules/cjs/loader:1261:25)
+      at Module.guardedLoad [as _load] (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:241:24)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at require (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:113:16) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs' ]
+  }
+
+test at electron/margin/__tests__/icons.test.mjs:135:1
+✖ generation is repeatable in synthetic directories and system iconutil decodes the ICNS (813.09425ms)
+  AssertionError [ERR_ASSERTION]: /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.iconset:Invalid Iconset.
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.iconset:Invalid Iconset.
+  node:internal/errors:998
+    const err = new Error(message);
+                ^
+  
+  Error: Command failed: iconutil -c icns /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.iconset -o /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.icns
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.iconset:Invalid Iconset.
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-FVb1Lw/tmp/margin-isolation-icons-first-CB2kIN/tmp/margin-icon-iVS2A6/margin.iconset:Invalid Iconset.
+  
+      at genericNodeError (node:internal/errors:998:15)
+      at wrappedFn (node:internal/errors:543:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at guarded (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:186:17)
+      at file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/icons/generate.mjs:43:3 {
+    status: 1,
+    signal: null,
+    output: [
+      null,
+      Buffer(0) [Uint8Array] [],
+      Buffer(396) [Uint8Array] [
+         47,  85, 115, 101, 114, 115,  47, 109,  97,  99,  47,  99,
+        111, 100, 101,  47,  78,  97, 116, 105, 118, 101, 108, 121,
+         47,  46,  99, 108,  97, 117, 100, 101,  47, 119, 111, 114,
+        107, 116, 114, 101, 101, 115,  47, 109,  97, 114, 103, 105,
+        110,  45,  97, 103, 112, 108,  45, 109, 105, 103, 114,  97,
+        116, 105, 111, 110,  47,  46,  97, 103, 121,  45, 116, 109,
+        112,  47, 109,  97, 114, 103, 105, 110,  45, 105, 115, 111,
+        108,  97, 116, 105, 111, 110,  45, 110, 111, 100, 101,  45,
+         70,  86,  98,  49,
+        ... 296 more items
+      ]
+    ],
+    pid: 49090,
+    stdout: Buffer(0) [Uint8Array] [],
+    stderr: Buffer(396) [Uint8Array] [
+       47,  85, 115, 101, 114, 115,  47, 109,  97,  99,  47,  99,
+      111, 100, 101,  47,  78,  97, 116, 105, 118, 101, 108, 121,
+       47,  46,  99, 108,  97, 117, 100, 101,  47, 119, 111, 114,
+      107, 116, 114, 101, 101, 115,  47, 109,  97, 114, 103, 105,
+      110,  45,  97, 103, 112, 108,  45, 109, 105, 103, 114,  97,
+      116, 105, 111, 110,  47,  46,  97, 103, 121,  45, 116, 109,
+      112,  47, 109,  97, 114, 103, 105, 110,  45, 105, 115, 111,
+      108,  97, 116, 105, 111, 110,  45, 110, 111, 100, 101,  45,
+       70,  86,  98,  49,
+      ... 296 more items
+    ]
+  }
+  
+  Node.js v26.0.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/icons.test.mjs:143:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at electron/margin/__tests__/loggingPrivacy.test.mjs:227:1
+✖ real log IPC uses identity logs and hostile forwarded payloads stay opaque (195.847792ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:991:51)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/loggingPrivacy.test.mjs:229:37)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:46:70
+✖ R3-2 generate-code-hint validates selected queue once before generation and uses canonical symlinks (32.4905ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:55:34)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:46:70
+✖ R3-2 generate-brainstorm validates selected queue once before generation and uses canonical symlinks (7.242334ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:55:34)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:71:1
+✖ R3-2 what-to-say canonicalizes explicit images and never selects the screenshot queue (5.510875ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:75:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:82:1
+✖ AG33 actual registered cancellation uses engine-only reset and keeps explicit reset semantics distinct (1.813042ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:83:33)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:88:1
+✖ AG33 actual registered chat handler fixes written/interview task budgets and refuses unknown modes (1.710959ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:89:46)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered gemini-chat rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.653417ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered gemini-chat-stream rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.972167ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered generate-what-to-say rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (6.644292ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered generate-code-hint rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (8.903875ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered generate-brainstorm rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (5.556ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/ImagePathValidation.test.mjs:99:153
+✖ AG33 real registered analyze-image-file rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (12.784042ms)
+  TypeError: (0 , sttHandlers_1.registerDomesticSttHandlers) is not a function
+      at Object.initializeIpcHandlers (evalmachine.<anonymous>:1382:51)
+      at handlers (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:42:18)
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/ImagePathValidation.test.mjs:104:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at electron/services/__tests__/OutboundInventory.test.mjs:30:1
+✖ known application HTTP/WS/SDK construction sites match the outbound inventory; additions require registration (382.2805ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'electron/LLMHelper.ts': {
+        'new Anthropic': 1,
+        'new GoogleGenAI': 1,
+        'new Groq': 1,
+        'new OpenAI': 3
+      },
+  +   'electron/audio/DomesticStreamingSTT.ts': {
+  +     'new WebSocket': 1
+  +   },
+      'electron/audio/OpenAIStreamingSTT.ts': {
+        'axios.post': 1,
+        'new WebSocket': 1
+      },
+      'electron/audio/RestSTT.ts': {
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OutboundInventory.test.mjs:44:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'electron/LLMHelper.ts': { 'new GoogleGenAI': 1, 'new Anthropic': 1, 'new OpenAI': 3, 'new Groq': 1 }, 'electron/audio/DomesticStreamingSTT.ts': { 'new WebSocket': 1 }, 'electron/audio/OpenAIStreamingSTT.ts': { 'new WebSocket': 1, 'axios.post': 1 }, 'electron/audio/RestSTT.ts': { 'axios.post': 1 }, 'electron/audio/SonioxStreamingSTT.ts': { 'new WebSocket': 1 }, 'electron/ipcHandlers.ts': { 'new WebSocket': 1, 'axios.post': 1 }, 'electron/services/CodexAuthSource.ts': { createOutboundFetch: 1 }, 'electron/services/ModelVersionManager.ts': { fetch: 4 }, 'electron/services/outbound.ts': { createOutboundFetch: 2 }, 'electron/utils/modelFetcher.ts': { 'axios.get': 6 } },
+    expected: { 'electron/LLMHelper.ts': { 'new Groq': 1, 'new OpenAI': 3, 'new Anthropic': 1, 'new GoogleGenAI': 1 }, 'electron/audio/SonioxStreamingSTT.ts': { 'new WebSocket': 1 }, 'electron/audio/OpenAIStreamingSTT.ts': { 'new WebSocket': 1, 'axios.post': 1 }, 'electron/audio/RestSTT.ts': { 'axios.post': 1 }, 'electron/ipcHandlers.ts': { 'new WebSocket': 1, 'axios.post': 1 }, 'electron/services/ModelVersionManager.ts': { fetch: 4 }, 'electron/services/CodexAuthSource.ts': { createOutboundFetch: 1 }, 'electron/services/outbound.ts': { createOutboundFetch: 2 }, 'electron/utils/modelFetcher.ts': { 'axios.get': 6 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at electron/services/__tests__/SkillsIpcWiring.test.mjs:93:1
+✖ every preload ipcRenderer.invoke channel has a matching ipcMain.handle registration (48.477542ms)
+  AssertionError [ERR_ASSERTION]: Every preload invoke channel must have a matching handler. Missing: get-domestic-stt, save-domestic-stt, test-domestic-stt
+  + actual - expected
+  
+  + [
+  +   'get-domestic-stt',
+  +   'save-domestic-stt',
+  +   'test-domestic-stt'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/SkillsIpcWiring.test.mjs:136:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'get-domestic-stt', 'save-domestic-stt', 'test-domestic-stt' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

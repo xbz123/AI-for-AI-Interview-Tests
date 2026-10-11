@@ -1,0 +1,1743 @@
+﹣ non-stealth cold launch stays on accessory until the disguised window is painted (0.99975ms) # startup activation policy deferred to AG-61 (PLAN.md AG-17)
+✔ native enumeration is synchronous, validates rows and excludes private capture aggregates only (53.401791ms)
+✔ missing native module, malformed results and enumeration exceptions yield empty lists (31.681708ms)
+✔ existing IPC consumers return the synchronous native inventory (50.173417ms)
+✔ selection uses exact IDs, not names; missing selections fall back on both channels (27.236375ms)
+✔ audio and STT status channels target meeting surfaces (3.169ms)
+✔ device-selection-applied targets settings surfaces only (0.596041ms)
+✔ quitting prevents both route polling and direct reconstruction (107.605292ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: same-device-id
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Chunk #1: 1920 bytes from Rust
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Initialized wrapper. Device ID: same-mic-id
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ SystemAudioCapture restart after stop must not reuse a torn-down native monitor (4.522667ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ MicrophoneCapture restart after stop must not reuse a torn-down native monitor (2.734ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: test-mic
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[SystemAudioCapture] Initialized (lazy). Device ID: test-output
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ MicrophoneCapture.stop() returns a Promise that resolves after native teardown (3.050958ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: idempotent-test
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ SystemAudioCapture.stop() returns a Promise that resolves after native teardown (0.804125ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: destroy-await-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ stop() is idempotent: two concurrent stop() calls return the same in-flight promise (0.519167ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: fire-and-forget-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ destroy() awaits stop() before removing listeners (1.063ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+✔ Promise<void> shape: stop() can be safely fire-and-forget (no unhandled-rejection regression) (2.46825ms)
+✔ a route probe from the stopped epoch cannot populate the next session (106.869375ms)
+✔ production shutdown cancels the route interval and releases both captures (47.906375ms)
+✔ Aliyun: retry budget, drain timeout and permanent authentication failure (83.880084ms)
+✔ Aliyun: bounded queue, protocol order, drain, revocation and stale sockets (21.462208ms)
+✔ Doubao: retry budget, drain timeout and permanent authentication failure (12.738125ms)
+✔ Doubao: bounded queue, protocol order, drain, revocation and stale sockets (10.267875ms)
+✔ PCM downmix is chunk-invariant at 48kHz stereo, including partial frames (0.957125ms)
+✔ Doubao decoder rejects truncated and invalid compression frames (0.2875ms)
+✔ MeetingSttSession drains a domestic provider final before disposing its listener (12.416666ms)
+✔ production endMeeting joins an in-flight permission probe before releasing capture (24.901791ms)
+✔ forward-log-to-file validates types, scrubs control characters, caps length, rate-limits, and tags sender (2.044292ms)
+✔ main routes global-shortcut events only to launcher and overlay surfaces (1.506083ms)
+✔ ipcHandlers.ts declares VALID_INTERFACE_THEMES Set with exactly the three valid keys (2.07875ms)
+✔ 'interface-theme:set' handler rejects values not in VALID_INTERFACE_THEMES (0.136042ms)
+✔ guard returns BEFORE BrowserWindow.getAllWindows().forEach broadcast (0.188792ms)
+✔ ipcHandlers.ts allowlist matches src/lib/meetingInterfaceTheme.ts source of truth (0.481167ms)
+✔ send-style IPC registrations use safeOn to avoid listener accumulation (5.258042ms)
+✔ ipcHandlers tracks active gemini chat streams by sender id (1.527875ms)
+✔ gemini-chat-stream handler supersedes only the current sender and passes signal to streamChat (0.815667ms)
+✔ gemini-chat-stream-stop handler aborts only the requesting sender stream (0.420042ms)
+✔ preload exposes cancelChatStream mapped to ipcRenderer.send("gemini-chat-stream-stop") (0.404875ms)
+✔ preload ElectronAPI interface and src/types/electron.d.ts both type cancelChatStream (0.241667ms)
+✔ abort revokes PCM and speech callbacks immediately even while joining a pending reconfigure (101.837208ms)
+✔ native release barriers also cover route changes during microphone replacement (30.162333ms)
+✔ a superseded begin cannot clear the new init or allocate late captures (50.319958ms)
+✔ begin is deferred and starts mic before system and either STT channel (26.33675ms)
+✔ abort during a pending permission probe joins init and removes late captures (17.948208ms)
+✔ detachment clears ownership synchronously and gates the next begin on native release (20.186375ms)
+✔ a replaced capture cannot write late PCM into the live STT channel (13.843125ms)
+✔ route change and system recovery share one rebuild owner (21.693333ms)
+✔ STT reconfiguration requests serialize while both channels remain independently wired (18.681958ms)
+✔ stop while enumeration is pending cannot create captures or report a stale device (14.601958ms)
+✔ newer reconfigure supersedes a pending lookup before any old capture is created (18.185792ms)
+✔ low-rate PCM is forwarded without enumeration or automatic device switching; retired PCM is ignored (7.977209ms)
+✔ reconfigure releases a route rebuild that claimed the slot during enumeration (15.65375ms)
+✔ reconfigure releases a recovery capture that claimed the slot during enumeration (14.975416ms)
+✔ stop waits for an intervening capture release and prevents a late replacement (19.776292ms)
+✔ reconfigure releases a second capture claimed during the first release (40.362792ms)
+✔ adjacent duplicate starts join while start-stop-start keeps its order (3.516541ms)
+✔ failed transitions are reported without poisoning cleanup or a later start (0.90375ms)
+✔ missing STT configuration fails before permission, captures, or meeting state changes (32.862209ms)
+✔ a declined provider factory stays absent without inventing a configured provider (108.757375ms)
+✔ retired provider errors cannot crash or re-enter the session (34.384459ms)
+✔ interleaved provider item IDs retain identity and monotone revisions (16.160958ms)
+✔ equal-text unkeyed final utterances are distinct; channels stay distinct (34.377583ms)
+✔ stop accepts trailing finals, releases listeners, and restart excludes stale provider (65.188625ms)
+✔ reconfigure changes provider identity and detaches old listeners (11.358125ms)
+✔ cancel while provider stop hangs is bounded and blocks late events (64.251375ms)
+✔ provider stub item IDs link interim and final events (9.371542ms)
+✔ finalize and stop share one bounded drain budget (26.931542ms)
+✔ drain reports provider failure without inventing a timeout (14.773084ms)
+✔ stable IDs accept final corrections while duplicate and stale interim events are ignored (14.480209ms)
+✔ queued callback from a replaced provider cannot enter the same session (5.75125ms)
+✔ Aliyun mock stub sentence IDs reach session for interim, final and corrected final (10.968709ms)
+✔ Doubao mock stub start-time identity keeps final corrections in one segment (8.797667ms)
+✔ replacement mic uses the same PCM, format and speech-end wiring; old mic is inert (154.6675ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: mic-device-id
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Pre-warm failed (next start() will retry): Error: simulated pre-warm cpal init failure
+    at new MicrophoneCaptureCtor (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/MicrophoneCapturePreWarmFailed.test.mjs:68:19)
+    at /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/MicrophoneCapture.js:455:24
+✔ MicrophoneCapture emits pre_warm_failed when deferred pre-warm constructor throws (4.847417ms)
+✔ AppState sends model-changed only to current model listeners (2.133667ms)
+✔ model-changed call sites use the targeted helper (0.380875ms)
+✔ mega-effect anchored on onNativeAudioConnected is the expected ~1434-1807 block (1.044917ms)
+✔ mega-effect dep array does not include expansion state (0.14825ms)
+✔ mega-effect body does NOT read bare isExpanded (only isExpandedRef.current is OK) (0.304208ms)
+✔ SonioxStreamingSTT: handshake/buffer/reconnect revocation, with an allowed audio control (105.325292ms)
+✔ OpenAIStreamingSTT: handshake/buffer/reconnect revocation, with an allowed audio control (209.284834ms)
+✔ OpenAI normal Stop drains the accumulator; discard does not (88.135541ms)
+✔ RestSTT: queued REST upload does not run after discard (22.6985ms)
+✔ OpenAIStreamingSTT: queued REST upload does not run after discard (49.871459ms)
+✔ AppState revokes both old senders before a capture-stop failure or pipeline wait (166.267417ms)
+✔ AppState returns null for unknown, none or unconfigured providers (69.459ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: default-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Initialized wrapper. Device ID: destroy-no-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ default stop() pre-warms — constructor count increments by exactly 1 after teardown (3.185292ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: disable-prewarm-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ destroy() does NOT pre-warm (1.595875ms)
+[MicrophoneCapture] Initialized wrapper. Device ID: ordering-test
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ disablePreWarm() before stop() suppresses the pre-warm (8.807333ms)
+[MicrophoneCapture] Pre-warming native monitor for next meeting...
+[MicrophoneCapture] Initialized wrapper. Device ID: start-races-prewarm
+[MicrophoneCapture] Creating native monitor (Eager Init)...
+[MicrophoneCapture] Starting native capture...
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+[MicrophoneCapture] Monitor not initialized. Re-initializing...
+[MicrophoneCapture] Starting native capture...
+✔ pre-warm is queued, not run, during the synchronous portion of stop() (5.384709ms)
+[MicrophoneCapture] Stopping capture (deferred native teardown)...
+✔ start() racing pre-warm: a fast start() before the .then() fires constructs its own native instance, and the pre-warm then skips (3.814625ms)
+✔ flushAndUpload guards on isActive at entry (1.231291ms)
+✔ re-arm setInterval block is itself gated on this.isActive (defense in depth) (0.260333ms)
+✔ stop() clears safetyNetTimer before any further flush logic (0.446209ms)
+✔ WindowHelper.setContentProtection contains the dedupe comparison (1.594208ms)
+✔ WindowHelper.setContentProtection has an early-return guard before the native call (0.325458ms)
+✔ SettingsWindowHelper.setContentProtection contains the dedupe comparison (0.056042ms)
+✔ SettingsWindowHelper.setContentProtection has an early-return guard before the native call (0.171375ms)
+✔ ModelSelectorWindowHelper.setContentProtection contains the dedupe comparison (0.05225ms)
+✔ ModelSelectorWindowHelper.setContentProtection has an early-return guard before the native call (0.051541ms)
+✔ SettingsWindowHelper anchors off the deterministic main window, not getAllWindows iteration order (1.408208ms)
+✔ main requests the single-instance lock once (1.313625ms)
+✔ the lock is taken before the first await of startup and a losing instance exits (0.401042ms)
+✔ SonioxStreamingSTT declares pendingRestartTimer field (1.248959ms)
+✔ setSampleRate uses scheduleRestart() instead of synchronous stop()+start() (0.479833ms)
+✔ setRecognitionLanguage uses scheduleRestart() instead of synchronous stop()+start() (1.340917ms)
+✔ scheduleRestart() debounces at 250ms and bails when no longer active (0.561541ms)
+✔ start() cancels pendingRestartTimer to prevent leftover restarts firing into a fresh session (0.390959ms)
+✔ clearTimers() clears pendingRestartTimer alongside reconnectTimer and keepAliveTimer (0.439459ms)
+✔ stop before the deferred initialization tick never acquires a capture (148.684958ms)
+✔ production health watchdogs are disarmed before native destroy on stop and replacement (148.517375ms)
+[SystemAudioCapture] Initialized (lazy). Device ID: orphan-test-output
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Failed to start: Error: simulated CoreAudio Tap init failure
+    at Object.start (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:58:23)
+    at SystemAudioCapture.start (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/SystemAudioCapture.js:383:20)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:112:9)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Test.start (node:internal/test_runner/test:1096:17)
+    at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+[SystemAudioCapture] Initialized (lazy). Device ID: retry-after-failed-start
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Failed to start: Error: simulated CoreAudio Tap init failure
+    at Object.start (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:58:23)
+    at SystemAudioCapture.start (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/SystemAudioCapture.js:383:20)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/audio/__tests__/SystemAudioOrphanHandleOnStartFailure.test.mjs:173:9)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+✔ SystemAudioCapture.start() failure must stop the orphaned native monitor (9.52975ms)
+[SystemAudioCapture] Creating native monitor (lazy init)...
+[SystemAudioCapture] Starting native capture...
+[SystemAudioCapture] Stopping capture (deferred native teardown)...
+✔ After failed start + orphan cleanup, a retry start() constructs a fresh native instance (2.668083ms)
+✔ route switch joins an already-running recovery rather than opening another native handle (197.995709ms)
+✔ clearImmediate semantics match the patch: a queued flush is cancellable, and a re-arm after flush still fires (6.370875ms)
+✔ intelligence token batch flush cancels its pending setImmediate so trailing tokens cannot land after a final answer (0.548833ms)
+✔ partials coalesce independently per speaker and preserve the latest payload (61.65175ms)
+✔ final emits synchronously and cancels an unsent partial (4.963375ms)
+✔ clear cancels pending timers and permits a clean next session (13.786292ms)
+▶ OpenAITranscriptTurnCoalescer
+  ✔ does not emit final on word-level completed events until speech_stopped (3.457583ms)
+  ✔ accumulates deltas into one partial preview string (0.309917ms)
+  ✔ speech_started flushes orphan turn from prior utterance (0.194042ms)
+  ✔ flush emits pending text without speech_stopped (stop()/finalize path) (0.344209ms)
+  ✔ reset clears all pending state (0.204541ms)
+✔ OpenAITranscriptTurnCoalescer (6.983542ms)
+▶ CodeSanityCheck — subtraction-as-tuple (FINDING-012)
+  ✔ flags `complement = target, num` inside a python code block (2.040792ms)
+  ✔ does NOT flag the correct `complement = target - num` form (0.224625ms)
+  ✔ flags the bug across several variable names (diff, remainder, needed) (0.563041ms)
+  ✔ does NOT flag prose containing the word "tuple" outside a code fence (0.0975ms)
+✔ CodeSanityCheck — subtraction-as-tuple (FINDING-012) (4.601416ms)
+▶ CodeSanityCheck — assignment-in-conditional
+  ✔ flags `if x = target:` inside a code block (0.16375ms)
+  ✔ does NOT flag `if x == target:` or `if (x === target)` (0.089709ms)
+✔ CodeSanityCheck — assignment-in-conditional (0.346125ms)
+▶ CodeSanityCheck — narration-level tuple bug
+  ✔ flags dry-run prose that reads "calculate 9, 7 = 2" (0.174833ms)
+  ✔ does NOT flag correct narration "calculate 9 - 7 = 2" (0.077291ms)
+✔ CodeSanityCheck — narration-level tuple bug (0.346166ms)
+▶ CodeSanityCheck — empty / non-code answers
+  ✔ returns ok for empty string and non-string input (0.8815ms)
+  ✔ returns ok for an answer without any code blocks (0.098ms)
+✔ CodeSanityCheck — empty / non-code answers (1.039417ms)
+▶ CodeSanityCheck — prompt invariant exists in SHARED_CODING_RULES
+  ✔ SHARED_CODING_RULES contains the anti-pattern guidance for two-sum tuple bug (2.015208ms)
+✔ CodeSanityCheck — prompt invariant exists in SHARED_CODING_RULES (2.066375ms)
+✔ formatSummaryAsBlock escapes transcript-derived summary fields (5.184166ms)
+▶ IdentityGuard — TINY_CORE carries the name-claim guard
+  ✔ TINY_CORE contains marker: IDENTITY GUARD (0.802708ms)
+  ✔ TINY_CORE contains marker: "Margin" (0.068917ms)
+  ✔ TINY_CORE contains marker: NEVER (0.057917ms)
+  ✔ TINY_CORE explicitly forbids "I'm Margin" as a self-introduction (0.068458ms)
+✔ IdentityGuard — TINY_CORE carries the name-claim guard (1.719ms)
+▶ IdentityGuard — every first-person tiny prompt inherits the guard
+  ✔ TINY_ANSWER_PROMPT includes the IDENTITY GUARD block (0.086459ms)
+  ✔ TINY_WHAT_TO_ANSWER_PROMPT includes the IDENTITY GUARD block (0.052333ms)
+✔ IdentityGuard — every first-person tiny prompt inherits the guard (0.212709ms)
+▶ IdentityGuard — full-tier prompts.ts retains the rule
+  ✔ UNIVERSAL_WHAT_TO_ANSWER_PROMPT contains the name-confusion rule (0.091208ms)
+✔ IdentityGuard — full-tier prompts.ts retains the rule (0.168416ms)
+▶ IdentityGuard — prompts name Margin and no creator
+  ✔ no exported prompt carries the upstream assistant or creator name (0.420167ms)
+  ✔ identity answers name Margin (0.133917ms)
+✔ IdentityGuard — prompts name Margin and no creator (0.628292ms)
+✔ PlannerDecision stays silent for low-confidence non-visual triggers (4.037459ms)
+✔ PlannerDecision stays silent during cooldown (0.189917ms)
+✔ PlannerDecision routes answerable questions to answer (0.433041ms)
+✔ PlannerDecision routes explicit recap requests to recap (0.263875ms)
+✔ PlannerDecision routes follow-up question requests (0.171334ms)
+✔ PlannerDecision routes clarify requests (1.766708ms)
+✔ PlannerDecision routes incomplete technical restatements to clarify (0.662208ms)
+✔ PlannerDecision still answers complete restated technical questions (1.638333ms)
+✔ PlannerDecision routes strategy and visual problem context to brainstorm (0.300416ms)
+✔ routeLLMProviders returns deterministic text fallback order with availability (5.557875ms)
+✔ routeLLMProviders omits DeepSeek from multimodal fallback (text-only provider) (0.4115ms)
+✔ routeLLMProviders marks DeepSeek missing_api_key when key absent (0.19525ms)
+✔ routeLLMProviders returns multimodal fallback order (0.1725ms)
+✔ routeLLMProviders marks missing providers unavailable with reasons (0.806209ms)
+✔ routeLLMProviders reports disabled Groq distinctly from missing key (0.126542ms)
+✔ routeLLMProviders marks unsupported capabilities without dropping attempts (0.139667ms)
+✔ routeLLMProviders does not mutate input objects (0.126875ms)
+✔ ProviderRouter opens circuit after repeated provider failures and routes around it (0.386ms)
+✔ ProviderRouter half-open retry is limited for rate-limit recovery (0.184ms)
+✔ the default answer suffix is the General prompt without the shared prefix (1.261042ms)
+✔ the General prompt includes shared prompt-leakage and safety controls (0.160875ms)
+✔ the General prompt handles injected custom context and reference files (0.31775ms)
+✔ the General prompt prevents hallucination for absent file-specific claims (0.355125ms)
+✔ the General prompt carries its behavior contract without the retired profile blocks (0.411708ms)
+✔ code hint examples avoid named problems and em dashes (0.2295ms)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] created cached/test for model=gemini-test (7000 chars)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+(node:49892) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ single response preserves completed (STOP) (4.926084ms)
+✔ single response preserves incomplete (MAX_TOKENS) (2.691875ms)
+✔ single response preserves incomplete (no finish) (0.144416ms)
+✔ single response preserves empty (STOP) (0.082375ms)
+✔ single response preserves refused (SAFETY) (0.131333ms)
+✔ single response preserves refused (no finish) (0.092708ms)
+✔ stream separates system and user/image data, filters thoughts and preserves real finish (1.079667ms)
+✔ final scope refusal retains the original object and never sends (0.458ms)
+✔ cancel before start and late response cannot produce deltas (0.45725ms)
+✔ Gemini legacy streams never turn partial failure/refusal/incomplete into success or another provider (13.047917ms)
+✔ selected vision entry preserves terminal results and partial text without a backup send (7.377042ms)
+✔ actual prompt wrappers propagate terminal results without adding a fallback answer; engine rejects instead of returning an answer (36.450459ms)
+✔ empty primary is terminal even with a valid explicit backup configured (0.648083ms)
+✔ cache guard refusal is not swallowed and a stale cache can fall back to system without cachedContent (0.768667ms)
+✔ suggestion and screenshot wrappers reach the physical Gemini entry with separated content (1.270625ms)
+✔ context scopes survive limiter wait and denied context is omitted before Gemini sending (0.906583ms)
+✔ real Gemini SDK loopback: one 503 send, STOP/partial status and transport cancellation (99.472041ms)
+✔ AG33 a written task uses 180 seconds and has no interview first-token deadline (4.408167ms)
+✔ AG33 an abort before an attempt preserves its terminal classification and never sends (1.570334ms)
+✔ AG33 cancellation between attempts preserves status and does not open the backup (1.105417ms)
+✔ AG33 explicit server image rejection is terminal even with a transient HTTP status (0.340667ms)
+✔ backup before same-model retry (0.536292ms)
+✔ transient without backup (0.165458ms)
+✔ unavailable without backup (0.109041ms)
+✔ auth takes precedence over model code (0.099417ms)
+✔ ordinary 404 is terminal (0.132459ms)
+✔ Retry-After exceeds budget (0.134416ms)
+✔ empty never retries (0.149375ms)
+✔ refused never retries (0.073333ms)
+✔ incomplete never retries (0.056959ms)
+✔ any emitted content prevents retry; EOF is incomplete (0.445708ms)
+✔ explicit invalid cache recovers once on same target; second invalid reference ends task (0.170833ms)
+✔ task scope survives every lazy next and cancellation fences uncooperative preparation (0.449959ms)
+✔ TTFT starts at construction, not first next; total continues after visible text; background has no TTFT (0.741916ms)
+✔ user positive finite budgets are not arbitrarily capped at a day (0.083416ms)
+✔ Retry-After above the Node timer limit is not shortened to one millisecond (7.518958ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Groq Fast Text Mode: true
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli
+(node:49894) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG34 source snapshot has no API client/base URL and refuses unconfirmed backend images before auth read (11.557291ms)
+✔ AG34 preparedContents inline image screenshots scope: denied (2.292333ms)
+✔ AG34 preparedContents inline image screenshots scope: revoked-during-read (1.488709ms)
+✔ AG34 preparedContents inline image screenshots scope: allowed (11.232708ms)
+✔ AG34 Codex backup image confirmation cannot inherit primary confirmation (7.968208ms)
+✔ AG34 changing main/fast model invalidates only matching image bindings (0.532333ms)
+✔ AG34 equal normal/fast models still require their independent image confirmations (3.4845ms)
+✔ AG34 external same-account changed token recovers once within the real LLMHelper task (4.579875ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli:changed
+✔ AG34 consent change cancels auth-waiting task without late send (12.433375ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Groq Fast Text Mode: true
+✔ AG34 model change cancels auth-waiting task without late send (10.42425ms)
+[LLMHelper] Switched to Model: codex-cli
+✔ AG34 fast change cancels auth-waiting task without late send (7.294125ms)
+[LLMHelper] Switched to Model: codex-cli
+[LLMHelper] Switched to Model: codex-cli:gpt-5.4
+[LLMHelper] Switched to Model: gemini-new
+[LLMHelper] Switched to Model: gemini-a
+[LLMHelper] Switched to Model: gemini-a
+✔ AG34 policy change cancels auth-waiting task without late send (6.241292ms)
+✔ AG34 source getters/selectors and disabled/unconfirmed requests never read auth (2.279791ms)
+✔ AG33 actual Manager engine cancellation preserves session usage; explicit reset still clears it (0.381167ms)
+✔ chatWithGemini: transient failure uses only explicit backup and at most two sends (4.305875ms)
+✔ generateContentStructured: transient failure uses only explicit backup and at most two sends (0.442417ms)
+✔ streamChat: transient failure uses only explicit backup and at most two sends (1.112209ms)
+✔ real answer interface: SAFETY terminates without backup (2.567291ms)
+✔ real answer interface: MAX_TOKENS terminates without backup (0.844208ms)
+✔ real answer interface: EMPTY terminates without backup (0.502083ms)
+✔ real answer interface: AUTH terminates without backup (0.404792ms)
+✔ real answer interface: CONFIG terminates without backup (0.491917ms)
+✔ real answer interface: PARTIAL terminates without backup (0.58875ms)
+✔ WhatToSay actual prompt entry sends every original image directly, with no generative preanalysis (1.776ms)
+✔ snapshot survives hot client/model/backup changes during image preparation (2.808083ms)
+✔ permission revoked during limiter stops all later sends (0.461875ms)
+✔ permission revoked during image stops all later sends (0.242084ms)
+✔ permission revoked during cache stops all later sends (0.291209ms)
+✔ permission revoked during retry-after stops all later sends (0.291875ms)
+✔ explicit cache recovery valid: same model, full original content, only two sends (0.510125ms)
+✔ explicit cache recovery invalid: same model, full original content, only two sends (0.421166ms)
+✔ cancel aborts underlying generation before first text and ignores late results (0.321375ms)
+✔ switch aborts underlying generation before first text and ignores late results (0.294583ms)
+✔ consumer-return aborts underlying generation before first text and ignores late results (0.232875ms)
+✔ reselecting the same canonical target through qualified or raw model id keeps active transport alive (0.368666ms)
+✔ application quit cancels existing tasks and refuses all later generation entries before any send (0.283ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 19 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ real OpenAI SDK loopback dropped socket is transient, with SDK retries disabled (62.646458ms)
+✔ model switch cannot select configured backup and preserves previous primary/task state (0.302416ms)
+✔ Groq fast mode preserves the explicitly selected model for both text and images (0.531ms)
+✔ saved provider connection test ignores the answer backup and sends its own failed target only once (0.575666ms)
+✔ the configured answer backup can itself be connection-tested once without a primary/backup conflict (0.241792ms)
+✔ actual separately bundled Engine and LLMHelper share the supplied logical task and reset aborts its transport (3.185917ms)
+✔ actual debug ProcessingHelper shares the two-send budget: first-step retry false (2.730209ms)
+✔ actual debug ProcessingHelper shares the two-send budget: first-step retry true (1.537125ms)
+✔ AG33 actual ProcessingHelper late cancellation cannot clear the newer controller or publish the old result (2.275167ms)
+✔ AG33 actual Engine stores empty even without a visible partial (1.298333ms)
+✔ AG33 actual Engine stores refused even without a visible partial (0.515625ms)
+✔ AG33 actual Engine stores incomplete even without a visible partial (0.392334ms)
+✔ actual Engine TTFT clears only at displayed body, not a held sentinel prefix: visible false (1.362291ms)
+✔ actual Engine TTFT clears only at displayed body, not a held sentinel prefix: visible true (3.046584ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[LLMHelper] Switched to Model: gemini-next
+✔ AG33 Engine timeout releases its mode and allows the next assist request (4.452167ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ AG33 Engine model-switch releases its mode and allows the next assist request (1.179209ms)
+[SessionTracker] addAssistantMessage called { length: 12 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[LLMHelper] Switched to Model: codex-cli
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 1 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+✔ AG33 old Engine finally cannot reset the newer active request mode (2.694541ms)
+✔ compression starts an independent background task inside an interview context and closes that supplied task (7.207292ms)
+✔ actual prompt entry snapshots language and prompt tier before assembly starts (3.235416ms)
+✔ image metadata reflects actual send and screenshot omission, not the validated input list (0.693958ms)
+✔ backup updates and selected provider reconfiguration reject identical targets without changing active state (0.241167ms)
+✔ explicit Codex selector clears stale API selection and snapshots its configured fast model (0.142375ms)
+✔ AG33 actual Engine preserves a legitimate short answer and its request metadata (0.972708ms)
+✔ AG33 outer cancellation fences late inner errors, held sentinel text and mode changes (1.699708ms)
+✔ AG33 shared written task records a second-step failure rather than first-step completion (1.602042ms)
+✔ AG33 unknown image capability needs exact target confirmation; primary confirmation does not authorize same-provider backup (1.771791ms)
+✔ AG33 custom endpoint with a vendor model ID remains unknown; known text-only model cannot be overridden (0.890208ms)
+✔ AG33 second-step timeout overwrites an earlier completed state and keeps the first-step send count (0.334958ms)
+[LLMHelper] Failed to process image: TypeError: Cannot read properties of undefined (reading 'createFromBuffer')
+    at decodeImage (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:83058:31)
+    at toJpeg (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:83063:10)
+    at LLMHelper.processImage (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/LLMHelper.js:86847:31)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 14 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+✔ AG33 non-image data disguised as PNG fails real image decoding and never uploads raw bytes (19.561917ms)
+✔ AG33 CodeHint delegates images to the target-aware transport rather than answering with a model-name capability warning (4.415667ms)
+✔ AG33 partial cancellation records exact target and cancelled status in existing session usage (2.5355ms)
+(node:49895) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+✔ chat-completions preserves completed from actual protocol terminal (3.381041ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (0.165375ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (0.203167ms)
+✔ chat-completions preserves refused from actual protocol terminal (0.422375ms)
+✔ chat-completions preserves refused from actual protocol terminal (0.295416ms)
+✔ chat-completions preserves empty from actual protocol terminal (0.463458ms)
+✔ chat-completions preserves incomplete from actual protocol terminal (1.0125ms)
+✔ chat-completions final scope and cancel checks happen before a physical send (2.134417ms)
+✔ chat-completions late response and consumer return abort the transport (2.634541ms)
+✔ responses preserves completed from actual protocol terminal (0.823541ms)
+✔ responses preserves incomplete from actual protocol terminal (0.365083ms)
+✔ responses preserves failed from actual protocol terminal (0.215291ms)
+✔ responses preserves refused from actual protocol terminal (0.191542ms)
+✔ responses preserves empty from actual protocol terminal (0.247125ms)
+✔ responses preserves incomplete from actual protocol terminal (0.1925ms)
+✔ responses final scope and cancel checks happen before a physical send (0.4915ms)
+✔ responses late response and consumer return abort the transport (0.548667ms)
+✔ messages preserves completed from actual protocol terminal (0.1745ms)
+✔ messages preserves completed from actual protocol terminal (0.354041ms)
+✔ messages preserves incomplete from actual protocol terminal (6.423583ms)
+✔ messages preserves incomplete from actual protocol terminal (0.083ms)
+✔ messages preserves incomplete from actual protocol terminal (0.072958ms)
+✔ messages preserves refused from actual protocol terminal (0.077041ms)
+✔ messages preserves empty from actual protocol terminal (0.05875ms)
+✔ messages preserves incomplete from actual protocol terminal (0.509625ms)
+✔ messages final scope and cancel checks happen before a physical send (0.269958ms)
+✔ messages late response and consumer return abort the transport (0.132541ms)
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+[LLMHelper] AI Response Language set to: English
+[ModelVersionManager] 🔍 Starting model discovery...
+[ModelVersionManager] ✅ Discovery complete. No tier changes needed.
+✔ real SDK text/image serialization, saved opaque target, test and model list share one API base (209.594792ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+✔ real OpenAI and Anthropic adapters disable SDK retry on 503 and never follow redirects (21.16675ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-selected-model
+✔ an explicitly selected custom model is the wire model, while connection tests retain the saved model (47.656875ms)
+✔ real three-protocol SDK terminal events remain incomplete/refused when the stream finishes normally (18.735541ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+✔ real SDK cancellation after the server receives the request suppresses all late deltas (12.076917ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-model
+✔ Gemini custom target uses the same v1alpha prefix for generation, test and unfiltered model listing (18.552542ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-groq
+✔ structured generation never discovers an unselected OpenAI target, then uses explicitly selected Responses (7.717458ms)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: opaque-groq
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: old-model
+[GeminiPromptCache] created cache/new for model=test (6000 chars)
+[ModelVersionManager] Loaded persisted state from disk
+[LLMHelper] Switched to Model: same
+✔ legacy Groq environment host root keeps the SDK API prefix while saved API roots are used unchanged (9.312792ms)
+✔ hot configuration changes keep active provider, protocol and wire model together (1.015042ms)
+✔ saved Gemini base takes precedence over explicit environment base without adding a second API version (0.242666ms)
+✔ Gemini hot configuration clear never accepts an old in-flight cache (0.55125ms)
+✔ endpoint validation and explicit selection refuse wrong protocol, version and model ambiguity (0.917083ms)
+(node:49896) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ generateSuggestion sends custom notes and the transcript as user content, not in the system prompt (188.466291ms)
+✔ intent answer shapes require grounding for examples and behavioral stories (0.349667ms)
+✔ WhatToAnswerLLM sends the default answer prompt as system prompt and the transcript as user content (4.874875ms)
+✔ WhatToAnswerLLM assembles runtime intent, prior responses, and screen context as user content (0.485041ms)
+✔ WhatToAnswerLLM delegates attached images to the selected streamChat task (0.1985ms)
+[SettingsManager] Settings loaded successfully { keys: 1 }
+[SettingsManager] Settings loaded
+✔ build selection defaults to temp and rejects release outside CI (5.34325ms)
+✔ guard first-launch preflight uses the built identity before path setup (5.015833ms)
+✔ bootstrap precedes real credentials/storage imports and settings survive a restart (232.785042ms)
+✔ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (206.300042ms)
+✔ recursive and directory operations refuse parents containing protected data (219.149791ms)
+✔ disguise restores the build name and leaves persisted paths in its own directory (99.053917ms)
+✔ generation policy persists independent deadlines and rejects invalid or identical targets without mutation (328.116292ms)
+✔ generation policy failed atomic save keeps old memory and disk deadlines (23.793458ms)
+✔ AG34 Codex alias and actual fast target equality are rejected before credential persistence (22.90125ms)
+✔ R3-1 changed effective origin requires an explicitly reentered nonempty key and leaves all stored selections untouched on refusal (135.648709ms)
+✔ R3-1 effective environment and development endpoints participate in origin comparison (62.642541ms)
+✔ R3-1 real save handler refuses origin changes and failed atomic saves before any runtime effect (145.152584ms)
+✔ AG33 primary and same-provider backup image confirmations survive restart independently and reset on endpoint/model changes (60.544208ms)
+✔ credential transaction rejects unavailable without losing memory or the old ciphertext (67.828084ms)
+✔ credential transaction rejects encrypt without losing memory or the old ciphertext (97.177208ms)
+✔ credential transaction rejects write without losing memory or the old ciphertext (64.426167ms)
+✔ credential transaction rejects rename without losing memory or the old ciphertext (35.66525ms)
+✔ credential transaction rejects decrypt without losing memory or the old ciphertext (47.881958ms)
+✔ credential transaction rejects parse without losing memory or the old ciphertext (36.939834ms)
+✔ credential transaction rejects read without losing memory or the old ciphertext (74.837375ms)
+✔ credential transaction rejects load-unavailable without losing memory or the old ciphertext (57.858417ms)
+✔ unreadable credentials are offered for discard only after a decrypt or parse failure (144.011625ms)
+✔ a failed backup during discard keeps the unreadable file and the save block (20.099666ms)
+✖ all 24 setters commit only after persistence and can be read after restart (24.226334ms)
+✔ an exclusive-create collision never deletes the pre-existing temporary file (31.670542ms)
+✔ legacy plaintext is removed without being read or used as credentials (22.229917ms)
+✔ a warm instance clears old memory and stays locked until a successful reload (36.559833ms)
+✔ AG31 complete configuration saves key, endpoint, protocol, model and matching default atomically across restart (125.409416ms)
+✔ legacy default and raw switch input reach model UI as the canonical runtime selection (229.968042ms)
+✔ AG31 env-only startup retains explicit keys, saved slots bind their own keys, and unreadable storage never falls back (179.89225ms)
+✔ AG24: all active STT key removals discard only after a successful save (392.10125ms)
+✔ AG24: invalid region or STT endpoint never changes credentials (24.37975ms)
+✔ AG24: invalid configuration crosses real manager and IPC with no save or runtime change (118.651792ms)
+✔ all saving IPC handlers return storage failure before runtime, events or window side effects (647.510959ms)
+✔ ProviderCard stops model Fetch while complete configuration is unsaved (34.143708ms)
+✔ IPC warns safely after a committed save fails to apply, and cancellation is not a write failure (89.818792ms)
+✔ recognition language applies only after its real manager setter succeeds (70.018708ms)
+✔ all credential preload callbacks preserve failure, warning and cancellation results (617.569917ms)
+✔ renderer save, remove and selection callbacks retain the previous UI on failure (314.572417ms)
+✔ all three STT Save/Remove callbacks distinguish connection validation from stored keys (247.585042ms)
+✔ renderer keeps Saved and displays a safe apply warning (13.150041ms)
+✔ renderer cannot report rollback when default-model refresh fails after a committed configuration save (22.0265ms)
+✔ all five LLM Save/Remove branches use their matching endpoint and show failure without clearing input (135.284334ms)
+✔ detected-language save failure does not submit an unsaved language selection (28.487125ms)
+✔ Fetch lists models without implicitly selecting or saving the first model (8.299209ms)
+✔ storage failures cross the real manager, IPC, preload and renderer without committing live state (564.812417ms)
+✔ a decrypt failure reaches settings, and only a confirmed discard crosses IPC and preload (102.386875ms)
+✔ AG-41a: CredentialsManager.getSttProvider() returns none for all retired providers (26.053708ms)
+✔ base URL override is honoured only for loopback http in unpackaged builds (3.248ms)
+✔ base URL override is ignored in packaged builds (0.121916ms)
+✔ base URL override rejects anything that is not plain loopback http (0.092375ms)
+✔ screenshot fixture requires an unpackaged build and an existing file (0.419125ms)
+✔ outside Electron the wrappers fail closed (5.157333ms)
+✔ generated inventory, raster dimensions and ICNS/ICO structures are intact (56.130417ms)
+✔ inline logo renders the approved two-line glyph and resource references exist (120.342584ms)
+✔ tray uses generated 16pt/@2x files without resizing and restore uses packaged resources (69.894458ms)
+✖ generation is repeatable in synthetic directories and system iconutil decodes the ICNS (1068.736708ms)
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":1,"unresolved":3,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":1,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":2,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":2,"uniqueTexts":2,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":2,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+✔ collection preserves exact CRLF notice bytes and validates copied Resources (307.491ms)
+✔ README license detection keeps all holders and original surrounding bytes (139.708875ms)
+✔ missing required and compatible optional candidates remain unresolved (375.19975ms)
+✔ installed version cannot borrow a different lock version integrity (64.013125ms)
+✔ cached remote notices require matching integrity and exact Git metadata (200.253542ms)
+✔ missing or substituted Chromium notice cannot pass package checks (278.067042ms)
+✔ known official repo mapping preserves a missing-repository crate cache offline (310.210084ms)
+✔ notice symlinks and escaped destinations fail closed (423.622542ms)
+✔ changed locks invalidate inventory and generated Cargo metadata is strict (667.274292ms)
+✔ summary regeneration preserves legal prose, ignores unlisted leftovers and includes mapped dev candidates (711.454792ms)
+✔ missing or duplicated inventory markers fail rather than overwrite legal prose (412.4995ms)
+✔ approved exact MIT metadata and standard terms remain a separate evidence category (884.082167ms)
+▶ metadata acceptance rejects unapproved identities and incomplete or changed evidence
+  ✔ npm: missing category cannot use the ordinary binding (176.954625ms)
+  ✔ npm: wrong package (86.249333ms)
+  ✔ npm: wrong version (171.772292ms)
+  ✔ npm: missing approval artifact pin (165.163708ms)
+  ✔ npm: changed approval artifact pin (83.536708ms)
+  ✔ npm: missing current artifact pin (95.52525ms)
+  ✔ npm: changed current artifact pin (113.855917ms)
+  ✔ npm: missing metadata pin (45.499792ms)
+  ✔ npm: changed metadata pin (47.358291ms)
+  ✔ npm: changed installed metadata bytes (42.481ms)
+  ✔ npm: installed metadata is a file symlink (48.532ms)
+  ✔ npm: changed original metadata even with updated container hashes (46.339291ms)
+  ✔ npm: metadata license mismatch (40.859167ms)
+  ✔ npm: missing original declaration (42.033625ms)
+  ✔ npm: missing SPDX hash (41.686583ms)
+  ✔ npm: missing SPDX Git blob (48.142958ms)
+  ✔ npm: changed SPDX Git blob (53.066709ms)
+  ✔ npm: changed SPDX reference (47.757917ms)
+  ✔ npm: replaced SPDX text with matching invented hashes (45.247375ms)
+  ✔ cargo: missing category cannot use the ordinary binding (46.419ms)
+  ✔ cargo: wrong package (40.048583ms)
+  ✔ cargo: wrong version (58.2885ms)
+  ✔ cargo: missing approval artifact pin (41.001959ms)
+  ✔ cargo: changed approval artifact pin (46.794334ms)
+  ✔ cargo: missing current artifact pin (44.059208ms)
+  ✔ cargo: changed current artifact pin (41.61875ms)
+  ✔ cargo: missing metadata pin (53.135916ms)
+  ✔ cargo: changed metadata pin (44.080167ms)
+  ✔ cargo: changed installed metadata bytes (48.255875ms)
+  ✔ cargo: installed metadata is a file symlink (49.117292ms)
+  ✔ cargo: changed original metadata even with updated container hashes (47.995333ms)
+  ✔ cargo: metadata license mismatch (55.924916ms)
+  ✔ cargo: missing original declaration (40.58225ms)
+  ✔ cargo: missing SPDX hash (46.35325ms)
+  ✔ cargo: missing SPDX Git blob (41.385833ms)
+  ✔ cargo: changed SPDX Git blob (45.649125ms)
+  ✔ cargo: changed SPDX reference (51.273542ms)
+  ✔ cargo: replaced SPDX text with matching invented hashes (42.853208ms)
+✔ metadata acceptance rejects unapproved identities and incomplete or changed evidence (2330.225958ms)
+✔ metadata alone and a remaining unrelated missing notice cannot pass inventory checks (286.312542ms)
+✔ local supplemental notices keep verbatim bytes, reject changed inputs and bind the packaged inventory (98.260375ms)
+✔ real bootstrap protects import-time logs and all console exits including stdout/stderr (453.477375ms)
+✔ sanitizer load failure stays closed in every exit and critical handler (186.465833ms)
+✔ sanitizer call failure stays closed in every exit and critical handler (133.1105ms)
+✔ isolated preload never emits raw console arguments even with verbose forwarding (55.644625ms)
+✔ redactor suppresses arbitrary strings, errors, object keys and serialization hooks (5.951333ms)
+✔ main-world renderer protects business imports independently of preload (18.410666ms)
+✔ verbose toggling only forwards already-safe metadata (113.222625ms)
+✔ duplicate bundled installers keep one console boundary and controlled events (14.464209ms)
+✔ separate real build bundles share app events through the console marker (83.301167ms)
+✔ critical evidence rejects missing, extra and unknown events and has no payload-prefix trust (92.013ms)
+✔ real log IPC uses identity logs and hostile forwarded payloads stay opaque (239.722333ms)
+✔ sink failures cannot expose data, throw or recurse through console (732.92025ms)
+✔ recursive inspectors and sinks are dropped without losing later safe events (11.371209ms)
+✔ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (138.827625ms)
+✔ links open externally only for https without userinfo, or macOS settings on macOS (30.050416ms)
+✔ window.open and navigation away from the app page are refused without opening the browser (25.525333ms)
+✔ the linker map separates linked crates, sysroot, vendored C and dead-stripped inputs (12.450833ms)
+✔ artifact files are used only when every BUILD-INFO sha256 matches (23.154458ms)
+✔ forbidden content matches shipped model locations and removed packages, not SDK resource names (1.547083ms)
+▶ B8: audio-capture-failed must reach BOTH launcher and overlay surfaces
+  ✔ sendAudioCaptureFailed routes via sendToMeetingSurfaces, NOT sendToOverlay (1.141083ms)
+  ✔ sendToMeetingSurfaces is defined and fans out to launcher AND overlay (0.281417ms)
+  ✔ sendToMeetingSurfaces de-dupes targets via a Set<window.id> (so the same window is not double-sent) (0.190834ms)
+  ✔ sendToMeetingSurfaces does NOT leak to settings / cropper / modelSelector surfaces (0.16775ms)
+  ✔ audio-capture-failed channel is never sent via a global broadcast (cross-check leak guard) (0.328791ms)
+✔ B8: audio-capture-failed must reach BOTH launcher and overlay surfaces (2.938583ms)
+✔ initialization slot clears after success and failure without leaking native handles (138.95675ms)
+▶ UX4: audio test probes system audio in parallel with the mic
+  ✔ 0. _startAudioTestImpl and stopAudioTest function bodies extract cleanly (2.503833ms)
+  ✔ 1. _startAudioTestImpl constructs a parallel SystemAudioCapture (5.778666ms)
+  ✔ 2. _startAudioTestImpl emits `audio-test-system-level` IPC events (0.291125ms)
+  ✔ 3. _startAudioTestImpl emits `audio-test-system-error` on probe failure (0.146542ms)
+  ✔ 4. _startAudioTestImpl calls resolveMacScreenCaptureCapability BEFORE constructing the system probe (1.293709ms)
+  ✔ 5. stopAudioTest detaches both probes immediately and awaits both native releases (0.965708ms)
+  ✔ stopping while microphone permission is pending cannot create a late test capture (82.390042ms)
+  ✔ 6. preload.ts exposes onAudioTestSystemLevel AND onAudioTestSystemError bridges (0.819666ms)
+  ✔ 7. electron.d.ts declares onAudioTestSystemLevel and onAudioTestSystemError type signatures (0.229625ms)
+  ✔ 8. SettingsOverlay.tsx subscribes to onAudioTestSystemLevel AND onAudioTestSystemError (0.164792ms)
+  ✔ 9. SettingsOverlay.tsx renders the literal "System Audio Level" label (0.151292ms)
+  ✔ 10. SettingsOverlay.tsx binds the level bar width to `systemAudioLevel` (3.405917ms)
+✔ UX4: audio test probes system audio in parallel with the mic (102.367542ms)
+▶ UX3: audio warning banner deep-links to the correct macOS System Settings pane
+  ✔ SystemAudioWarning type includes an optional `channel: 'system' | 'mic'` field (1.164167ms)
+  ✔ onSystemAudioPermissionDenied stamps `channel: 'system'` on setSystemAudioWarning (0.491917ms)
+  ✔ onAudioCaptureFailed forwards `payload.channel` to setSystemAudioWarning (0.478916ms)
+  ✔ banner JSX references the macOS Microphone deep-link URL literally (0.149333ms)
+  ✔ banner JSX references the macOS Screen Recording deep-link URL literally (0.136166ms)
+  ✔ banner JSX renders both "Open Mic Settings" and "Open Screen Settings" labels (0.184708ms)
+  ✔ NEGATIVE: no "Open Settings" literal is wired straight to toggleSettingsWindow without channel/deep-link gating (0.2935ms)
+✔ UX3: audio warning banner deep-links to the correct macOS System Settings pane (3.801125ms)
+✔ migration 01 defaults retain main/fast models and disabled source (no path/sandbox/timeout) (2.401875ms)
+✔ enabled is strict boolean and current risk version is not inferred (0.210667ms)
+✔ migration 02 invalid tiers and efforts fail, rather than sandbox privilege options (0.144583ms)
+✔ migration 03 source default is no auth read (0.5975ms)
+✔ migration 04 timeout belongs to logical task, not executable config (16.665166ms)
+✔ migration 05 no caller executable or compatible endpoint affects fixed request (3.961333ms)
+✔ migration 06 legacy enabled without current confirmation has zero reads (0.172666ms)
+✔ migration 07 API-key auth mode is rejected (0.129417ms)
+✔ migration 08 whitespace/header-injection account is rejected (0.143333ms)
+✔ migration 09 fixed request preserves system/user separation and stream/store flags (0.516542ms)
+✔ migration 10 default tier/effort omit unclaimed API parameters (0.077125ms)
+✔ migration 11 explicit allowlisted tier/effort serialize without fallback (0.072ms)
+✔ migration 12 image input becomes independent inline input, never CLI argv (0.053458ms)
+✔ flat text/image parts share one user message; history role order and instructions remain separate (0.212167ms)
+✔ migration 13 explicit completed delta stream succeeds (0.391375ms)
+✔ migration 14 plain text is not silently considered completed (0.780916ms)
+✔ migration 15 markdown/JSON-looking text stays literal model text (0.368875ms)
+✔ migration 16 lifecycle without explicit completion is incomplete (0.340208ms)
+✔ migration 17 only actual output-text deltas are emitted (0.324834ms)
+✔ migration 18 explicit remote failure is safe and not success (0.362125ms)
+✔ migration 19 terminal output_text field alone does not fabricate delta output (0.331084ms)
+✔ migration 20 split multibyte SSE frames reconstruct actual content (0.988375ms)
+✔ migration 21 empty explicit completion remains empty (0.299542ms)
+✔ migration 22 error envelope preserves only allowlisted safe classification (0.344292ms)
+✔ migration 23 no remote error means no synthetic error on success (0.224541ms)
+✔ migration 24 arbitrary remote message/code never enter errors (0.220083ms)
+✔ migration 25 missing auth path never triggers discovery/CLI (6.655ms)
+✔ migration 26 synthetic regular file read is bounded and readonly (29.034959ms)
+✔ migration 27 local status reports only local checks, not connection (0.366583ms)
+✔ migration 28 malformed/oversize/unsupported auth fails without alternate storage (0.216708ms)
+✔ migration 29 unavailable reader returns safe local status (0.114416ms)
+✔ migration 30 expired login requires external re-login, no refresh (0.078958ms)
+✔ migration 31 first-visible/total deadlines cannot acquire extra retry time (16.261833ms)
+✔ migration 32 pre-aborted request has zero reads and sends (0.267417ms)
+✔ migration 33 in-flight abort cancels reader and ignores late text (13.262709ms)
+✔ migration 34 stream preabort likewise cannot read credentials (0.239ms)
+✔ migration 35 consumer close releases body without a late event (6.850375ms)
+✔ 401 recovery: changed (1.685917ms)
+✔ 401 recovery: unchanged (0.689542ms)
+✔ 401 recovery: account-changed (0.631375ms)
+✔ 401 recovery: expired (0.64925ms)
+✔ 401 recovery: revoked (0.558709ms)
+✔ second 401 cannot cause a third physical send/read (0.979792ms)
+✔ shared budget already consumed by first target permits no source recovery send (0.427875ms)
+✔ partial output prohibits replay even on transient network interruption (0.442875ms)
+✔ network classification preserves safe transient code but no raw secret/cause (0.350583ms)
+✔ 503 unsupported_image is terminal without backup (0.239541ms)
+✔ explicit model_not_found can switch backup; generic 404 cannot (0.466417ms)
+✔ HTTP 200 SSE response.failed safely classifies model_not_found (0.314958ms)
+✔ HTTP 200 SSE response.failed safely classifies SECRET (0.183708ms)
+✔ HTTP 200 SSE response.failed safely classifies unsupported_image (0.172625ms)
+✔ HTTP 200 SSE error safely classifies model_not_found (0.205208ms)
+✔ HTTP 200 SSE error safely classifies SECRET (0.148625ms)
+✔ HTTP 200 SSE error safely classifies unsupported_image (0.186417ms)
+✔ HTTP 200 SSE partial model_not_found never replays or switches backup (0.216541ms)
+✔ Retry-After exceeding shared remaining time terminates with one send (0.277ms)
+✔ redirect response cannot leak token into another endpoint (0.210042ms)
+✔ post-fetch live gate failure releases response body (0.230083ms)
+✔ symlink and oversized file fail closed (17.172667ms)
+✔ account claim mismatch and unknown expiry are not locally accepted (0.279709ms)
+✔ refusal and incomplete responses remain terminal non-success without extra send (0.453583ms)
+▶ B5: dev-mode TCC bypass is opt-in (NATIVELY_DEV_BYPASS_SCREEN_TCC=1) only
+  ✔ isDevTccBypassEnabled() helper exists and checks BOTH !app.isPackaged AND the env flag (1.184291ms)
+  ✔ getMacScreenCaptureStatus calls isDevTccBypassEnabled() and has no bare !app.isPackaged early-return (4.451916ms)
+  ✔ resolveMacScreenCaptureCapability calls isDevTccBypassEnabled() and has no bare !app.isPackaged early-return (0.611083ms)
+  ✔ env var NATIVELY_DEV_BYPASS_SCREEN_TCC is documented somewhere in main.ts (0.110042ms)
+  ✔ no function in main.ts returns 'granted' solely on !app.isPackaged (global audit) (0.347166ms)
+  ✔ documentation block near isDevTccBypassEnabled mentions both 'granted' and the env-var name (0.188916ms)
+✔ B5: dev-mode TCC bypass is opt-in (NATIVELY_DEV_BYPASS_SCREEN_TCC=1) only (8.138042ms)
+✔ exactly five cloud selections, missing keys fail closed, domestic credentials save and delete (1.556ms)
+✔ STT IPC only exposes presence, applies deletion and closes mock connection tests (23.423792ms)
+✔ every `mac-` PermissionReason has a defensive isMac fallback inside the helper (1.543834ms)
+✔ every call site that passes a `mac-` PermissionReason is gated on darwin (0.546709ms)
+✔ macOS build declares screen, microphone, and system audio usage descriptions (0.111375ms)
+✔ screen recording denied broadcasts are guarded by effective capability checks (0.306333ms)
+✔ no renderer file outside src/utils references x-apple.systempreferences without a darwin/isMac gate (54.344458ms)
+✔ R3-2 generate-code-hint validates selected queue once before generation and uses canonical symlinks (132.147375ms)
+✔ R3-2 generate-brainstorm validates selected queue once before generation and uses canonical symlinks (113.230083ms)
+✔ R3-2 what-to-say canonicalizes explicit images and never selects the screenshot queue (26.326958ms)
+✔ AG33 actual registered cancellation uses engine-only reset and keeps explicit reset semantics distinct (0.903875ms)
+✔ AG33 actual registered chat handler fixes written/interview task budgets and refuses unknown modes (1.78975ms)
+✔ AG33 real registered gemini-chat rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (13.251542ms)
+✔ AG33 real registered gemini-chat-stream rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (16.373541ms)
+✔ AG33 real registered generate-what-to-say rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (37.689083ms)
+✔ AG33 real registered generate-code-hint rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (139.596416ms)
+✔ AG33 real registered generate-brainstorm rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (94.784375ms)
+✔ AG33 real registered analyze-image-file rejects malformed, traversal, missing, sensitive and symlink-escape images before generation (102.692625ms)
+▶ ImeDetector module surface
+  ✔ exports both expected functions (0.934875ms)
+✔ ImeDetector module surface (1.67925ms)
+▶ shouldAutoEngageStealthTap: platform branching
+  ✔ returns true on win32 (no CGEventTap → gate irrelevant) (0.2515ms)
+  ✔ returns true on linux (no CGEventTap → gate irrelevant) (0.176125ms)
+  ✔ non-darwin path does NOT shell out to `defaults` (would 100ms-stall on every call) (0.9245ms)
+  ✔ darwin with only keyboard layouts: probes `defaults` once and allows auto-engage (0.277125ms)
+  ✔ darwin with an input method enabled: does not auto-engage (0.152083ms)
+  ✔ darwin probe failure fails open (auto-engage allowed) (0.090292ms)
+  ✔ darwin result is cached until refreshImeDetection(), then re-probed (M3) (0.229667ms)
+✔ shouldAutoEngageStealthTap: platform branching (2.345917ms)
+▶ refreshImeDetection: cache invalidation
+  ✔ does not throw when called with no prior probe (0.182833ms)
+  ✔ does not throw when called after a probe (0.129083ms)
+  ✔ repeated invalidation is safe (0.085166ms)
+  ✔ M3 contract: refresh + shouldAutoEngage still returns boolean on every platform (0.10025ms)
+✔ refreshImeDetection: cache invalidation (0.592292ms)
+▶ IPC wire-up sanity — the renderer + main code paths reference these exports
+  ✔ main.ts stealth-tap:refresh-ime handler still calls both ImeDetector exports (0.834333ms)
+✔ IPC wire-up sanity — the renderer + main code paths reference these exports (0.86525ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Code hint — question source: screenshot, transcript lines: 0, images: 1
+[SessionTracker] addAssistantMessage called { length: 12 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] code_hint stream aborted by new generation
+(node:50012) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ runCodeHint returns stream on cancellation, preserves its partial record and does not emit stale final result (27.982708ms)
+▶ SessionTracker — formatted context with interim transcript
+  ✔ getFormattedContextWithInterim includes pending interviewer partial (7.847167ms)
+  ✔ getFormattedContextWithInterim dedupes interim that matches last final (0.29475ms)
+✔ SessionTracker — formatted context with interim transcript (8.873125ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'coding',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 67 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 81 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+(node:50025) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ handleSuggestionTrigger stays silent for low confidence without emitting or storing history (6.8345ms)
+✔ handleSuggestionTrigger routes recap requests to recap executor (0.684625ms)
+✔ handleSuggestionTrigger routes answerable questions to what-to-say executor (4.648041ms)
+✔ handleSuggestionTrigger routes incomplete technical restatements to clarify executor (0.406625ms)
+✔ handleSuggestionTrigger still answers complete technical restatements (0.799791ms)
+[SessionTracker] addAssistantMessage called { length: 44 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+▶ buildPreparedTranscriptContext
+  ✔ includes interim interviewer text alongside final turns (25.5885ms)
+  ✔ includes the recent assistant responses block only when asked to (2.499916ms)
+  ✔ returns empty string for empty session (negative) (0.336833ms)
+✔ buildPreparedTranscriptContext (29.275333ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 1,
+  screenOcrAvailable: true,
+  screenOcrTextLength: 43
+}
+[SessionTracker] addAssistantMessage called { length: 49 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 28 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+✔ runWhatShouldISay passes screenContext and preserves imagePaths (20.653ms)
+✔ runWhatShouldISay works without screenContext (0.849292ms)
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 66 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 75 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+(node:50028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ runWhatShouldISay suppresses nothing-actionable sentinel output (9.84175ms)
+✔ runWhatShouldISay suppresses nothing-to-capture sentinel output (0.614125ms)
+✔ runWhatShouldISay suppresses normalized sentinel variants (0.439292ms)
+✔ runWhatShouldISay does not suppress near-match real answers (0.712708ms)
+✔ runWhatShouldISay suppresses speculative sentinel output (0.39425ms)
+✔ runWhatShouldISay hides speculative real answers from renderer and history (0.336125ms)
+✔ runWhatShouldISay hides speculative fallback answers from renderer and history (0.28625ms)
+✔ runWhatShouldISay still emits and stores real answers (0.388458ms)
+✔ issue #252: audio-capture-failed handler does not reuse the screen-recording banner kind (1.314917ms)
+✔ issue #252: system-audio-permission-denied handler tags its banner as screen-recording-permission (0.305208ms)
+✔ issue #252: banner title is not hardcoded to "Screen Recording Permission Denied" (3.828459ms)
+✔ issue #252: Open Settings button does not unconditionally fire x-apple.systempreferences (3.810708ms)
+✔ production stop clears draining and display state even when saving rejects (29.802958ms)
+✔ stopMeeting saves the finished transcript and usage once, without generating anything (3.460583ms)
+✔ an untitled meeting is saved as Untitled Session (0.572375ms)
+✔ short, never-retained, do-not-persist and failed saves leave no meeting id (1.475209ms)
+✔ production transcript ingress records interim and final text without triggering any answer engine (76.721042ms)
+✔ Date.now().toString() collides when called twice in one tick (documents the bug) (1.055583ms)
+✔ genMessageId yields a unique id on every call within one tick (0.4595ms)
+✔ genMessageId stays unique across many synchronous setMessages bursts (0.142791ms)
+✔ a denied start can be cleaned up without saving an unrelated session (38.221958ms)
+✔ production Stop cancels answers, joins native release, drains finals, saves, then clears display (53.403125ms)
+✔ duplicate stops join and next start cannot overtake saving (33.971417ms)
+✔ sleep release precedes wake reconstruction and a stopped session cannot resurrect (42.06275ms)
+✔ shutdown joins active session tail and rejects a later start (19.998ms)
+✔ native release failure still saves the tail but blocks reuse of the unreleased handle (21.997458ms)
+▶ B1: mic-channel audio-capture-failed must surface in the renderer
+  ✔ contains exactly one onAudioCaptureFailed subscription (0.898584ms)
+  ✔ handler body does NOT contain the regression sentinel `payload.channel !== 'system'` (0.4905ms)
+  ✔ handler body does NOT contain any `channel !== 'system'` comparison (loose catch) (0.262792ms)
+  ✔ handler still gates on `terminal` or `stuck` to avoid banner spam during transient recovery (0.277375ms)
+  ✔ handler calls setSystemAudioWarning with kind:'audio-capture-failure' (0.238958ms)
+  ✔ the gate and the setSystemAudioWarning call live within ~30 lines of each other (0.16025ms)
+✔ B1: mic-channel audio-capture-failed must surface in the renderer (3.122042ms)
+✔ mic recovery is bounded, reports terminal exhaustion once and ignores retired errors (132.467291ms)
+✔ auto recognition includes Russian as a detection alternate (1.055ms)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Connecting WebSocket (model=gpt-4o-transcribe, attempt=1)...
+[OpenAIStreaming] WebSocket open — sending session config (model=gpt-4o-transcribe)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Connecting WebSocket (model=gpt-4o-transcribe, attempt=1)...
+[OpenAIStreaming] WebSocket open — sending session config (model=gpt-4o-transcribe)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop append failed (continuing to commit): Error: simulated ws.send failure on type=input_audio_buffer.append
+    at Object.send (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:67:23)
+    at _OpenAIStreamingSTT.stop (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/OpenAIStreamingSTT.js:20761:19)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:212:13)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7)
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming][WS] Finalize append failed (continuing to commit): Error: simulated ws.send failure on type=input_audio_buffer.append
+    at Object.send (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:67:23)
+    at _OpenAIStreamingSTT.finalize (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/dist-electron/electron/audio/OpenAIStreamingSTT.js:20833:17)
+    at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/services/__tests__/OpenAIRealtimeGAProtocol.test.mjs:223:13)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1201:25)
+    at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+    at Test.postRun (node:internal/test_runner/test:1330:19)
+    at Test.run (node:internal/test_runner/test:1258:12)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7)
+[OpenAIStreaming][WS] Finalize — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Session created — flushing ring buffer
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] WS closed (code=1006, reason=synthetic)
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Reconnecting WS to apply new API key
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] API key updated
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Server error: auth failed for Bearer [REDACTED] rejected
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Server error: unauthorized: sk-[REDACTED]
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming][WS] Stop — committed input buffer
+[OpenAIStreaming] WS closed (code=1006, reason=late close after stop)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] WS closed (code=1006, reason=synthetic)
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Starting...
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Rate limit low: requests 50/1000 (5.0%, resets in 60s)
+[OpenAIStreaming] Rate limit low: tokens 4000/50000 (8.0%, resets in 60s)
+[OpenAIStreaming] Rate limit low: tokens 100/50000 (0.2%, resets in 60s)
+[OpenAIStreaming] Rate limit low: tokens 100/50000 (0.2%, resets in 60s)
+[OpenAIStreaming] WS closed (code=1006, reason=exhaust)
+[OpenAIStreaming] All WebSocket transcription models failed — falling back to whisper-1 REST
+[OpenAIStreaming][REST] Transferring 2048 ring-buffer bytes to REST accumulator
+[OpenAIStreaming][REST] Switched to whisper-1 REST fallback
+[OpenAIStreaming] Stopping...
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Ring buffer evicted 6000000 bytes (cap=5760000). Session not yet ready — leading audio dropped.
+[OpenAIStreaming] Initialized — WebSocket priority (gpt-4o-transcribe → gpt-4o-mini-transcribe → whisper-1 REST)
+[OpenAIStreaming] Server error: auth failed for Bearer [REDACTED] rejected
+▶ wire format
+  ✔ does not send OpenAI-Beta header (beta API removed) (0.853583ms)
+  ✔ sends the documented GA session.update transcription configuration (222.771709ms)
+  ✔ GA input audio is 24kHz PCM with the existing transcription model (70.772125ms)
+  ✔ handles GA transcript delta event name (0.143458ms)
+  ✔ handles GA transcript completed event name (0.101042ms)
+  ✔ does not send beta session.close to server (transcription intent has no such client event) (0.224584ms)
+  ✔ does not mark session.created as configured (0.1975ms)
+✔ wire format (295.938416ms)
+▶ lifecycle — unconditional commit
+  ✔ stop() commits even when pcmAccumulator is empty (0.5955ms)
+  ✔ finalize() commits even when pcmAccumulator is empty (0.143166ms)
+  ✔ stop() appends THEN commits when pcmAccumulator has audio (0.196916ms)
+  ✔ finalize() appends THEN commits when pcmAccumulator has audio (0.118958ms)
+  ✔ stop() commits even when append throws (data-loss prevention) (3.77325ms)
+  ✔ finalize() commits even when append throws (0.677042ms)
+✔ lifecycle — unconditional commit (5.741125ms)
+▶ race / late-arrival safety
+  ✔ inbound session.created waits for configuration acknowledgement without timers or audio (0.3515ms)
+  ✔ inbound session.updated sets isSessionReady (positive control) (0.341125ms)
+  ✔ late transcription_session.created arriving AFTER stop() does not leak keepAlive (0.182292ms)
+✔ race / late-arrival safety (0.945125ms)
+▶ timer ownership
+  ✔ _closeWs() clears reconnectTimer (no phantom reconnect after language change) (0.146458ms)
+  ✔ _closeWs() also clears connectionTimeoutTimer and sessionSetupTimer (0.114792ms)
+  ✔ _connectWs() clears stale connectionTimeoutTimer before re-arming (0.290208ms)
+✔ timer ownership (0.610709ms)
+▶ exhaustion error propagation
+  ✔ emits error when all WS models exhaust before REST fallback (0.284167ms)
+✔ exhaustion error propagation (0.314916ms)
+▶ setApiKey live rotation
+  ✔ setApiKey on active WS triggers close+reconnect with the new key in place (0.137166ms)
+  ✔ setApiKey on inactive instance does NOT reconnect (just stores the key) (0.055708ms)
+  ✔ setApiKey with same key is a no-op (no reconnect) (0.057542ms)
+✔ setApiKey live rotation (0.295167ms)
+▶ security — log scrubbing (case-insensitive)
+  ✔ scrubs lowercase bearer (proxies / lowercased headers) (0.335333ms)
+  ✔ scrubs sk-proj- project key variants (0.378541ms)
+✔ security — log scrubbing (case-insensitive) (0.8055ms)
+▶ lifecycle — post-stop safety
+  ✔ _handleWsClose is a no-op after stop() (no reconnect timer armed) (1.656875ms)
+  ✔ stop() clears restSafetyTimer when STT is in REST mode (0.737917ms)
+✔ lifecycle — post-stop safety (2.491166ms)
+▶ observability — rate_limits.updated
+  ✔ emits warning when a rate limit drops below 10% remaining (0.140292ms)
+  ✔ does not re-warn for the same limit name within a session (0.1505ms)
+  ✔ warns separately for different limit names (0.135666ms)
+  ✔ handles malformed entries gracefully (no throw) (0.096334ms)
+  ✔ start() resets the per-session warning dedup (0.171083ms)
+✔ observability — rate_limits.updated (0.790541ms)
+▶ fallback — ring-buffer transfer
+  ✔ WS exhaustion transfers ring-buffer bytes to REST accumulator (5.383458ms)
+✔ fallback — ring-buffer transfer (5.489291ms)
+▶ lifecycle — close behavior
+  ✔ _closeWs() never sends session.close on the wire (0.7595ms)
+  ✔ _closeWs(graceful=true) flushes pcm + commit before closing (0.937917ms)
+  ✔ _closeWs() clears keepAliveTimer (no stale interval on reconnect) (1.821583ms)
+✔ lifecycle — close behavior (4.537125ms)
+▶ telemetry — ring buffer eviction
+  ✔ emits warning event on first eviction; subsequent evictions stay silent (4.015375ms)
+✔ telemetry — ring buffer eviction (4.136333ms)
+▶ security — log scrubbing
+  ✔ Bearer tokens in server error bodies are not propagated upstream (0.251625ms)
+✔ security — log scrubbing (0.298709ms)
+✔ sleep, resume, display changes and disposal invoke the production subscription functions (2.040583ms)
+✔ synchronous and asynchronous restart failures do not suppress shortcut recovery or escape as rejections (9.2095ms)
+✔ explicit HTTP/HTTPS endpoints survive; ambiguous URL syntax is rejected (1.364709ms)
+✔ Google speech universe domain rejects authority injection before any request (0.347959ms)
+✔ fetch wrapper is idempotent and preserves Request, signal, stream and receiver (1.153ms)
+(node:50064) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ real fetch, axios and Gemini SDK refuse 307 instead of forwarding content (713.541833ms)
+✔ known application HTTP/WS/SDK construction sites match the outbound inventory; additions require registration (471.085417ms)
+✔ fixed endpoint origins in transport modules match the documented provider inventory (44.059083ms)
+▶ PromptAssembler
+  ✔ transcript with prompt injection pattern is not acted upon (6.454ms)
+  ✔ screen context block has UNTRUSTED_SCREEN trust level (0.7325ms)
+  ✔ token budget enforcement truncates lowest-priority blocks (0.987791ms)
+  ✔ assemble orders blocks by trust level (highest first) (0.996042ms)
+  ✔ escapeUserContent properly escapes XML characters (0.374375ms)
+  ✔ escapeUserContent escapes single quotes (0.206334ms)
+  ✔ assemble handles empty transcript without crashing (0.161333ms)
+  ✔ assemble handles empty priorResponses array (0.132375ms)
+  ✔ meeting history block is included and marked untrusted (0.204834ms)
+  ✔ intent context is included as developer policy before untrusted transcript (0.199ms)
+  ✔ assemble sets metadata correctly (0.179625ms)
+✔ PromptAssembler (11.659542ms)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] created cached/test for model=gemini-test (7248 chars)
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-test: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+[GeminiPromptCache] caches.create failed for model=gemini-backup: Cannot read properties of undefined (reading 'create'). Falling back to systemInstruction.
+(node:50067) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LLM SDK construction and key updates preserve explicitly configured env endpoints (153.999667ms)
+✔ selected Gemini stream: image-preparation revocation prevents cache and generation (9.997125ms)
+✔ selected Gemini stream: cache allowed, inflight revocation and explicit expiry recovery (6.86525ms)
+✔ selected Gemini nonstream: image-preparation revocation prevents cache and generation (0.353958ms)
+✔ selected Gemini nonstream: cache allowed, inflight revocation and explicit expiry recovery (8.540458ms)
+✔ assertProviderDataScopes throws ProviderScopeError when a denied scope is requested (1.943375ms)
+✔ assertProviderDataScopes is a no-op when scopes are allowed or unset (0.211583ms)
+✔ routeLLMProviders marks all providers unavailable when scope is denied (0.236583ms)
+✔ routeLLMProviders keeps providers available when scopes are allowed (0.135584ms)
+✔ selected gemini nonstream: final scope recheck after limiter wait (1.2865ms)
+✔ selected gemini stream: final scope recheck after limiter wait (0.791ms)
+✔ selected groq nonstream: final scope recheck after limiter wait (0.649959ms)
+✔ selected groq stream: final scope recheck after limiter wait (0.52325ms)
+✔ selected openai nonstream: final scope recheck after limiter wait (0.624875ms)
+✔ selected openai stream: final scope recheck after limiter wait (0.587125ms)
+✔ selected claude nonstream: final scope recheck after limiter wait (2.59925ms)
+✔ selected claude stream: final scope recheck after limiter wait (5.051959ms)
+✔ selected deepseek nonstream: final scope recheck after limiter wait (0.737417ms)
+✔ selected deepseek stream: final scope recheck after limiter wait (0.500791ms)
+✔ generateContent: final send rechecks after limiter wait (0.564375ms)
+✔ fixed generateContent: retry uses current permissions, with allowed control (0.5965ms)
+✔ structured generation: limiter, same-model retry and explicit backup all recheck scopes (3.800208ms)
+✔ selected Groq stream: limiter and explicit Gemini backup preserve current permissions (1.887458ms)
+✔ SettingsManager exposes providerDataScopes setting (0.577292ms)
+✔ IPC handlers expose get/set provider-data-scopes and broadcast updates (0.646666ms)
+✔ preload and renderer types expose provider data scope controls (0.799584ms)
+✔ AIProvidersSettings renders cloud provider data scope controls wired to real IPC (0.46175ms)
+▶ RateLimiter
+  ✔ createProviderRateLimiters creates rate limiters for all providers (3.490834ms)
+  ✔ acquire() allows requests when tokens available (0.301042ms)
+  ✔ acquire() throws when queue is full (13.194875ms)
+  ✔ destroy() rejects all queued waiters (51.860375ms)
+✔ RateLimiter (70.02775ms)
+▶ CircuitBreaker
+  ✔ initial state is closed (3.660833ms)
+  ✔ recordSuccess resets failure count and closes circuit (0.373041ms)
+  ✔ circuit opens after threshold failures (0.142ms)
+  ✔ canExecute returns false when open (0.121083ms)
+  ✔ circuit transitions to half-open after resetTimeout (61.642334ms)
+  ✔ half-open allows limited calls (0.26325ms)
+✔ CircuitBreaker (66.540791ms)
+▶ ProviderRouter
+  ✔ selectProvider defaults to groq (0.272334ms)
+  ✔ needsVision prefers vision-capable provider (0.147792ms)
+  ✔ preferLowLatency prefers fast provider (0.106ms)
+  ✔ summary action prefers quality provider (0.093791ms)
+  ✔ down provider is skipped (0.083125ms)
+  ✔ mode-based routing selects appropriate provider (0.116833ms)
+  ✔ recordSuccess and recordFailure update circuit breaker (0.10075ms)
+  ✔ getProviderHealth returns health status for all providers (0.107583ms)
+✔ ProviderRouter (1.136625ms)
+▶ Integration: RateLimiter wiring in LLMHelper
+  ✔ rate limiter acquire is called before provider request (mock test) (0.086791ms)
+✔ Integration: RateLimiter wiring in LLMHelper (0.111584ms)
+✔ arbitrary credential and user strings have no preview, pattern or minimum-length exception (3.683583ms)
+✔ objects stay opaque, including private property names and nested content (0.186917ms)
+✔ numbers, bigint, booleans, symbols and functions never print values or descriptions (0.128333ms)
+✔ Errors and cycles cannot disclose message, stack, cause or custom properties (0.131834ms)
+✔ hostile serializers, getters, revoked proxies and array proxies remain safe (0.174083ms)
+✔ production wake restores a full recovery budget and rejects pre-sleep delayed errors (23.534ms)
+▶ Phase 9 — Retention & doNotPersist gate in MeetingPersistence
+  ✔ SettingsManager exposes meetingRetention setting (2.731583ms)
+  ✔ stopMeeting short-circuits when meetingRetention is never (0.761333ms)
+✔ Phase 9 — Retention & doNotPersist gate in MeetingPersistence (5.4855ms)
+✔ meeting retention IPC exposes get/set and broadcasts updates (3.26375ms)
+✔ preload and renderer types expose meeting retention controls (1.323667ms)
+✔ SettingsOverlay renders a real do-not-save meetings control (6.222166ms)
+✔ launcher startMeeting metadata carries doNotPersist when retention is never (1.417042ms)
+✔ partial updates replace in-progress tail without clearing committed segments (1.14825ms)
+✔ final matching in-progress preview does not duplicate segment (0.084334ms)
+✔ coalescer-style partial growth then speech_stopped final (0.068834ms)
+✔ final replaces prefix-matching in-progress partial (0.064334ms)
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[LLMHelper] Switched to Model: llama-3.3-70b-versatile
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: deepseek-v4-flash
+[LLMHelper] Switched to Model: llama-3.3-70b-versatile
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: deepseek-v4-flash
+(node:50074) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ routeLLMProviders marks cloud providers unavailable when a scope is denied (11.034792ms)
+✔ Codex login source (generate) refuses auth reads and sends when transcript scope is denied (167.563084ms)
+✔ Codex login source (stream) refuses auth reads and sends when transcript scope is denied (1.142125ms)
+✔ groq constructor: SDK cannot resend after scope revocation (8.606125ms)
+✔ openai constructor: SDK cannot resend after scope revocation (3.540042ms)
+✔ claude constructor: SDK cannot resend after scope revocation (2.706667ms)
+✔ deepseek constructor: SDK cannot resend after scope revocation (2.440041ms)
+✔ groq key update: SDK cannot resend after scope revocation (2.072625ms)
+✔ openai key update: SDK cannot resend after scope revocation (1.423916ms)
+✔ claude key update: SDK cannot resend after scope revocation (1.371042ms)
+✔ deepseek key update: SDK cannot resend after scope revocation (1.29175ms)
+✔ vision denial is terminal without another send (0.544833ms)
+✔ Gemini explicit backup preserves refusal without a speculative sibling (0.750334ms)
+✔ Gemini explicit backup recovers a transient failure, while cancellation terminates it (0.72ms)
+✔ an aborted Gemini collection cannot send after its cache wait (0.313792ms)
+✔ prompt wrappers propagate a refusal instead of inventing an answer (36.95325ms)
+✔ WhatToSay emits the refusal and rejects without a fabricated answer (5.242084ms)
+✔ default chat routing refuses transcript denial but can omit denied history (0.856833ms)
+✔ non-streaming chat: scope refusal stays terminal with an explicit backup (0.45525ms)
+✔ structured generation: scope refusal stays terminal with an explicit backup (0.32775ms)
+✔ streaming text: scope refusal stays terminal with an explicit backup (0.346625ms)
+✔ streaming images: scope refusal stays terminal with an explicit backup (0.417416ms)
+✔ selected content generation: scope refusal stays terminal with an explicit backup (0.348958ms)
+✔ selected Gemini preserves scope refusal at limiter wait 1 (0.347875ms)
+✔ selected Gemini preserves scope refusal at limiter wait 2 (0.388125ms)
+✔ Claude sends nothing when a declared transcript or screenshot scope is denied (0.941083ms)
+✔ Groq images sends nothing when a declared transcript or screenshot scope is denied (0.821084ms)
+✔ Gemini images sends nothing when a declared transcript or screenshot scope is denied (0.711709ms)
+✔ chatWithGemini with Claude selected does not send a transcript-bearing message when transcripts are denied (0.653834ms)
+✔ generateContentStructured refuses transcript denial at the actual send boundary (0.367042ms)
+✔ generateContent refuses transcript denial at the actual send boundary (0.3315ms)
+✔ streamChat selected model refuses transcript denial at the actual send boundary (6.539417ms)
+✔ streamChat refuses a request whose declared scope is denied, before anything is sent (1.075417ms)
+✔ WhatToAnswer sends earlier answers only while profile_history is allowed (0.653875ms)
+✔ the keyword fallback recognizes saved-meeting headings in a window-built context (0.087167ms)
+✔ streamChat keeps declared and inferred context scopes through the limiter and explicit backup (1.868166ms)
+✔ chatWithGemini keeps the scopes of its context for every send (0.472708ms)
+(node:50075) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ SessionTracker logs transcript and assistant message metadata without text snippets (2.450583ms)
+✔ IntelligenceEngine logs interim transcript metadata without text snippets (3.859959ms)
+✔ LLMHelper actual chat and stream paths never log prompt, context, system or response text (121.239583ms)
+✔ STT providers log transcript metadata without transcript text (1.698375ms)
+✔ IPC and meeting save logs avoid answer and LLM response snippets (2.907375ms)
+✔ each capture construction failure is visible and does not suppress the other channel (96.802584ms)
+✔ provider creation failure is visible while the other capture still starts (17.679541ms)
+✔ permission is rechecked with existing captures and denial releases the system side (102.274583ms)
+✔ skills:list and skills:open-folder handlers are registered in ipcHandlers.ts (2.211542ms)
+✔ preload exposes skillsRefresh / skillsOpenFolder on window.electronAPI (0.662333ms)
+✔ electron.d.ts declares SkillSummary and the two skills methods (2.603541ms)
+✔ SkillsSettings renderer guards against a missing bridge instead of silent optional-chain (0.591417ms)
+✔ every preload ipcRenderer.invoke channel has a matching ipcMain.handle registration (62.112416ms)
+✔ SkillsManager.listSkills() returns the builtin humanize-ai-text skill (16.51625ms)
+▶ UX1: startup mic permission banner (returning-user feedback)
+  ✔ initializeApp function exists in electron/main.ts (1.01775ms)
+  ✔ initializeApp body contains a call to getMediaAccessStatus('microphone') (1.149ms)
+  ✔ the mic check lives inside the existing `if (process.platform === 'darwin')` startup TCC block (1.395083ms)
+  ✔ the mic check emits sendAudioCaptureFailed with channel:'mic' AND terminal:true (1.43075ms)
+  ✔ the mic check handles BOTH 'denied' and 'restricted' statuses (2.029083ms)
+  ✔ the 'denied' branch uses formatPermissionMessage('mic-denied') (0.364417ms)
+  ✔ the mic check is wrapped in its own try/catch (independent of the outer screen-check try/catch) (0.427ms)
+  ✔ NEGATIVE: the mic check is NOT nested inside an `else if (screenStatus === 'denied')` branch (0.521834ms)
+✔ UX1: startup mic permission banner (returning-user feedback) (9.206333ms)
+▶ blockInputFocus: ref-driven focus-blocking truth table
+  ✔ Windows (CGEventTap unavailable) does NOT block input focus — fixes #246 (0.866375ms)
+  ✔ Linux (CGEventTap unavailable) does NOT block input focus (0.080958ms)
+  ✔ macOS with tap available DOES block focus (stealth invariant) (0.0725ms)
+  ✔ macOS with IME enabled (Pinyin/Hangul/Kanji) does NOT block focus — CJK composition path (0.063709ms)
+  ✔ macOS with tap loaded but Accessibility revoked at runtime does NOT block focus — fixes M1 (0.061708ms)
+  ✔ default-false safety: input clickable until IPC confirms availability (0.074417ms)
+  ✔ macOS with both refs false (worst case during boot) does NOT block focus (0.056542ms)
+✔ blockInputFocus: ref-driven focus-blocking truth table (2.069458ms)
+▶ mount-effect onMouseDown: ref-driven tap-engage truth table
+  ✔ Windows: does NOT fire stealthTapStart — M2 symmetry with blockInputFocus (0.141209ms)
+  ✔ macOS happy path: tap available, no IME, not yet active → fires start (0.079ms)
+  ✔ macOS tap already active: does not re-fire start (would be a no-op anyway) (1.294416ms)
+  ✔ macOS with IME present: does not fire start (CJK composition would break) (0.212292ms)
+  ✔ symmetry: blockInputFocus and onMouseDown agree on every shape that isCgEventTapAvailable=false (0.223542ms)
+✔ mount-effect onMouseDown: ref-driven tap-engage truth table (2.192042ms)
+▶ NativelyInterface.tsx: guard implementation must keep checking both refs
+  ✔ isCgEventTapAvailableRef defaults to false (M1 safe default) (0.617333ms)
+  ✔ blockInputFocus checks isCgEventTapAvailableRef before preventDefault (0.426875ms)
+  ✔ mount-effect onMouseDown checks isCgEventTapAvailableRef before stealthTapStart (M2) (0.608666ms)
+  ✔ stealthTapStart() failure is logged, not swallowed (m5) (0.388208ms)
+  ✔ onStealthTapState flips isCgEventTapAvailableRef to false on permission revoke and true on active (0.54225ms)
+  ✔ window.focus listener calls stealthTapRefreshIme (M3) (0.525917ms)
+✔ NativelyInterface.tsx: guard implementation must keep checking both refs (3.39625ms)
+▶ dead stealth IPCs are fully removed across renderer surface
+  ✔ no caller of stealthTapPermissionGranted, stealthTapRequestPermission, or stealthTapIsActive remains (73.769125ms)
+✔ dead stealth IPCs are fully removed across renderer surface (73.855375ms)
+✔ registerStealthHandler pattern is idempotent across re-registration (3.135042ms)
+✔ registerStealthHandler pattern handles all six stealth-tap channels independently (0.397166ms)
+✔ raw ipcMain.handle pattern (without removeHandler) DOES throw — confirms our fake matches Electron semantics (0.441334ms)
+✔ every stealth-tap:* registration in main.ts goes through registerStealthHandler (3.203042ms)
+▶ B8b: stt-status and system-audio-permission-denied must reach BOTH launcher and overlay surfaces
+  ✔ sendSttStatus routes via sendToMeetingSurfaces, NOT sendToOverlay (1.446417ms)
+  ✔ sendSystemAudioPermissionDenied routes via sendToMeetingSurfaces, NOT sendToOverlay (0.380875ms)
+  ✔ channel-string invariance: literal channel names match preload.ts subscribers (0.172125ms)
+  ✔ no accidental broadcast leak: neither method uses this.broadcast or BrowserWindow.getAllWindows (0.240667ms)
+  ✔ subscriber side intact: NativelyInterface.tsx still subscribes to both channels (0.242333ms)
+  ✔ symmetry: all THREE user-facing diagnostic IPCs use sendToMeetingSurfaces (0.287333ms)
+✔ B8b: stt-status and system-audio-permission-denied must reach BOTH launcher and overlay surfaces (4.028375ms)
+✔ get-stored-credentials IPC does not return raw STT API keys (3.421916ms)
+✔ error fallback in get-stored-credentials does not return raw STT keys (0.8685ms)
+✔ renderer settings overlay does not rely on raw STT keys from IPC (2.177708ms)
+✔ STT key fields in IPC response follow masked or boolean-only pattern (1.729209ms)
+▶ B2: STT user/interviewer status must initialize to 'awaiting-audio'
+  ✔ NativelyInterface.tsx initializes sttUserStatus to 'awaiting-audio' (not 'connected') (1.342334ms)
+  ✔ NativelyInterface.tsx initializes sttInterviewerStatus to 'awaiting-audio' (not 'connected') (0.459125ms)
+  ✔ electron/main.ts SttStatusPayload state union includes 'awaiting-audio' (0.199042ms)
+  ✔ electron/preload.ts onSttStatusChanged state union includes 'awaiting-audio' (0.1165ms)
+  ✔ src/types/electron.d.ts onSttStatusChanged state union includes 'awaiting-audio' (0.095792ms)
+  ✔ electron/main.ts emits a sendSttStatus call with state:'awaiting-audio' at provider wire-up (0.309333ms)
+  ✔ NativelyInterface.tsx calls setSttUserStatus('awaiting-audio') and setSttInterviewerStatus('awaiting-audio') (meeting-end reset) (0.240083ms)
+  ✔ cross-file consistency: all four type unions contain 'awaiting-audio' (0.393583ms)
+✔ B2: STT user/interviewer status must initialize to 'awaiting-audio' (3.962875ms)
+✔ a stored local-whisper STT provider reads back as none (6.312958ms)
+✔ choosing a provider afterwards stores and returns it (15.671584ms)
+▶ B11 stuck-watchdog 12000ms regression — electron/main.ts
+  ✔ extractMethodBody finds both wire* bodies (0.8955ms)
+  ✔ wireSystemCapture declares `const STUCK_WATCHDOG_MS = 12000` (0.237833ms)
+  ✔ wireSystemCapture calls setTimeout(..., STUCK_WATCHDOG_MS) (0.150709ms)
+  ✔ wireMicCapture declares `const STUCK_WATCHDOG_MS = 12000` (0.064792ms)
+  ✔ wireMicCapture calls setTimeout(..., STUCK_WATCHDOG_MS) (0.062917ms)
+  ✔ neither wire* body uses `setTimeout(..., 8000)` literal (0.159708ms)
+  ✔ no `setTimeout(..., 8000)` anywhere inside the wire* function bodies (0.145917ms)
+  ✔ STUCK_WATCHDOG_MS value is >= 10000 in both bodies (0.164459ms)
+✔ B11 stuck-watchdog 12000ms regression — electron/main.ts (2.82325ms)
+✔ ipcHandlers.ts registers safeHandle('repair-tcc-permissions', ...) (1.274041ms)
+✔ repair-tcc-permissions handler uses execFile, NOT shell exec (0.289792ms)
+✔ handler invokes tccutil with exact capitalized 'Microphone' service name (0.087083ms)
+✔ handler invokes tccutil with exact capitalized 'ScreenCapture' service name (0.07925ms)
+✔ handler is gated on process.platform === 'darwin' with early-return (0.113166ms)
+✔ handler passes a timeout option to execFile to prevent indefinite hang (0.104667ms)
+✔ preload.ts exposes repairTccPermissions bridging 'repair-tcc-permissions' (0.20325ms)
+✔ electron.d.ts declares repairTccPermissions with ok:boolean and message:string (0.126791ms)
+✔ NativelyInterface.tsx renders a Repair Permissions button gated by isMac (0.207667ms)
+✔ renderer button calls window.electronAPI?.repairTccPermissions (0.229583ms)
+✔ NEGATIVE: ipcHandlers.ts has no lowercase tccutil service names near tccutil (0.932333ms)
+✔ package test discovery includes every Node test file in services and llm folders (3.571ms)
+✔ off → on: changed, next=true, always broadcast (3.341166ms)
+✔ on → off: changed, next=false, always broadcast (0.202541ms)
+✔ REGRESSION RC-2: on → on (no-op) still broadcasts, no side-effects (0.134917ms)
+✔ REGRESSION RC-2: off → off (no-op) still broadcasts, no side-effects (0.847833ms)
+✔ broadcast is invariantly true across all four transitions (0.169834ms)
+✔ B10: wireSystemCapture zero-fill block contains no Math.abs (2.88075ms)
+✔ B10: wireSystemCapture computes peakToPeak as maxS - minS (0.603667ms)
+✔ B10: wireSystemCapture uses peakToPeak > 100 threshold (0.437042ms)
+✔ B10: wireMicCapture zero-fill block contains no Math.abs (0.19925ms)
+✔ B10: wireMicCapture computes peakToPeak as maxS - minS (0.278375ms)
+✔ B10: wireMicCapture uses peakToPeak > 100 threshold (0.177833ms)
+✔ B10: wireSystemCapture initializes minS=32767 and maxS=-32768 (int16 extremes) (0.473208ms)
+✔ B10: wireMicCapture initializes minS=32767 and maxS=-32768 (int16 extremes) (0.204958ms)
+✔ B10: legacy `> 8` zero-fill threshold no longer appears near zerofillLatched anywhere in main.ts (3.301958ms)
+✔ B10: wireSystemCapture zero-fill emits sendAudioCaptureFailed with channel="system" and mac-screen-recording-revoked-rebuild (0.255875ms)
+✔ B10: wireMicCapture zero-fill emits sendAudioCaptureFailed with channel="mic" and mic-zero-fill (0.108959ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure false (128.930667ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure true (31.7255ms)
+✔ R3-5 private preserves screenshot refusal, other scopes and restart protection with migration save failure {"rename":true} (26.367375ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure false (28.539625ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure true (26.41675ms)
+✔ R3-5 private_vision preserves screenshot refusal, other scopes and restart protection with migration save failure {"rename":true} (27.306667ms)
+✔ AG34 enabling requires current explicit confirmation, not legacy enabled (7.949625ms)
+✔ AG34 failed confirmation save publishes no consent and restart stays disabled (16.151416ms)
+✔ AG34 legacy writer counterexample: failed disk save must not publish enabled (7.997542ms)
+✔ AG34 consent and tier/effort survive restart; legacy enabled does not migrate consent (22.973333ms)
+✔ AG34 failed withdrawal stays closed live; later partial saves cannot silently restore consent (18.538375ms)
+✔ AG34 rename failure keeps old consent/model memory and disk (7.365584ms)
+▶ validateImagePath — macOS userData ordering (obs 2631)
+  ✔ allows screenshot path inside userData even though it starts with /Users/ (3.2935ms)
+  ✔ allows extra_screenshots path inside userData (1.591042ms)
+  ✔ blocks /Users/ path outside userData (0.399167ms)
+  ✔ blocks /etc/ regardless of userData (0.470708ms)
+  ✔ blocks path traversal even when prefix matches userData (0.073833ms)
+  ✔ blocks Windows drive paths (0.0685ms)
+  ✔ rejects empty / non-string input (0.062334ms)
+  ✔ blocks /etc/passwd via realpath resolution (0.920666ms)
+  ✔ blocks Unix home paths via realpath resolution (59.539708ms)
+  ✔ blocks /tmp arbitrary paths via realpath resolution (0.790208ms)
+✔ validateImagePath — macOS userData ordering (obs 2631) (68.139417ms)
+▶ overlayActionDedup
+  ✔ normalizeActionKey trims and lowercases (0.929875ms)
+  ✔ shouldDedupeOverlayAction returns false with no prior action (0.0975ms)
+  ✔ shouldDedupeOverlayAction returns true for same action inside window (0.070292ms)
+  ✔ shouldDedupeOverlayAction returns false for different actions (0.076167ms)
+  ✔ shouldDedupeOverlayAction returns false after window expires (0.073583ms)
+  ✔ collapseConsecutiveDuplicateSystemMessages removes adjacent duplicates (0.110917ms)
+  ✔ collapseConsecutiveDuplicateSystemMessages keeps non-adjacent duplicate what_to_answer (RC-D flood) (0.835209ms)
+✔ overlayActionDedup (3.031083ms)
+✔ clarify placeholder does not clear messages (1.173125ms)
+✔ clarify finalize does not clear messages (0.141333ms)
+✔ clarify finalize updates last matching intent row only (0.084667ms)
+✔ what_to_answer finalize updates last row only (findLastIndex — RC-D) (0.08725ms)
+✔ what_to_answer finalize prefers explicit streamingMsgId over findLastIndex (Fix 3) (0.093083ms)
+✔ what_to_answer finalize appends when no prior system row (blank first click path) (0.072625ms)
+✔ RC-E: explicit streamingMsgId finalizes correct row when user message is between WTA rows (0.091458ms)
+✔ finalize appends with reserved streamingMsgId when row not yet mounted (0.086125ms)
+✔ finalize without streamingMsgId appends new row when no open stream exists (0.096ms)
+✔ applyWhatToAnswerNullFeedback ignores stray late token after refs cleared (2.137167ms)
+✔ finalize-before-mount race resolves to a single row (E2E) (0.181084ms)
+✔ STT partial does not clear messages (1.09175ms)
+✔ STT final does not clear messages (0.101791ms)
+▶ overlaySubmitDedup
+  ✔ normalizeSubmitText trims and collapses whitespace (0.888667ms)
+  ✔ shouldDedupeManualSubmit returns false with no prior submit (0.104792ms)
+  ✔ shouldDedupeManualSubmit returns true for same text inside window (0.075084ms)
+  ✔ shouldDedupeManualSubmit returns false after window expires (0.073917ms)
+  ✔ shouldDedupeManualSubmit treats whitespace-normalized text as duplicate (0.065084ms)
+✔ overlaySubmitDedup (2.077208ms)
+✔ AG60a translation uses English source text when a Chinese entry is missing (43.254584ms)
+✔ AG60a language switching changes hook output and rejects unsupported languages (4.192541ms)
+✔ AG60a shared heading and card preserve content, native controls and text escaping (9.1485ms)
+✔ shouldFlushPreviousStream keeps same-intent tokens in one bubble (1.234042ms)
+✔ shouldFlushPreviousStream flushes when intent changes mid-stream (0.081583ms)
+✔ shouldFlushPreviousStream flushes chat stream when what_to_answer arrives (manual submit flood path) (0.063583ms)
+✔ shouldFlushPreviousStream does not flush when no active stream (0.066791ms)
+✔ hasActiveOpenStream treats placeholder (empty text) as active (0.071042ms)
+✔ same-intent stream keeps one bubble (no flush between tokens) (0.055125ms)
+✔ multi-token same-intent simulation produces exactly one streaming row (0.190042ms)
+✔ multi-token same-intent reuses placeholder row instead of appending (0.082833ms)
+✔ resolveStreamingMessageId reuses open placeholder id (0.081917ms)
+✔ applyFirstStreamingToken updates existing row by id (0.114208ms)
+✔ applyFirstStreamingToken is idempotent against a pre-finalized row (0.071666ms)
+✔ applyFirstStreamingToken appends a new row when id differs from a pre-finalized row (collision-avoidance) (0.095041ms)
+✔ commitStreamingFlush writes buffered tokens onto placeholder row (0.084292ms)
+✔ pre-wired placeholder stream keeps one bubble with visible text after flush (0.0975ms)
+✔ tokens visible in one bubble — no duplicate rows during pre-wired stream (0.070917ms)
+✔ discardStreamingBufferWhenNoMsgId clears buffered text when msgId unset (RC-C flushToken) (0.074375ms)
+✔ deferred first token + sync finalize must yield one what_to_answer row (RC-C repro) (0.191083ms)
+✔ findLastIndex finalize + deferred first token must not add a third what_to_answer row (RC-D repro) (0.073667ms)
+✔ pre-wired what_to_answer placeholder + sync finalize stays one row (control) (0.076542ms)
+✔ RC-F: late WTA finalize ignored when chat placeholder active after manual submit (0.092792ms)
+✔ seal-orphans pattern: orphan same-intent row gets isStreaming=false and a new reservedId row is appended (0.135917ms)
+✔ cross-intent finalize does not clobber different-intent placeholder (0.188ms)
+✔ shouldAcceptIntelligenceIpc rejects late WTA when chat stream is open (0.156208ms)
+✔ null invoke with open WTA placeholder updates one row with feedback (RC-A UI path) (1.103583ms)
+✔ null invoke without placeholder appends new system row (0.129042ms)
+✔ null invoke ignores sealed what_to_answer rows (negative: no duplicate) (0.089791ms)
+ℹ tests 947
+ℹ suites 51
+ℹ pass 944
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 10298.195666
+
+✖ failing tests:
+
+test at electron/margin/__tests__/credentialTransactions.test.mjs:281:1
+✖ all 24 setters commit only after persistence and can be read after restart (24.226334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  18 !== 17
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/credentialTransactions.test.mjs:295:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 18,
+    expected: 17,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at electron/margin/__tests__/icons.test.mjs:135:1
+✖ generation is repeatable in synthetic directories and system iconutil decodes the ICNS (1068.736708ms)
+  AssertionError [ERR_ASSERTION]: /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.iconset:Invalid Iconset.
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.iconset:Invalid Iconset.
+  node:internal/errors:998
+    const err = new Error(message);
+                ^
+  
+  Error: Command failed: iconutil -c icns /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.iconset -o /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.icns
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.iconset:Invalid Iconset.
+  /Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/.agy-tmp/margin-isolation-node-NYAg2c/tmp/margin-isolation-icons-first-55qKZG/tmp/margin-icon-zJOZGj/margin.iconset:Invalid Iconset.
+  
+      at genericNodeError (node:internal/errors:998:15)
+      at wrappedFn (node:internal/errors:543:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at guarded (/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/margin/isolation/guard.cjs:186:17)
+      at file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/scripts/icons/generate.mjs:43:3 {
+    status: 1,
+    signal: null,
+    output: [
+      null,
+      Buffer(0) [Uint8Array] [],
+      Buffer(396) [Uint8Array] [
+         47,  85, 115, 101, 114, 115,  47, 109,  97,  99,  47,  99,
+        111, 100, 101,  47,  78,  97, 116, 105, 118, 101, 108, 121,
+         47,  46,  99, 108,  97, 117, 100, 101,  47, 119, 111, 114,
+        107, 116, 114, 101, 101, 115,  47, 109,  97, 114, 103, 105,
+        110,  45,  97, 103, 112, 108,  45, 109, 105, 103, 114,  97,
+        116, 105, 111, 110,  47,  46,  97, 103, 121,  45, 116, 109,
+        112,  47, 109,  97, 114, 103, 105, 110,  45, 105, 115, 111,
+        108,  97, 116, 105, 111, 110,  45, 110, 111, 100, 101,  45,
+         78,  89,  65, 103,
+        ... 296 more items
+      ]
+    ],
+    pid: 49973,
+    stdout: Buffer(0) [Uint8Array] [],
+    stderr: Buffer(396) [Uint8Array] [
+       47,  85, 115, 101, 114, 115,  47, 109,  97,  99,  47,  99,
+      111, 100, 101,  47,  78,  97, 116, 105, 118, 101, 108, 121,
+       47,  46,  99, 108,  97, 117, 100, 101,  47, 119, 111, 114,
+      107, 116, 114, 101, 101, 115,  47, 109,  97, 114, 103, 105,
+      110,  45,  97, 103, 112, 108,  45, 109, 105, 103, 114,  97,
+      116, 105, 111, 110,  47,  46,  97, 103, 121,  45, 116, 109,
+      112,  47, 109,  97, 114, 103, 105, 110,  45, 105, 115, 111,
+      108,  97, 116, 105, 111, 110,  45, 110, 111, 100, 101,  45,
+       78,  89,  65, 103,
+      ... 296 more items
+    ]
+  }
+  
+  Node.js v26.0.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/user/code/Natively/.claude/worktrees/margin-agpl-migration/electron/margin/__tests__/icons.test.mjs:143:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
