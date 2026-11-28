@@ -352,6 +352,9 @@ export function initializeIpcHandlers(appState: AppState): void {
     return appState.getIsMeetingActive();
   });
 
+  // Which practice is running, if any: the windows mark it and the launcher keeps its entry out of the way.
+  safeHandle('get-practice-state', async () => appState.getPracticeKind());
+
   // Begin returns at once: providers keep running and the action channel freezes the speech.
   safeHandle('speech-action:begin', (event, payload: unknown) => beginSpeech(event.sender, payload));
   safeHandle('dictation:begin', (event, payload: unknown) => {

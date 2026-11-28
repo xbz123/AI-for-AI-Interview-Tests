@@ -21,6 +21,29 @@ Notes:
 
 ## Ledger
 
+### Practice mode demo (2026-11-28)
+
+Written for this branch from the practice-mode design in `docs/product.md`
+(练习模式) and `docs/architecture.md` (练习模式的接入). `electron/practice/` (script
+validation and `ScenarioStore`, `ScriptedSttProvider`, `ScriptedAnswerSource`,
+`PracticeSession`), the in-process protocol in `generateOnce.ts`, the settings
+overlay, the screenshot replacement, the `meetings.practice` migration, the
+launcher, window and onboarding changes and their tests are new code.
+
+Content is original to Margin and was written for this branch: the two interview
+scripts in `assets/practice/interview.en.json` and `interview.zh-CN.json`
+(a backend engineer interview with a self-introduction, a link-shortener design
+question with a follow-up, a behavioral question, and the pre-written answers),
+and the algorithm problem "Alert Window" with its solution code. The problem
+statement was invented for this branch; it is not taken from a contest, a book,
+a problem site or an interview product. `assets/practice/exam-problem.en.png` and
+`exam-problem.zh-CN.png` are drawn from that text by
+`scripts/margin/make-practice-images.mjs` with the dev dependency `sharp` and the
+system fonts Segoe UI and Microsoft YaHei (both only read to draw; no font file is
+committed or shipped). Regenerating them on another machine may change glyph
+shapes slightly, not the text. No text, image or prompt was copied from upstream
+or any other source.
+
 ### Configurable network proxy (2026-11-24)
 
 Written for this branch from the approved proxy plan (follow system by default,

@@ -901,4 +901,11 @@ export const chinese: Readonly<Record<string, string>> = {
     'Saved; restart to apply the proxy settings.': '已保存，重启后生效。',
     'Local configuration only. Connections and actual capture or sharing are not tested. Text use is not blocked.': '仅检查本地配置，未测试服务连接、实际采集或共享效果；不会拦截文字使用。',
     'Set in the gateway configuration': '由网关配置决定',
+    'Practice': '练习',
+    'Practice ongoing': '练习进行中',
+    'Practice with a scripted interview. No key, microphone or network is needed.': '用预设剧本的面试来练习，不需要 Key、麦克风或网络。',
+    'Try a demo first': '先试试演示',
+    '{name} plays the interviewer from a script. No key, microphone or network is needed.': '{name} 会按剧本扮演面试官，不需要 Key、麦克风或网络。',
+    'A meeting is running. End it before starting a practice.': '正在进行会议，请先结束会议再开始练习。',
+    'A practice is running. End it before starting a meeting.': '正在练习，请先结束练习再开始会议。',
 };

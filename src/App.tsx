@@ -13,6 +13,7 @@ import { clampOverlayOpacity, OVERLAY_OPACITY_DEFAULT, getDefaultOverlayOpacity 
 import { getMeetingInterfaceTheme, type MeetingInterfaceTheme } from './lib/meetingInterfaceTheme'
 import { isMac } from "./utils/platformUtils"
 import { ErrorBoundary } from "./components/ErrorBoundary"
+import type { PracticeKind } from "./types/practice"
 
 const queryClient = new QueryClient()
 
@@ -69,6 +70,8 @@ const App: React.FC = () => {
 
   // ── Onboarding toasters ───────────────────────────────────
   const [showPermissionsToaster, setShowPermissionsToaster] = useState(false);
+  // The first-run card ends by suggesting a demo once; reviewing permissions later does not.
+  const [suggestDemo, setSuggestDemo] = useState(false);
 
   useEffect(() => {
     if (!isLauncherWindow && !isDefault) return;
@@ -88,6 +91,7 @@ const App: React.FC = () => {
       if (!permsShown) {
         // First ever launch — show permissions toaster
         setShowPermissionsToaster(true);
+        setSuggestDemo(true);
       }
     }
 
@@ -148,9 +152,14 @@ const App: React.FC = () => {
 
 
   // Handlers
-  const handleStartMeeting = async () => {
+  const handleStartMeeting = async (practice?: PracticeKind) => {
     setShowPermissionsToaster(false);
     try {
+      if (practice) {
+        // A practice uses the same start entry; main decides it needs no devices, key or permission.
+        const retention = await window.electronAPI.getMeetingRetention?.().catch(() => 'forever');
+        return await window.electronAPI.startMeeting({ practice, doNotPersist: retention === 'never' });
+      }
       localStorage.setItem('natively_last_meeting_start', Date.now().toString());
       const inputDeviceId = localStorage.getItem('preferredInputDeviceId');
       let outputDeviceId = localStorage.getItem('preferredOutputDeviceId');
@@ -319,7 +328,8 @@ const App: React.FC = () => {
               <ToastProvider>
                 <div id="launcher-container" className="h-full w-full relative">
                   <Launcher
-                    onStartMeeting={handleStartMeeting}
+                    onStartMeeting={() => handleStartMeeting()}
+                    onStartPractice={() => handleStartMeeting('demo')}
                     onOpenSettings={(tab = 'general') => openSettingsExclusive(tab)}
                     onPageChange={setIsLauncherMainView}
                     settingsOpen={isSettingsOpen}
@@ -347,7 +357,9 @@ const App: React.FC = () => {
         onDismiss={() => {
           localStorage.setItem('natively_perms_shown_v1', '1');
           setShowPermissionsToaster(false);
+          setSuggestDemo(false);
         }}
+        onTryDemo={suggestDemo ? () => { void handleStartMeeting('demo'); } : undefined}
       />
     </div>
     </ErrorBoundary>
