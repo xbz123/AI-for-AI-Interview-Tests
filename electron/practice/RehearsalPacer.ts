@@ -6,13 +6,15 @@
 // Rules: the first line plays shortly after start. After a line ends, the next one plays once the
 // candidate has spoken (a final transcript on the microphone channel after that line ended) and the
 // microphone channel has then been quiet for QUIET_MS; if the candidate never speaks, it plays
-// FALLBACK_MS after the line ended. After the last line a one-time "script finished" notice is shown.
+// FALLBACK_MS after the line ended. A microphone final within ECHO_GRACE_MS of the line's end is not
+// counted: with speakers the microphone also hears the interviewer, and that text arrives late.
+// After the last line a one-time "script finished" notice is shown.
 // If the interviewer (system audio) channel has produced no transcript NO_AUDIO_HINT_MS after the
 // first line ended, a one-time "no interviewer audio" notice is shown.
 
 import type { RehearsalNotice } from '../../src/types/practice';
 
-export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 120_000, noAudioHintMs: 15_000 } as const;
+export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 120_000, noAudioHintMs: 15_000, echoGraceMs: 3000 } as const;
 
 export interface PacerLine { id: string; text: string; durationMs: number }
 export interface PacerHost {
@@ -23,7 +25,7 @@ export interface PacerHost {
 export type PacerTimer = (fn: () => void, ms: number) => () => void;
 
 type Phase = 'idle' | 'speaking' | 'listening' | 'done' | 'stopped';
-type TimerName = 'first' | 'speech' | 'quiet' | 'fallback' | 'hint';
+type TimerName = 'first' | 'speech' | 'quiet' | 'fallback' | 'hint' | 'echo';
 
 const realTimer: PacerTimer = (fn, ms) => {
   const handle = setTimeout(fn, ms);
@@ -40,6 +42,7 @@ export class RehearsalPacer {
   private candidateSpoke = false;
   private interviewerHeard = false;
   private hinted = false;
+  private echoWindow = false;
   private readonly timers = new Map<TimerName, () => void>();
 
   constructor(private readonly lines: readonly PacerLine[], private readonly host: PacerHost, private readonly timer: PacerTimer = realTimer) {}
@@ -64,6 +67,8 @@ export class RehearsalPacer {
     }
     this.phase = 'listening';
     this.candidateSpoke = false;
+    this.echoWindow = true;
+    this.set('echo', PACING.echoGraceMs, () => { this.echoWindow = false; });
     this.arm();
   }
 
@@ -76,7 +81,7 @@ export class RehearsalPacer {
       return;
     }
     if (this.phase !== 'listening') return;
-    if (final) this.candidateSpoke = true;
+    if (final && !this.echoWindow) this.candidateSpoke = true;
     if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());
   }
 
@@ -89,6 +94,7 @@ export class RehearsalPacer {
   resume(): void {
     if (!this.paused) return;
     this.paused = false;
+    this.echoWindow = false;
     this.arm();
     if (this.ended > 0 && !this.interviewerHeard && !this.hinted) this.armHint();
   }

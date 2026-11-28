@@ -173,3 +173,16 @@ test('pause stops the clocks and resume restarts them; stop cancels speech and s
   advance(PACING.fallbackMs * 2);
   assert.equal(events.length, count, 'nothing after stop');
 });
+
+test('a microphone final right after a line ends is treated as the interviewer heard through speakers', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1'); // at 2500
+  advance(PACING.echoGraceMs - 1);
+  pacer.transcript('user', true); // the interviewer's own words, picked up by the microphone
+  advance(PACING.quietMs + 1000);
+  assert.deepEqual(spoken(events), ['speak q1@2500'], 'an echo does not count as the candidate answering');
+  pacer.transcript('user', true); // the candidate, after the grace window
+  advance(PACING.quietMs);
+  assert.equal(spoken(events).length, 2);
+});
