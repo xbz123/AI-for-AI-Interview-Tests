@@ -1,8 +1,8 @@
-// Margin practice mode, demo (product.md 练习模式; architecture.md route steps 1 and 2).
+// Margin practice mode, demo and the rehearsal's start (product.md 练习模式; architecture.md route steps 1 to 3).
 //
 // Runs the real app under the isolation guard with no key, no speech provider and no permission,
 // and drives one whole demo through the real start entry, the real overlay and the real end flow:
-//   Practice button -> scripted interview (both channels) -> What to answer -> written exam
+//   Practice button -> Demo -> scripted interview (both channels) -> What to answer -> written exam
 //   (screenshot answered from the built-in problem picture) -> back to the interview -> End ->
 //   the saved record carries the practice flag, opens as a review and can be deleted.
 // It asserts that the whole demo sent no outbound request (main-process fetch, http and socket
@@ -156,6 +156,7 @@ test('a demo runs from the Practice button to its saved review with no key, no p
   await launcher.reload();
   await launcher.waitForLoadState('domcontentloaded');
   await launcher.getByRole('button', { name: 'Practice', exact: true }).click({ timeout: 30_000 });
+  await launcher.getByRole('button', { name: 'Demo' }).click({ timeout: 15_000 });
   await waitFor(() => launcher.evaluate(() => window.electronAPI.getMeetingActive()), 'the practice to start');
   assert.equal(await launcher.evaluate(() => window.electronAPI.getPracticeState()), 'demo');
 
@@ -242,6 +243,49 @@ ${await bodyText(overlay)}`); });
   // The practice is an ordinary record otherwise: deletable.
   assert.equal(await launcher.evaluate((id) => window.electronAPI.deleteMeeting(id), saved.id), true);
   assert.equal((await launcher.evaluate(() => window.electronAPI.getRecentMeetings())).some((m) => m.id === saved.id), false);
+});
+
+test('a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service', async () => {
+  const launcher = await launcherWindow();
+  assert.equal(await launcher.evaluate(() => window.electronAPI.getSttProvider()), 'none');
+  // The same start entry the dialog uses: a rehearsal runs the real start checks, so no speech service means the real refusal.
+  const refused = await launcher.evaluate(() => window.electronAPI.startMeeting({ practice: 'rehearsal' }));
+  assert.equal(refused?.success, false);
+  assert.match(refused.error, /STT is not configured/);
+  assert.equal(await launcher.evaluate(() => window.electronAPI.getPracticeState()), null, 'a refused rehearsal leaves no practice behind');
+  assert.equal(await launcher.evaluate(() => window.electronAPI.getMeetingActive()), false);
+
+  const stubVoices = (voices) => launcher.evaluate((list) => {
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+      getVoices: () => list, addEventListener() {}, removeEventListener() {}, speak() {}, cancel() {},
+    } });
+  }, voices);
+  const openRehearsal = async () => {
+    await launcher.getByRole('button', { name: 'Practice', exact: true }).click({ timeout: 30_000 });
+    await launcher.getByRole('button', { name: 'Rehearsal' }).click({ timeout: 15_000 });
+  };
+  await launcher.evaluate(() => { for (const [key, value] of Object.entries({ natively_seen_startup_v1: 'true', natively_perms_shown_v1: '1' })) localStorage.setItem(key, value); });
+  await launcher.reload();
+  await launcher.waitForLoadState('domcontentloaded');
+
+  // Only a remote voice exists: the start is refused and says why.
+  await stubVoices([{ name: 'Cloud', lang: 'en-US', localService: false, default: true }]);
+  await openRehearsal();
+  await waitFor(async () => /no local voice/.test(await bodyText(launcher)), 'the missing-voice reason');
+  assert.match(await bodyText(launcher), /real speech-to-text and model services and incurs their cost/);
+  assert.match(await bodyText(launcher), /volume up/);
+  assert.equal(await launcher.getByRole('button', { name: 'Start rehearsal' }).isDisabled(), true);
+  await launcher.getByRole('button', { name: 'Cancel' }).click();
+
+  // A local voice exists: after the confirmation the real start runs and refuses for the missing speech service.
+  await stubVoices([{ name: 'Zira', lang: 'en-US', localService: true, default: true }]);
+  await openRehearsal();
+  const start = launcher.getByRole('button', { name: 'Start rehearsal' });
+  await waitFor(async () => !(await start.isDisabled()), 'the start to be enabled');
+  await start.click();
+  await waitFor(async () => /no speech provider is set up/.test(await bodyText(launcher)), 'the real start refusal in the launcher');
+  assert.equal(await launcher.evaluate(() => window.electronAPI.getMeetingActive()), false);
+  assert.equal(await launcher.evaluate(() => window.electronAPI.getPracticeState()), null);
 });
 
 test('a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged', async () => {

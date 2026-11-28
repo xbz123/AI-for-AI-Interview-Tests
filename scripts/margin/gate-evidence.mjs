@@ -42,7 +42,7 @@ export const S42_REQUIRED_FILES = [
 export const PINNED_NODE_TEST_STEPS = [
   { id: 'regression', file: 'tests/margin/answer-regression.test.mjs', minTests: 24 },
   { id: 'storage', file: 'tests/margin/meeting-storage.test.mjs', minTests: 4 },
-  { id: 'practice-demo', file: 'tests/margin/practice-demo.test.mjs', minTests: 3 },
+  { id: 'practice-demo', file: 'tests/margin/practice-demo.test.mjs', minTests: 4 },
   { id: 'startup', file: 'tests/margin/startup-smoke.test.mjs', minTests: 2 },
   { id: 'outbound-renderer', file: 'tests/margin/outbound-renderer.test.mjs', minTests: 15 },
 ];
