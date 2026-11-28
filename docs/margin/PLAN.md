@@ -34,7 +34,7 @@
   node scripts/margin/run-gates.mjs --out docs/margin/evidence/<票号>
   ```
 
-  共 15 步，顺序和 id 与 `scripts/margin/run-gates.mjs` 一致：
+  共 16 步，顺序和 id 与 `scripts/margin/run-gates.mjs` 一致：
 
   | # | id | 内容 |
   | --- | --- | --- |
@@ -50,13 +50,14 @@
   | 10 | `tests` | 单元测试，每个文件一个隔离进程 |
   | 11 | `regression` | 回答回归 `tests/margin/answer-regression.test.mjs` |
   | 12 | `storage` | 会议存储 `tests/margin/meeting-storage.test.mjs` |
-  | 13 | `startup` | 启动冒烟 `tests/margin/startup-smoke.test.mjs` |
-  | 14 | `outbound-renderer` | `tests/margin/outbound-renderer.test.mjs` |
-  | 15 | `diff-check` | `git diff HEAD --check` |
+  | 13 | `practice-demo` | 练习模式 `tests/margin/practice-demo.test.mjs`，含一整场演示零出站、不截屏的断言 |
+  | 14 | `startup` | 启动冒烟 `tests/margin/startup-smoke.test.mjs` |
+  | 15 | `outbound-renderer` | `tests/margin/outbound-renderer.test.mjs` |
+  | 16 | `diff-check` | `git diff HEAD --check` |
 
   - 每步只看自己的结果，不和以前的运行比较（`--ref` 已删除）。
   - `tests` 在守卫拦下任何调用、找不到测试文件或退出码无法由失败用例解释时也算失败。
-  - `regression`、`storage`、`startup`、`outbound-renderer` 的最少用例数登记在 `scripts/margin/gate-evidence.mjs` 的 `PINNED_NODE_TEST_STEPS`（`minTests`）。
+  - `regression`、`storage`、`practice-demo`、`startup`、`outbound-renderer` 的最少用例数登记在 `scripts/margin/gate-evidence.mjs` 的 `PINNED_NODE_TEST_STEPS`（`minTests`）。
   - 来源检查不是门禁，改为发布前手动跑（R4）。
   - 删改依赖时同步更新 `package-lock.json`，CI 里的 `npm ci` 要能成功。
 - **R18 · 每票公开 CI**：每票本地验收、提交并推送后，在公开仓库手动触发 gates：
@@ -135,5 +136,6 @@
 - **PRACTICE · 练习模式**（2026-11-28 用户确认设计，并决定首发包含）
   - 首发包含练习模式，所以它在首发的关键路径上（[U12](../product.md#u12)）。
   - 产品行为见 [Spec 练习模式](../product.md#practice)，结构与四步路线见[架构](../architecture.md#练习模式的接入)。
-  - 2026-11-28 用户授权实现；剧本、记录去留和彩排声音的决定见 [Spec 剧本与声音](../product.md#practice)。实现在分支 `codex/practice-mode`，做完开 PR 交同事实测。
+  - 2026-11-28 用户授权实现；剧本、记录去留和彩排声音的决定见 [Spec 剧本与声音](../product.md#practice)。实现在分支 `codex/practice-mode`：路线第 1–3 步（面试演示、笔试演示、彩排）已实现，本机门禁证据在 [evidence/PRACTICE](evidence/PRACTICE/)；第 4 步不做。
+  - 还没做：macOS 门禁和公开 CI；同事按 PR 实测演示，并在真机上用真实服务走一场彩排（R7）；合回主线。
   - 执行时按架构路线逐步交付，每步单独跑门禁和公开 CI（R17、R18）；彩排一步调用真实服务，按 R7 逐次授权。

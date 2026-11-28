@@ -8,7 +8,7 @@
 
 ## In progress
 
-- **练习模式** — running；首发包含，2026-11-28 授权实现。resume：分支 `codex/practice-mode`、[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构路线](architecture.md#路线)；next：做完路线第 1–3 步，开 PR 交同事实测。
+- **练习模式** — running；首发包含。演示和彩排已在分支 `codex/practice-mode` 实现，本机门禁与演示一致；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、PR；next：同事实测演示和一场真实服务彩排，跑 macOS 门禁后合回主线。
 
 ## Waiting
 
