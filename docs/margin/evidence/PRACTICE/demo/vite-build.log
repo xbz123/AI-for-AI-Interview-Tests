@@ -1,0 +1,3 @@
+
+--- stderr ---
+Error: spawn E:\Projects\Collaboration\Assessment-Assistant\.worktrees\codex-practice-mode\node_modules\.bin\vite ENOENT

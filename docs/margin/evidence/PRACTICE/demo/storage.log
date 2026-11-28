@@ -1,0 +1,13 @@
+✔ a meeting is saved without any request, survives a restart, and stays deleted (7897.1957ms)
+✔ a meeting opened from the history list shows its usage and rolls back a failed title edit (7918.5444ms)
+✔ a failed save is kept, blocks start without side effects, and is saved on retry or discarded on confirmation (34777.3956ms)
+AG33 sqlite cleanup {"deleted":true,"orphans":0}
+✔ AG33 existing SQLite meeting storage round-trips exact generation status/target/partial/timeout and legacy items (22.161ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51123.1476

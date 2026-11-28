@@ -1,0 +1,41 @@
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (21403.094ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (19234.1378ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (18753.5784ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (4466.3211ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (4296.91ms)
+(node:24128) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (42479.2223ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (31968.264ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (8716.5396ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (39550.1578ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (8833.9099ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (28740.0169ms)
+✔ AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record (6436.6828ms)
+✔ all seven Markdown callers and streaming sanitize block image loads in a real renderer (1964.988ms)
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (8722.7821ms)
+✔ mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard (21343.6922ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 267320.4666
