@@ -910,7 +910,7 @@ export const chinese: Readonly<Record<string, string>> = {
     'Scripted interview and answers. No key, microphone or network is needed.': '剧本里的面试和回答，不需要 Key、麦克风或网络。',
     'A spoken interviewer, with your real devices, speech service and models.': '面试官开口提问，使用你真实的设备、语音转写服务和模型。',
     'A rehearsal calls your real speech-to-text and model services and incurs their cost. It records through your microphone and system audio like a real meeting.': '彩排会调用你保存的真实语音转写和模型服务，并产生相应费用；它像真实会议一样通过麦克风和系统音频采集。',
-    'Turn the volume up and use speakers or connected headphones, so the interviewer can be heard and captured.': '请把音量调大，并使用扬声器或已连接的耳机，面试官的声音才能被听到并被采集。',
+    'Turn the volume up so the interviewer can be heard and captured. Headphones work best: with speakers, the microphone also hears the interviewer.': '请把音量调大，面试官的声音才能被听到并被采集。最好戴耳机：用扬声器时，麦克风也会收到面试官的声音。',
     'This computer has no local voice for the interface language, so the rehearsal cannot start. Install a system voice for this language, or switch the interface language.': '这台电脑没有适用于当前界面语言的本地系统语音，无法开始彩排。请安装该语言的系统语音，或切换界面语言。',
     'Start rehearsal': '开始彩排',
     'The interviewer has finished all questions. You can end the meeting now.': '面试官的问题已经问完，你可以结束会议了。',

@@ -67,8 +67,9 @@ test('a rehearsal runs the real checks and captures, and paces the interviewer f
   t.mock.timers.tick(PACING.firstLineDelayMs);
   assert.deepEqual(f.calls, ['speak q1']);
   f.state.practice.pacer.lineEnded('q1');
-  // A final transcript from the microphone, then 4 seconds of quiet, brings the second line.
+  // After the echo grace window, a final transcript from the microphone, then 4 seconds of quiet, brings the second line.
   const session = f.state.activeAudioSession;
+  t.mock.timers.tick(PACING.echoGraceMs);
   f.state.handleSttTranscript({ sessionId: session, channel: 'user', text: 'I build services.', final: true, timestamp: 1, segmentId: 's1' });
   t.mock.timers.tick(PACING.quietMs);
   assert.deepEqual(f.calls, ['speak q1', 'speak q2']);
