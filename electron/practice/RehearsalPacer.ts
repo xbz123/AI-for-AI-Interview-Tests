@@ -1,0 +1,146 @@
+// Pacing of a rehearsal's interviewer (product.md 练习模式, 彩排). The one place that decides when the
+// next interviewer line is spoken and when the user is told something; it only reacts to events
+// (a line finished speaking, a transcript arrived) and to its timers, so it needs no clock of its own
+// beyond setTimer and runs the same under test.
+//
+// Rules: the first line plays shortly after start. After a line ends, the next one plays once the
+// candidate has spoken (a final transcript on the microphone channel after that line ended) and the
+// microphone channel has then been quiet for QUIET_MS; if the candidate never speaks, it plays
+// FALLBACK_MS after the line ended. After the last line a one-time "script finished" notice is shown.
+// If the interviewer (system audio) channel has produced no transcript NO_AUDIO_HINT_MS after the
+// first line ended, a one-time "no interviewer audio" notice is shown.
+
+import type { RehearsalNotice } from '../../src/types/practice';
+
+export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 120_000, noAudioHintMs: 15_000 } as const;
+
+export interface PacerLine { id: string; text: string; durationMs: number }
+export interface PacerHost {
+  speak(line: PacerLine): void;
+  cancelSpeech(): void;
+  notice(notice: RehearsalNotice): void;
+}
+export type PacerTimer = (fn: () => void, ms: number) => () => void;
+
+type Phase = 'idle' | 'speaking' | 'listening' | 'done' | 'stopped';
+type TimerName = 'first' | 'speech' | 'quiet' | 'fallback' | 'hint';
+
+const realTimer: PacerTimer = (fn, ms) => {
+  const handle = setTimeout(fn, ms);
+  handle.unref?.();
+  return () => clearTimeout(handle);
+};
+
+export class RehearsalPacer {
+  private phase: Phase = 'idle';
+  private paused = false;
+  private next = 0;
+  private current: PacerLine | undefined;
+  private ended = 0;
+  private candidateSpoke = false;
+  private interviewerHeard = false;
+  private hinted = false;
+  private readonly timers = new Map<TimerName, () => void>();
+
+  constructor(private readonly lines: readonly PacerLine[], private readonly host: PacerHost, private readonly timer: PacerTimer = realTimer) {}
+
+  start(): void {
+    if (this.phase !== 'idle') return;
+    this.arm();
+  }
+
+  /** The overlay finished speaking (or failed to speak) a line. */
+  lineEnded(id: string): void {
+    if (this.phase !== 'speaking' || this.current?.id !== id) return;
+    this.clear('speech');
+    this.ended++;
+    this.current = undefined;
+    if (this.ended === 1 && !this.interviewerHeard) this.armHint();
+    if (this.next >= this.lines.length) {
+      this.phase = 'done';
+      this.clearPlayback();
+      this.host.notice('script-finished');
+      return;
+    }
+    this.phase = 'listening';
+    this.candidateSpoke = false;
+    this.arm();
+  }
+
+  /** Any transcript text, interim or final, on one of the two channels. */
+  transcript(channel: 'interviewer' | 'user', final: boolean): void {
+    if (this.phase === 'stopped') return;
+    if (channel === 'interviewer') {
+      this.interviewerHeard = true;
+      this.clear('hint');
+      return;
+    }
+    if (this.phase !== 'listening') return;
+    if (final) this.candidateSpoke = true;
+    if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());
+  }
+
+  /** The meeting switched to the written exam: nobody speaks to the interviewer there. */
+  pause(): void {
+    this.paused = true;
+    this.clearAll();
+  }
+
+  resume(): void {
+    if (!this.paused) return;
+    this.paused = false;
+    this.arm();
+    if (this.ended > 0 && !this.interviewerHeard && !this.hinted) this.armHint();
+  }
+
+  stop(): void {
+    if (this.phase === 'stopped') return;
+    this.phase = 'stopped';
+    this.clearAll();
+    this.host.cancelSpeech();
+  }
+
+  /** Starts the timers the current phase needs; each phase's deadline restarts from here. */
+  private arm(): void {
+    if (this.paused) return;
+    if (this.phase === 'idle') this.set('first', PACING.firstLineDelayMs, () => this.playNext());
+    else if (this.phase === 'speaking' && this.current) this.armSpeech(this.current);
+    else if (this.phase === 'listening') {
+      this.set('fallback', PACING.fallbackMs, () => this.playNext());
+      if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());
+    }
+  }
+
+  private armHint(): void {
+    this.set('hint', PACING.noAudioHintMs, () => {
+      if (this.interviewerHeard || this.hinted) return;
+      this.hinted = true;
+      this.host.notice('no-interviewer-audio');
+    });
+  }
+
+  private armSpeech(line: PacerLine): void {
+    // A synthesizer that never reports the end would stall the rehearsal; treat the line as ended after a generous time.
+    this.set('speech', line.durationMs * 2 + 15_000, () => this.lineEnded(line.id));
+  }
+
+  private playNext(): void {
+    if (this.paused || (this.phase !== 'idle' && this.phase !== 'listening')) return;
+    const line = this.lines[this.next++];
+    this.clearPlayback();
+    if (!line) return;
+    this.phase = 'speaking';
+    this.current = line;
+    this.armSpeech(line);
+    this.host.speak(line);
+  }
+
+  private set(name: TimerName, ms: number, fn: () => void): void {
+    if (this.paused) return;
+    this.clear(name);
+    this.timers.set(name, this.timer(() => { this.timers.delete(name); fn(); }, ms));
+  }
+  private clear(name: TimerName): void { this.timers.get(name)?.(); this.timers.delete(name); }
+  private clearPlayback(): void { for (const name of ['first', 'speech', 'quiet', 'fallback'] as const) this.clear(name); }
+  private clearAll(): void { for (const name of [...this.timers.keys()]) this.clear(name); }
+}

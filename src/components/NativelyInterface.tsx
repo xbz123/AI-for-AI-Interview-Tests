@@ -2,7 +2,8 @@ import { APP_NAME } from '../appIdentity';
 import { useI18n } from '../i18n';
 import { useWrittenExam } from '../hooks/useWrittenExam';
 import type { WrittenExamCapture } from '../types/writtenExam';
-import type { PracticeKind } from '../types/practice';
+import type { PracticeKind, RehearsalNotice } from '../types/practice';
+import { loadVoices, pickLocalVoice } from '../lib/rehearsalVoice';
 import { animate, AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -925,6 +926,33 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
     window.electronAPI?.getPracticeState?.().then(kind => { if (mounted) setPracticeKind(kind); }).catch(() => {});
     const unsub = window.electronAPI?.onPracticeStateChanged?.(({ kind }) => { if (mounted) setPracticeKind(kind); });
     return () => { mounted = false; unsub?.(); };
+  }, []);
+
+  // A rehearsal's interviewer is spoken here by the system voice; main's pacer decides when (RehearsalPacer).
+  // The sound goes out through the default output device and comes back only through system-audio capture.
+  const [rehearsalNotice, setRehearsalNotice] = useState<RehearsalNotice | null>(null);
+  useEffect(() => { if (!practiceKind) setRehearsalNotice(null); }, [practiceKind]);
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    const speaking = new Set<SpeechSynthesisUtterance>(); // a reference keeps Chromium from dropping the utterance mid-speech
+    const unsub = window.electronAPI?.onRehearsalEvent?.((event) => {
+      if (event.type === 'cancel') { synth?.cancel(); return; }
+      if (event.type === 'notice') { setRehearsalNotice(event.notice); setIsExpanded(true); return; }
+      let reported = false;
+      const ended = () => { if (!reported) { reported = true; void window.electronAPI.rehearsalLineEnded(event.id).catch(() => {}); } };
+      if (!synth) { ended(); return; }
+      void loadVoices(synth).then(voices => {
+        const voice = pickLocalVoice(voices, event.language);
+        if (!voice) { ended(); return; }
+        const utterance = new SpeechSynthesisUtterance(event.text);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.onend = utterance.onerror = () => { speaking.delete(utterance); ended(); };
+        speaking.add(utterance);
+        synth.speak(utterance);
+      }).catch(ended);
+    });
+    return () => { unsub?.(); synth?.cancel(); };
   }, []);
 
   // PR #173: STT not configured warning — shown when provider is 'none' during a meeting
@@ -3732,7 +3760,7 @@ Provide only the answer, nothing else.`;
     sttInterviewerStatus,
     sttUserProvider,
     sttInterviewerProvider,
-    sttNotConfigured && !practiceKind,
+    sttNotConfigured && practiceKind !== 'demo',
     t,
   );
   const showAnswerPanel =
@@ -3826,7 +3854,7 @@ Provide only the answer, nothing else.`;
               onQuit={() => (onEndMeeting ? onEndMeeting() : window.electronAPI.quitApp())}
               appearance={appearance}
               onLogoClick={() => window.electronAPI?.setWindowMode?.('launcher')}
-              badge={practiceKind ? t('Practice') : undefined}
+              badge={practiceKind ? (practiceKind === 'rehearsal' ? `${t('Practice')} · ${t('Real services')}` : t('Practice')) : undefined}
             />
             <motion.div
               ref={shellRef}
@@ -4058,8 +4086,19 @@ Provide only the answer, nothing else.`;
                 </div>
               )}
 
+              {rehearsalNotice && (
+                <div role="status" className="flex items-center justify-between mx-4 mt-3 mb-1 px-3.5 py-2.5 bg-yellow-500/10 border border-yellow-500/20 rounded-[12px] shadow-sm no-drag text-[12.5px] text-yellow-700 dark:text-yellow-500 font-medium">
+                  <span>{t(rehearsalNotice === 'script-finished'
+                    ? 'The interviewer has finished all questions. You can end the meeting now.'
+                    : 'No sound from the interviewer was received. Check the volume and the output device.')}</span>
+                  <button onClick={() => setRehearsalNotice(null)} className="ml-3 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10" title={t('Dismiss')} aria-label={t('Dismiss')}>
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              )}
+
               {/* PR #173: STT Not Configured Warning Banner */}
-              {sttNotConfigured && !practiceKind && (
+              {sttNotConfigured && practiceKind !== 'demo' && (
                 <div className="flex items-center justify-between mx-4 mt-3 mb-1 px-3.5 py-2.5 bg-orange-500/10 border border-orange-500/20 rounded-[12px] shadow-sm relative no-drag group/stt-warning">
                   <div className="flex flex-col gap-1 pr-3">
                     <div className="flex items-center gap-2 text-[12.5px] text-orange-600 dark:text-orange-400/90 font-medium leading-tight">

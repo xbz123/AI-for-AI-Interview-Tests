@@ -1,0 +1,175 @@
+// RehearsalPacer (practice rehearsal): when the interviewer's next line is spoken, when the
+// script-finished and no-audio notices appear. Driven by events and a fake clock.
+// Run after `node scripts/build-electron.js`:
+//   node scripts/margin/isolation/run-node.mjs --test electron/audio/__tests__/RehearsalPacer.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { RehearsalPacer, PACING } = require('../../../dist-electron/electron/practice/RehearsalPacer.js');
+
+const LINES = [
+  { id: 'q1', text: 'Introduce yourself.', durationMs: 2000 },
+  { id: 'q2', text: 'Design a link shortener.', durationMs: 2000 },
+  { id: 'q3', text: 'Tell me about a conflict.', durationMs: 2000 },
+];
+
+function setup(lines = LINES) {
+  let now = 0;
+  const pending = new Set();
+  const events = [];
+  const timer = (fn, ms) => { const item = { at: now + ms, fn }; pending.add(item); return () => pending.delete(item); };
+  const host = {
+    speak: line => events.push(`speak ${line.id}@${now}`),
+    cancelSpeech: () => events.push(`cancel@${now}`),
+    notice: notice => events.push(`${notice}@${now}`),
+  };
+  const pacer = new RehearsalPacer(lines, host, timer);
+  const advance = ms => {
+    const end = now + ms;
+    for (;;) {
+      const due = [...pending].filter(item => item.at <= end).sort((a, b) => a.at - b.at)[0];
+      if (!due) break;
+      pending.delete(due); now = due.at; due.fn();
+    }
+    now = end;
+  };
+  return { pacer, events, advance };
+}
+const spoken = events => events.filter(e => e.startsWith('speak'));
+const hints = events => events.filter(e => e.startsWith('no-interviewer-audio'));
+
+test('the first line plays shortly after start, and only once', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); pacer.start();
+  advance(PACING.firstLineDelayMs - 1);
+  assert.deepEqual(events, []);
+  advance(1);
+  assert.deepEqual(events, ['speak q1@2500']);
+});
+
+test('the next line waits for the candidate to speak, then for 4 seconds of quiet on the microphone', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1'); // at 2500
+  advance(1000);
+  pacer.transcript('user', false); // an interim text alone does not count as having spoken
+  advance(PACING.quietMs + 500);
+  assert.deepEqual(spoken(events), ['speak q1@2500'], 'no final yet: still waiting');
+  pacer.transcript('user', true); // final at 8000
+  advance(3000);
+  pacer.transcript('user', false); // a new transcript restarts the quiet window
+  advance(3999);
+  assert.equal(spoken(events).length, 1);
+  advance(1);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@15000']);
+});
+
+test('transcripts that arrive while a line is being spoken do not count as the candidate answering', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.transcript('user', true); // echo of the speaker into the microphone, before the line ended
+  pacer.lineEnded('q1');
+  advance(PACING.quietMs * 3);
+  assert.deepEqual(spoken(events), ['speak q1@2500']);
+});
+
+test('a candidate who never speaks gets the next line 120 seconds after the previous one ended', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1');
+  advance(PACING.fallbackMs - 1);
+  assert.equal(spoken(events).length, 1);
+  advance(1);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@122500']);
+});
+
+test('a line end that does not match the line being spoken is ignored', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q2');
+  pacer.transcript('user', true);
+  advance(PACING.quietMs * 2);
+  assert.deepEqual(spoken(events), ['speak q1@2500']);
+});
+
+test('a synthesizer that never reports the end does not stall the rehearsal', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  advance(LINES[0].durationMs * 2 + 15_000); // treated as ended; then the 120 s fallback runs
+  advance(PACING.fallbackMs);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (2500 + 19_000 + PACING.fallbackMs)]);
+});
+
+test('after the last line a one-time notice says the script is finished, and nothing more is spoken', () => {
+  const { pacer, events, advance } = setup([LINES[0]]);
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1');
+  assert.deepEqual(events, ['speak q1@2500', 'script-finished@2500']);
+  pacer.transcript('user', true);
+  advance(PACING.fallbackMs * 2);
+  pacer.lineEnded('q1');
+  assert.equal(events.filter(e => e.startsWith('script-finished')).length, 1);
+  assert.equal(spoken(events).length, 1);
+});
+
+test('with no interviewer transcript 15 seconds after the first line ended, the no-audio hint shows once', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1');
+  advance(PACING.noAudioHintMs - 1);
+  assert.equal(hints(events).length, 0);
+  advance(1);
+  assert.deepEqual(hints(events), ['no-interviewer-audio@' + (2500 + PACING.noAudioHintMs)]);
+  // Later lines and their ends do not repeat it.
+  pacer.transcript('user', true); advance(PACING.quietMs);
+  pacer.lineEnded('q2'); advance(PACING.noAudioHintMs * 3);
+  assert.equal(hints(events).length, 1);
+});
+
+test('the no-audio hint does not show when the interviewer channel produced any transcript', () => {
+  const early = setup();
+  early.pacer.start(); early.advance(PACING.firstLineDelayMs);
+  early.pacer.transcript('interviewer', false); // heard while the line was still being spoken
+  early.pacer.lineEnded('q1');
+  early.advance(PACING.noAudioHintMs * 2);
+  assert.equal(hints(early.events).length, 0);
+
+  const late = setup();
+  late.pacer.start(); late.advance(PACING.firstLineDelayMs);
+  late.pacer.lineEnded('q1');
+  late.advance(PACING.noAudioHintMs - 1000);
+  late.pacer.transcript('interviewer', true);
+  late.advance(PACING.noAudioHintMs);
+  assert.equal(hints(late.events).length, 0);
+});
+
+test('the hint is still shown when the script has a single line that has already finished', () => {
+  const { pacer, events, advance } = setup([LINES[0]]);
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1');
+  advance(PACING.noAudioHintMs);
+  assert.equal(hints(events).length, 1);
+});
+
+test('pause stops the clocks and resume restarts them; stop cancels speech and silences everything', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1');
+  pacer.pause();
+  advance(PACING.fallbackMs * 2);
+  assert.deepEqual(events, ['speak q1@2500'], 'nothing happens while paused (written exam)');
+  const resumedAt = 2500 + PACING.fallbackMs * 2;
+  pacer.resume();
+  advance(PACING.noAudioHintMs);
+  assert.deepEqual(hints(events), ['no-interviewer-audio@' + (resumedAt + PACING.noAudioHintMs)]);
+  advance(PACING.fallbackMs - PACING.noAudioHintMs);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (resumedAt + PACING.fallbackMs)]);
+  pacer.stop();
+  const count = events.length;
+  assert.equal(events.at(-1), 'cancel@' + (resumedAt + PACING.fallbackMs));
+  pacer.lineEnded('q2'); pacer.transcript('user', true);
+  advance(PACING.fallbackMs * 2);
+  assert.equal(events.length, count, 'nothing after stop');
+});

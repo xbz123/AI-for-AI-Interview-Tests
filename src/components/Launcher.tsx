@@ -19,6 +19,7 @@ import { MeetingEndNotice } from './MeetingEndNotice';
 import { StartMeetingFailureNotice } from './StartMeetingFailureNotice';
 import { describeStartFailure, type StartFailure } from '../lib/startMeetingFailure';
 import type { PracticeKind } from '../types/practice';
+import PracticeStartDialog from './PracticeStartDialog';
 
 interface Meeting {
     id: string;
@@ -45,7 +46,7 @@ interface Meeting {
 
 interface LauncherProps {
     onStartMeeting: () => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
-    onStartPractice?: () => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
+    onStartPractice?: (kind: PracticeKind) => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
     onOpenSettings: (tab?: string) => void;
     onPageChange?: (isMain: boolean) => void;
     settingsOpen?: boolean;
@@ -89,6 +90,7 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, on
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [startRefusals, setStartRefusals] = useState(0);
     const [startFailure, setStartFailure] = useState<StartFailure | null>(null);
+    const [practiceDialogOpen, setPracticeDialogOpen] = useState(false);
 
     // Global search state (for AI chat overlay)
     const [isGlobalChatOpen, setIsGlobalChatOpen] = useState(false);
@@ -464,13 +466,8 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, on
                                         {onStartPractice && !isMeetingActive && (
                                             <button
                                                 type="button"
-                                                onClick={() => {
-                                                    setStartFailure(null);
-                                                    void Promise.resolve(onStartPractice()).then(result => {
-                                                        setStartFailure(describeStartFailure(result, { isMac }));
-                                                    }).catch(() => { /* App logs start failures. */ });
-                                                }}
-                                                title={t('Practice with a scripted interview. No key, microphone or network is needed.')}
+                                                onClick={() => setPracticeDialogOpen(true)}
+                                                title={t('Practice an interview: a scripted demo, or a rehearsal with your real services.')}
                                                 className={`mr-3 shrink-0 px-5 py-3 rounded-full text-[15px] font-medium border transition-colors ${isLight ? 'border-border-muted text-text-primary hover:bg-black/5' : 'border-border-muted text-text-primary hover:bg-white/10'}`}
                                             >
                                                 {t('Practice')}
@@ -564,6 +561,18 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, on
                                     )}
                                 </div>
                             </section>
+                            {practiceDialogOpen && onStartPractice && (
+                                <PracticeStartDialog
+                                    onClose={() => setPracticeDialogOpen(false)}
+                                    onStart={kind => {
+                                        setPracticeDialogOpen(false);
+                                        setStartFailure(null);
+                                        void Promise.resolve(onStartPractice(kind)).then(result => {
+                                            setStartFailure(describeStartFailure(result, { isMac }));
+                                        }).catch(() => { /* App logs start failures. */ });
+                                    }}
+                                />
+                            )}
 
                             {/* BOTTOM SECTION: Black Background (Scrollable content) */}
                             <main className="flex-1 overflow-y-auto custom-scrollbar bg-bg-primary">
