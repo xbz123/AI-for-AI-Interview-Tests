@@ -1,0 +1,11 @@
+✔ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (30624.6184ms)
+✔ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (6387.0308ms)
+✔ with "do not save meetings" on, a practice is not saved either (4280.6102ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41796.3478
