@@ -3,7 +3,7 @@
 //   node scripts/margin/gate-evidence.mjs required <out>  checks <out>/summary.json and <out>/tests.files.json
 // required only reads the evidence the gates run just wrote. It runs nothing again and
 // accepts no failure in the listed checks. For each Electron suite in
-// PINNED_NODE_TEST_STEPS (regression, storage, startup, outbound-renderer) it also needs
+// PINNED_NODE_TEST_STEPS (regression, storage, practice-demo, startup, outbound-renderer) it also needs
 // the step's recorded case counts: at least the pinned number run, all passed, none
 // failed, cancelled, skipped or todo.
 import fs from 'node:fs';
@@ -42,6 +42,7 @@ export const S42_REQUIRED_FILES = [
 export const PINNED_NODE_TEST_STEPS = [
   { id: 'regression', file: 'tests/margin/answer-regression.test.mjs', minTests: 24 },
   { id: 'storage', file: 'tests/margin/meeting-storage.test.mjs', minTests: 4 },
+  { id: 'practice-demo', file: 'tests/margin/practice-demo.test.mjs', minTests: 3 },
   { id: 'startup', file: 'tests/margin/startup-smoke.test.mjs', minTests: 2 },
   { id: 'outbound-renderer', file: 'tests/margin/outbound-renderer.test.mjs', minTests: 15 },
 ];
