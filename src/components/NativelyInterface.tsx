@@ -2,6 +2,7 @@ import { APP_NAME } from '../appIdentity';
 import { useI18n } from '../i18n';
 import { useWrittenExam } from '../hooks/useWrittenExam';
 import type { WrittenExamCapture } from '../types/writtenExam';
+import type { PracticeKind } from '../types/practice';
 import { animate, AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -915,6 +916,15 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
       }
     });
     return () => unsub?.();
+  }, []);
+
+  // A practice runs on a script: the window says so, and the missing speech provider is not a problem there.
+  const [practiceKind, setPracticeKind] = useState<PracticeKind | null>(null);
+  useEffect(() => {
+    let mounted = true;
+    window.electronAPI?.getPracticeState?.().then(kind => { if (mounted) setPracticeKind(kind); }).catch(() => {});
+    const unsub = window.electronAPI?.onPracticeStateChanged?.(({ kind }) => { if (mounted) setPracticeKind(kind); });
+    return () => { mounted = false; unsub?.(); };
   }, []);
 
   // PR #173: STT not configured warning — shown when provider is 'none' during a meeting
@@ -3722,7 +3732,7 @@ Provide only the answer, nothing else.`;
     sttInterviewerStatus,
     sttUserProvider,
     sttInterviewerProvider,
-    sttNotConfigured,
+    sttNotConfigured && !practiceKind,
     t,
   );
   const showAnswerPanel =
@@ -3816,6 +3826,7 @@ Provide only the answer, nothing else.`;
               onQuit={() => (onEndMeeting ? onEndMeeting() : window.electronAPI.quitApp())}
               appearance={appearance}
               onLogoClick={() => window.electronAPI?.setWindowMode?.('launcher')}
+              badge={practiceKind ? t('Practice') : undefined}
             />
             <motion.div
               ref={shellRef}
@@ -4048,7 +4059,7 @@ Provide only the answer, nothing else.`;
               )}
 
               {/* PR #173: STT Not Configured Warning Banner */}
-              {sttNotConfigured && (
+              {sttNotConfigured && !practiceKind && (
                 <div className="flex items-center justify-between mx-4 mt-3 mb-1 px-3.5 py-2.5 bg-orange-500/10 border border-orange-500/20 rounded-[12px] shadow-sm relative no-drag group/stt-warning">
                   <div className="flex flex-col gap-1 pr-3">
                     <div className="flex items-center gap-2 text-[12.5px] text-orange-600 dark:text-orange-400/90 font-medium leading-tight">

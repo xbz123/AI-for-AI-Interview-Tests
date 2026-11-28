@@ -73,7 +73,7 @@ export class MeetingPersistence {
         const usage = [...this.session.getFullUsage()];
         // BUG-04 fix: read metadata BEFORE reset() clears it, so a meeting started with
         // a title keeps it.
-        const metadata = this.session.getMeetingMetadata() as { title?: string } | null;
+        const metadata = this.session.getMeetingMetadata() as { title?: string; practice?: boolean } | null;
 
         // 2. Reset state immediately so a new meeting can start or the UI is clean
         this.session.reset();
@@ -87,7 +87,8 @@ export class MeetingPersistence {
             duration: `${minutes}:${Number(seconds) < 10 ? '0' : ''}${seconds}`,
             transcript,
             usage,
-            isProcessed: true
+            isProcessed: true,
+            ...(metadata?.practice === true ? { practice: true } : {})
         };
 
         const failure = this.write(meeting, startTime, durationMs);

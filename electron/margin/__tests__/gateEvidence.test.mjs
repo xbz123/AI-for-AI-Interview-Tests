@@ -33,7 +33,7 @@ const row = (file, patch = {}) => ({ file, exitCode: 0, signal: null, timedOut: 
 const good = () => ({
   summary: { steps: [
     { id: 'tests', exitCode: 0, passed: true, files: S42_REQUIRED_FILES.length + 1, isolationBlocked: [], unexplainedExits: [] },
-    ...[['regression', 24], ['storage', 4], ['startup', 2]].map(([id, n]) => ({ id, exitCode: 0, timedOut: false, passed: true,
+    ...[['regression', 24], ['storage', 4], ['practice-demo', 3], ['startup', 2]].map(([id, n]) => ({ id, exitCode: 0, timedOut: false, passed: true,
       counts: { tests: n, pass: n, fail: 0, cancelled: 0, skipped: 0, todo: 0 } })),
     { id: 'outbound-renderer', exitCode: 0, timedOut: false, passed: true,
       counts: { tests: 15, pass: 15, fail: 0, cancelled: 0, skipped: 0, todo: 0 } },
@@ -69,6 +69,7 @@ test('regression, storage and startup case floors: the pins match their suites a
   assert.deepEqual(PINNED_NODE_TEST_STEPS.map(({ id, file, minTests }) => [id, file, minTests]), [
     ['regression', 'tests/margin/answer-regression.test.mjs', 24],
     ['storage', 'tests/margin/meeting-storage.test.mjs', 4],
+    ['practice-demo', 'tests/margin/practice-demo.test.mjs', 3],
     ['startup', 'tests/margin/startup-smoke.test.mjs', 2],
     ['outbound-renderer', 'tests/margin/outbound-renderer.test.mjs', OUTBOUND_RENDERER_MIN_TESTS],
   ]);

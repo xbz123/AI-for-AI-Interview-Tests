@@ -18,6 +18,7 @@ import { UnsavedMeetingBanner } from './UnsavedMeetingBanner';
 import { MeetingEndNotice } from './MeetingEndNotice';
 import { StartMeetingFailureNotice } from './StartMeetingFailureNotice';
 import { describeStartFailure, type StartFailure } from '../lib/startMeetingFailure';
+import type { PracticeKind } from '../types/practice';
 
 interface Meeting {
     id: string;
@@ -38,11 +39,13 @@ interface Meeting {
         items?: string[];
     }>;
     active?: boolean; // UI state
+    practice?: boolean; // a practice, not a real meeting
     time?: string; // Optional for compatibility
 }
 
 interface LauncherProps {
     onStartMeeting: () => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
+    onStartPractice?: () => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
     onOpenSettings: (tab?: string) => void;
     onPageChange?: (isMain: boolean) => void;
     settingsOpen?: boolean;
@@ -75,12 +78,13 @@ const formatTime = (dateStr: string, language: UiLanguage, t: (english: string) 
     return date.toLocaleTimeString(localeFor(language), { hour: 'numeric', minute: '2-digit', hour12: language !== 'zh-CN' }).toLowerCase();
 };
 
-const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onPageChange, settingsOpen = false, onReviewPermissions }) => {
+const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, onOpenSettings, onPageChange, settingsOpen = false, onReviewPermissions }) => {
     const { t, language } = useI18n();
     const [meetings, setMeetings] = useState<Meeting[]>([]);
     const { isUndetectable, setProtection, preferenceErrors } = useWindowPreferences();
     const isDetectable = !isUndetectable;
     const [isMeetingActive, setIsMeetingActive] = useState(false);
+    const [practiceKind, setPracticeKind] = useState<PracticeKind | null>(null);
     const [selectedMeeting, setSelectedMeeting] = useState<Meeting | null>(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [startRefusals, setStartRefusals] = useState(0);
@@ -133,6 +137,13 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onP
             });
         }
 
+        window.electronAPI.getPracticeState?.().then(kind => { if (mounted) setPracticeKind(kind); }).catch(() => {});
+        const removePracticeState = window.electronAPI.onPracticeStateChanged?.(({ kind }) => setPracticeKind(kind));
+        // An ended practice opens its own review once its record is saved.
+        const removePracticeReview = window.electronAPI.onPracticeReview?.(({ id }) => {
+            void handleOpenMeeting({ id, title: '', date: '', duration: '' });
+        });
+
         // Listen for background updates (e.g. after meeting processing finishes)
         const removeMeetingsListener = window.electronAPI.onMeetingsUpdated(() => {
             console.log("Received meetings-updated event");
@@ -143,6 +154,8 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onP
             mounted = false;
             if (removeMeetingsListener) removeMeetingsListener();
             if (removeMeetingStateListener) removeMeetingStateListener();
+            removePracticeState?.();
+            removePracticeReview?.();
         };
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []); // Mount-only: stable setup that must run exactly once
@@ -448,6 +461,21 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onP
                                         {/* Center spacer (flex-1 keeps the CTA pill centred) */}
                                         <div className="flex-1 flex justify-center mx-4" />
 
+                                        {onStartPractice && !isMeetingActive && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setStartFailure(null);
+                                                    void Promise.resolve(onStartPractice()).then(result => {
+                                                        setStartFailure(describeStartFailure(result, { isMac }));
+                                                    }).catch(() => { /* App logs start failures. */ });
+                                                }}
+                                                title={t('Practice with a scripted interview. No key, microphone or network is needed.')}
+                                                className={`mr-3 shrink-0 px-5 py-3 rounded-full text-[15px] font-medium border transition-colors ${isLight ? 'border-border-muted text-text-primary hover:bg-black/5' : 'border-border-muted text-text-primary hover:bg-white/10'}`}
+                                            >
+                                                {t('Practice')}
+                                            </button>
+                                        )}
                                         {/* Unified CTA pill — same jelly shape, morphs between idle and active-meeting state */}
                                         <motion.button
                                             onClick={() => {
@@ -512,7 +540,7 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onP
                                                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60" />
                                                                 <span className="relative inline-flex rounded-full h-[9px] w-[9px] bg-white" />
                                                             </span>
-                                                            <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)] text-[20px] leading-none">{t('Meeting ongoing')}</span>
+                                                            <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)] text-[20px] leading-none">{t(practiceKind ? 'Practice ongoing' : 'Meeting ongoing')}</span>
                                                         </motion.div>
                                                     ) : (
                                                         <motion.div
@@ -557,8 +585,9 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onOpenSettings, onP
                                                             className="group relative flex items-center justify-between px-3 py-2 rounded-lg bg-transparent hover:bg-bg-elevated transition-colors"
                                                             onClick={() => handleOpenMeeting(m)}
                                                         >
-                                                            <div className="font-medium text-[14px] max-w-[60%] truncate text-text-primary">
-                                                                {m.title}
+                                                            <div className="flex items-center gap-2 max-w-[60%]">
+                                                                <span className="font-medium text-[14px] truncate text-text-primary">{m.title}</span>
+                                                                {m.practice && <span className="shrink-0 bg-bg-elevated text-text-secondary text-[10px] px-1.5 py-0.5 rounded-full font-medium border border-border-subtle">{t('Practice')}</span>}
                                                             </div>
 
                                                             {/* Time & Duration Section */}

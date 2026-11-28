@@ -2,6 +2,7 @@ import type { AnswerReasoningState, ReasoningChoice } from './answerReasoning';
 import type { WrittenExamSettings, WrittenExamStatus, WrittenExamCapture } from './writtenExam';
 import type { ProviderConfiguration, ProviderConfigurationSave, LlmProvider, AnswerProvider, GatewayConfiguration, GatewayConfigurationSave, GatewaySummary } from './llmTarget';
 import type { GenerationPolicy } from './generationPolicy';
+import type { PracticeKind } from './practice';
 import type { CredentialDiscardResult, CredentialLoadStatus, CredentialSaveResult } from './credentialSave';
 import type { UiLanguage, UiLanguageResult } from './uiLanguage';
 import type { PendingUnsavedMeetingCode, UnsavedMeeting, UnsavedMeetingCommandResult } from './meetingSave';
@@ -56,6 +57,9 @@ export interface ElectronAPI {
   hideOverlay: () => Promise<void>
   getMeetingActive: () => Promise<boolean>
   onMeetingStateChanged: (callback: (data: { isActive: boolean }) => void) => () => void
+  getPracticeState: () => Promise<PracticeKind | null>
+  onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => () => void
+  onPracticeReview: (callback: (data: { id: string }) => void) => () => void
   onWindowMaximizedChanged: (callback: (isMaximized: boolean) => void) => () => void
   onEnsureExpanded: (callback: () => void) => () => void
   openExternal: (url: string) => Promise<void>
