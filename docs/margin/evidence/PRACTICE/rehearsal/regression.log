@@ -1,0 +1,252 @@
+[harness] timeout dump {"what":"two consecutive seconds of >= 30 overlay frames","caseCount":0,"mock":{"count":0,"openStreamCount":0,"requests":[]},"rows":[],"inputValue":"","writtenExam":{"enabled":false,"running":false}}
+[harness] startSuite: overlay frames per second until steady (30197 ms): [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+✖ a typed question streams the mock answer into the overlay (31488.3311ms)
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (0.4941ms)
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.1193ms)
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.044ms)
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.039ms)
+✖ closing the attached screenshot while its answer streams keeps that answer (0.0263ms)
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.0297ms)
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.0345ms)
+✖ a screenshot question sends the fixture image to the model (0.0668ms)
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.0499ms)
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.0226ms)
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.0192ms)
+✖ a provider error is shown and the next question still works (0.0255ms)
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.0216ms)
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.017ms)
+✖ a complete compatible target saved through preload drives a real typed UI question (0.0243ms)
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.0194ms)
+✖ AG33 unknown image capability preserves the real renderer input and attachment; explicit confirmation enables retry (0.0171ms)
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.017ms)
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0154ms)
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.0156ms)
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0174ms)
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.0157ms)
+✖ on mount the overlay makes the saved default model the runtime model (0.0153ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 0
+ℹ fail 24
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32162.6695
+
+✖ failing tests:
+
+test at tests\margin\answer-regression.test.mjs:59:1
+✖ a typed question streams the mock answer into the overlay (31488.3311ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:96:1
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (0.4941ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:129:1
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.1193ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:148:1
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.044ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:179:1
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.039ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:201:1
+✖ closing the attached screenshot while its answer streams keeps that answer (0.0263ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:222:1
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.0297ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:317:1
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.0345ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:347:1
+✖ a screenshot question sends the fixture image to the model (0.0668ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:367:1
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.0499ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:384:1
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.0226ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:411:1
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.0192ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:434:1
+✖ a provider error is shown and the next question still works (0.0255ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:453:1
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.0216ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:497:1
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.017ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:515:1
+✖ a complete compatible target saved through preload drives a real typed UI question (0.0243ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:557:1
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.0194ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:618:1
+✖ AG33 unknown image capability preserves the real renderer input and attachment; explicit confirmation enables retry (0.0171ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:646:1
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.017ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:660:1
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0154ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:708:1
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.0156ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:735:1
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0174ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:767:1
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.0157ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
+
+test at tests\margin\answer-regression.test.mjs:827:1
+✖ on mount the overlay makes the saved default model the runtime model (0.0153ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1404:7)
