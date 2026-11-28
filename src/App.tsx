@@ -155,12 +155,13 @@ const App: React.FC = () => {
   const handleStartMeeting = async (practice?: PracticeKind) => {
     setShowPermissionsToaster(false);
     try {
-      if (practice) {
-        // A practice uses the same start entry; main decides it needs no devices, key or permission.
+      if (practice === 'demo') {
+        // A demo uses the same start entry; main decides it needs no devices, key or permission.
         const retention = await window.electronAPI.getMeetingRetention?.().catch(() => 'forever');
         return await window.electronAPI.startMeeting({ practice, doNotPersist: retention === 'never' });
       }
-      localStorage.setItem('natively_last_meeting_start', Date.now().toString());
+      // A rehearsal starts like a real meeting: same devices, same checks; main marks it as a practice.
+      if (!practice) localStorage.setItem('natively_last_meeting_start', Date.now().toString());
       const inputDeviceId = localStorage.getItem('preferredInputDeviceId');
       let outputDeviceId = localStorage.getItem('preferredOutputDeviceId');
       // SCK is a macOS-only backend (ScreenCaptureKit + CoreAudio Process Tap
@@ -183,6 +184,7 @@ const App: React.FC = () => {
 
       const meetingRetention = await window.electronAPI.getMeetingRetention?.().catch(() => 'forever');
       const result = await window.electronAPI.startMeeting({
+        ...(practice ? { practice } : {}),
         audio: { inputDeviceId, outputDeviceId },
         doNotPersist: meetingRetention === 'never'
       });
@@ -329,7 +331,7 @@ const App: React.FC = () => {
                 <div id="launcher-container" className="h-full w-full relative">
                   <Launcher
                     onStartMeeting={() => handleStartMeeting()}
-                    onStartPractice={() => handleStartMeeting('demo')}
+                    onStartPractice={kind => handleStartMeeting(kind)}
                     onOpenSettings={(tab = 'general') => openSettingsExclusive(tab)}
                     onPageChange={setIsLauncherMainView}
                     settingsOpen={isSettingsOpen}

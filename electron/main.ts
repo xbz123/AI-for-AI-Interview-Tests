@@ -240,6 +240,7 @@ import { DoubaoStreamingSTT } from './audio/DoubaoStreamingSTT';
 import { ThemeManager } from "./ThemeManager"
 import { DatabaseManager } from "./db/DatabaseManager"
 import { PracticeSession, type PracticeKind } from './practice/PracticeSession';
+import type { RehearsalEvent } from '../src/types/practice';
 import { ScenarioStore, type PracticeLanguage } from './practice/scenario';
 import { devPracticeScript } from './margin/devOverrides';
 
@@ -726,13 +727,14 @@ export class AppState {
   private handleSttTranscript(event: SessionTranscript): void {
     if (event.sessionId !== this.activeAudioSession || (!this.isMeetingActive && !(this._isDraining && event.final))) return;
     const payload = { speaker: event.channel, text: event.text, timestamp: event.timestamp, final: event.final, confidence: event.confidence };
+    this.practice?.pacer?.transcript(event.channel, event.final);
     this.intelligenceManager.handleTranscript({ ...payload, segmentId: event.segmentId });
     this.transcriptDisplay.send(payload);
   }
 
   private createSTTProvider(speaker: 'interviewer' | 'user'): STTProvider | null {
     // A demo reads no credentials and opens no connection: its channels replay the script.
-    if (this.practice) return this.practice.createStt(speaker) as unknown as STTProvider;
+    if (this.practice?.scripted) return this.practice.createStt(speaker) as unknown as STTProvider;
     const { CredentialsManager } = require('./services/CredentialsManager');
     const sttProvider = CredentialsManager.getInstance().getSttProvider();
     const sttLanguage = CredentialsManager.getInstance().getSttLanguage();
@@ -1488,6 +1490,7 @@ export class AppState {
   public getPracticeKind(): PracticeKind | null { return this.practice?.kind ?? null; }
 
   private setPractice(next: PracticeSession | null): void {
+    this.practice?.stop();
     this.practice = next;
     const settings = SettingsManager.getInstance();
     const llm = this.processingHelper.getLLMHelper();
@@ -1506,14 +1509,24 @@ export class AppState {
     for (const channel of ['interviewer', 'user'] as const) this.meetingStt.ensure(channel)?.start?.();
   }
 
-  private loadPractice(): PracticeSession {
+  private loadPractice(kind: PracticeKind): PracticeSession {
     const language: PracticeLanguage = SettingsManager.getInstance().getUiLanguage();
     const assetsDir = path.join(app.isPackaged ? process.resourcesPath : app.getAppPath(), 'assets');
-    return new PracticeSession(new ScenarioStore({ assetsDir, devScript: devPracticeScript() }).get(language));
+    const loaded = new ScenarioStore({ assetsDir, devScript: devPracticeScript() }).get(language);
+    // A rehearsal's interviewer is spoken by the overlay (system speech); main only decides when.
+    const send = (event: RehearsalEvent) => { this.sendToWindow(this.windowHelper.getOverlayWindow(), 'rehearsal-event', event); };
+    return new PracticeSession(loaded, kind, kind === 'rehearsal' ? {
+      speak: line => send({ type: 'speak', id: line.id, text: line.text, language }),
+      cancelSpeech: () => send({ type: 'cancel' }),
+      notice: notice => send({ type: 'notice', notice }),
+    } : undefined);
   }
 
+  /** The overlay finished speaking a rehearsal line. */
+  public rehearsalLineEnded(id: string): void { this.practice?.pacer?.lineEnded(id); }
+
   public async startMeeting(metadata?: any): Promise<void> {
-    const kind: PracticeKind | undefined = metadata?.practice === 'demo' ? 'demo' : undefined;
+    const kind: PracticeKind | undefined = metadata?.practice === 'demo' || metadata?.practice === 'rehearsal' ? metadata.practice : undefined;
     // A practice and a real meeting never run together; end the one that runs first. Inline: tests lift this method's source.
     if (kind && this.isMeetingActive) throw new Error(PRACTICE_REFUSED_MEETING_RUNNING);
     if (!kind && this.practice && this.isMeetingActive) throw new Error(PRACTICE_REFUSED_PRACTICE_RUNNING);
@@ -1526,12 +1539,13 @@ export class AppState {
         throw Object.assign(new Error('Save or discard the unsaved meeting before starting a new one.'), { code: 'pending-unsaved-meeting' });
       }
       if (this._isQuitting) throw new Error('Application is quitting');
-      // A demo needs no speech service, microphone or saved written-exam choice; it starts as an interview.
-      const practice = kind ? this.loadPractice() : null;
+      // A practice starts as an interview. A demo needs no speech service or microphone; a rehearsal
+      // runs the real start checks below.
+      const practice = kind ? this.loadPractice(kind) : null;
       const written = practice ? false : SettingsManager.getInstance().getWrittenExamSettings().enabled;
-      if (!written && !practice) CredentialsManager.getInstance().requireSttConfigured();
+      if (!written && !practice?.scripted) CredentialsManager.getInstance().requireSttConfigured();
       await this.meetingAudio.waitForRelease();
-      if (!written && !practice && !(await ensureMacMicrophoneAccess('meeting start'))) throw new Error(formatPermissionMessage('mic-denied'));
+      if (!written && !practice?.scripted && !(await ensureMacMicrophoneAccess('meeting start'))) throw new Error(formatPermissionMessage('mic-denied'));
       if (this._isQuitting) throw new Error('Application is quitting');
       await this.stopAudioTest();
       if (written) await this.meetingStt.stopChannels();
@@ -1551,8 +1565,9 @@ export class AppState {
         this.isMeetingActive = true;
         this.broadcastMeetingState();
         this.sendToMeetingSurfaces('session-reset');
-        if (practice) this.startPracticeChannels();
+        if (practice?.scripted) this.startPracticeChannels();
         else if (!written) this.meetingAudio.begin({ audio: metadata?.audio });
+        practice?.pacer?.start();
         this.syncWrittenExam?.(true);
       } catch (error) {
         if (practice) { await this.meetingStt.cancel().catch(() => {}); this.isMeetingActive = false; this.activeAudioSession = null; this.broadcastMeetingState(); this.setPractice(null); }
@@ -1572,7 +1587,7 @@ export class AppState {
       if (toInterview) {
         this.pauseWrittenExam?.();
         try {
-          if (!this.practice) {
+          if (!this.practice?.scripted) {
             CredentialsManager.getInstance().requireSttConfigured();
             if (!(await ensureMacMicrophoneAccess('interview mode'))) throw new Error(formatPermissionMessage('mic-denied'));
           }
@@ -1580,7 +1595,8 @@ export class AppState {
           await this.meetingAudio.waitForRelease();
           if (this.endingMeeting || this._isQuitting) throw new Error('Wait until the session has ended.');
           this.writtenMeeting = false;
-          if (this.practice) this.startPracticeChannels(); else await this.meetingAudio.startChecked(this.meetingAudioOptions);
+          if (this.practice?.scripted) this.startPracticeChannels(); else await this.meetingAudio.startChecked(this.meetingAudioOptions);
+          this.practice?.pacer?.resume();
           if (this.endingMeeting || this._isQuitting) throw new Error('Wait until the session has ended.');
           manager.saveWrittenExamSettings(candidate);
           this.processingHelper.getLLMHelper().cancelGenerationTasks('Session mode changed');
@@ -1603,6 +1619,7 @@ export class AppState {
           await this.meetingAudio.detachAndDestroy();
           await this.meetingStt.stopChannels();
           this.practice?.clock.pause();
+          this.practice?.pacer?.pause();
           this.transcriptDisplay.clear();
         }
       }
@@ -1620,6 +1637,7 @@ export class AppState {
     // the next meeting's begin() clears any mark a stop that did not drain left behind.
     if (this.isMeetingActive) this.meetingStt.markEnding();
     this.endingMeeting = true;
+    this.practice?.pacer?.stop(); // the interviewer falls silent the moment the user ends the meeting
     if (this.syncWrittenExam) this.syncWrittenExam(false);
     else this.pauseWrittenExam?.();
     this.processingHelper.getLLMHelper().cancelGenerationTasks('Session ended');
@@ -2040,7 +2058,7 @@ export class AppState {
       let captureArea: Electron.Rectangle | undefined;
 
       // A demo hands over its built-in problem picture, so there is no screen area to choose.
-      if (!this.practice && (process.platform === 'win32' || process.platform === 'darwin')) {
+      if (!this.practice?.scripted && (process.platform === 'win32' || process.platform === 'darwin')) {
         captureArea = await this.cropperWindowHelper.showCropper();
 
         if (!captureArea) {
