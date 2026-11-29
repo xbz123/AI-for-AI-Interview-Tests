@@ -1548,7 +1548,9 @@ export class AppState {
       if (!written && !practice?.scripted && !(await ensureMacMicrophoneAccess('meeting start'))) throw new Error(formatPermissionMessage('mic-denied'));
       if (this._isQuitting) throw new Error('Application is quitting');
       await this.stopAudioTest();
-      if (written) await this.meetingStt.stopChannels();
+      // A demo replays the script: drop any real provider bound earlier (prewarmed at launch or kept
+      // from a meeting) so startPracticeChannels() creates scripted ones and nothing real connects.
+      if (written || practice?.scripted) await this.meetingStt.stopChannels();
       try {
         if (practice) this.setPractice(practice); // a real meeting never touches practice state
         this.windowHelper.resetOverlayPosition();
