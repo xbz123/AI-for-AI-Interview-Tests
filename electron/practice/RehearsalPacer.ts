@@ -5,8 +5,9 @@
 //
 // Rules: the first line plays shortly after start. After a line ends, the next one plays once the
 // candidate has spoken (a final transcript on the microphone channel after that line ended) and the
-// microphone channel has then been quiet for QUIET_MS; if the candidate never speaks, it plays
-// FALLBACK_MS after the line ended. A microphone final within ECHO_GRACE_MS of the line's end is not
+// microphone channel has then been quiet for QUIET_MS; only if the candidate never speaks does it
+// play FALLBACK_MS after the line ended (once they have spoken, the fallback no longer applies, however
+// long they keep answering). A microphone final within ECHO_GRACE_MS of the line's end is not
 // counted: with speakers the microphone also hears the interviewer, and that text arrives late.
 // After the last line a one-time "script finished" notice is shown.
 // If the interviewer (system audio) channel has produced no transcript NO_AUDIO_HINT_MS after the
@@ -81,7 +82,11 @@ export class RehearsalPacer {
       return;
     }
     if (this.phase !== 'listening') return;
-    if (final && !this.echoWindow) this.candidateSpoke = true;
+    if (final && !this.echoWindow && !this.candidateSpoke) {
+      this.candidateSpoke = true;
+      // The 120 s fallback is only for a candidate who never speaks; from here on, quiet decides.
+      this.clear('fallback');
+    }
     if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());
   }
 
@@ -112,8 +117,8 @@ export class RehearsalPacer {
     if (this.phase === 'idle') this.set('first', PACING.firstLineDelayMs, () => this.playNext());
     else if (this.phase === 'speaking' && this.current) this.armSpeech(this.current);
     else if (this.phase === 'listening') {
-      this.set('fallback', PACING.fallbackMs, () => this.playNext());
       if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());
+      else this.set('fallback', PACING.fallbackMs, () => this.playNext());
     }
   }
 
