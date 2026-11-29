@@ -4,6 +4,6 @@ export type PracticeKind = 'demo' | 'rehearsal';
 /** What main tells the overlay during a rehearsal: speak an interviewer line, stop speaking, or show a notice. */
 export type RehearsalNotice = 'script-finished' | 'no-interviewer-audio';
 export type RehearsalEvent =
-  | { type: 'speak'; id: string; text: string; language: 'en' | 'zh-CN' }
+  | { type: 'speak'; id: string; playback: number; text: string; language: 'en' | 'zh-CN' }
   | { type: 'cancel' }
   | { type: 'notice'; notice: RehearsalNotice };

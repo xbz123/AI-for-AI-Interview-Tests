@@ -12,6 +12,12 @@
 // After the last line a one-time "script finished" notice is shown.
 // If the interviewer (system audio) channel has produced no transcript NO_AUDIO_HINT_MS after the
 // first line ended, a one-time "no interviewer audio" notice is shown.
+// Switching to the written exam (pause) stops every timer; if a line is being spoken it also cancels
+// the speech at once, and switching back (resume) speaks that line again from its start, after which
+// pacing continues as normal. With no line being spoken, resume just restarts the current phase's clock.
+// Every speak gets a new playback number that the overlay echoes in its end report; only the report
+// for the playback in progress ends the line, so the late end of a cancelled playback (the overlay
+// reports it asynchronously) never ends the replay of the same line.
 
 import type { RehearsalNotice } from '../../src/types/practice';
 
@@ -19,7 +25,7 @@ export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 120_0
 
 export interface PacerLine { id: string; text: string; durationMs: number }
 export interface PacerHost {
-  speak(line: PacerLine): void;
+  speak(line: PacerLine, playback: number): void;
   cancelSpeech(): void;
   notice(notice: RehearsalNotice): void;
 }
@@ -39,6 +45,8 @@ export class RehearsalPacer {
   private paused = false;
   private next = 0;
   private current: PacerLine | undefined;
+  private playback = 0; // number of the speak in progress (phase 'speaking')
+  private interrupted = false; // the current line was cancelled by a pause and is replayed on resume
   private ended = 0;
   private candidateSpoke = false;
   private interviewerHeard = false;
@@ -53,9 +61,9 @@ export class RehearsalPacer {
     this.arm();
   }
 
-  /** The overlay finished speaking (or failed to speak) a line. */
-  lineEnded(id: string): void {
-    if (this.phase !== 'speaking' || this.current?.id !== id) return;
+  /** The overlay finished speaking (or failed to speak, or was cancelled during) the given playback of a line. */
+  lineEnded(id: string, playback: number): void {
+    if (this.phase !== 'speaking' || this.interrupted || this.current?.id !== id || playback !== this.playback) return;
     this.clear('speech');
     this.ended++;
     this.current = undefined;
@@ -92,15 +100,23 @@ export class RehearsalPacer {
 
   /** The meeting switched to the written exam: nobody speaks to the interviewer there. */
   pause(): void {
+    if (this.phase === 'stopped') return;
     this.paused = true;
     this.clearAll();
+    if (this.phase === 'speaking' && !this.interrupted) {
+      this.interrupted = true;
+      this.host.cancelSpeech();
+    }
   }
 
   resume(): void {
-    if (!this.paused) return;
+    if (!this.paused || this.phase === 'stopped') return;
     this.paused = false;
     this.echoWindow = false;
-    this.arm();
+    if (this.interrupted && this.current) {
+      this.interrupted = false;
+      this.speak(this.current);
+    } else this.arm();
     if (this.ended > 0 && !this.interviewerHeard && !this.hinted) this.armHint();
   }
 
@@ -132,7 +148,8 @@ export class RehearsalPacer {
 
   private armSpeech(line: PacerLine): void {
     // A synthesizer that never reports the end would stall the rehearsal; treat the line as ended after a generous time.
-    this.set('speech', line.durationMs * 2 + 15_000, () => this.lineEnded(line.id));
+    const playback = this.playback;
+    this.set('speech', line.durationMs * 2 + 15_000, () => this.lineEnded(line.id, playback));
   }
 
   private playNext(): void {
@@ -142,8 +159,13 @@ export class RehearsalPacer {
     if (!line) return;
     this.phase = 'speaking';
     this.current = line;
+    this.speak(line);
+  }
+
+  private speak(line: PacerLine): void {
+    this.playback++;
     this.armSpeech(line);
-    this.host.speak(line);
+    this.host.speak(line, this.playback);
   }
 
   private set(name: TimerName, ms: number, fn: () => void): void {

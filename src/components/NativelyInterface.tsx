@@ -935,13 +935,17 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
   useEffect(() => {
     const synth = window.speechSynthesis;
     const speaking = new Set<SpeechSynthesisUtterance>(); // a reference keeps Chromium from dropping the utterance mid-speech
+    let cancels = 0; // a line whose voices are still loading when a cancel arrives must not start speaking afterwards
     const unsub = window.electronAPI?.onRehearsalEvent?.((event) => {
-      if (event.type === 'cancel') { synth?.cancel(); return; }
+      if (event.type === 'cancel') { cancels++; synth?.cancel(); return; }
       if (event.type === 'notice') { setRehearsalNotice(event.notice); setIsExpanded(true); return; }
       let reported = false;
-      const ended = () => { if (!reported) { reported = true; void window.electronAPI.rehearsalLineEnded(event.id).catch(() => {}); } };
+      // The playback number is echoed so main ignores the late end of a cancelled playback of the same line.
+      const ended = () => { if (!reported) { reported = true; void window.electronAPI.rehearsalLineEnded(event.id, event.playback).catch(() => {}); } };
       if (!synth) { ended(); return; }
+      const cancelsAtSpeak = cancels;
       void loadVoices(synth).then(voices => {
+        if (cancels !== cancelsAtSpeak) { ended(); return; }
         const voice = pickLocalVoice(voices, event.language);
         if (!voice) { ended(); return; }
         const utterance = new SpeechSynthesisUtterance(event.text);

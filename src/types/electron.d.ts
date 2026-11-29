@@ -61,7 +61,7 @@ export interface ElectronAPI {
   onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => () => void
   onPracticeReview: (callback: (data: { id: string }) => void) => () => void
   onRehearsalEvent: (callback: (event: RehearsalEvent) => void) => () => void
-  rehearsalLineEnded: (id: string) => Promise<void>
+  rehearsalLineEnded: (id: string, playback: number) => Promise<void>
   onWindowMaximizedChanged: (callback: (isMaximized: boolean) => void) => () => void
   onEnsureExpanded: (callback: () => void) => () => void
   openExternal: (url: string) => Promise<void>

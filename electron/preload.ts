@@ -296,7 +296,7 @@ interface ElectronAPI {
   onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => () => void;
   onPracticeReview: (callback: (data: { id: string }) => void) => () => void;
   onRehearsalEvent: (callback: (event: RehearsalEvent) => void) => () => void;
-  rehearsalLineEnded: (id: string) => Promise<void>;
+  rehearsalLineEnded: (id: string, playback: number) => Promise<void>;
   onWindowMaximizedChanged: (callback: (isMaximized: boolean) => void) => () => void;
   onEnsureExpanded: (callback: () => void) => () => void;
   onToggleExpand: (callback: () => void) => () => void;
@@ -580,7 +580,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
       ipcRenderer.removeListener('practice-state-changed', subscription);
     };
   },
-  rehearsalLineEnded: (id: string) => ipcRenderer.invoke('rehearsal-line-ended', id),
+  rehearsalLineEnded: (id: string, playback: number) => ipcRenderer.invoke('rehearsal-line-ended', id, playback),
   onRehearsalEvent: (callback: (event: RehearsalEvent) => void) => {
     const subscription = (_: any, event: RehearsalEvent) => callback(event);
     ipcRenderer.on('rehearsal-event', subscription);
