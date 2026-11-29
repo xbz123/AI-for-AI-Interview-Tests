@@ -186,3 +186,41 @@ test('a microphone final right after a line ends is treated as the interviewer h
   advance(PACING.quietMs);
   assert.equal(spoken(events).length, 2);
 });
+
+test('a candidate still answering 120 seconds after the line ended is not interrupted', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.lineEnded('q1'); // at 2500
+  advance(PACING.echoGraceMs + 1000);
+  pacer.transcript('user', true); // the candidate starts answering
+  // They keep talking, a transcript every 2 s, well past the 120 s fallback.
+  let t = PACING.echoGraceMs + 1000;
+  while (t < PACING.fallbackMs + 30_000) {
+    advance(2000); t += 2000;
+    pacer.transcript('user', t % 4000 === 0);
+  }
+  assert.deepEqual(spoken(events), ['speak q1@2500'], 'the fallback does not cut a speaking candidate off');
+  const quietFrom = 2500 + t;
+  advance(PACING.quietMs - 1);
+  assert.equal(spoken(events).length, 1);
+  advance(1);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (quietFrom + PACING.quietMs)]);
+});
+
+test('a written-exam pause after the candidate spoke does not bring the fallback back on resume', () => {
+  const { pacer, events, advance } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.transcript('interviewer', true);
+  pacer.lineEnded('q1'); // at 2500
+  advance(PACING.echoGraceMs + 1000);
+  pacer.transcript('user', true); // the candidate has answered
+  pacer.pause();
+  advance(10_000);
+  pacer.resume();
+  // They keep talking after the resume for longer than the fallback.
+  for (let i = 0; i < 70; i++) { advance(2000); pacer.transcript('user', false); }
+  assert.deepEqual(spoken(events), ['speak q1@2500']);
+  const quietFrom = 2500 + PACING.echoGraceMs + 1000 + 10_000 + 140_000;
+  advance(PACING.quietMs);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (quietFrom + PACING.quietMs)]);
+});
