@@ -1516,14 +1516,14 @@ export class AppState {
     // A rehearsal's interviewer is spoken by the overlay (system speech); main only decides when.
     const send = (event: RehearsalEvent) => { this.sendToWindow(this.windowHelper.getOverlayWindow(), 'rehearsal-event', event); };
     return new PracticeSession(loaded, kind, kind === 'rehearsal' ? {
-      speak: line => send({ type: 'speak', id: line.id, text: line.text, language }),
+      speak: (line, playback) => send({ type: 'speak', id: line.id, playback, text: line.text, language }),
       cancelSpeech: () => send({ type: 'cancel' }),
       notice: notice => send({ type: 'notice', notice }),
     } : undefined);
   }
 
-  /** The overlay finished speaking a rehearsal line. */
-  public rehearsalLineEnded(id: string): void { this.practice?.pacer?.lineEnded(id); }
+  /** The overlay finished speaking one playback of a rehearsal line. */
+  public rehearsalLineEnded(id: string, playback: number): void { this.practice?.pacer?.lineEnded(id, playback); }
 
   public async startMeeting(metadata?: any): Promise<void> {
     const kind: PracticeKind | undefined = metadata?.practice === 'demo' || metadata?.practice === 'rehearsal' ? metadata.practice : undefined;

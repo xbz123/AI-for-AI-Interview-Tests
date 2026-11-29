@@ -26,10 +26,11 @@ const loaded = { imagePath: 'unused.png', scenario: parseScenario(JSON.stringify
 function rehearsalFixture(options = {}) {
   const calls = [];
   const f = mainFixture(options);
-  const host = { speak: line => calls.push('speak ' + line.id), cancelSpeech: () => calls.push('cancel'), notice: n => calls.push(n) };
+  const playbacks = [];
+  const host = { speak: (line, playback) => { playbacks.push(playback); calls.push('speak ' + line.id); }, cancelSpeech: () => calls.push('cancel'), notice: n => calls.push(n) };
   f.state.loadPractice = kind => new PracticeSession(loaded, kind, kind === 'rehearsal' ? host : undefined);
   f.state.setPractice = next => { f.state.practice?.stop(); f.state.practice = next; };
-  return { ...f, calls };
+  return { ...f, calls, playbacks };
 }
 
 test('a rehearsal without a speech service is refused with the real meeting reason, and nothing is set up', async () => {
@@ -66,7 +67,7 @@ test('a rehearsal runs the real checks and captures, and paces the interviewer f
   assert.deepEqual(f.calls, []);
   t.mock.timers.tick(PACING.firstLineDelayMs);
   assert.deepEqual(f.calls, ['speak q1']);
-  f.state.practice.pacer.lineEnded('q1');
+  f.state.practice.pacer.lineEnded('q1', f.playbacks.at(-1));
   // After the echo grace window, a final transcript from the microphone, then 4 seconds of quiet, brings the second line.
   const session = f.state.activeAudioSession;
   t.mock.timers.tick(PACING.echoGraceMs);
@@ -75,7 +76,7 @@ test('a rehearsal runs the real checks and captures, and paces the interviewer f
   assert.deepEqual(f.calls, ['speak q1', 'speak q2']);
   // An interviewer transcript (what the system-audio capture hears) means the sound arrived: no hint.
   f.state.handleSttTranscript({ sessionId: session, channel: 'interviewer', text: 'Design a cache.', final: true, timestamp: 2, segmentId: 's2' });
-  f.state.practice.pacer.lineEnded('q2');
+  f.state.practice.pacer.lineEnded('q2', f.playbacks.at(-1));
   assert.deepEqual(f.calls, ['speak q1', 'speak q2', 'script-finished']);
   t.mock.timers.tick(PACING.noAudioHintMs * 2);
   assert.equal(f.calls.includes('no-interviewer-audio'), false);

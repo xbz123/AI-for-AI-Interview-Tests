@@ -20,8 +20,9 @@ function setup(lines = LINES) {
   const pending = new Set();
   const events = [];
   const timer = (fn, ms) => { const item = { at: now + ms, fn }; pending.add(item); return () => pending.delete(item); };
+  const playbacks = [];
   const host = {
-    speak: line => events.push(`speak ${line.id}@${now}`),
+    speak: (line, playback) => { playbacks.push(playback); events.push(`speak ${line.id}@${now}`); },
     cancelSpeech: () => events.push(`cancel@${now}`),
     notice: notice => events.push(`${notice}@${now}`),
   };
@@ -35,7 +36,16 @@ function setup(lines = LINES) {
     }
     now = end;
   };
-  return { pacer, events, advance };
+  // The overlay echoes the playback number of the speak event it reports on; by default, the latest one.
+  const driver = {
+    start: () => pacer.start(),
+    lineEnded: (id, playback = playbacks.at(-1)) => pacer.lineEnded(id, playback),
+    transcript: (channel, final) => pacer.transcript(channel, final),
+    pause: () => pacer.pause(),
+    resume: () => pacer.resume(),
+    stop: () => pacer.stop(),
+  };
+  return { pacer: driver, events, advance, playbacks };
 }
 const spoken = events => events.filter(e => e.startsWith('speak'));
 const hints = events => events.filter(e => e.startsWith('no-interviewer-audio'));
@@ -223,4 +233,82 @@ test('a written-exam pause after the candidate spoke does not bring the fallback
   const quietFrom = 2500 + PACING.echoGraceMs + 1000 + 10_000 + 140_000;
   advance(PACING.quietMs);
   assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (quietFrom + PACING.quietMs)]);
+});
+
+test('switching to the written exam mid-line stops the interviewer, and switching back replays that line from its start', () => {
+  const { pacer, events, advance, playbacks } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs); // q1 at 2500
+  advance(1000);
+  pacer.pause(); // at 3500, half-way through q1
+  assert.deepEqual(events, ['speak q1@2500', 'cancel@3500'], 'the interviewer is silenced at once');
+  advance(PACING.fallbackMs * 2);
+  assert.deepEqual(events, ['speak q1@2500', 'cancel@3500'], 'nothing while paused, not even the speech time-out');
+  const resumedAt = 3500 + PACING.fallbackMs * 2;
+  pacer.resume();
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@' + resumedAt], 'the interrupted line is spoken again');
+  assert.notEqual(playbacks[1], playbacks[0], 'the replay is a new playback');
+  // Then pacing continues as normal from the replay's end.
+  advance(1000);
+  pacer.lineEnded('q1');
+  advance(PACING.echoGraceMs);
+  pacer.transcript('user', true);
+  advance(PACING.quietMs);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@' + resumedAt, 'speak q2@' + (resumedAt + 1000 + PACING.echoGraceMs + PACING.quietMs)]);
+});
+
+test('the end report of the cancelled playback, arriving while paused, does not count the line as heard', () => {
+  const { pacer, events, advance, playbacks } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs);
+  pacer.pause();
+  const cancelled = playbacks[0];
+  pacer.lineEnded('q1', cancelled); // the cancelled utterance's onend, reported late over IPC
+  advance(10_000);
+  pacer.resume();
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@12500'], 'still replayed');
+  // The replay is still being spoken: an answer now does not bring the next line.
+  advance(PACING.echoGraceMs + 1000);
+  pacer.transcript('user', true);
+  advance(PACING.quietMs);
+  assert.equal(spoken(events).length, 2);
+  pacer.lineEnded('q1'); // the replay's own end
+  advance(PACING.echoGraceMs);
+  pacer.transcript('user', true);
+  advance(PACING.quietMs);
+  assert.equal(spoken(events).at(-1).split('@')[0], 'speak q2');
+});
+
+test('the end report of the cancelled playback, arriving after a quick switch back, does not end the replay', () => {
+  const { pacer, events, advance, playbacks } = setup();
+  pacer.start(); advance(PACING.firstLineDelayMs); // q1 at 2500
+  pacer.pause();
+  advance(10);
+  pacer.resume(); // replay at 2510
+  pacer.lineEnded('q1', playbacks[0]); // the late report of the cancelled playback
+  advance(1000);
+  pacer.lineEnded('q1', playbacks[1]); // the replay's own end, at 3510
+  // Had the stale report ended the replay, the 120 s fallback would have brought q2 at 122510.
+  advance(PACING.fallbackMs - 1);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@2510']);
+  advance(1);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@2510', 'speak q2@' + (3510 + PACING.fallbackMs)]);
+});
+
+test('a pause with no line being spoken cancels nothing and replays nothing', () => {
+  const listening = setup();
+  listening.pacer.start(); listening.advance(PACING.firstLineDelayMs);
+  listening.pacer.lineEnded('q1'); // at 2500
+  listening.pacer.pause();
+  listening.advance(1000);
+  listening.pacer.resume(); // at 3500: the fallback restarts from here
+  assert.deepEqual(listening.events, ['speak q1@2500']);
+  listening.advance(PACING.fallbackMs);
+  assert.deepEqual(spoken(listening.events), ['speak q1@2500', 'speak q2@' + (3500 + PACING.fallbackMs)]);
+
+  const beforeFirst = setup();
+  beforeFirst.pacer.start(); beforeFirst.advance(1000);
+  beforeFirst.pacer.pause();
+  beforeFirst.advance(10_000);
+  beforeFirst.pacer.resume(); // at 11000: the first-line delay restarts
+  beforeFirst.advance(PACING.firstLineDelayMs);
+  assert.deepEqual(beforeFirst.events, ['speak q1@' + (11_000 + PACING.firstLineDelayMs)]);
 });
