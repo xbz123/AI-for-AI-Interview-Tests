@@ -21,7 +21,7 @@
 
 import type { RehearsalNotice } from '../../src/types/practice';
 
-export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 120_000, noAudioHintMs: 15_000, echoGraceMs: 3000 } as const;
+export const PACING = { firstLineDelayMs: 2500, quietMs: 4000, fallbackMs: 30_000, noAudioHintMs: 15_000, echoGraceMs: 3000 } as const;
 
 export interface PacerLine { id: string; text: string; durationMs: number }
 export interface PacerHost {
@@ -92,7 +92,7 @@ export class RehearsalPacer {
     if (this.phase !== 'listening') return;
     if (final && !this.echoWindow && !this.candidateSpoke) {
       this.candidateSpoke = true;
-      // The 120 s fallback is only for a candidate who never speaks; from here on, quiet decides.
+      // The 30 s fallback is only for a candidate who never speaks; from here on, quiet decides.
       this.clear('fallback');
     }
     if (this.candidateSpoke) this.set('quiet', PACING.quietMs, () => this.playNext());

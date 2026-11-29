@@ -85,14 +85,14 @@ test('transcripts that arrive while a line is being spoken do not count as the c
   assert.deepEqual(spoken(events), ['speak q1@2500']);
 });
 
-test('a candidate who never speaks gets the next line 120 seconds after the previous one ended', () => {
+test('a candidate who never speaks gets the next line 30 seconds after the previous one ended', () => {
   const { pacer, events, advance } = setup();
   pacer.start(); advance(PACING.firstLineDelayMs);
   pacer.lineEnded('q1');
   advance(PACING.fallbackMs - 1);
   assert.equal(spoken(events).length, 1);
   advance(1);
-  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@122500']);
+  assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@32500']);
 });
 
 test('a line end that does not match the line being spoken is ignored', () => {
@@ -107,7 +107,7 @@ test('a line end that does not match the line being spoken is ignored', () => {
 test('a synthesizer that never reports the end does not stall the rehearsal', () => {
   const { pacer, events, advance } = setup();
   pacer.start(); advance(PACING.firstLineDelayMs);
-  advance(LINES[0].durationMs * 2 + 15_000); // treated as ended; then the 120 s fallback runs
+  advance(LINES[0].durationMs * 2 + 15_000); // treated as ended; then the 30 s fallback runs
   advance(PACING.fallbackMs);
   assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q2@' + (2500 + 19_000 + PACING.fallbackMs)]);
 });
@@ -197,13 +197,13 @@ test('a microphone final right after a line ends is treated as the interviewer h
   assert.equal(spoken(events).length, 2);
 });
 
-test('a candidate still answering 120 seconds after the line ended is not interrupted', () => {
+test('a candidate still answering well past the 30 s fallback is not interrupted', () => {
   const { pacer, events, advance } = setup();
   pacer.start(); advance(PACING.firstLineDelayMs);
   pacer.lineEnded('q1'); // at 2500
   advance(PACING.echoGraceMs + 1000);
   pacer.transcript('user', true); // the candidate starts answering
-  // They keep talking, a transcript every 2 s, well past the 120 s fallback.
+  // They keep talking, a transcript every 2 s, well past the 30 s fallback.
   let t = PACING.echoGraceMs + 1000;
   while (t < PACING.fallbackMs + 30_000) {
     advance(2000); t += 2000;
@@ -286,7 +286,7 @@ test('the end report of the cancelled playback, arriving after a quick switch ba
   pacer.lineEnded('q1', playbacks[0]); // the late report of the cancelled playback
   advance(1000);
   pacer.lineEnded('q1', playbacks[1]); // the replay's own end, at 3510
-  // Had the stale report ended the replay, the 120 s fallback would have brought q2 at 122510.
+  // Had the stale report ended the replay, the 30 s fallback would have brought q2 at 32510.
   advance(PACING.fallbackMs - 1);
   assert.deepEqual(spoken(events), ['speak q1@2500', 'speak q1@2510']);
   advance(1);
