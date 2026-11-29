@@ -47,7 +47,7 @@ const PracticeStartDialog: React.FC<Props> = ({ onClose, onStart }) => {
                     <>
                         <div className="text-[16px] font-medium">{t('Rehearsal')}</div>
                         <p className="text-[13px] leading-relaxed">{t('A rehearsal calls your real speech-to-text and model services and incurs their cost. It records through your microphone and system audio like a real meeting.')}</p>
-                        <p className="text-[13px] leading-relaxed text-text-secondary">{t('Turn the volume up so the interviewer can be heard and captured. Headphones work best: with speakers, the microphone also hears the interviewer.')}</p>
+                        <p className="text-[13px] leading-relaxed text-text-secondary">{t('Turn the volume up so the interviewer can be heard and captured.')}</p>
                         {voice === 'missing' && (
                             <p role="alert" className="text-[13px] leading-relaxed text-red-500">{t('This computer has no local voice for the interface language, so the rehearsal cannot start. Install a system voice for this language, or switch the interface language.')}</p>
                         )}
