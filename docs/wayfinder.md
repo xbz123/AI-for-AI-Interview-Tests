@@ -8,7 +8,7 @@
 
 ## In progress
 
-- **练习模式** — running；首发包含。演示和彩排已在分支 `codex/practice-mode` 实现，本机门禁与演示一致；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、PR；next：同事实测演示和一场真实服务彩排，跑 macOS 门禁后合回主线。
+- **练习模式** — running；首发包含。演示和彩排在分支 `codex/practice-mode`，公开 CI 通过，Windows 上两场真实服务彩排（test.26、test.27）通过；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、PR #2；next：Mac 上实测彩排能否收到面试官声音，然后合回主线。
 
 ## Waiting
 
@@ -17,7 +17,6 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
-- **主线改名收尾** — 私有仓库已只剩 `main` 一个分支，旧线改存为标签；还差同事在公开仓库 `xbz123/margin` 推送 `main`、把默认分支改为 `main`，然后删除那边的 `codex/margin-unified`。在此之前公开 CI 不会因推送触发；resume：[PLAN R15、R16](margin/PLAN.md#执行规则)。
 
 ## Watching
 
@@ -28,6 +27,7 @@
 
 ## Done (rolling)
 
+- 主线改名为 `main`（2026-11-28）：私有和公开仓库都只剩 `main`，公开仓库的默认分支和分支保护已移到 `main`，旧线存为标签；见 [PLAN R15、R16](margin/PLAN.md#执行规则)。
 - 文档精简（2026-11-28）：spec 按现行代码和用户决定改写；PLAN 只留现行执行规则和未完成 ticket，原文归档到 [archive](margin/archive/PLAN-2026-10.md)。面试精简提示的回答质量由用户确认完成。
 
 - 网络代理与代理错误显示（2026-11-24 至 11-26）：test.23、test.24 两个平台构建成功，公开 CI 通过；Windows 安装版实测手动代理、打字提问、What to answer 和笔试截图的中文错误提示；[记录](margin/evidence/network-proxy/README.md)。macOS 未实测。
