@@ -1,0 +1,46 @@
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (618.1187ms)
+✔ links open externally only for https without userinfo, or macOS settings on macOS (121.8014ms)
+✖ window.open and navigation away from the app page are refused without opening the browser (52.5793ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2742.7894
+
+✖ failing tests:
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:39:1
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (618.1187ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1484:11)
+      at fileURLToPath (node:internal/url:1609:35)
+      at Object.isAppPage (evalmachine.<anonymous>:67:73)
+      at TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-refactor-audit/electron/margin/__tests__/navigationPolicy.test.mjs:41:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:67:1
+✖ window.open and navigation away from the app page are refused without opening the browser (52.5793ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1484:11)
+      at fileURLToPath (node:internal/url:1609:35)
+      at isAppPage (evalmachine.<anonymous>:67:73)
+      at Object.will-navigate (evalmachine.<anonymous>:116:17)
+      at TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-refactor-audit/electron/margin/__tests__/navigationPolicy.test.mjs:80:28)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+command: node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/navigationPolicy.test.mjs | exit 1

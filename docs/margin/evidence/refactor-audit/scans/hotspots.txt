@@ -1,0 +1,57 @@
+range a786910e..b3303bbf non-merge commits touching these paths: 183, matching fix regex: 57
+file | commits | fix | changed lines | LOC | decision points | score(commits*points)
+src/components/NativelyInterface.tsx | 47 | 10 | 1701 | 4611 | 648 | 30456
+electron/ipcHandlers.ts | 67 | 21 | 5451 | 2168 | 408 | 27336
+electron/main.ts | 50 | 9 | 4098 | 2770 | 460 | 23000
+electron/LLMHelper.ts | 47 | 8 | 7369 | 1029 | 304 | 14288
+src/components/SettingsOverlay.tsx | 31 | 6 | 3477 | 2165 | 308 | 9548
+electron/services/CredentialsManager.ts | 25 | 4 | 1178 | 680 | 188 | 4700
+electron/IntelligenceEngine.ts | 25 | 11 | 1195 | 959 | 177 | 4425
+electron/preload.ts | 56 | 13 | 1943 | 1206 | 52 | 2912
+electron/audio/MeetingSttSession.ts | 13 | 6 | 900 | 642 | 182 | 2366
+src/components/settings/AIProvidersSettings.tsx | 25 | 4 | 2365 | 371 | 79 | 1975
+src/components/Launcher.tsx | 21 | 5 | 782 | 684 | 90 | 1890
+src/components/settings/HelpSettings.tsx | 21 | 3 | 1093 | 1284 | 88 | 1848
+electron/audio/OpenAIStreamingSTT.ts | 8 | 3 | 266 | 1264 | 206 | 1648
+electron/WindowHelper.ts | 9 | 1 | 143 | 906 | 150 | 1350
+electron/db/DatabaseManager.ts | 16 | 2 | 1202 | 601 | 80 | 1280
+electron/SessionTracker.ts | 13 | 5 | 378 | 636 | 86 | 1118
+electron/llm/generateTask.ts | 10 | 1 | 359 | 300 | 111 | 1110
+src/components/settings/ProviderCard.tsx | 12 | 4 | 935 | 234 | 74 | 888
+src/components/MeetingDetails.tsx | 18 | 4 | 744 | 347 | 47 | 846
+electron/services/SettingsManager.ts | 24 | 7 | 658 | 177 | 35 | 840
+electron/audio/RestSTT.ts | 10 | 4 | 310 | 564 | 74 | 740
+electron/ScreenshotHelper.ts | 6 | 0 | 243 | 732 | 103 | 618
+electron/audio/SonioxStreamingSTT.ts | 7 | 0 | 162 | 492 | 77 | 539
+electron/audio/DomesticStreamingSTT.ts | 5 | 1 | 448 | 390 | 106 | 530
+functions >=150 lines: name | file:line | lines | cyclomatic (includes nested functions)
+NativelyInterface | src/components/NativelyInterface.tsx:403 | 4207 | 598
+initializeIpcHandlers | electron/ipcHandlers.ts:51 | 2118 | 409
+SettingsOverlay | src/components/SettingsOverlay.tsx:366 | 1798 | 260
+Launcher | src/components/Launcher.tsx:78 | 605 | 82
+HelpSettings | src/components/settings/HelpSettings.tsx:798 | 487 | 19
+TopSearchPill | src/components/TopSearchPill.tsx:87 | 353 | 37
+AIProvidersSettings | src/components/settings/AIProvidersSettings.tsx:21 | 351 | 80
+App | src/App.tsx:19 | 337 | 37
+initializeApp | electron/main.ts:2441 | 327 | 35
+(anonymous) | src/components/NativelyInterface.tsx:2627 | 306 | 33
+RollingTranscript | src/components/ui/RollingTranscript.tsx:27 | 299 | 51
+MeetingDetails | src/components/MeetingDetails.tsx:55 | 291 | 47
+GlobalChatOverlay | src/components/GlobalChatOverlay.tsx:119 | 281 | 36
+Cropper | src/components/Cropper.tsx:18 | 277 | 28
+AppState | electron/main.ts:349 | 258 | 51
+PermissionsToaster | src/components/onboarding/PermissionsToaster.tsx:57 | 245 | 43
+(anonymous) | electron/ipcHandlers.ts:515 | 243 | 92
+createWindow | electron/WindowHelper.ts:192 | 239 | 29
+useShortcuts | src/hooks/useShortcuts.ts:69 | 215 | 86
+ProviderCard | src/components/settings/ProviderCard.tsx:34 | 201 | 72
+runMigrations | electron/db/DatabaseManager.ts:102 | 195 | 25
+GatewayPanel | src/components/settings/GatewayPanel.tsx:29 | 193 | 99
+collect | electron/audio/MeetingSttSession.ts:370 | 184 | 99
+createSTTProvider | electron/main.ts:725 | 180 | 41
+runWhatShouldISayInner | electron/IntelligenceEngine.ts:387 | 177 | 47
+NativelyInterfaceCard | src/components/NativelyInterfaceCard.tsx:36 | 175 | 20
+StartupSequence | src/components/StartupSequence.tsx:93 | 175 | 1
+SettingsPopup | src/components/SettingsPopup.tsx:10 | 174 | 46
+handleAnswerNow | src/components/NativelyInterface.tsx:2286 | 172 | 21
+(anonymous) | src/components/NativelyInterface.tsx:2958 | 164 | 32

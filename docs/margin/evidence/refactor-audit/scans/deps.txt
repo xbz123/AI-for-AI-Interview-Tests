@@ -1,0 +1,158 @@
+=== cycles (static only): 1 SCC(s)
+  SCC size 5
+      electron/ProcessingHelper.ts -> electron/main.ts[static]
+      electron/SettingsWindowHelper.ts -> electron/WindowHelper.ts[static]
+      electron/WindowHelper.ts -> electron/main.ts[static]
+      electron/ipcHandlers.ts -> electron/main.ts[static]
+      electron/main.ts -> electron/ipcHandlers.ts[static], electron/WindowHelper.ts[static], electron/SettingsWindowHelper.ts[static], electron/ProcessingHelper.ts[static]
+=== cycles (static+lazy): 1 SCC(s)
+  SCC size 9
+      electron/CropperWindowHelper.ts -> electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ModelSelectorWindowHelper.ts -> electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ProcessingHelper.ts -> electron/main.ts[static]
+      electron/SettingsWindowHelper.ts -> electron/WindowHelper.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/WindowHelper.ts -> electron/main.ts[static], electron/services/KeybindManager.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ipcHandlers.ts -> electron/main.ts[static]
+      electron/main.ts -> electron/ipcHandlers.ts[static], electron/WindowHelper.ts[static], electron/SettingsWindowHelper.ts[static], electron/ModelSelectorWindowHelper.ts[static], electron/CropperWindowHelper.ts[static], electron/services/KeybindManager.ts[static], electron/ProcessingHelper.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/services/KeybindManager.ts -> electron/main.ts[lazy]
+      electron/services/StealthKeyboardManager.ts -> electron/main.ts[lazy]
+=== cycles (all incl type): 1 SCC(s)
+  SCC size 9
+      electron/CropperWindowHelper.ts -> electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ModelSelectorWindowHelper.ts -> electron/WindowHelper.ts[type], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ProcessingHelper.ts -> electron/main.ts[static]
+      electron/SettingsWindowHelper.ts -> electron/WindowHelper.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/WindowHelper.ts -> electron/main.ts[static], electron/services/KeybindManager.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/ipcHandlers.ts -> electron/main.ts[static]
+      electron/main.ts -> electron/ipcHandlers.ts[static], electron/WindowHelper.ts[static], electron/SettingsWindowHelper.ts[static], electron/ModelSelectorWindowHelper.ts[static], electron/CropperWindowHelper.ts[static], electron/services/KeybindManager.ts[static], electron/ProcessingHelper.ts[static], electron/services/StealthKeyboardManager.ts[lazy]
+      electron/services/KeybindManager.ts -> electron/main.ts[lazy]
+      electron/services/StealthKeyboardManager.ts -> electron/main.ts[lazy]
+=== top fan-in (prod)
+36 src/i18n.tsx
+17 src/types/llmTarget.ts
+12 src/types/credentialSave.ts
+11 electron/LLMHelper.ts
+11 electron/audio/MeetingSttSession.ts
+10 src/types/generationMetadata.ts
+10 src/utils/platformUtils.ts
+9 electron/audio/nativeModuleLoader.ts
+9 electron/services/outbound.ts
+9 src/appIdentity.ts
+9 src/types/modelCapabilities.ts
+9 src/types/writtenExam.ts
+8 electron/llm/ProviderRouter.ts
+8 electron/llm/prompts.ts
+8 src/components/settings/SettingsKit.tsx
+=== top fan-out (prod)
+42 electron/main.ts
+33 electron/ipcHandlers.ts
+32 src/components/NativelyInterface.tsx
+26 electron/LLMHelper.ts
+24 src/components/SettingsOverlay.tsx
+17 electron/preload.ts
+16 src/components/Launcher.tsx
+14 src/types/electron.d.ts
+13 src/App.tsx
+12 electron/services/CredentialsManager.ts
+11 src/components/settings/AIProvidersSettings.tsx
+10 electron/IntelligenceManager.ts
+10 electron/llm/index.ts
+9 electron/IntelligenceEngine.ts
+9 electron/llm/WhatToAnswerLLM.ts
+=== prod files with no prod importer
+   electron/bootstrap.ts (tests: 0 )
+   electron/llm/types.ts (tests: 0 )
+   electron/preload.ts (tests: 0 )
+   src/base64-asset.d.ts (tests: 0 )
+   src/components/NativelyLogoMark.tsx (tests: 0 )
+   src/main.tsx (tests: 0 )
+   src/vite-env.d.ts (tests: 0 )
+=== layer crossings (src<->electron)
+   electron/IntelligenceManager.ts -> src/types/generationMetadata.ts type
+   electron/IntelligenceManager.ts -> src/types/meetingSave.ts type
+   electron/LLMHelper.ts -> src/types/llmTarget.ts static
+   electron/LLMHelper.ts -> src/types/modelCapabilities.ts static
+   electron/LLMHelper.ts -> src/types/answerReasoning.ts type
+   electron/LLMHelper.ts -> src/types/generationPolicy.ts static
+   electron/LLMHelper.ts -> src/types/modelImageSupport.ts static
+   electron/MeetingPersistence.ts -> src/types/meetingSave.ts type
+   electron/ProcessingHelper.ts -> src/types/llmTarget.ts static
+   electron/SessionTracker.ts -> src/types/generationMetadata.ts type
+   electron/db/DatabaseManager.ts -> src/types/generationMetadata.ts type
+   electron/ipc/localContextHandlers.ts -> src/types/localContext.ts type
+   electron/ipc/networkProxyHandlers.ts -> src/types/credentialSave.ts type
+   electron/ipc/networkProxyHandlers.ts -> src/types/networkProxy.ts type
+   electron/ipc/sttHandlers.ts -> src/types/credentialSave.ts type
+   electron/ipc/sttHandlers.ts -> src/types/domesticStt.ts type
+   electron/ipcHandlers.ts -> src/types/llmTarget.ts static
+   electron/ipcHandlers.ts -> src/types/writtenExam.ts type
+   electron/ipcHandlers.ts -> src/types/uiLanguage.ts static
+   electron/ipcHandlers.ts -> src/types/promptSettings.ts type
+   electron/ipcHandlers.ts -> src/types/credentialSave.ts type
+   electron/llm/answerReasoning.ts -> src/types/llmTarget.ts static
+   electron/llm/answerReasoning.ts -> src/types/modelCapabilities.ts static
+   electron/llm/answerReasoning.ts -> src/types/answerReasoning.ts type
+   electron/llm/generateContract.ts -> src/types/llmTarget.ts type
+   electron/llm/generateTask.ts -> src/types/generationMetadata.ts type
+   electron/llm/generateTask.ts -> src/types/generationPolicy.ts static
+   electron/llm/llmTarget.ts -> src/types/llmTarget.ts static
+   electron/llm/llmTarget.ts -> src/types/modelImageSupport.ts static
+   electron/llm/llmTarget.ts -> src/types/modelReasoning.ts static
+   electron/llm/localContextRequest.ts -> src/types/localContext.ts type
+   electron/llm/preparedInput.ts -> src/types/localContext.ts type
+   electron/llm/prompts.ts -> src/types/answerGuidance.ts static
+   electron/llm/scenarioPrompts.ts -> src/types/promptSettings.ts type
+   electron/llm/scenarioPrompts.ts -> src/types/writtenExam.ts type
+   electron/llm/tinyPrompts.ts -> src/types/answerGuidance.ts static
+   electron/main.ts -> src/types/writtenExam.ts static
+   electron/main.ts -> src/types/answerReasoning.ts type
+   electron/main.ts -> src/types/credentialSave.ts type
+   electron/main.ts -> src/types/windowPreferences.ts static
+   electron/main.ts -> src/types/generationMetadata.ts type
+   electron/preload.ts -> src/types/answerReasoning.ts type
+   electron/preload.ts -> src/types/writtenExam.ts type
+   electron/preload.ts -> src/types/llmTarget.ts type
+   electron/preload.ts -> src/types/generationPolicy.ts type
+   electron/preload.ts -> src/types/generationMetadata.ts type
+   electron/preload.ts -> src/types/audioCaptureFailed.ts type
+   electron/preload.ts -> src/lib/directAssistAnswerState.ts static
+   electron/preload.ts -> src/types/domesticStt.ts type
+   electron/preload.ts -> src/types/networkProxy.ts type
+   electron/preload.ts -> src/types/credentialSave.ts type
+   electron/preload.ts -> src/types/uiLanguage.ts type
+   electron/preload.ts -> src/types/meetingSave.ts type
+   electron/preload.ts -> src/types/windowPreferences.ts type
+   electron/preload.ts -> src/types/promptSettings.ts type
+   electron/preload.ts -> src/types/localContext.ts type
+   electron/services/CredentialsManager.ts -> src/types/credentialSave.ts type
+   electron/services/CredentialsManager.ts -> src/types/llmTarget.ts static
+   electron/services/CredentialsManager.ts -> src/types/generationPolicy.ts static
+   electron/services/CredentialsManager.ts -> src/types/domesticStt.ts type
+   electron/services/CredentialsManager.ts -> src/types/networkProxy.ts type
+   electron/services/CredentialsManager.ts -> src/types/modelCapabilities.ts static
+   electron/services/KeybindManager.ts -> src/types/windowPreferences.ts type
+   electron/services/LocalContextStore.ts -> src/types/localContext.ts type
+   electron/services/PromptSettingsStore.ts -> src/types/promptSettings.ts static
+   electron/services/SettingsManager.ts -> src/types/uiLanguage.ts type
+   electron/services/SettingsManager.ts -> src/types/writtenExam.ts static
+   electron/services/WrittenExamMode.ts -> src/types/writtenExam.ts static
+   electron/services/mainStrings.ts -> src/i18n.zh.ts static
+   electron/services/mainStrings.ts -> src/types/uiLanguage.ts type
+   electron/services/proxy/index.ts -> src/types/networkProxy.ts type
+   electron/services/proxy/settings.ts -> src/types/networkProxy.ts static
+   electron/services/proxy/tunnel.ts -> src/types/networkProxy.ts type
+   electron/services/skills/CompleteCodeSkill.ts -> src/types/promptSettings.ts type
+   electron/utils/modelFetcher.ts -> src/types/llmTarget.ts static
+   electron/utils/modelFetcher.ts -> src/types/modelCapabilities.ts static
+   electron/utils/sttKeyPreview.ts -> src/types/credentialSave.ts type
+   src/components/NativelyInterface.tsx -> electron/utils/rollingTranscriptState.ts static
+   src/logging.ts -> electron/utils/consoleLogging.ts static
+   src/logging.ts -> electron/utils/redactForLog.ts static
+=== electron lower layers importing upper (main/ipcHandlers/WindowHelper)
+   electron/ProcessingHelper.ts -> electron/main.ts static
+   electron/WindowHelper.ts -> electron/main.ts static
+   electron/bootstrap.ts -> electron/main.ts lazy
+   electron/ipcHandlers.ts -> electron/main.ts static
+   electron/main.ts -> electron/ipcHandlers.ts static
+   electron/services/KeybindManager.ts -> electron/main.ts lazy
+   electron/services/StealthKeyboardManager.ts -> electron/main.ts lazy

@@ -1,0 +1,59 @@
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+(node:36364) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG50 imports complete UTF-8 snapshots, persists locally, and deletes them (72.8313ms)
+✖ AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversize without partial saves (82.6697ms)
+✔ AG50 enforces inclusive byte and count boundaries (187.2806ms)
+✖ AG50 clear replaces unreadable storage without parsing it, including an unreadable file mode (122.3928ms)
+✔ AG50 mock wire has fixed reference-first position, no scope tag, and changes after removal (106.2679ms)
+✔ S44 large Local Context is attached whole for a small model, with no capacity refusal, and preserves caller contents and roles (5.776ms)
+✔ manual answer errors keep the fixed proxy reason chosen by code, through the cause chain (0.5236ms)
+✔ AG50 shared generation covers manual answer and text chat; existing scope denial stays terminal (737.9297ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1762.0747
+
+✖ failing tests:
+
+test at electron\services\__tests__\LocalContext.test.mjs:30:1
+✖ AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversize without partial saves (82.6697ms)
+  Error: EPERM: operation not permitted, symlink '<HOME>\AppData\Local\Temp\margin-isolation-node-5Qa0x4\tmp\ag50-A520Da\good.txt' -> '<HOME>\AppData\Local\Temp\margin-isolation-node-5Qa0x4\tmp\ag50-A520Da\link.txt'
+      at Object.symlinkSync (node:fs:1853:11)
+      at Object.guarded [as symlinkSync] (<HOME>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-refactor-audit\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-refactor-audit/electron/services/__tests__/LocalContext.test.mjs:36:48)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: '<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-5Qa0x4\\tmp\\ag50-A520Da\\good.txt',
+    dest: '<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-5Qa0x4\\tmp\\ag50-A520Da\\link.txt'
+  }
+
+test at electron\services\__tests__\LocalContext.test.mjs:51:1
+✖ AG50 clear replaces unreadable storage without parsing it, including an unreadable file mode (122.3928ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (LocalContextError).
+      at TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-refactor-audit/electron/services/__tests__/LocalContext.test.mjs:58:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'LocalContextError', message: 'Local Context could not be read. Check its local storage.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+command: node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/services/__tests__/LocalContext.test.mjs | exit 1

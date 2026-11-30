@@ -137,3 +137,33 @@
   - 产品行为见 [Spec 练习模式](../product.md#practice)，结构与四步路线见[架构](../architecture.md#练习模式的接入)。
   - 还没做：实现未开始，也还没授权。剧本内容、练习记录去留、彩排录音的播放方式待用户决定（[Spec 未决项](../product.md#open-questions)）。
   - 执行时按架构路线逐步交付，每步单独跑门禁和公开 CI（R17、R18）；彩排一步调用真实服务，按 R7 逐次授权。
+- **REF-01 · 回答与笔试编排移出 IPC 层**（状态：待确认）
+  - 聊天流与笔试接线从 `ipcHandlers.ts` 提出，IPC 层只做校验、归属和调用。分数 125，4 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-01-回答与笔试编排移出-ipc-层)。
+- **REF-02 · 浮窗回答会话状态收拢**（状态：待确认）
+  - 把浮窗的流式回答状态和六个动作处理器收成可单测的会话状态。分数 100，4 批；`isProcessing` 部分受架构现行约定限制。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-02-浮窗回答会话状态收拢)。
+- **REF-03 · 拆分 `AppState`**（状态：待确认）
+  - 语音工厂、采集健康监测、窗口偏好、截图会话从 `main.ts` 提出，去掉对 `main` 的回指。分数 100，4 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-03-拆分-appstate)。
+- **REF-04 · 回答目标、上下文与数据范围归位**（状态：待确认）
+  - 模型默认值与官方地址单一定义，回答上下文改为结构化输入并显式声明数据范围。分数 60，3 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-04-回答目标上下文与数据范围归位)。
+- **REF-05 · 快捷动作执行器与模式封装收拢**（状态：待确认）
+  - 快捷动作共用一个生成执行器，六个浅模式类收成提示词表。分数 60，2 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-05-快捷动作执行器与模式封装收拢)。
+- **REF-06 · 配置项与偏好单一定义**（状态：待确认）
+  - 语音服务商、界面偏好和设置原子写各只定义一次，不迁移已存数据。分数 48，3 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-06-配置项与偏好单一定义)。
+- **REF-07 · REST 语音分段上传合一**（状态：待确认）
+  - Groq 与 OpenAI 的 REST 分段上传和尾段规则合为一处，保留两家差异。分数 24，2 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-07-rest-语音分段上传合一)。
+- **REF-08 · IPC 契约单一来源**（状态：待确认）
+  - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
+- **REF-09 · 重构护栏**（状态：待确认）
+  - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
+- **REF-10 · 删除死路径**（状态：待确认）
+  - 整条删除屏幕上下文、追问细化、冷却、旧聊天通道和自定义笔记等死路径，保留数据库结构。分数 16，3 批。
+  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-10-删除死路径)。

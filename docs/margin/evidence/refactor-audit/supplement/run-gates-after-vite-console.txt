@@ -1,0 +1,6 @@
+[gates] regression ... exit 1 FAIL (38s)
+[gates] storage ... exit 1 FAIL (26s)
+[gates] startup ... exit 0 PASS (40s)
+[gates] outbound-renderer ... exit 1 (timed out) FAIL (300s)
+[gates] FAILED; summary: docs\margin\evidence\refactor-audit\gates-after-vite\summary.json
+exit 1

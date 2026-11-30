@@ -1,0 +1,63 @@
+NativelyLogoMark: components/NativelyLogoMark.tsx x1 | tests/scripts 1
+getAnswerShapeGuidance: llm/IntentClassifier.ts x1 | tests/scripts 0
+formatTemporalContextForPrompt: llm/TemporalContextBuilder.ts x1 | tests/scripts 0
+truncateTranscriptToFit: llm/modelCapabilities.ts x1 | tests/scripts 0
+clampResponse: llm/postProcessor.ts x1 | tests/scripts 0
+validateResponse: llm/postProcessor.ts x1 | tests/scripts 0
+isProxyError: services/proxy/index.ts x1 | tests/scripts 0
+currentNetworkProxyMode: services/proxy/index.ts x1 | tests/scripts 1
+setProxyTestTrustAnchors: services/proxy/index.ts x1 | tests/scripts 1
+resolveCgEventTapAvailable: lib/overlayStealthFocusGuards.mjs x1 | tests/scripts 0
+getPlatformShortcut: utils/platformUtils.ts x1 | tests/scripts 0
+VERIFIED_ON: types/modelCapabilities.ts x1 | tests/scripts 0
+generateContentStructured: LLMHelper.ts x1 | tests/scripts 5
+hasMicCapture: audio/MeetingAudioPipeline.ts x1 | tests/scripts 3
+getModel: audio/RestSTT.ts x1 | tests/scripts 1
+getState: audio/meetingLifecycleQueue.ts x1 | tests/scripts 1
+onSpeechStarted: audio/openaiTranscriptTurnCoalescer.ts x1 | tests/scripts 1
+onSpeechStopped: audio/openaiTranscriptTurnCoalescer.ts x1 | tests/scripts 1
+dictationCount: ipc/speechActions.ts x1 | tests/scripts 1
+setGroqApiKey: services/CredentialsManager.ts x1 | tests/scripts 1
+getScreenshotHelper: main.ts x1 | tests/scripts 0
+setOverlayBoundsProvider: services/StealthKeyboardManager.ts x1 | tests/scripts 0
+chatWithGemini: LLMHelper.ts x1, ipcHandlers.ts x1 | tests/scripts 6
+generateCompression: llm/RecapLLM.ts x1 | tests/scripts 2
+clampRecapResponse: llm/RecapLLM.ts x2 | tests/scripts 0
+detectRefinementIntent: IntelligenceEngine.ts x2 | tests/scripts 0
+getRecapLLM: IntelligenceEngine.ts x1 | tests/scripts 0
+activeGenerationController: IntelligenceEngine.ts x3 | tests/scripts 0
+lastTriggerTime: IntelligenceEngine.ts x3 | tests/scripts 0
+skipRefinementCheck: IntelligenceEngine.ts x2, IntelligenceManager.ts x2 | tests/scripts 0
+mode_changed: IntelligenceEngine.ts x3 | tests/scripts 1
+saveCustomNotes: db/DatabaseManager.ts x2 | tests/scripts 0
+setCustomNotes: LLMHelper.ts x1, main.ts x1 | tests/scripts 0
+getCustomNotes: db/DatabaseManager.ts x2, main.ts x1 | tests/scripts 0
+knowledgeMode: services/SettingsManager.ts x1 | tests/scripts 0
+ignoreKnowledgeMode: LLMHelper.ts x1, ipcHandlers.ts x3, preload.ts x2, components/GlobalChatOverlay.tsx x1, types/electron.d.ts x1 | tests/scripts 1
+_alternateGroqMessage: LLMHelper.ts x1 | tests/scripts 0
+ScreenContextService: IntelligenceEngine.ts x1, IntelligenceManager.ts x1, llm/WhatToAnswerLLM.ts x1 | tests/scripts 0
+customContext: services/context/PromptAssembler.ts x3 | tests/scripts 0
+developerPrompt: services/context/ContextPacket.ts x1, services/context/PromptAssembler.ts x3 | tests/scripts 0
+screenContextStatus: ipcHandlers.ts x2, preload.ts x1, components/NativelyInterface.tsx x6, types/electron.d.ts x1 | tests/scripts 1
+visionFailureReason: ipcHandlers.ts x2, components/NativelyInterface.tsx x1, types/electron.d.ts x1 | tests/scripts 0
+natively_undetectable: components/NativelyInterface.tsx x1 | tests/scripts 0
+natively_show_profile_toaster: App.tsx x1 | tests/scripts 0
+testInjectTranscript: preload.ts x2 | tests/scripts 1
+resetIntelligence: preload.ts x2, types/electron.d.ts x1 | tests/scripts 2
+setProviderPreferredModel: preload.ts x2, types/electron.d.ts x1 | tests/scripts 1
+hideOverlay: WindowHelper.ts x2, ipcHandlers.ts x1, preload.ts x2, types/electron.d.ts x1 | tests/scripts 1
+getUndetectable: WindowHelper.ts x3, ipcHandlers.ts x2, main.ts x3, preload.ts x1, types/electron.d.ts x1 | tests/scripts 2
+getOverlayMousePassthrough: WindowHelper.ts x1, ipcHandlers.ts x1, main.ts x1, preload.ts x2, types/electron.d.ts x1 | tests/scripts 1
+getDisguise: WindowHelper.ts x1, ipcHandlers.ts x1, main.ts x1, preload.ts x1, types/electron.d.ts x1 | tests/scripts 2
+getPersona: db/DatabaseManager.ts x2 | tests/scripts 0
+savePersona: db/DatabaseManager.ts x2 | tests/scripts 0
+clearProfilePersona: db/DatabaseManager.ts x2 | tests/scripts 0
+ProviderRouter: LLMHelper.ts x1, ipcHandlers.ts x1, llm/GeminiPromptCache.ts x1, llm/WhatToAnswerLLM.ts x1, llm/generateContract.ts x1, llm/generateOnce.ts x1, llm/generateTask.ts x1, llm/preparedInput.ts x1 | tests/scripts 5
+RateLimiter: LLMHelper.ts x1, services/RateLimiter.ts x7 | tests/scripts 1
+CodeSanityCheck: llm/WhatToAnswerLLM.ts x1 | tests/scripts 1
+GeminiPromptCache: LLMHelper.ts x4, llm/GeminiPromptCache.ts x4 | tests/scripts 3
+ImeDetector: main.ts x2 | tests/scripts 1
+toggleStateReducer: main.ts x1 | tests/scripts 1
+PromptAssembler: llm/WhatToAnswerLLM.ts x3, services/context/PromptAssembler.ts x1 | tests/scripts 2
+ContextPacket: services/context/ContextPacket.ts x1, services/context/PromptAssembler.ts x6 | tests/scripts 0
+TrustLevels: services/context/ContextPacket.ts x1, services/context/PromptAssembler.ts x1 | tests/scripts 1
