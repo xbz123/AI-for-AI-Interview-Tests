@@ -14,6 +14,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
+- **架构审计与重构票** — 2026-11-30 在 `b3303bbf0` 上完成只读架构审计，PLAN 登记 REF-01–REF-10，状态都是待确认，没有开始重构。分支 `claude/refactor-audit` 只在本机，未推送、未合并。Windows 本机门禁 15 步中 8 步失败（平台差异、缺原生模块、门禁脚本不兼容），回归与存储没有行为结果。待用户决定：与 `origin/codex/practice-mode`（已有 16 个提交，上面的练习模式条目尚未反映）的先后、首发前做哪些票、缺陷候选 B-01（macOS 修复权限用错应用标识）和 B-02（导航拦截，推断）是否处理；resume：[审计记录](margin/evidence/refactor-audit/audit.md)、[PLAN](margin/PLAN.md#未完成的-ticket)。
 
 ## Watching
 

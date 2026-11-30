@@ -1,0 +1,31 @@
+handled 151 preload invoke 139 preload send 6 preload listen 52
+--- channels registered more than once
+   stealth-tap:available [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+   stealth-tap:open-settings [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+   stealth-tap:stop [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+   stealth-tap:start [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+   stealth-tap:should-auto-engage [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+   stealth-tap:refresh-ime [('electron/main.ts', 'handle'), ('electron/main.ts', 'handle')]
+--- main handlers with no preload invoke/send (check dynamic)
+   gemini-chat electron/ipcHandlers.ts tests: 10
+--- preload send/invoke without handler
+--- main sends event that preload never mentions
+   overlay-mouse-passthrough-changed ['electron/main.ts']
+   undetectable-changed ['electron/main.ts']
+--- preload listens to event main never mentions
+--- bridge members 214 with no renderer reference 10
+   hideOverlay -> hide-overlay testfiles: 1
+   getUndetectable -> get-undetectable testfiles: 2
+   getOverlayMousePassthrough -> get-overlay-mouse-passthrough testfiles: 1
+   getDisguise -> get-disguise testfiles: 2
+   speechIntelligence -> ? testfiles: 0
+   speechIntelligence -> ? testfiles: 0
+   testInjectTranscript -> test-inject-transcript testfiles: 1
+   resetIntelligence -> reset-intelligence testfiles: 2
+   cb -> ? testfiles: 2
+   setProviderPreferredModel -> set-provider-preferred-model testfiles: 1
+preload.ts also declares ElectronAPI interface: True
+preload iface 208 d.ts iface 201 bridge 214
+only preload iface: ['apiKey', 'cb', 'context', 'expected', 'imagePaths', 'intent', 'message', 'model', 'options', 'provider', 'question', 'retention', 'speechActionId', 'testInjectTranscript', 'updateContentDimensionsCentered', 'userRequest']
+only d.ts: ['checkPermissions', 'deleteMeeting', 'fetchGatewayModels', 'fetchProviderModels', 'generateClarify', 'generateCodeHint', 'generateFollowUpQuestions', 'getDisguise', 'getOpenAtLogin', 'getUndetectable', 'onIntelligenceFollowUpQuestionsUpdate', 'onKeybindRegistrationFailed', 'onSessionReset', 'onSettingsVisibilityChange', 'openExternal', 'repairTccPermissions', 'requestMicPermission', 'setDisguise', 'setOpenAtLogin', 'setUndetectable', 'setWindowMode', 'toggleWindow']
+bridge not in d.ts: ['apiKey', 'cb', 'message', 'provider', 'speechIntelligence', 'testInjectTranscript', 'updateContentDimensionsCentered']

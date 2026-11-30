@@ -1,0 +1,78 @@
+{
+  "startedAt": "2026-11-30T19:30:21.980Z",
+  "head": "b3303bbf0593c675811b8b9981bdef963d54a54b",
+  "uncommittedPaths": 1,
+  "uncommittedPathList": [
+    "?? docs/margin/evidence/refactor-audit/"
+  ],
+  "note": "Rerun of Electron suites after supplement vite build (dist/ present; dist-electron from full run step build-electron, same HEAD). Same env as gates/.",
+  "steps": [
+    {
+      "id": "regression",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 38437,
+      "log": "docs\\margin\\evidence\\refactor-audit\\gates-after-vite\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 25729,
+      "log": "docs\\margin\\evidence\\refactor-audit\\gates-after-vite\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "startup",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 40382,
+      "log": "docs\\margin\\evidence\\refactor-audit\\gates-after-vite\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": true,
+      "durationMs": 300042,
+      "log": "docs\\margin\\evidence\\refactor-audit\\gates-after-vite\\outbound-renderer.log",
+      "counts": null,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-11-30T19:37:06.575Z",
+  "allPassed": false
+}
