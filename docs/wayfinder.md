@@ -14,6 +14,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
+- **导航拦截异常（B-02）** — 2026-12-01 在 Windows 实测：无盘符或含编码分隔符的 file URL 让拦截处理器抛异常、导航被放行，但目标加载不了，外来脚本未执行。已改为检查出异常时也拒绝导航；经 Codex 审查后，AG24 改用沙箱里带 `%2F` 的地址，三个实验脚本冻结为历史记录；第四轮审查没有新意见。Windows 上单测和 outbound-renderer 通过，已提交到本分支，未推送；macOS、公开 CI 未验证；resume：分支 `claude/navigation-file-url` 的[记录](margin/evidence/B-02/verification.md)和[验收](margin/evidence/B-02/acceptance.md)。
 
 ## Watching
 
