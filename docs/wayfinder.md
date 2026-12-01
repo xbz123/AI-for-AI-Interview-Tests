@@ -13,6 +13,7 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
+- **辅助窗口入口（B-03）** — 2026-12-01：设置、模型选择、裁剪三个窗口判断开发模式只看 `NODE_ENV`，打包版若带 `NODE_ENV=development` 就会加载 `localhost:5180`。已改成和启动器一样要求未打包，新加的 5 个窗口入口测试在 Windows 上通过，两轮 Codex 审查的意见已处理。已提交到本分支，未推送；打包版实机、macOS、公开 CI 都没验证。其余导航加固只登记为 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。resume：分支 `claude/helper-window-dev-url` 的[记录](margin/evidence/B-03/verification.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
 
 ## Watching

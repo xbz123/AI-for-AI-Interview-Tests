@@ -1,0 +1,441 @@
+## tsc --noEmit
+$ node node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit
+exit=0
+
+## build-electron
+$ node scripts/build-electron.js
+[build-electron] Done in 30821ms
+exit=0
+
+## helperWindowStartUrl (after fix)
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
+✔ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (920.3485ms)
+✔ darwin: an unpackaged development run loads the dev server in all five windows (313.0801ms)
+✔ darwin: an unpackaged production run loads the bundled page in all five windows (378.8385ms)
+✔ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (260.0458ms)
+✔ win32: an unpackaged development run loads the dev server in all five windows (177.8881ms)
+✔ win32: an unpackaged production run loads the bundled page in all five windows (176.0492ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3295.7209
+exit=0
+
+## navigationPolicy
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/navigationPolicy.test.mjs
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (220.3691ms)
+✔ links open externally only for https without userinfo, or macOS settings on macOS (88.5735ms)
+✖ window.open and navigation away from the app page are refused without opening the browser (19.9895ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1421.1546
+
+✖ failing tests:
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:39:1
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (220.3691ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1505:11)
+      at fileURLToPath (node:internal/url:1630:35)
+      at Object.isAppPage (evalmachine.<anonymous>:67:73)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/navigationPolicy.test.mjs:41:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:67:1
+✖ window.open and navigation away from the app page are refused without opening the browser (19.9895ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1505:11)
+      at fileURLToPath (node:internal/url:1630:35)
+      at isAppPage (evalmachine.<anonymous>:67:73)
+      at Object.will-navigate (evalmachine.<anonymous>:116:17)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/navigationPolicy.test.mjs:80:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+exit=1
+
+## appIdentity
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/appIdentity.test.mjs
+[SettingsManager] Settings loaded successfully { keys: 1 }
+✔ build selection defaults to temp and rejects release outside CI (33.9186ms)
+✔ local packaging reuses native modules without allowing formal identity locally (9.1347ms)
+✔ guard first-launch preflight uses the built identity before path setup (26.7188ms)
+✔ bootstrap precedes real credentials/storage imports and settings survive a restart (359.21ms)
+✖ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (86.5103ms)
+✖ recursive and directory operations refuse parents containing protected data (72.5032ms)
+✔ disguise restores the build name and leaves persisted paths in its own directory (214.855ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1828.2431
+
+✖ failing tests:
+
+test at electron\margin\__tests__\appIdentity.test.mjs:168:1
+✖ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (86.5103ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-dbWuWa\tmp\margin-isolation-identity-access-5JTPG2\home\Library\Application Support\Natively Local' -> 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-dbWuWa\tmp\margin-isolation-identity-access-5JTPG2\cwd\alias'
+      at Object.symlinkSync (node:fs:1877:11)
+      at Object.guarded [as symlinkSync] (C:\Users\<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-b03-helper-dev\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/appIdentity.test.mjs:178:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-dbWuWa\\tmp\\margin-isolation-identity-access-5JTPG2\\home\\Library\\Application Support\\Natively Local',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-dbWuWa\\tmp\\margin-isolation-identity-access-5JTPG2\\cwd\\alias'
+  }
+
+test at electron\margin\__tests__\appIdentity.test.mjs:209:1
+✖ recursive and directory operations refuse parents containing protected data (72.5032ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-dbWuWa\tmp\margin-isolation-identity-recursive-4IErBw\home\Library\Application Support' -> 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-dbWuWa\tmp\margin-isolation-identity-recursive-4IErBw\cwd\parent-alias'
+      at Object.symlinkSync (node:fs:1877:11)
+      at Object.guarded [as symlinkSync] (C:\Users\<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-b03-helper-dev\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/appIdentity.test.mjs:214:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-dbWuWa\\tmp\\margin-isolation-identity-recursive-4IErBw\\home\\Library\\Application Support',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-dbWuWa\\tmp\\margin-isolation-identity-recursive-4IErBw\\cwd\\parent-alias'
+  }
+exit=1
+
+## vite build
+$ node node_modules/vite/bin/vite.js build
+vite v5.4.21 building for production...
+transforming...
+✓ 3903 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            1.10 kB │ gzip:     0.62 kB
+dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff              4.42 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2             4.93 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2             5.21 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2             5.47 kB
+dist/assets/icon-bi3ZfLMG.png                              5.69 kB
+dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff              5.98 kB
+dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff              6.19 kB
+dist/assets/KaTeX_Size1-Regular-C195tn64.woff              6.50 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2       6.91 kB
+dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2          6.91 kB
+dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf               7.59 kB
+dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff        7.66 kB
+dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff           7.72 kB
+dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2            9.64 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2        10.34 kB
+dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf              10.36 kB
+dist/assets/KaTeX_Script-Regular-D5yQViql.woff            10.59 kB
+dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2          11.32 kB
+dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2             11.35 kB
+dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf              11.51 kB
+dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2         12.03 kB
+dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2           12.22 kB
+dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf              12.23 kB
+dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff         12.32 kB
+dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf        12.34 kB
+dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf           12.37 kB
+dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff           13.21 kB
+dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff              13.30 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2       13.57 kB
+dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff          14.11 kB
+dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff            14.41 kB
+dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff        16.03 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2          16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2              16.44 kB
+dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf             16.65 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2          16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2              16.99 kB
+dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff           18.67 kB
+dist/assets/KaTeX_Math-Italic-DA0__PXp.woff               18.75 kB
+dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff           19.41 kB
+dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf          19.44 kB
+dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf            19.57 kB
+dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf               19.58 kB
+dist/assets/KaTeX_Main-Italic-BMLOBm91.woff               19.68 kB
+dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf           22.36 kB
+dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf             24.50 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2                25.32 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2             26.27 kB
+dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf         27.56 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2              28.08 kB
+dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff                 29.91 kB
+dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff              30.77 kB
+dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf            31.20 kB
+dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf                31.31 kB
+dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf            32.97 kB
+dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff               33.52 kB
+dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf                33.58 kB
+dist/assets/Masterfont - Celeb MF Medium-QyODFAhU.otf     45.02 kB
+dist/assets/Masterfont - Celeb MF Light-DZ7SWwTH.otf      45.55 kB
+dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf                  51.34 kB
+dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf               53.58 kB
+dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf                63.63 kB
+dist/assets/Inter-Light-14LG-y7V.woff2                   112.59 kB
+dist/assets/Inter-Medium-CDhBSFyE.woff2                  114.35 kB
+dist/assets/InterVariable-DiVDrmQJ.woff2                 352.24 kB
+dist/assets/hero-u82bkLM-.webm                           848.96 kB
+dist/assets/index-C41yaNF2.css                           144.05 kB │ gzip:    26.86 kB
+dist/assets/Cropper-BDs9cevm.js                            4.19 kB │ gzip:     1.77 kB
+dist/assets/ui-1ZYGcK1u.js                                66.23 kB │ gzip:    18.13 kB
+dist/assets/vendor-BYsbAiqI.js                           135.44 kB │ gzip:    44.76 kB
+dist/assets/index.es-YVv7jMT5.js                         150.31 kB │ gzip:    51.48 kB
+dist/assets/html2canvas.esm-CBrSDip1.js                  201.42 kB │ gzip:    48.03 kB
+dist/assets/index-nneoZ9Hm.js                          2,243.96 kB │ gzip:   725.30 kB
+dist/assets/pdfCjkFont-CQvK7a2H.js                     3,794.54 kB │ gzip: 2,066.67 kB
+✓ built in 56.42s
+Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/src/lib/sttErrorMapper.ts is dynamically imported by C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/src/components/NativelyInterface.tsx but also statically imported by C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/src/components/ui/RollingTranscript.tsx, dynamic import will not move module into another chunk.
+
+
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+exit=0
+
+## outbound-renderer
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (54220.1558ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (61168.464ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (46240.562ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (25210.8554ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (32627.3742ms)
+[main-output] ===== main-process output of failed case: AG60 mounted help, meeting history and a visible error fallback switch language while preserving content =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:64388/1dcbc3cf-d875-4e3a-83d9-97129235aabb
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+(node:28124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (40995.5288ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (47871.5795ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (46429.167ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (67069.0556ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (41829.3756ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (42833.3099ms)
+✔ AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record (12821.5279ms)
+✔ all seven Markdown callers and streaming sanitize block image loads in a real renderer (9936.9141ms)
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (17878.1634ms)
+✔ mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard (32700.6239ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 581565.4982
+
+✖ failing tests:
+
+test at tests\margin\outbound-renderer.test.mjs:33:28
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (40995.5288ms)
+  AssertionError [ERR_ASSERTION]: 为什么购物车会话
+      at file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/tests/margin/outbound-renderer.test.mjs:587:179
+      at async withMainOutputOnFailure (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/tests/margin/main-eval.mjs:60:16)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+## startup-smoke
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs
+﹣ macOS native termination exits after asynchronous cleanup (2.6697ms) # SKIP
+[startup-smoke] launcher ready 4915 ms; settings ready 4982 ms; observed 15000 ms; exit code 0; windows [{"url":"?window=model-selector","visible":false},{"url":"?window=settings","visible":true},{"url":"?window=overlay","visible":false},{"url":"?window=launcher","visible":true},{"url":"?window=cropper","visible":false}]
+✔ the app starts, opens the launcher and settings, stays up, and quits cleanly (22567.0274ms)
+ℹ launcher ready 4915 ms, settings ready 4982 ms, observed 15000 ms, exit code 0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 42039.5814
+exit=0
+
+## build-electron (fix restored after HEAD baseline)
+$ node scripts/build-electron.js
+[build-electron] Done in 4408ms
+exit=0
+
+## tsc --noEmit (fix restored)
+$ node node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit
+exit=0
+
+## helperWindowStartUrl (fix restored)
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
+✔ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (421.776ms)
+✔ darwin: an unpackaged development run loads the dev server in all five windows (181.8964ms)
+✔ darwin: an unpackaged production run loads the bundled page in all five windows (178.1384ms)
+✔ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (140.7419ms)
+✔ win32: an unpackaged development run loads the dev server in all five windows (140.3314ms)
+✔ win32: an unpackaged production run loads the bundled page in all five windows (143.7023ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1871.6188
+exit=0
+
+## outbound-renderer (second run with fix)
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (31348.4938ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (38778.9983ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (30892.3067ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (11401.424ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (13906.7566ms)
+(node:2120) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (47423.2286ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (35161.0026ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (14272.9178ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (45572.0427ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (20910.3995ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (33267.9559ms)
+✔ AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record (15863.5479ms)
+✔ all seven Markdown callers and streaming sanitize block image loads in a real renderer (7849.0703ms)
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (13377.849ms)
+✔ mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard (28420.6195ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 389902.8382
+exit=0
+
+## startup-smoke (fix restored)
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs
+﹣ macOS native termination exits after asynchronous cleanup (1.5391ms) # SKIP
+[startup-smoke] launcher ready 3189 ms; settings ready 3238 ms; observed 15000 ms; exit code 0; windows [{"url":"?window=model-selector","visible":false},{"url":"?window=settings","visible":true},{"url":"?window=overlay","visible":false},{"url":"?window=launcher","visible":true},{"url":"?window=cropper","visible":false}]
+✔ the app starts, opens the launcher and settings, stays up, and quits cleanly (20408.1755ms)
+ℹ launcher ready 3189 ms, settings ready 3238 ms, observed 15000 ms, exit code 0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 40288.7367
+exit=0
+
