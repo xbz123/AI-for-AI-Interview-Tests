@@ -1,0 +1,195 @@
+﻿# B-04 before fix: store code unchanged (regularFileOpen.ts present but unused)
+# node scripts/build-electron.js && node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/RegularFileOpen.test.mjs
+# node v26.0.0, Microsoft Windows NT 10.0.26200.0
+✖ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (40.1894ms)
+✖ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (37.9175ms)
+✖ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (29.5804ms)
+✔ B-04 LocalContextStore: a regular file imports with valid flags when O_NOFOLLOW is absent (29.421ms)
+✖ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (22.4948ms)
+✔ B-04 LocalContextStore: a missing file still raises ENOENT (8.9885ms)
+✖ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (9.3541ms)
+✖ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (7.0793ms)
+✖ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (8.07ms)
+✔ B-04 PromptSettingsStore: a regular file imports with valid flags when O_NOFOLLOW is absent (10.5703ms)
+✖ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (15.2796ms)
+✔ B-04 PromptSettingsStore: a missing file still raises ENOENT (5.6191ms)
+✔ B-04 openRegularFile keeps O_NOFOLLOW where the platform defines it (13.5128ms)
+✔ B-04 openRegularFile rejects a file without a usable inode or file ID (7.9952ms)
+✔ B-04 openRegularFile rejects an fd that is no longer a regular file and closes it (11.7999ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 7
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 557.5294
+
+✖ failing tests:
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:67:3
+✖ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (40.1894ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:70:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular text file, not a directory or link.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:75:5
+✖ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (37.9175ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:78:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular text file, not a directory or link.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:75:5
+✖ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (29.5804ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:78:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular text file, not a directory or link.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:96:3
+✖ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (22.4948ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     fd: 3,
+  +     file: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-DP92eQ\\tmp\\b04-Mm9Dbr\\junction-0.612200740853765-note.md',
+  +     flags: 0
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:104:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-DP92eQ\\tmp\\b04-Mm9Dbr\\junction-0.612200740853765-note.md', flags: 0, fd: 3 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:67:3
+✖ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (9.3541ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:70:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular UTF-8 SKILL.md file up to 32 KiB.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:75:5
+✖ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (7.0793ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:78:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular UTF-8 SKILL.md file up to 32 KiB.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:75:5
+✖ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (8.07ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:78:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Select a regular UTF-8 SKILL.md file up to 32 KiB.' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at electron\services\__tests__\RegularFileOpen.test.mjs:96:3
+✖ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (15.2796ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     fd: 3,
+  +     file: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-DP92eQ\\tmp\\b04-Mm9Dbr\\junction-0.11591639282579602-SKILL.md',
+  +     flags: 0
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/RegularFileOpen.test.mjs:104:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-DP92eQ\\tmp\\b04-Mm9Dbr\\junction-0.11591639282579602-SKILL.md', flags: 0, fd: 3 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+# exit code: 1
+

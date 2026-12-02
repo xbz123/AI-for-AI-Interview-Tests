@@ -56,8 +56,12 @@ test('generation policy failed atomic save keeps old memory and disk deadlines',
   assert.deepEqual(plain(manager.getGenerationPolicy()), previous);
   assert.equal(disk.files.get(disk.filename).toString(), before);
 });
+// CredentialsManager builds its paths with the host's path.join from app.getPath('userData'),
+// so the synthetic keys are built the same way ('\synthetic\credentials.enc' on Windows).
+const SYNTHETIC_USER_DATA = '/synthetic';
+const syntheticPath = name => path.join(SYNTHETIC_USER_DATA, name);
 function storage() {
-  const filename = '/synthetic/credentials.enc';
+  const filename = syntheticPath('credentials.enc');
   const files = new Map([[filename, Buffer.from('cipher:' + JSON.stringify({ openaiApiKey: 'synthetic-old' }))]]);
   let fault;
   const reads = [];
@@ -91,7 +95,7 @@ function storage() {
     vm.runInNewContext(compile(read('electron/services/CredentialsManager.ts')), {
       module, exports: module.exports, Buffer, URL, console: quiet,
       require(id) {
-        if (id === 'electron') return { app: { getPath: () => '/synthetic' }, safeStorage };
+        if (id === 'electron') return { app: { getPath: () => SYNTHETIC_USER_DATA }, safeStorage };
         if (id === 'fs') return fakeFs;
         if (id === './outbound') return require('../../../dist-electron/electron/services/outbound.js');
         if (id === './proxy/settings') return require('../../../dist-electron/electron/services/proxy/settings.js');
@@ -308,11 +312,11 @@ test('unreadable credentials are offered for discard only after a decrypt or par
     assert.equal(discarded.ok, true);
     assert.match(discarded.backupName, /^credentials\.enc\.unreadable-[0-9T-]+Z$/);
     assert.equal(disk.files.has(disk.filename), false, 'the original name is free for a new store');
-    assert.deepEqual(disk.files.get(`/synthetic/${discarded.backupName}`), original, 'the backup keeps the original bytes');
+    assert.deepEqual(disk.files.get(syntheticPath(discarded.backupName)), original, 'the backup keeps the original bytes');
     assert.deepEqual(plain(manager.getLoadStatus()), { ok: true });
     assert.equal(manager.setOpenaiApiKey('synthetic-new').ok, true, 'saving works again after the discard');
     assert.equal(disk.boot().getOpenaiApiKey(), 'synthetic-new');
-    assert.deepEqual(disk.files.get(`/synthetic/${discarded.backupName}`), original, 'a later save leaves the backup alone');
+    assert.deepEqual(disk.files.get(syntheticPath(discarded.backupName)), original, 'a later save leaves the backup alone');
   }
   for (const fault of ['read', 'unavailable']) {
     const disk = storage();

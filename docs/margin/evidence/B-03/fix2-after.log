@@ -1,0 +1,17 @@
+## helperWindowStartUrl (exact bundled URL, built __dirname) after fix, rerun after mutations restored
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
+✔ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (1272.4701ms)
+✔ darwin: an unpackaged development run loads the dev server in all five windows (310.9601ms)
+✔ darwin: an unpackaged production run loads the bundled page in all five windows (306.9397ms)
+✔ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (260.2277ms)
+✔ win32: an unpackaged development run loads the dev server in all five windows (239.0374ms)
+✔ win32: an unpackaged production run loads the bundled page in all five windows (259.394ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3992.1048
+exit=0

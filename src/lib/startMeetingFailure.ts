@@ -20,6 +20,8 @@ export const START_FAILURE_MIC_DENIED_MAC = 'The meeting could not start because
 // Main only checks microphone access on macOS today; this is the same guidance should it ever report one elsewhere.
 export const START_FAILURE_MIC_DENIED_OTHER = 'The meeting could not start because microphone access is blocked. Allow it in Settings → Privacy → Microphone, then restart {name}.';
 export const START_FAILURE_OTHER = 'The meeting could not start.';
+// Main refuses a practice beside a real meeting, and the reverse (electron/main.ts); the text is its own message.
+const PRACTICE_REFUSALS = ['A meeting is running. End it before starting a practice.', 'A practice is running. End it before starting a meeting.'];
 
 // Null means nothing to show here: the meeting started, the unsaved-meeting banner
 // already explains the refusal, or the app is quitting.
@@ -30,6 +32,7 @@ export function describeStartFailure(result: unknown, options: { isMac: boolean 
     if (reply.code === 'pending-unsaved-meeting') return null;
     const error = typeof reply.error === 'string' ? reply.error.trim() : '';
     if (error.startsWith('Application is quitting')) return null;
+    if (PRACTICE_REFUSALS.includes(error)) return { kind: 'other', message: error };
     if (error.startsWith('STT is not configured')) {
         return { kind: 'stt-not-configured', message: START_FAILURE_STT_NOT_CONFIGURED };
     }

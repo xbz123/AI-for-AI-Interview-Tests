@@ -9,6 +9,8 @@ interface TopPillProps {
     onQuit: () => void;
     appearance: OverlayAppearance;
     onLogoClick?: () => void;
+    /** Marks a practice (not a real meeting) in the pill. */
+    badge?: string;
 }
 
 export default function TopPill({
@@ -17,6 +19,7 @@ export default function TopPill({
     onQuit,
     appearance,
     onLogoClick,
+    badge,
 }: TopPillProps) {
     return (
         <div className="flex justify-center mt-2 select-none z-50">
@@ -57,6 +60,15 @@ export default function TopPill({
                         />
                     </button>
                 </div>
+
+                {badge && (
+                    <span
+                        className="px-2.5 py-1 rounded-full border overlay-chip-surface overlay-text-primary text-[11px] font-semibold tracking-wide"
+                        style={appearance.chipStyle}
+                    >
+                        {badge}
+                    </span>
+                )}
 
                 {/* CENTER SEGMENT */}
                 <button
