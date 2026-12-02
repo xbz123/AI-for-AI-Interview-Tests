@@ -1,0 +1,21 @@
+## build-electron (fixed navigationPolicy.ts, dist-electron cleared first)
+$ node scripts/build-electron.js
+[build-electron] Done in 4538ms
+exit=0
+
+## tsc --noEmit
+$ node node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit
+exit=0
+
+## node --check b02-navigation.mjs
+$ node --check docs/margin/evidence/B-02/b02-navigation.mjs
+exit=0
+
+## node --check b02-markdown.mjs
+$ node --check docs/margin/evidence/B-02/b02-markdown.mjs
+exit=0
+
+## node --check b02-drop.mjs
+$ node --check docs/margin/evidence/B-02/b02-drop.mjs
+exit=0
+

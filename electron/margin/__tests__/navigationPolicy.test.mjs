@@ -12,7 +12,12 @@ const ts = require('typescript');
 // Replaces the source-string checks of the old open-external allowlist with the
 // behaviour of the shared rule. The real-window wiring is checked by the
 // outbound-renderer gate (tests/margin/outbound-renderer.test.mjs).
-function policy({ packaged = true, env = 'production', platform = 'darwin', fail = false } = {}) {
+// The module uses the host's path and fileURLToPath, so the app path has a drive on Windows.
+const WIN = process.platform === 'win32';
+const APP_PATH = WIN ? 'C:\\temp\\resources\\app.asar' : '/Applications/temp.app/Contents/Resources/app.asar';
+const APP_URL = WIN ? 'file:///C:/temp/resources/app.asar' : 'file:///Applications/temp.app/Contents/Resources/app.asar';
+
+function policy({ packaged = true, env = 'production', platform = 'darwin', fail = false, envThrows = false } = {}) {
   const opened = [];
   const warnings = [];
   const created = [];
@@ -21,11 +26,11 @@ function policy({ packaged = true, env = 'production', platform = 'darwin', fail
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText, {
     module, exports: module.exports, URL,
     console: { warn: (...args) => warnings.push(args) },
-    process: { env: { NODE_ENV: env }, platform },
+    process: { get env() { if (envThrows) throw Error('synthetic'); return { NODE_ENV: env }; }, platform },
     require(id) {
       if (id === 'electron') return {
         app: {
-          getAppPath: () => '/Applications/temp.app/Contents/Resources/app.asar', isPackaged: packaged,
+          getAppPath: () => APP_PATH, isPackaged: packaged,
           on: (name, listener) => { if (name === 'web-contents-created') created.push(listener); },
         },
         shell: { openExternal: async url => { if (fail) throw Error('synthetic'); opened.push(url); } },
@@ -38,10 +43,18 @@ function policy({ packaged = true, env = 'production', platform = 'darwin', fail
 
 test('only the bundled page counts as the app page; the dev origin only in an unpackaged dev run', () => {
   const p = policy();
-  assert.equal(p.isAppPage('file:///Applications/temp.app/Contents/Resources/app.asar/dist/index.html?window=launcher#x'), true);
-  assert.equal(p.isAppPage('file:///Applications/temp.app/Contents/Resources/app.asar/dist/../dist/index.html'), true);
-  for (const url of ['file:///etc/hosts', 'file:///Applications/temp.app/Contents/Resources/app.asar/dist/other.html',
+  assert.equal(p.isAppPage(`${APP_URL}/dist/index.html?window=launcher#x`), true);
+  assert.equal(p.isAppPage(`${APP_URL}/dist/../dist/index.html`), true);
+  for (const url of ['file:///etc/hosts', `${APP_URL}/dist/other.html`,
     'http://localhost:5180/', 'https://example.com/', 'data:text/html,x', 'not a url']) assert.equal(p.isAppPage(url), false, url);
+  // B-02: file URLs that fileURLToPath rejects (no drive on Windows, encoded / or \) are
+  // not the app page, and the check does not throw.
+  for (const url of ['file:///etc/hosts', 'file://localhost/etc/hosts', 'file:///temp/resources/app.asar/dist/index.html',
+    `${APP_URL}/dist%2Findex.html`, `${APP_URL}/dist%5Cindex.html`]) {
+    let result;
+    assert.doesNotThrow(() => { result = p.isAppPage(url); }, url);
+    assert.equal(result, false, url);
+  }
   assert.equal(policy({ packaged: false, env: 'development' }).isAppPage('http://localhost:5180/?window=overlay'), true);
   assert.equal(policy({ packaged: true, env: 'development' }).isAppPage('http://localhost:5180/'), false);
   assert.equal(policy({ packaged: false, env: 'production' }).isAppPage('http://localhost:5180/'), false);
@@ -77,11 +90,30 @@ test('window.open and navigation away from the app page are refused without open
     assert.equal(prevented, true, url);
   }
   let appPagePrevented = false;
-  handlers['will-navigate']({ url: 'file:///Applications/temp.app/Contents/Resources/app.asar/dist/index.html?window=overlay', preventDefault: () => { appPagePrevented = true; } });
+  handlers['will-navigate']({ url: `${APP_URL}/dist/index.html?window=overlay`, preventDefault: () => { appPagePrevented = true; } });
   assert.equal(appPagePrevented, false, 'the app page itself still loads');
+  for (const url of ['file:///etc/hosts', 'file://localhost/etc/hosts', `${APP_URL}/dist%2Findex.html`]) {
+    let prevented = false;
+    assert.doesNotThrow(() => handlers['will-navigate']({ url, preventDefault: () => { prevented = true; } }), url);
+    assert.equal(prevented, true, url);
+  }
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(p.opened, [], 'only the open-external IPC opens the browser');
   const attach = { prevented: false, preventDefault() { this.prevented = true; } };
   handlers['will-attach-webview'](attach);
   assert.equal(attach.prevented, true);
+});
+
+test('navigation is refused when the app-page check itself throws', () => {
+  // Unpackaged, so isAppPage reads process.env for the dev origin; that read throws here.
+  const p = policy({ packaged: false, envThrows: true });
+  p.installNavigationPolicy();
+  const handlers = {};
+  const contents = { setWindowOpenHandler: () => {}, on: (name, listener) => { handlers[name] = listener; } };
+  for (const listener of p.created) listener({}, contents);
+  assert.throws(() => p.isAppPage('http://localhost:5180/'), /synthetic/, 'precondition: the check throws');
+  let prevented = false;
+  assert.doesNotThrow(() => handlers['will-navigate']({ url: 'http://localhost:5180/', preventDefault: () => { prevented = true; } }));
+  assert.equal(prevented, true);
+  assert.equal(p.warnings.length, 1);
 });
