@@ -48,7 +48,7 @@ test('What to Answer with a typed question: fails, Retry succeeds, history shows
 
   const first = helper.beginGenerationTask(); first.entryPoint = 'what-to-say';
   await assert.rejects(() => helper.runGeneration(
-    () => engine.runWhatShouldISay(question, 0.8, undefined, { skipCooldown: true, errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
+    () => engine.runWhatShouldISay(question, 0.8, undefined, { errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
   assert.equal(endMeeting(session).some(entry => entry.answer === 'RETRY ANSWER'), false);
 
   const retry = retryTask(helper, first);
@@ -152,14 +152,14 @@ test('manual What to Answer without a question: the Retry row matches what a suc
     return task;
   };
   const success = manualTask();
-  await helper.runGeneration(() => engine.runWhatShouldISay(undefined, 0.8, undefined, { manual: true, skipCooldown: true, errorDelivery: 'caller' }), 'interview', undefined, success);
+  await helper.runGeneration(() => engine.runWhatShouldISay(undefined, 0.8, undefined, { manual: true, errorDelivery: 'caller' }), 'interview', undefined, success);
   const succeeded = endMeeting(session).find(entry => entry.answer === 'FIRST SHARD');
   assert.ok(succeeded, 'the success path recorded a row');
 
   engine.whatToAnswerLLM = { async *generateStream() { throw Object.assign(new Error('provider down'), { status: 500 }); } };
   const first = manualTask();
   await assert.rejects(() => helper.runGeneration(
-    () => engine.runWhatShouldISay(undefined, 0.8, undefined, { manual: true, skipCooldown: true, errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
+    () => engine.runWhatShouldISay(undefined, 0.8, undefined, { manual: true, errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
   const retry = retryTask(helper, first);
   await helper.runGeneration(() => engine.runPreparedRetry({ userContent: PROMPT }), 'interview', undefined, retry);
   const retried = endMeeting(session).find(entry => entry.answer === 'RETRY SHARD');
@@ -263,7 +263,7 @@ test('What to Answer: a failed first attempt is listed under the typed question,
   engine.whatToAnswerLLM = { async *generateStream() { throw Object.assign(new Error('provider down'), { status: 500 }); } };
   const first = helper.beginGenerationTask(); first.entryPoint = 'what-to-say';
   await assert.rejects(() => helper.runGeneration(
-    () => engine.runWhatShouldISay(question, 0.8, undefined, { skipCooldown: true, errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
+    () => engine.runWhatShouldISay(question, 0.8, undefined, { errorDelivery: 'caller' }), 'interview', undefined, first), /provider down/);
   const usage = endMeeting(session);
   const rows = usage.filter(entry => entry.requestId === first.requestId);
   assert.equal(rows.length, 1);

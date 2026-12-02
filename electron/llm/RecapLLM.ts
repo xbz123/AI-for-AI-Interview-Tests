@@ -26,7 +26,7 @@ export class RecapLLM {
         if (!context.trim()) return "";
         const promptOverride = this.llmHelper.getPromptTier() === 'tiny' ? TINY_RECAP_PROMPT : UNIVERSAL_RECAP_PROMPT;
         const fittedContext = this.llmHelper.fitContextForCurrentModel(context);
-        const stream = this.llmHelper.streamChat(fittedContext, undefined, undefined, promptOverride, false, false, [], undefined, true, purpose);
+        const stream = this.llmHelper.streamChat(fittedContext, undefined, undefined, promptOverride, false, [], undefined, true, purpose);
         let fullResponse = "";
         for await (const chunk of stream) fullResponse += chunk;
         return this.clampRecapResponse(fullResponse);

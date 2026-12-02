@@ -86,10 +86,6 @@ export class StealthKeyboardManager {
      * is created. State broadcasts (active/inactive) still fan out to all
      * windows (cheap, low-sensitivity); only key events are scoped.
      */
-    public setOverlayBoundsProvider(provider: (() => OverlayBoundsInput | null) | null): void {
-        this.overlayBoundsProvider = provider;
-    }
-
     public setOverlayWindow(win: BrowserWindow | null): void {
         // ROUND 4 FIX (#5): bump the token on EVERY call, including null
         // clears. R3 had skipped the bump on null which technically worked

@@ -197,15 +197,7 @@ const App: React.FC = () => {
     console.log("[App.tsx] handleEndMeeting triggered");
 
     // Local bookkeeping that does not depend on the main process.
-    const startStr = localStorage.getItem('natively_last_meeting_start');
-    if (startStr) {
-      const duration = Date.now() - parseInt(startStr, 10);
-      const threshold = import.meta.env.DEV ? 10000 : 180000;
-      if (duration >= threshold) {
-        localStorage.setItem('natively_show_profile_toaster', 'true');
-      }
-      localStorage.removeItem('natively_last_meeting_start');
-    }
+    localStorage.removeItem('natively_last_meeting_start');
 
     // Fire-and-forget: main's endMeeting() handler now performs the
     // launcher swap synchronously at the top, BEFORE any blocking audio

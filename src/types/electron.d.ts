@@ -53,7 +53,6 @@ export interface ElectronAPI {
   toggleWindow: () => Promise<void>
   showWindow: (inactive?: boolean) => Promise<void>
   hideWindow: () => Promise<void>
-  hideOverlay: () => Promise<void>
   getMeetingActive: () => Promise<boolean>
   onMeetingStateChanged: (callback: (data: { isActive: boolean }) => void) => () => void
   onWindowMaximizedChanged: (callback: (isMaximized: boolean) => void) => () => void
@@ -71,11 +70,8 @@ export interface ElectronAPI {
   getWindowPreferences: () => Promise<WindowPreferenceResult[]>
   onWindowPreferenceResult: (callback: (result: WindowPreferenceResult) => void) => () => void
   setUndetectable: (state: boolean) => Promise<WindowPreferenceResult>
-  getUndetectable: () => Promise<boolean>
   setOverlayMousePassthrough: (enabled: boolean) => Promise<WindowPreferenceResult>
-  getOverlayMousePassthrough: () => Promise<boolean>
   setDisguise: (mode: 'terminal' | 'settings' | 'activity' | 'none') => Promise<WindowPreferenceResult>
-  getDisguise: () => Promise<'none' | 'terminal' | 'settings' | 'activity'>
   setOpenAtLogin: (open: boolean) => Promise<{ success: boolean; error?: string }>
   getOpenAtLogin: () => Promise<boolean>
   onSettingsVisibilityChange: (callback: (isVisible: boolean) => void) => () => void
@@ -139,13 +135,10 @@ export interface ElectronAPI {
     answer: string | null;
     question?: string;
     error?: string;
-    /** Vision pipeline outcome — replaces legacy screenContextStatus/ocrTextLength fields */
     generationStatus?: string;
-    screenContextStatus?: 'not_available' | 'available' | 'failed';
     visionProviderUsed?: string;
     visionModelUsed?: string;
     visionAttempts?: number;
-    visionFailureReason?: 'no_vision_provider' | 'all_vision_failed' | 'scope_blocked' | 'provider_timeout';
     imageCount?: number;
     usedImageInput?: boolean;
   }>
@@ -197,7 +190,7 @@ export interface ElectronAPI {
   onSessionReset: (callback: () => void) => () => void;
 
   // Streaming listeners
-  streamGeminiChat: (message: string, imagePaths?: string[], context?: string, options?: { skipSystemPrompt?: boolean, ignoreKnowledgeMode?: boolean, owner?: string, generationKind?: 'interview' | 'written', speechActionId?: string, clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean }) => Promise<void>
+  streamGeminiChat: (message: string, imagePaths?: string[], context?: string, options?: { skipSystemPrompt?: boolean, owner?: string, generationKind?: 'interview' | 'written', speechActionId?: string, clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean }) => Promise<void>
   onGeminiStreamToken: (callback: (token: string, metadata?: import('./generationMetadata').GenerationMetadata) => void, owner?: string) => () => void
   enableGenerationPresentation: () => Promise<void>;
   reportFirstVisible: (requestId: string) => void;

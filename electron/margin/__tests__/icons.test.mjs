@@ -76,15 +76,8 @@ test('generated inventory, raster dimensions and ICNS/ICO structures are intact'
   assert.equal(offset, ico.length);
 });
 
-test('inline logo renders the approved two-line glyph and resource references exist', async () => {
-  const source = read('src/components/NativelyLogoMark.tsx').toString();
-  const exports = {};
-  vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React, esModuleInterop: true } }).outputText,
-    { exports, require });
-  const React = require('react');
-  const inline = require('react-dom/server').renderToStaticMarkup(React.createElement(exports.NativelyLogoMark, { size: 22 }));
-  const pixels = svg => sharp(Buffer.from(svg), { density: 288 }).resize(22, 22).raw().toBuffer();
-  assert.deepEqual(await pixels(inline), await pixels(read('scripts/icons/glyph.svg')));
+// REF-10: the inline logo component (NativelyLogoMark) had no user and was removed with its render check.
+test('packaged icon resource references exist', async () => {
   const build = require('../../../electron-builder.config.cjs');
   for (const file of [build.mac.icon, build.win.icon]) assert.ok(fs.existsSync(path.join(REPO, file)), file);
   assert.equal(build.mac.icon, 'assets/margin.icns');

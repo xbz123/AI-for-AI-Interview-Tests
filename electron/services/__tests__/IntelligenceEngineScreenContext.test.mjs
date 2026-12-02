@@ -42,16 +42,12 @@ async function makeEngine() {
   return { engine, session };
 }
 
-test('runWhatShouldISay passes screenContext and preserves imagePaths', async () => {
+// REF-10: the screen-context slot had no producer and was removed; the answer stream takes
+// (transcript, temporal, intent, imagePaths, currentQuestion).
+test('runWhatShouldISay preserves imagePaths and sends no screen-context argument', async () => {
   const { engine, session } = await makeEngine();
   const calls = [];
   const imagePaths = ['/tmp/natively-test-screen.png'];
-  const screenContext = {
-    ocrText: 'Visible prompt: explain the error on screen',
-    imagePath: imagePaths[0],
-    timestamp: Date.now(),
-    hash: 'screen-hash-1',
-  };
 
   session.addTranscript({
     speaker: 'interviewer',
@@ -61,26 +57,24 @@ test('runWhatShouldISay passes screenContext and preserves imagePaths', async ()
   });
 
   engine.whatToAnswerLLM = {
-    async *generateStream(cleanedTranscript, temporalContext, intentResult, receivedImagePaths, receivedScreenContext) {
-      calls.push({ cleanedTranscript, temporalContext, intentResult, receivedImagePaths, receivedScreenContext });
+    async *generateStream(...args) {
+      const [cleanedTranscript, temporalContext, intentResult, receivedImagePaths] = args;
+      calls.push({ cleanedTranscript, temporalContext, intentResult, receivedImagePaths, argCount: args.length });
       yield 'Use the visible error message to explain the fix.';
     }
   };
 
-  const answer = await engine.runWhatShouldISay(undefined, 0.8, imagePaths, {
-    skipCooldown: true,
-    screenContext,
-  });
+  const answer = await engine.runWhatShouldISay(undefined, 0.8, imagePaths, {});
 
   assert.equal(answer, 'Use the visible error message to explain the fix.');
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].receivedImagePaths, imagePaths);
-  assert.equal(calls[0].receivedScreenContext, screenContext);
+  assert.equal(calls[0].argCount, 5);
 });
 
-test('runWhatShouldISay works without screenContext', async () => {
+test('runWhatShouldISay works without images', async () => {
   const { engine, session } = await makeEngine();
-  let receivedScreenContext = 'unset';
+  let receivedImagePaths = 'unset';
 
   session.addTranscript({
     speaker: 'interviewer',
@@ -90,14 +84,14 @@ test('runWhatShouldISay works without screenContext', async () => {
   });
 
   engine.whatToAnswerLLM = {
-    async *generateStream(_cleanedTranscript, _temporalContext, _intentResult, _imagePaths, screenContext) {
-      receivedScreenContext = screenContext;
+    async *generateStream(_cleanedTranscript, _temporalContext, _intentResult, imagePaths) {
+      receivedImagePaths = imagePaths;
       yield 'Answer from transcript only.';
     }
   };
 
-  const answer = await engine.runWhatShouldISay(undefined, 0.8, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay(undefined, 0.8, undefined, {});
 
   assert.equal(answer, 'Answer from transcript only.');
-  assert.equal(receivedScreenContext, undefined);
+  assert.equal(receivedImagePaths, undefined);
 });

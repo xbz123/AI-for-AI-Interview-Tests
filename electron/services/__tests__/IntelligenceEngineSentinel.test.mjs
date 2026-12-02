@@ -46,7 +46,7 @@ test('runWhatShouldISay suppresses nothing-actionable sentinel output', async ()
   engine.on('suggested_answer_token', token => events.push(['token', token]));
   engine.on('suggested_answer', answer => events.push(['final', answer]));
 
-  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, {});
 
   assert.equal(answer, null);
   assert.deepEqual(events, []);
@@ -60,7 +60,7 @@ test('runWhatShouldISay suppresses nothing-to-capture sentinel output', async ()
   engine.on('suggested_answer_token', token => events.push(['token', token]));
   engine.on('suggested_answer', answer => events.push(['final', answer]));
 
-  const answer = await engine.runWhatShouldISay('anything to capture?', 0.9, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay('anything to capture?', 0.9, undefined, {});
 
   assert.equal(answer, null);
   assert.deepEqual(events, []);
@@ -74,7 +74,7 @@ test('runWhatShouldISay suppresses normalized sentinel variants', async () => {
   engine.on('suggested_answer_token', token => events.push(['token', token]));
   engine.on('suggested_answer', answer => events.push(['final', answer]));
 
-  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, {});
 
   assert.equal(answer, null);
   assert.deepEqual(events, []);
@@ -87,7 +87,7 @@ test('runWhatShouldISay does not suppress near-match real answers', async () => 
   const finals = [];
   engine.on('suggested_answer', answer => finals.push(answer));
 
-  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay('anything actionable?', 0.9, undefined, {});
 
   assert.equal(answer, nearMatch);
   assert.deepEqual(finals, [nearMatch]);
@@ -102,7 +102,7 @@ test('runWhatShouldISay still emits and stores real answers', async () => {
   engine.on('suggested_answer_token', token => tokens.push(token));
   engine.on('suggested_answer', answer => finals.push(answer));
 
-  const answer = await engine.runWhatShouldISay('how should I answer?', 0.9, undefined, { skipCooldown: true });
+  const answer = await engine.runWhatShouldISay('how should I answer?', 0.9, undefined, {});
 
   assert.equal(answer, realAnswer);
   assert.deepEqual(tokens, ['I would explain ', 'the tradeoff clearly ', 'and ask which constraint matters most.']);

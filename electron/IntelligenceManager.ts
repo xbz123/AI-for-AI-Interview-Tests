@@ -13,7 +13,6 @@ import { SessionTracker, type ConversationBase, type TranscriptView } from './Se
 import type { FrozenSpeech } from './audio/MeetingSttSession';
 import { IntelligenceEngine } from './IntelligenceEngine';
 import { MeetingPersistence } from './MeetingPersistence';
-import { ScreenContext } from './services/screen/ScreenContextService';
 
 // Re-export types for backward compatibility
 export type { TranscriptSegment, ContextItem } from './SessionTracker';
@@ -88,14 +87,8 @@ export class IntelligenceManager extends EventEmitter {
         this.session.setMeetingMetadata(metadata);
     }
 
-    addTranscript(segment: import('./SessionTracker').TranscriptSegment, skipRefinementCheck: boolean = false): void {
-        if (skipRefinementCheck) {
-            // Direct add without refinement detection
-            this.session.addTranscript(segment);
-        } else {
-            // Let the engine handle transcript + refinement detection
-            this.engine.handleTranscript(segment, false);
-        }
+    addTranscript(segment: import('./SessionTracker').TranscriptSegment): void {
+        this.session.addTranscript(segment);
     }
 
     hasFinalUserSegments(keys: readonly string[]): boolean {
@@ -139,7 +132,7 @@ export class IntelligenceManager extends EventEmitter {
     // Mode Executors (delegates to engine)
     // ============================================
 
-    async runWhatShouldISay(question?: string, confidence?: number, imagePaths?: string[], options?: { manual?: boolean; beforeGenerate?: (signal: AbortSignal) => Promise<TranscriptView | void>; skipCooldown?: boolean; errorDelivery?: 'caller'; screenContext?: ScreenContext }): Promise<string | null> {
+    async runWhatShouldISay(question?: string, confidence?: number, imagePaths?: string[], options?: { manual?: boolean; beforeGenerate?: (signal: AbortSignal) => Promise<TranscriptView | void>; errorDelivery?: 'caller' }): Promise<string | null> {
         return this.engine.runWhatShouldISay(question, confidence, imagePaths, options);
     }
 
