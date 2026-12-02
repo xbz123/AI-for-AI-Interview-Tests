@@ -1,0 +1,3 @@
+startup exit 0
+outbound exit 0
+practice exit 1

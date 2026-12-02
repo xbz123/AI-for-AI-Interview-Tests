@@ -104,3 +104,44 @@
 ## 隐私
 
 日志中的本机用户目录前缀已替换为 `<HOME>`。证据不含密钥或个人信息；测试只用合成数据与隔离守卫。
+
+## 并入最新 main 后复核（2026-12-02）
+
+- HEAD `70b784ded`（REF-10 `2dc312b6b` + 合并 main `b4e4ff7cc`：练习模式、B-02、B-03、B-04、WIN-UNIT），工作树无改动；本节证据在 `merged/`、`merged-gates/`，用户目录前缀替换为 `<USER>`。
+- 依赖未变（`b3303bbf0..main` 未改 `package.json`/`package-lock.json`），沿用已装的 `node_modules` 与 Electron 分发件。
+
+### 死代码复核
+
+- 合并没有改变 REF-10 本身：`git diff -U0 b3303bbf0 2dc312b6b` 与 `git diff -U0 refs/heads/main HEAD`（electron、src、tests、scripts）的增删行逐行相同。
+- 对批次 ①②③ 的每个删除符号、IPC 通道、事件、桥成员、localStorage 键、i18n 原文在 electron、src、tests、scripts 全量检索：除 REF-10 自己写的说明注释和“断言不存在”的用例外无引用。仍命中的同名项都是保留的东西：主进程 `AppState.getUndetectable/getDisguise/getOverlayMousePassthrough`、`WindowHelper.hideOverlay`（窗口逻辑，批次 ② 已说明保留）、`SessionTracker/IntelligenceManager.handleTranscript`（会话入口，非被删的 `IntelligenceEngine.handleTranscript`）、测试伪 LLMHelper 上的 `customNotes: ''`。另有 `src/lib/__tests__/manualAnswerRenderer.test.mjs` 两处伪依赖 `setScreenContextStatus() {}`，被测代码已不读取，无效果，未改。
+- main 新增代码（`electron/practice/*`、`main.ts` 练习接线、`ipcHandlers` 的 `get-practice-state`/`rehearsal-line-ended`、preload/`electron.d.ts` 新成员、`App.tsx`、`Launcher`、`NativelyInterface`、`PracticeStartDialog`、`rehearsalVoice`、`practice-demo.test.mjs` 等）没有调用被删的函数、通道、事件或桥成员，也不依赖被删的键或字段。`App.tsx` 保留 `if (!practice) localStorage.setItem('natively_last_meeting_start', …)`。
+- 位置参数逐个人工核对（main 未新增任何调用点）：`streamChat`/`_streamChatInner` 取 `args[5]`=scopes、`args[6]`=signal，所有生产调用点（`WhatToAnswerLLM`、`RecapLLM` 非流式、`gemini-chat-stream`、`chat`、`chatWithGemini`、各 LLM 包装）和测试调用点、伪 `streamChat` 的下标都按新签名；`WhatToAnswerLLM.generateStream` 唯一生产调用点 `IntelligenceEngine` 传 5 个参数（第 5 个为 currentQuestion）；`addTranscript` 三处生产调用都只传一个段；`runWhatShouldISay` 的 options 不含 `screenContext`。练习模式的回答经 `LLMHelper.selectedGeneration` 里的 `practiceAnswers` 分支进入，不经新的位置参数。
+- 结论：无需修复。
+
+### 复跑
+
+| 命令 | 退出码 | 结果 |
+| --- | --- | --- |
+| `node scripts/build-electron.js` | 0 | `merged/build-electron.log` |
+| `node_modules/.bin/tsc.cmd -p electron/tsconfig.json --noEmit` | 0 | `merged/tsc-electron.log` |
+| `node_modules/.bin/tsc.cmd --noEmit -p .` | 0 | `merged/tsc-renderer.log` |
+| `node_modules/.bin/vite.cmd build` | 0 | `merged/vite-build.log` |
+| `node scripts/margin/run-gates.mjs --only retired,preload-contract,ipc-channels,tests --out docs/margin/evidence/REF-10/merged-gates` | 1 | retired、preload-contract、ipc-channels 通过；tests 158 个文件 1383 条，1368 通过、13 失败、2 跳过，隔离守卫无拦截 |
+| `node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/services/__tests__/NetworkProxy.test.mjs`（3 次） | 0 / 0 / 0 | 每次 15/15 通过，`merged/networkproxy-rerun-*.log` |
+| `node scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs` | 0 | 1 通过，1 跳过（macOS 专用） |
+| `node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs` | 0 | 15/15 通过（含 AG60，一次通过），约 355 秒 |
+| `node scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs`（附加） | 1 | 4 条全失败：本机 `better-sqlite3` 未编译原生模块（`Could not locate the bindings file`），第 2 条是第 1 条留下运行中的会议所致；与 `storage` 同属本机不可运行项 |
+
+单测 13 条失败：
+- 12 条是本机不能建 symlink（`EPERM: operation not permitted, symlink`）：`appIdentity` 2、`licenseInventory` 3、`ImagePathValidation` 5、`LocalContext` 1、`PromptSkillConsumerChain` 1。
+- 1 条 `NetworkProxy :: OpenAI, Anthropic, Groq and Gemini SDKs reach the service through the proxy and still refuse 307`：4 路并发下一次 SDK 请求约 10 秒未到达代理（`5 !== 6`）；该文件和 `NetworkProxy`/出站代码在 REF-10 与这次合并中都没改，单独连跑 3 次全部通过，按并发时序抖动记录。
+
+### 提示词逐字节核对
+
+- 用 `git worktree add --detach` 在临时目录检出 `refs/heads/main`（`node_modules` 以目录联接借用），各自 `build-electron` 后在隔离守卫下运行同一脚本 `merged/prompt-capture/capture.cjs`，用完删除联接与临时工作树。
+- 场景：`WhatToAnswerLLM.generateStream` 经伪 `streamChat` 4 种（纯转写 full、tiny 档含图与问题、full 档含历史与意图、拒绝 profile_history）；经真实 `LLMHelper`（`streamChat → _streamChatBody → selectedGeneration → generateOnce`）到伪 Gemini SDK 2 种（纯转写、图+问题+历史）；新增练习模式 2 种（练习源 `practiceAnswers` 收到的完整 `GenerateRequest`：what-to-say、截图题）；`PromptAssembler.assemble` 两种预算（1000、8000）。
+- 结果：按各版本的参数位置取字段后，除 `PromptAssembler` 返回的 `metadata.screenContextAvailable`（REF-10 有意删除，恒为 false，不发往模型）外逐字节相同；去掉该键后两份 JSON `cmp` 无差异、SHA-256 相同（`merged/prompt-capture/sha256.txt`）。main 一侧传入 `_streamChatBody` 的被删参数 `ignoreKnowledgeMode` 恒为 `true`、函数体从不读取。
+
+### 未验证
+
+- `regression`、`storage`、`practice-demo`、`guard-selftest`：本机缺 `better-sqlite3` 原生模块或未在要求中；macOS、真实服务、打包产物仍未验证。
