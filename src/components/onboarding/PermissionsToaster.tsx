@@ -52,9 +52,11 @@ type PermStatus = 'granted' | 'denied' | 'not-determined' | 'restricted' | 'load
 interface Props {
   isOpen:    boolean;
   onDismiss: () => void;
+  /** First run only: closes the card and starts a demo practice. Never forced. */
+  onTryDemo?: () => void;
 }
 
-export const PermissionsToaster: React.FC<Props> = ({ isOpen, onDismiss }) => {
+export const PermissionsToaster: React.FC<Props> = ({ isOpen, onDismiss, onTryDemo }) => {
   const { t } = useI18n();
   const [visible,    setVisible]    = useState(false);
   const [platform,   setPlatform]   = useState<string>('darwin');
@@ -283,6 +285,19 @@ export const PermissionsToaster: React.FC<Props> = ({ isOpen, onDismiss }) => {
                     </span>
                     <ArrowRight size={15} strokeWidth={2.2} color={allGranted ? '#fff' : T.t3} />
                   </button>
+                  {onTryDemo && (
+                    <div style={{ textAlign: 'center', marginTop: '14px', fontFamily: T.font }}>
+                      <button
+                        onClick={() => { handleDismiss(); onTryDemo(); }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600, color: 'rgba(196,181,253,0.9)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                      >
+                        {t('Try a demo first')}
+                      </button>
+                      <p style={{ fontSize: '11px', color: T.t4, margin: '6px 0 0' }}>
+                        {t('{name} plays the interviewer from a script. No key, microphone or network is needed.', { name: APP_NAME })}
+                      </p>
+                    </div>
+                  )}
                   {!allGranted && (
                     <p style={{ fontSize: '11px', color: T.t4, textAlign: 'center', marginTop: '10px', fontFamily: T.font }}>
                       {platform === 'darwin'

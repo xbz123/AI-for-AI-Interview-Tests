@@ -571,7 +571,17 @@ export class ScreenshotHelper {
   // Full-screen capture for takeScreenshot(). In an unpackaged build with
   // MARGIN_DEV_SCREENSHOT_FIXTURE set (regression harness, PLAN.md X4), the fixture
   // image is copied instead, so tests never touch the real screen.
+  // While a practice demo runs, its built-in problem picture takes the screen's place everywhere
+  // (full, selected area, automatic capture): the user's screen is never captured. Same replacement
+  // point as the development fixture below.
+  private practiceImage: string | null = null
+  public setPracticeImage(file: string | null): void { this.practiceImage = file }
+
   private async captureFullScreen(screenshotPath: string, preferredDisplay?: Electron.Display): Promise<void> {
+    if (this.practiceImage) {
+      await fs.promises.copyFile(this.practiceImage, screenshotPath)
+      return
+    }
     const fixture = devScreenshotFixture()
     if (fixture) {
       await fs.promises.copyFile(fixture, screenshotPath)
@@ -622,7 +632,9 @@ export class ScreenshotHelper {
 
       const screenshotPath = path.join(this.screenshotDir, `selective-${uuidv4()}.png`)
 
-      if ((process.platform === 'win32' || process.platform === 'darwin') && captureArea) {
+      if (this.practiceImage) {
+        await fs.promises.copyFile(this.practiceImage, screenshotPath)
+      } else if ((process.platform === 'win32' || process.platform === 'darwin') && captureArea) {
         // Check if selection spans multiple displays
         const isMulti = isMultiDisplaySelection(captureArea);
 

@@ -1,0 +1,229 @@
+{
+  "startedAt": "2026-11-28T19:40:27.417Z",
+  "head": "1b80abd2a2ee552580b4fe90d58dc7a611320649",
+  "uncommittedPaths": 0,
+  "uncommittedPathList": [],
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "C:\\Program Files\\nodejs\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 120,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 616,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\build-electron.log",
+      "passed": true
+    },
+    {
+      "id": "vite-build",
+      "command": "node_modules\\.bin\\vite build",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 2,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\vite-build.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-renderer",
+      "command": "node_modules\\.bin\\tsc --noEmit -p .",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 1,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\tsc-renderer.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-electron",
+      "command": "node_modules\\.bin\\tsc -p electron/tsconfig.json --noEmit",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 2,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\tsc-electron.log",
+      "passed": false
+    },
+    {
+      "id": "retired",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 2036,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 85,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 184,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "guard-selftest",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-blocked --test scripts/margin/isolation/__tests__/guard.node.test.mjs scripts/margin/isolation/__tests__/native-exports.node.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 614,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\guard-selftest.log",
+      "passed": false
+    },
+    {
+      "id": "tests",
+      "command": "per file: C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 49694,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\tests.log",
+      "tap": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\tests.files.json",
+      "files": 155,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1353,
+        "pass": 1310,
+        "fail": 43,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 43
+      },
+      "noTests": false,
+      "passed": false
+    },
+    {
+      "id": "regression",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 32357,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 53324,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "practice-demo",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 43781,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\practice-demo.log",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "startup",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 37768,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 272898,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\outbound-renderer.log",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff HEAD --check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 90,
+      "log": "docs\\margin\\evidence\\PRACTICE\\rehearsal\\diff-check.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-11-28T19:48:40.994Z",
+  "allPassed": false
+}
