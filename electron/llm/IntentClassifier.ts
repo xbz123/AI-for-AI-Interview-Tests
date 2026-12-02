@@ -143,10 +143,3 @@ export async function classifyIntent(
     // Tier 2: Fall back to context-based heuristic
     return detectIntentByContext(recentTranscript, assistantMessageCount);
 }
-
-/**
- * Get answer shape guidance for prompt injection
- */
-export function getAnswerShapeGuidance(intent: ConversationIntent): string {
-    return INTENT_ANSWER_SHAPES[intent];
-}

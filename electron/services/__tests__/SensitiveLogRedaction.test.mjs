@@ -67,7 +67,7 @@ test('LLMHelper actual chat and stream paths never log prompt, context, system o
     for (const level of Object.keys(originalConsole)) console[level] = (...args) => entries.push(args.map(arg => inspect(arg)).join(' '));
     assert.equal(await helper.chatWithGemini(sentinels[0], undefined, sentinels[1]), sentinels[3]);
     let streamed = '';
-    for await (const chunk of helper.streamChat(sentinels[0], undefined, sentinels[1], sentinels[2], true, true)) streamed += chunk;
+    for await (const chunk of helper.streamChat(sentinels[0], undefined, sentinels[1], sentinels[2], true)) streamed += chunk;
     assert.equal(streamed, sentinels[3]);
   } finally { Object.assign(console, originalConsole); }
   assert.equal(sends, 2, 'both actual public paths reached the synthetic transport');
@@ -91,8 +91,8 @@ test('IPC and meeting save logs avoid answer and LLM response snippets', () => {
   const persistence = read('electron/MeetingPersistence.ts');
   const intent = read('electron/llm/IntentClassifier.ts');
 
-  assert.match(ipc, /gemini - chat response received`, \{ length: result\?\.length \?\? 0 \}/);
-  assert.match(ipc, /Updated IntelligenceManager\.Last message`,[\s\S]{0,120}length: intelligenceManager\.getLastAssistantMessage\(\)\?\.length \?\? 0/);
+  // REF-10: the two length-only logs these lines pinned lived in the removed gemini-chat handler;
+  // the checks below still refuse snippet logging anywhere in ipcHandlers.
   assert.doesNotMatch(ipc, /console\.log[\s\S]{0,140}result\.substring\(/);
   assert.doesNotMatch(ipc, /console\.log[\s\S]{0,140}getLastAssistantMessage\(\)\?\.substring\(/);
 

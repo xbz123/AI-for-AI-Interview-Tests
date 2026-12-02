@@ -5,7 +5,7 @@ import type { LlmProtocol, LlmProvider, ModelTarget, ReasoningSetting } from './
  * reasoning control and the capacity reference. Matching needs the official endpoint, a listed
  * protocol and the exact ID; nothing is inferred from a name or prefix. A model that is not listed,
  * or a gateway or development endpoint with the same ID, is unknown. A record is not a promise
- * that the account can call the model. Sources were read on the date in VERIFIED_ON.
+ * that the account can call the model. Sources were read on 2026-11-24.
  */
 
 export const OFFICIAL_ENDPOINTS: Record<LlmProvider, string> = {
@@ -41,7 +41,6 @@ export interface ModelCapability {
   sources: readonly string[];
 }
 
-export const VERIFIED_ON = '2026-11-24';
 const OPENAI = ['chat-completions', 'responses'] as const;
 const OPENAI_CAPACITY = { contextTokens: 1_050_000, outputTokens: 128_000 };
 const CLAUDE_CAPACITY = { contextTokens: 1_000_000, outputTokens: 128_000 };

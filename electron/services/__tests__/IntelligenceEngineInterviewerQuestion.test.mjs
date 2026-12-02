@@ -34,7 +34,7 @@ async function press(build) {
   const engine = new IntelligenceEngine(new StubLLMHelper(), session);
   const calls = [], tokens = [], finals = [];
   engine.whatToAnswerLLM = {
-    async *generateStream(transcript, _temporal, _intent, _images, _screen, currentQuestion) {
+    async *generateStream(transcript, _temporal, _intent, _images, currentQuestion) {
       calls.push({ transcript, currentQuestion });
       yield 'ANSWER';
     },

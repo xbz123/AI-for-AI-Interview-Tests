@@ -1,0 +1,6 @@
+[gates] retired ... exit 0 PASS (9s)
+[gates] preload-contract ... exit 0 PASS (0s)
+[gates] ipc-channels ... exit 0 PASS (0s)
+[gates] tests ... exit 1 FAIL (118s)
+[gates] FAILED; summary: docs\margin\evidence\REF-10\merged-gates\summary.json
+exit 1

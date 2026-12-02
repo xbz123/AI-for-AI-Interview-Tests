@@ -128,7 +128,7 @@ test('real SDK text/image serialization, saved opaque target, test and model lis
       helper.setAiResponseLanguage('English');
       helper.processImage = async () => ({ mimeType: 'image/png', data: 'AAAA' });
       const task = helper.beginGenerationTask();
-      assert.equal(await helper.runGeneration(() => collect(helper.streamChat('USER', ['synthetic-image'], undefined, 'SYSTEM', true, true)), 'interview', undefined, task), 'ANSWER');
+      assert.equal(await helper.runGeneration(() => collect(helper.streamChat('USER', ['synthetic-image'], undefined, 'SYSTEM', true)), 'interview', undefined, task), 'ANSWER');
       assert.equal(helper.getTaskMetadata(task).status, 'completed');
       assert.equal(await helper.testProviderConnection({ gatewayId: id }), 'ANSWER');
       assert.deepEqual(await fetchGatewayModels(config, `synthetic-${id}`), [{ id: 'opaque-model', label: 'opaque-model' }]);

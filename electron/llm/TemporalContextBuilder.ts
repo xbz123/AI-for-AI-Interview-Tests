@@ -177,35 +177,3 @@ export function buildTemporalContext(
         hasRecentResponses: recentResponses.length > 0
     };
 }
-
-/**
- * Format temporal context for injection into LLM prompt
- */
-export function formatTemporalContextForPrompt(ctx: TemporalContext): string {
-    const parts: string[] = [];
-
-    // Add previous responses section if we have any
-    if (ctx.previousResponses.length > 0) {
-        parts.push(`<previous_responses_to_avoid_repeating>`);
-        ctx.previousResponses.forEach((resp, i) => {
-            parts.push(`Response ${i + 1}: "${resp}"`);
-        });
-        parts.push(`</previous_responses_to_avoid_repeating>`);
-    }
-
-    // Add tone guidance if we have signals
-    if (ctx.toneSignals.length > 0) {
-        const primary = ctx.toneSignals.sort((a, b) => b.confidence - a.confidence)[0];
-        parts.push(`<tone_guidance>Maintain ${primary.type} tone to stay consistent with your previous responses.</tone_guidance>`);
-    }
-
-    // Add role context
-    if (ctx.roleContext !== 'general') {
-        const roleDesc = ctx.roleContext === 'responding_to_interviewer'
-            ? 'You are responding to the interviewer\'s question.'
-            : 'You are helping the user formulate their response.';
-        parts.push(`<role_context>${roleDesc}</role_context>`);
-    }
-
-    return parts.join('\n');
-}

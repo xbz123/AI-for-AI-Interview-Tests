@@ -23,7 +23,6 @@ function handlers(root, queue = []) {
     withDeclaredScopes: run => run(() => {}),
     clearPreparedInput() {}, attachPresentation(task, sender) { task.rendererOwner = sender; },
     dependPreparedImages() {},
-    chatWithGemini: async (...args) => { sends.push(args); return 'answer'; },
     runGenerationStream: factory => factory(), streamChat: async function* (...args) { sends.push(args); yield 'answer'; },
     deniedDataScopes: () => [],
     getPromptTier: () => 'standard',
@@ -142,7 +141,8 @@ test('AG33 actual registered chat handler fixes written/interview task budgets a
   assert.equal(startedTasks.length, 3); assert.equal(sends.length, 3);
 });
 
-for (const channel of ['gemini-chat', 'gemini-chat-stream', 'generate-what-to-say', 'generate-code-hint']) test(`AG33 real registered ${channel} rejects malformed, traversal, missing, sensitive and symlink-escape images before generation`, async t => {
+// REF-10: the unexposed gemini-chat handler was removed; gemini-chat-stream is the chat path.
+for (const channel of ['gemini-chat-stream', 'generate-what-to-say', 'generate-code-hint']) test(`AG33 real registered ${channel} rejects malformed, traversal, missing, sensitive and symlink-escape images before generation`, async t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ag33-image-handler-')); t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, 'userData'); fs.mkdirSync(root);
   const outside = path.join(temp, 'outside.png'); fs.writeFileSync(outside, 'synthetic private data');

@@ -77,7 +77,7 @@ for (const stream of [true, false]) {
     const policy = {}; const sends = []; const self = helper('gemini', () => { sends.push('generation'); return complete(); }, policy);
     self.processImage = async () => { policy.screenshots = false; return { mimeType: 'image/png', data: 'AAAA' }; };
     self.client.caches = { create: async () => { sends.push('cache'); return { name: 'cached/test' }; } };
-    await assert.rejects(() => invoke(self.streamChat('synthetic transcript', [import.meta.filename], undefined, 'synthetic system '.repeat(400), true, true, [], undefined, stream)), { name: 'ProviderScopeError' });
+    await assert.rejects(() => invoke(self.streamChat('synthetic transcript', [import.meta.filename], undefined, 'synthetic system '.repeat(400), true, [], undefined, stream)), { name: 'ProviderScopeError' });
     assert.deepEqual(sends, []);
   });
   test(`selected Gemini ${stream ? 'stream' : 'nonstream'}: cache allowed, inflight revocation and explicit expiry recovery`, async () => {
@@ -85,7 +85,7 @@ for (const stream of [true, false]) {
       const policy = {}; const sends = [];
       const self = helper('gemini', () => { sends.push('generation'); if (stage === 'expired') { policy.transcript = false; throw expired(); } return complete(); }, policy);
       self.client.caches = { create: async () => { sends.push('cache'); await Promise.resolve(); if (stage === 'cache-wait') policy.transcript = false; return { name: 'cached/test' }; } };
-      const run = () => invoke(self.streamChat('synthetic', undefined, undefined, 'synthetic system '.repeat(400), true, true, [], undefined, stream));
+      const run = () => invoke(self.streamChat('synthetic', undefined, undefined, 'synthetic system '.repeat(400), true, [], undefined, stream));
       if (stage === 'allowed') assert.equal(await run(), 'allowed'); else await assert.rejects(run, { name: 'ProviderScopeError' });
       assert.deepEqual(sends, stage === 'cache-wait' ? ['cache'] : ['cache', 'generation']);
     }

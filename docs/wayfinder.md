@@ -17,6 +17,7 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
+- **REF-10 删除死路径** — 2026-12-01 在分支 `claude/ref-10-dead-paths` 分三批删除屏幕上下文、追问细化与冷却、旧聊天通道和事件、自定义笔记等无效代码，数据库结构和已存字段保留。Windows 上单测相对基线无新增失败，启动冒烟通过；已提交并并入最新 main（含练习模式），代码无文本冲突，正在重新核对与复跑；macOS、回归与存储套件、公开 CI 待跑，尚未合回 main；resume：[验收记录](margin/evidence/REF-10/acceptance.md)。
 
 ## Watching
 

@@ -580,24 +580,18 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
   );
 
   // Settings State with Persistence
-  const { isUndetectable, isMousePassthrough, setPassthrough, preferenceErrors } = useWindowPreferences();
+  const { isMousePassthrough, setPassthrough, preferenceErrors } = useWindowPreferences();
   const [hideChatHidesWidget] = useState(() => {
     const stored = localStorage.getItem('natively_hideChatHidesWidget');
     return stored ? stored === 'true' : true;
   });
 
-  const [screenContextStatus, setScreenContextStatus] = useState<
-    'not_available' | 'available' | 'failed'
-  >('not_available');
   const [latestUsedImageInput, setLatestUsedImageInput] = useState(false);
   // Vision-first provenance — populated from the generateWhatToSay response.
   const [latestVisionProviderUsed, setLatestVisionProviderUsed] = useState<string | undefined>(
     undefined,
   );
   const [latestVisionModelUsed, setLatestVisionModelUsed] = useState<string | undefined>(undefined);
-  const [latestVisionFailureReason, setLatestVisionFailureReason] = useState<string | undefined>(
-    undefined,
-  );
 
   // Model Selection State
   const [currentModel, setCurrentModel] = useState<string>('gemini-3-flash-preview');
@@ -850,9 +844,8 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
 
   // Persist Settings
   useEffect(() => {
-    localStorage.setItem('natively_undetectable', String(isUndetectable));
     localStorage.setItem('natively_hideChatHidesWidget', String(hideChatHidesWidget));
-  }, [isUndetectable, hideChatHidesWidget]);
+  }, [hideChatHidesWidget]);
 
   // Audio capture / screen-recording warning banner. Two distinct IPC
   // events feed the same banner surface but require different title and
@@ -1997,11 +1990,9 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
         stopId ?? pending?.speechActionId,
       );
       if (generationEpochRef.current !== epoch) return;
-      setScreenContextStatus(result.screenContextStatus || 'not_available');
       setLatestUsedImageInput(Boolean(result.usedImageInput));
       setLatestVisionProviderUsed(result.visionProviderUsed);
       setLatestVisionModelUsed(result.visionModelUsed);
-      setLatestVisionFailureReason(result.visionFailureReason);
       if (result.answer != null) setAttachedContext(prev => prev.filter(item => !currentAttachments.some(sent => sent.path === item.path)));
       if (result.answer == null) {
         if (streamingTextRef.current) flushToken();
@@ -3785,11 +3776,7 @@ Provide only the answer, nothing else.`;
     sttUserStatus === 'reconnecting' ||
     sttInterviewerStatus === 'reconnecting';
   // Whether the vision chip will render (mirrors the IIFE's early-return guard).
-  const visionPillFailed = screenContextStatus === 'failed' || !!latestVisionFailureReason;
-  const visionPillSucceeded =
-    (latestUsedImageInput || screenContextStatus === 'available') && !visionPillFailed;
-  const showVisionPill =
-    attachedContext.length > 0 || visionPillFailed || visionPillSucceeded;
+  const showVisionPill = attachedContext.length > 0 || latestUsedImageInput;
   // Gate the whole status-pill row on having at least one pill. Otherwise the
   // empty row still reserved pt-3+pb-1, leaving a visible gap above the rolling
   // transcript on launch (no mode yet, STT pill suppressed, no vision).
@@ -3888,37 +3875,9 @@ Provide only the answer, nothing else.`;
                 {(() => {
                   // Vision-first status chip. Order of preference for what to show:
                   //   1. attached screenshots queued for this turn
-                  //   2. failure from the last vision call (reason-aware)
-                  //   3. success from the last vision call (provider/model surfaced)
-                  //   4. legacy ocr-available fallback (only fires if a legacy mode is re-enabled)
-                  const visionFailed =
-                    screenContextStatus === 'failed' || !!latestVisionFailureReason;
-                  const visionSucceeded =
-                    (latestUsedImageInput || screenContextStatus === 'available') && !visionFailed;
-                  if (attachedContext.length === 0 && !visionFailed && !visionSucceeded) return null;
-                  const failureLabelMap: Record<string, string> = {
-                    no_vision_provider: 'No vision provider',
-                    all_vision_failed: 'Vision failed',
-                    scope_blocked: 'Screenshots disabled',
-                    provider_timeout: 'Vision timed out',
-                  };
-                  const failureLabel = latestVisionFailureReason
-                    ? t(failureLabelMap[latestVisionFailureReason] || 'Vision failed')
-                    : t('Vision failed');
-                  const failureTitleMap: Record<string, string> = {
-                    no_vision_provider:
-                      'No vision-capable provider is configured. Add an OpenAI, Claude, Gemini, or Groq key.',
-                    all_vision_failed:
-                      'All configured vision providers failed for this turn. Check provider quotas and try again.',
-                    scope_blocked:
-                      'Screenshots are disabled for the current provider. Enable the screenshots scope in Settings.',
-                    provider_timeout:
-                      'Vision provider exceeded its per-call timeout; the chain moved on to the next provider.',
-                  };
-                  const failureTitle = latestVisionFailureReason
-                    ? t(failureTitleMap[latestVisionFailureReason] ||
-                      'The vision provider failed for this turn.')
-                    : t('Screen vision did not return a result for this turn.');
+                  //   2. image input used by the last answer (provider/model surfaced)
+                  const visionSucceeded = latestUsedImageInput;
+                  if (attachedContext.length === 0 && !visionSucceeded) return null;
                   const providerLabel = latestVisionProviderUsed
                     ? t('Vision: {provider}', { provider: latestVisionProviderUsed })
                     : t('Vision input used');
@@ -3930,22 +3889,18 @@ Provide only the answer, nothing else.`;
                         : t('The latest answer received direct image input from the attached screen');
                   return (
                     <div
-                      className={`${statusPillBaseClass} ${visionFailed ? getStatusToneClass('warn') : visionSucceeded ? getStatusToneClass('ok') : 'overlay-text-primary'}`}
+                      className={`${statusPillBaseClass} ${visionSucceeded ? getStatusToneClass('ok') : 'overlay-text-primary'}`}
                       title={
                         attachedContext.length > 0
                           ? t('Attached screenshots will be sent to the vision provider when you send this turn')
-                          : visionFailed
-                            ? failureTitle
-                            : providerTitle
+                          : providerTitle
                       }
                     >
                       <Monitor className="h-3 w-3 opacity-70" />
                       <span>
                         {attachedContext.length > 0
                           ? t('{count} screen attached', { count: String(attachedContext.length) })
-                          : visionFailed
-                            ? failureLabel
-                            : providerLabel}
+                          : providerLabel}
                       </span>
                     </div>
                   );
