@@ -10,6 +10,7 @@ import vm from 'node:vm';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { launchApp as launchIsolatedApp, windowWithQuery } from './launch-app.mjs';
 import { mainRead, mainDo, withMainOutputOnFailure } from './main-eval.mjs';
@@ -1658,6 +1659,48 @@ test('app windows refuse foreign navigation and child windows; only https links 
     assert.equal(await windowCount(), before, 'no child window was created');
     assert.equal(requests, 1, 'no refused navigation or window reached the loopback page');
     assert.deepEqual(externalOpens(), clicked, 'automatic navigation and window.open do not open the browser');
+
+    // B-02: a file URL whose path conversion made the old implementation throw (an
+    // encoded separator `%2F`, which fileURLToPath rejects on Windows and POSIX alike)
+    // is refused. The target lies inside this test's isolation sandbox, never a system
+    // path. A will-navigate listener added after the app's own handler records the URL
+    // and whether the event was already prevented; the test waits for that record
+    // instead of a fixed delay (a navigation that was let through may commit its error
+    // page late). No record means the app's handler threw or the event was not emitted.
+    // mainRead: the install is guarded, so a retried run adds no second listener.
+    // The directory goes through pathToFileURL and the literal `%2F` is appended after,
+    // so it is not re-encoded to `%252F`.
+    const probeTarget = `${pathToFileURL(sandbox.tmp).href}/sub%2Fpage.html`;
+    assert.ok(probeTarget.endsWith('/sub%2Fpage.html'), `the probe URL ends with a literal (not re-encoded) %2F separator: ${probeTarget}`);
+    await mainRead(app, ({ BrowserWindow }) => {
+      if (globalThis.__ag24NavProbe) return;
+      const contents = BrowserWindow.getAllWindows().find(win => win.webContents.getURL().includes('window=launcher')).webContents;
+      const records = [];
+      const listener = event => { records.push({ url: event.url, defaultPrevented: event.defaultPrevented }); };
+      contents.on('will-navigate', listener);
+      globalThis.__ag24NavProbe = { contents, listener, records };
+    }, undefined, 'AG24 install will-navigate probe');
+    try {
+      await page.evaluate(target => { window.location.href = target; }, probeTarget);
+      const deadline = Date.now() + 10_000;
+      let probed = [];
+      while (Date.now() < deadline) {
+        probed = await mainRead(app, (_, target) => globalThis.__ag24NavProbe.records.filter(record => record.url === target), probeTarget, 'AG24 read will-navigate probe');
+        if (probed.length) break;
+        await page.waitForTimeout(100);
+      }
+      assert.ok(probed.length > 0, `will-navigate for ${probeTarget} reached the listener after the app's handler (no record observed within 10 s: the handler may have thrown, or the event was not emitted)`);
+      assert.ok(probed.every(record => record.defaultPrevented === true), `the app's will-navigate handler prevented ${probeTarget}: ${JSON.stringify(probed)}`);
+    } finally {
+      await mainRead(app, () => {
+        const probe = globalThis.__ag24NavProbe;
+        if (!probe) return;
+        probe.contents.removeListener('will-navigate', probe.listener);
+        delete globalThis.__ag24NavProbe;
+      }, undefined, 'AG24 remove will-navigate probe');
+    }
+    assert.equal(page.url(), startUrl, 'a file URL the old path conversion threw on did not replace the app page');
+    assert.equal(await page.evaluate(() => typeof window.electronAPI), 'object');
   } finally {
     if (app) await app.close();
     server.closeAllConnections(); await new Promise(resolve => server.close(resolve));

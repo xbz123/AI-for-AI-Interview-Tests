@@ -1,0 +1,71 @@
+{
+  "startedAt": "2026-12-01T19:17:50.693Z",
+  "head": "b3303bbf0593c675811b8b9981bdef963d54a54b",
+  "uncommittedPaths": 4,
+  "uncommittedPathList": [
+    "M .github/workflows/windows-compile.yml",
+    " M docs/margin/PLAN.md",
+    " M docs/margin/WINDOWS-DEVELOPMENT.md",
+    " M docs/wayfinder.md"
+  ],
+  "note": "before: origin/main b3303bbf0 test files; Windows 11 local; npm ci (ignore-scripts, no Electron dist); native module not built",
+  "steps": [
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 393767,
+      "log": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.log",
+      "tap": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.files.json",
+      "files": 149,
+      "filesNotFinished": [
+        "electron\\services\\__tests__\\SpeechActions.test.mjs"
+      ],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1191,
+        "pass": 1145,
+        "fail": 46,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [
+        "electron\\llm\\__tests__\\answerReasoning.test.mjs :: socket github.com:443",
+        "electron\\llm\\__tests__\\generationInterfaces.test.mjs :: socket github.com:443",
+        "electron\\llm\\__tests__\\multiProtocolGeneration.test.mjs :: socket github.com:443",
+        "electron\\margin\\__tests__\\credentialTransactions.test.mjs :: socket github.com:443",
+        "electron\\margin\\__tests__\\devOverrides.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\IntelligenceEngineRetryQuestion.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\LocalContext.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\ProviderGatewayPolicy.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\ResetConversation.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\RetryHistoryPersistence.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\ScopeLocalFallback.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\ScreenshotOnlyTranscript.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\SensitiveLogRedaction.test.mjs :: socket github.com:443",
+        "electron\\services\\__tests__\\SpeechActions.test.mjs :: socket github.com:443"
+      ],
+      "unexplainedExits": [
+        "electron\\llm\\__tests__\\answerReasoning.test.mjs :: exit 1 with no failing test",
+        "electron\\llm\\__tests__\\generationInterfaces.test.mjs :: exit 1 with no failing test",
+        "electron\\llm\\__tests__\\multiProtocolGeneration.test.mjs :: exit 1 with no failing test",
+        "electron\\margin\\__tests__\\devOverrides.test.mjs :: exit 1 with no failing test",
+        "electron\\services\\__tests__\\ProviderGatewayPolicy.test.mjs :: exit 1 with no failing test",
+        "electron\\services\\__tests__\\ScopeLocalFallback.test.mjs :: exit 1 with no failing test",
+        "electron\\services\\__tests__\\ScreenshotOnlyTranscript.test.mjs :: exit 1 with no failing test",
+        "electron\\services\\__tests__\\SensitiveLogRedaction.test.mjs :: exit 1 with no failing test"
+      ],
+      "failures": {
+        "total": 47
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-01T19:24:24.468Z",
+  "allPassed": false
+}

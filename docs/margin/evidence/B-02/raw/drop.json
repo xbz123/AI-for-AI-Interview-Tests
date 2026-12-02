@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "ctrl-foreign-drive",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-pW9YqT/tmp/margin-isolation-b02drop-mnCrhu/evil/evil.html",
+      "trigger": "dispatched",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "navigatedAway": false
+    },
+    {
+      "id": "ctrl-https",
+      "url": "https://b02.invalid/x",
+      "trigger": "dispatched",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "navigatedAway": false
+    },
+    {
+      "id": "etc-hosts",
+      "url": "file:///etc/hosts",
+      "trigger": "dispatched",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "navigatedAway": false
+    },
+    {
+      "id": "driveless-evil",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-pW9YqT/tmp/margin-isolation-b02drop-mnCrhu/evil/evil.html",
+      "trigger": "dispatched",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "navigatedAway": false
+    },
+    {
+      "id": "enc5C-evil",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-pW9YqT/tmp/margin-isolation-b02drop-mnCrhu/evil%5Cevil.html",
+      "trigger": "dispatched",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "navigatedAway": false
+    }
+  ],
+  "blocked": [
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)"
+  ]
+}

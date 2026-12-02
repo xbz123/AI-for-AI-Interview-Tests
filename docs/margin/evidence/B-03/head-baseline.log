@@ -1,0 +1,269 @@
+## build-electron (HEAD b3303bbf0, fix reverted)
+$ node scripts/build-electron.js
+[build-electron] Done in 4919ms
+exit=0
+
+## navigationPolicy (HEAD)
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/navigationPolicy.test.mjs
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (179.4518ms)
+✔ links open externally only for https without userinfo, or macOS settings on macOS (79.4079ms)
+✖ window.open and navigation away from the app page are refused without opening the browser (22.973ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 914.963
+
+✖ failing tests:
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:39:1
+✖ only the bundled page counts as the app page; the dev origin only in an unpackaged dev run (179.4518ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1505:11)
+      at fileURLToPath (node:internal/url:1630:35)
+      at Object.isAppPage (evalmachine.<anonymous>:67:73)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/navigationPolicy.test.mjs:41:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+
+test at electron\margin\__tests__\navigationPolicy.test.mjs:67:1
+✖ window.open and navigation away from the app page are refused without opening the browser (22.973ms)
+  TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute
+      at getPathFromURLWin32 (node:internal/url:1505:11)
+      at fileURLToPath (node:internal/url:1630:35)
+      at isAppPage (evalmachine.<anonymous>:67:73)
+      at Object.will-navigate (evalmachine.<anonymous>:116:17)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/navigationPolicy.test.mjs:80:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12) {
+    code: 'ERR_INVALID_FILE_URL_PATH',
+    input: {}
+  }
+exit=1
+
+## appIdentity (HEAD)
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/appIdentity.test.mjs
+[SettingsManager] Settings loaded successfully { keys: 1 }
+✔ build selection defaults to temp and rejects release outside CI (21.4733ms)
+✔ local packaging reuses native modules without allowing formal identity locally (10.8095ms)
+✔ guard first-launch preflight uses the built identity before path setup (28.4544ms)
+✔ bootstrap precedes real credentials/storage imports and settings survive a restart (257.843ms)
+✖ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (62.5104ms)
+✖ recursive and directory operations refuse parents containing protected data (61.9984ms)
+✔ disguise restores the build name and leaves persisted paths in its own directory (145.9059ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1285.2896
+
+✖ failing tests:
+
+test at electron\margin\__tests__\appIdentity.test.mjs:168:1
+✖ synthetic protected directories reject reads, writes, alternate APIs and symlink aliases (62.5104ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-fLpgNc\tmp\margin-isolation-identity-access-ku7wva\home\Library\Application Support\Natively Local' -> 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-fLpgNc\tmp\margin-isolation-identity-access-ku7wva\cwd\alias'
+      at Object.symlinkSync (node:fs:1877:11)
+      at Object.guarded [as symlinkSync] (C:\Users\<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-b03-helper-dev\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/appIdentity.test.mjs:178:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-fLpgNc\\tmp\\margin-isolation-identity-access-ku7wva\\home\\Library\\Application Support\\Natively Local',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-fLpgNc\\tmp\\margin-isolation-identity-access-ku7wva\\cwd\\alias'
+  }
+
+test at electron\margin\__tests__\appIdentity.test.mjs:209:1
+✖ recursive and directory operations refuse parents containing protected data (61.9984ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-fLpgNc\tmp\margin-isolation-identity-recursive-TtQmFs\home\Library\Application Support' -> 'C:\Users\<USER>\AppData\Local\Temp\margin-isolation-node-fLpgNc\tmp\margin-isolation-identity-recursive-TtQmFs\cwd\parent-alias'
+      at Object.symlinkSync (node:fs:1877:11)
+      at Object.guarded [as symlinkSync] (C:\Users\<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-b03-helper-dev\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/appIdentity.test.mjs:214:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-fLpgNc\\tmp\\margin-isolation-identity-recursive-TtQmFs\\home\\Library\\Application Support',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-fLpgNc\\tmp\\margin-isolation-identity-recursive-TtQmFs\\cwd\\parent-alias'
+  }
+exit=1
+
+## outbound-renderer (HEAD)
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (29426.7445ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (40158.8314ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (29265.6866ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (9247.5007ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (14727.792ms)
+(node:6592) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (46778.2717ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (44585.4123ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (15096.011ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (47634.6841ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (21056.1575ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (32873.1914ms)
+✔ AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record (11839.4192ms)
+✔ all seven Markdown callers and streaming sanitize block image loads in a real renderer (8959.5547ms)
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (14784.7757ms)
+✔ mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard (32993.2984ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400899.0963
+exit=0
+
+## build-electron (HEAD 第二次：补丁回贴失败，实际仍为 HEAD 源码)
+$ node scripts/build-electron.js
+[build-electron] Done in 5799ms
+exit=0
+
+## outbound-renderer (HEAD 第二次，实际未含修复)
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (32747.6316ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (37930.6359ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (30965.8202ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (9001.7203ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (14924.1401ms)
+[main-output] ===== main-process output of failed case: AG60 mounted help, meeting history and a visible error fallback switch language while preserving content =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:53453/052a2f64-f6ea-4da5-a215-233af4b39daf
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+(node:42792) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (36510.4745ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (36574.6318ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (14178.032ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (45685.7161ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (19929.7871ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (32972.306ms)
+✔ AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record (11591.2397ms)
+✔ all seven Markdown callers and streaming sanitize block image loads in a real renderer (10595.7286ms)
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (14365.3908ms)
+✔ mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard (31950.7276ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 381386.041
+
+✖ failing tests:
+
+test at tests\margin\outbound-renderer.test.mjs:33:28
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (36510.4745ms)
+  AssertionError [ERR_ASSERTION]: 为什么购物车会话
+      at file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/tests/margin/outbound-renderer.test.mjs:587:179
+      at async withMainOutputOnFailure (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/tests/margin/main-eval.mjs:60:16)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+

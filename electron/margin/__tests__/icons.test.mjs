@@ -125,7 +125,11 @@ test('tray uses generated 16pt/@2x files without resizing and restore uses packa
   }
 });
 
-test('generation is repeatable in synthetic directories and system iconutil decodes the ICNS', () => {
+// scripts/icons/generate.mjs builds the ICNS with macOS iconutil, and the decode check
+// uses it too; neither exists on other hosts.
+test('generation is repeatable in synthetic directories and system iconutil decodes the ICNS', {
+  skip: process.platform !== 'darwin' && 'needs macOS iconutil (scripts/icons/generate.mjs and the ICNS decode); runs on darwin only',
+}, () => {
   assert.equal(process.env.MARGIN_ISOLATION_ACTIVE, '1', 'run asset checks under the isolation guard');
   const runs = [];
   for (const label of ['icons-first', 'icons-second']) {

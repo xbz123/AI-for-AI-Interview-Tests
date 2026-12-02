@@ -52,3 +52,19 @@ export function devOpenAIBaseUrl(): string | undefined {
 export function devScreenshotFixture(): string | undefined {
   return resolveDevScreenshotFixture(process.env, isPackagedApp());
 }
+
+// An external practice script for unpackaged builds only: the scripted demo replays it instead
+// of the built-in one (practice mode, product.md 开发用剧本). A packaged build never reads it.
+export function resolveDevPracticeScript(
+  env: Record<string, string | undefined>,
+  isPackaged: boolean,
+  exists: (p: string) => boolean = fs.existsSync,
+): string | undefined {
+  const value = env.MARGIN_DEV_PRACTICE_SCRIPT?.trim();
+  if (isPackaged || !value || !exists(value)) return undefined;
+  return value;
+}
+
+export function devPracticeScript(): string | undefined {
+  return resolveDevPracticeScript(process.env, isPackagedApp());
+}

@@ -1,0 +1,447 @@
+{
+  "links": [
+    {
+      "text": "m-etc-hosts",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-driveless",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-enc5C",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-relative-enc5C",
+      "hrefAttr": "/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html",
+      "href": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-https",
+      "hrefAttr": "https://b02.invalid/x",
+      "href": "https://b02.invalid/x",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-raw-html",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "file:///etc/hosts",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    }
+  ],
+  "clicks": [
+    {
+      "phase": "streaming",
+      "link": "m-etc-hosts",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "streaming",
+      "link": "m-driveless",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "streaming",
+      "link": "m-enc5C",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "streaming",
+      "link": "m-relative-enc5C",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "streaming",
+      "link": "m-https",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": [
+        "https://b02.invalid/x"
+      ]
+    },
+    {
+      "phase": "streaming",
+      "link": "m-raw-html",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "streaming",
+      "link": "file:///etc/hosts",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-etc-hosts",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-etc-hosts",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-etc-hosts",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-driveless",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-driveless",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-driveless",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-enc5C",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-enc5C",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-enc5C",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-relative-enc5C",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-relative-enc5C",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-relative-enc5C",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-https",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": [
+        "https://b02.invalid/x"
+      ]
+    },
+    {
+      "phase": "final",
+      "link": "m-https",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": [
+        "https://b02.invalid/x"
+      ]
+    },
+    {
+      "phase": "final",
+      "link": "m-https",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": [
+        "https://b02.invalid/x"
+      ]
+    },
+    {
+      "phase": "final",
+      "link": "m-raw-html",
+      "how": "left-click",
+      "trigger": "failed: locator.click: Timeout 5000ms exceeded.",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-raw-html",
+      "how": "middle-click",
+      "trigger": "failed: locator.click: Timeout 5000ms exceeded.",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "m-raw-html",
+      "how": "keyboard-enter",
+      "trigger": "failed: locator.focus: Timeout 5000ms exceeded.",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "file:///etc/hosts",
+      "how": "left-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "file:///etc/hosts",
+      "how": "middle-click",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    },
+    {
+      "phase": "final",
+      "link": "file:///etc/hosts",
+      "how": "keyboard-enter",
+      "trigger": "ok",
+      "events": [],
+      "navigatedAway": false,
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+      "newWindows": 0,
+      "externalOpenRecords": []
+    }
+  ],
+  "setup": [
+    {
+      "ok": true
+    },
+    {
+      "gatewayOk": true
+    },
+    {
+      "saveWrittenExam": "{\"autoCaptureEnabled\":false,\"enabled\":false,\"intervalSeconds\":20,\"hideScreenshots\":true,\"codeOutputFormat\":\"markdown\",\"captureEnabled\":false,\"running\":false,\"generation\":0,\"error\":\"\"}"
+    }
+  ],
+  "markdown": "B02MARK links:\n\n- [m-etc-hosts](file:///etc/hosts)\n- [m-driveless](file:///<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil/evil.html)\n- [m-enc5C](file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html)\n- [m-relative-enc5C](/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html)\n- [m-https](https://b02.invalid/x)\n- <a href=\"file:///etc/hosts\">m-raw-html</a>\n- autolink <file:///etc/hosts>\n\nB02END",
+  "streamingLinks": [
+    {
+      "text": "m-etc-hosts",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-driveless",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-enc5C",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-relative-enc5C",
+      "hrefAttr": "/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html",
+      "href": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-https",
+      "hrefAttr": "https://b02.invalid/x",
+      "href": "https://b02.invalid/x",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "m-raw-html",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    },
+    {
+      "text": "file:///etc/hosts",
+      "hrefAttr": null,
+      "href": "",
+      "target": null,
+      "rel": null
+    }
+  ],
+  "streamingRowHtml": "<div class=\"flex justify-end animate-fade-in-up\"><div class=\"\n              max-w-[72%] px-[13.6px] py-[10.2px] text-[14px] leading-relaxed relative group whitespace-pre-wrap\n              bg-blue-500/10 backdrop-blur-md border border-blue-500/20 text-blue-900 rounded-[20px] rounded-tr-[4px] shadow-sm font-medium\n              \n              \n            \"><div class=\"markdown-content\"><p class=\"mb-2 last:mb-0 whitespace-pre-wrap\">B02 question with links</p></div></div></div>\n---\n<div class=\"flex justify-start animate-fade-in-up\"><div class=\"\n              max-w-[85%] px-4 py-3 text-[14px] leading-relaxed relative group whitespace-pre-wrap\n              \n              overlay-subtle-surface border rounded-[18px] overlay-text-primary font-normal\n              \n            \" style=\"background-color: rgba(245, 249, 255, 0.647); border-color: rgba(30, 64, 175, 0.11);\"><div class=\"markdown-content whitespace-pre-wrap\"><p>B02MARK links:</p>\n<ul>\n<li><a>m-etc-hosts</a></li>\n<li><a>m-driveless</a></li>\n<li><a>m-enc5C</a></li>\n<li><a href=\"/<HOME>/AppData/Local/Temp/margin-isolation-node-qMDC3T/tmp/margin-isolation-b02md-BmYheA/evil%5Cevil.html\">m-relative-enc5C</a></li>\n<li><a href=\"https://b02.invalid/x\">m-https</a></li>\n<li><a>m-raw-html</a></li>\n<li>autolink <a>file:///etc/hosts</a></li>\n</ul>\n</div></div></div>",
+  "overlayUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=overlay",
+  "rowText": "B02 question with links\n---\nB02MARK links:\n\n\n\n\n\nm-etc-hosts\n\n\nm-driveless\n\n\nm-enc5C\n\n\nm-relative-enc5C\n\n\nm-https\n\n\nm-raw-html\n\n\nautolink file:///etc/hosts\n\n\n\n\n\n B02END\n\n\n",
+  "blocked": [
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "external-open https://b02.invalid/x",
+    "external-open https://b02.invalid/x",
+    "external-open https://b02.invalid/x",
+    "external-open https://b02.invalid/x"
+  ],
+  "mainErrors": []
+}

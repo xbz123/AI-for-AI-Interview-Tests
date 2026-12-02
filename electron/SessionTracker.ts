@@ -93,6 +93,7 @@ export class SessionTracker {
     // Meeting metadata
     private currentMeetingMetadata: {
         title?: string;
+        practice?: boolean;
     } | null = null;
 
     // Full Session Tracking (Persisted). Append-only for the whole meeting (apart from replacing

@@ -23,6 +23,7 @@ import { TINY_PROMPTS_SET } from "./llm/tinyPrompts"
 import { getModelCapabilities, selectPromptTier, estimateTokens, type PromptTier, type ModelCapabilities } from "./llm/modelCapabilities"
 import { GeminiPromptCache } from "./llm/GeminiPromptCache"
 import { generateOnce } from './llm/generateOnce';
+import { isScriptedAnswerSource, type ScriptedAnswerSource } from './practice/ScriptedAnswerSource';
 import { app } from 'electron';
 import { join } from 'node:path';
 import { LocalContextStore } from './services/LocalContextStore';
@@ -120,6 +121,9 @@ export class LLMHelper {
     })();
   }
   private generationPolicy: GenerationPolicy = { ...DEFAULT_GENERATION_POLICY };
+  // Set only while a practice demo runs: its generations are answered in process and no model, key or network is involved.
+  private practiceAnswers: ScriptedAnswerSource | null = null;
+  public setPracticeAnswers(source: ScriptedAnswerSource | null): void { this.practiceAnswers = source; }
   private activeGenerationTasks = new Set<GenerationTask>();
   private generationClosed = false;
 
@@ -176,10 +180,15 @@ export class LLMHelper {
         custom: effectiveProviderConfiguration(configs[target.provider]).custom,
         client: target.provider === 'gemini' ? this.client : target.provider === 'groq' ? this.groqClient
           : target.provider === 'openai' ? this.openaiClient : target.provider === 'claude' ? this.claudeClient : this.deepseekClient };
-    if (!primary && this.selectionError) throw new Error(this.selectionError);
-    const selected = primary ? snapshot(primary) : snapshot(this.selectedTarget ?? this.resolve(this.currentModelId ?? GEMINI_FLASH_MODEL), true);
+    // A demo's source is not a configured model: it has no key, backup or saved selection to check.
+    const scripted = !primary && kind !== 'compatibility' ? this.practiceAnswers : null;
+    if (!primary && !scripted && this.selectionError) throw new Error(this.selectionError);
+    const selected: GenerationTargetSnapshot = scripted
+      ? { ...context, kind: 'api', custom: true, client: scripted,
+          target: { provider: 'gateway', gatewayId: 'practice-demo', protocol: 'chat-completions', model: 'practice-demo' } }
+      : primary ? snapshot(primary) : snapshot(this.selectedTarget ?? this.resolve(this.currentModelId ?? GEMINI_FLASH_MODEL), true);
     const policy = this.getGenerationPolicy();
-    const backup = kind !== 'compatibility' && policy.backupModel
+    const backup = !scripted && kind !== 'compatibility' && policy.backupModel
       ? snapshot({ ...this.resolve(policy.backupModel), imageSupportConfirmedFor: policy.backupImageSupportConfirmedFor }) : undefined;
     if (backup && backup.kind === selected.kind && backup.target.provider === selected.target.provider && (backup.target as ModelTarget).gatewayId === (selected.target as ModelTarget).gatewayId
       && backup.target.model === selected.target.model) throw new Error('Primary and backup model must differ.');
@@ -235,12 +244,13 @@ export class LLMHelper {
         const imageCount = contents.reduce((count, part) => count + (part.inlineData ? 1 : 0) + (part.parts?.filter((item: any) => item.inlineData).length ?? 0), 0);
         const { client, custom } = snapshot;
         const apiTarget = snapshot.target;
+        const inProcess = isScriptedAnswerSource(client);
         // Check the attempted target, not every configured backup before a valid primary can run.
         const unavailable = officialCapability(apiTarget)?.answerUnavailable;
         if (unavailable) throw new Error(unavailable);
-        if (imageCount) assertModelImageSupport(apiTarget);
+        if (imageCount && !inProcess) assertModelImageSupport(apiTarget);
         if (!client) throw new Error(self.clientError(apiTarget));
-        assertProviderDataScopes(apiTarget.provider, dataScopes, self.getProviderScopePolicy());
+        if (!inProcess) assertProviderDataScopes(apiTarget.provider, dataScopes, self.getProviderScopePolicy());
         const limiter = apiTarget.provider === 'gateway' ? undefined : self.rateLimiters?.[apiTarget.provider];
         if (limiter) await awaitGeneration(task, limiter.acquire(signal));
         cacheReference = undefined;
@@ -257,8 +267,10 @@ export class LLMHelper {
           },
         }, { client, beforeSend: () => {
           checkInput();
-          assertProviderDataScopes(apiTarget.provider, dataScopes, self.getProviderScopePolicy());
-          if (imageCount) assertModelImageSupport(apiTarget);
+          if (!inProcess) {
+            assertProviderDataScopes(apiTarget.provider, dataScopes, self.getProviderScopePolicy());
+            if (imageCount) assertModelImageSupport(apiTarget);
+          }
           task.claimSend(snapshot);
           task.imageCount = contents.reduce((count, part) => count + (part.inlineData ? 1 : 0)
             + (part.parts?.filter((item: any) => item.inlineData).length ?? 0), 0);
