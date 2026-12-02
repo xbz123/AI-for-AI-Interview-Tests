@@ -1,0 +1,13 @@
+[harness] timeout dump {"what":"two consecutive seconds of >= 30 overlay frames","caseCount":0,"mock":{"count":0,"openStreamCount":0,"requests":[]},"rows":[],"inputValue":"","writtenExam":{"enabled":false,"running":false}}
+[harness] startSuite: overlay frames per second until steady (30162 ms): [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/regression-harness.mjs:169
+    const error = new Error(`timed out after ${timeoutMs} ms waiting for ${what} (last: ${JSON.stringify(last)})`);
+                  ^
+
+Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+    at until (file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/regression-harness.mjs:169:19)
+    at async waitOverlayMounted (file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/regression-harness.mjs:572:5)
+    at async startSuite (file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/regression-harness.mjs:529:3)
+    at async file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/docs/margin/evidence/B-02/b02-markdown.mjs:29:3
+
+Node.js v26.0.0
