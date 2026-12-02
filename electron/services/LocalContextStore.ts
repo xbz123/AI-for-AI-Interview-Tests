@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { LocalContextEntry } from '../../src/types/localContext';
+import { openRegularFile } from './regularFileOpen';
 
 export class LocalContextError extends Error {
     constructor(message: string) { super(message); this.name = 'LocalContextError'; }
@@ -12,11 +13,9 @@ const TOTAL_LIMIT = 64 * 1024;
 const STORE_LIMIT = 512 * 1024;
 
 function readLimited(file: string, limit: number): Buffer {
-    const descriptor = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
+    const { fd: descriptor, size } = openRegularFile(file, () => new LocalContextError('Select a regular text file, not a directory or link.'));
     try {
-        const stat = fs.fstatSync(descriptor);
-        if (!stat.isFile()) throw new LocalContextError('Select a regular text file, not a directory or link.');
-        if (stat.size > limit) throw new LocalContextError('Local Context file exceeds its size limit (32 KiB per imported file).');
+        if (size > limit) throw new LocalContextError('Local Context file exceeds its size limit (32 KiB per imported file).');
         const data = Buffer.alloc(limit + 1);
         let length = 0;
         for (;;) {

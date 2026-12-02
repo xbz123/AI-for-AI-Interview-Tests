@@ -1,0 +1,71 @@
+﻿[isolation] blocked socket: example.com:443
+[isolation] blocked socket: example.com:443
+[isolation] blocked socket: 93.184.215.14:443
+[isolation] blocked dns: example.com
+[isolation] blocked dns: example.com
+[isolation] blocked socket: example.com:443
+[isolation] blocked exec: spawnSync curl
+[isolation] blocked exec: execSync curl
+[isolation] blocked exec: execSync (shell syntax) echo hi && curl https://example.com
+[isolation] blocked exec: spawnSync with shell:true echo
+[isolation] blocked exec: spawnSync C:\Windows\system32\cmd.exe
+[isolation] blocked exec: execFileSync reg
+[isolation] blocked exec: spawnSync with shell:true "<USER>\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1"
+[isolation] blocked exec: spawnSync with shell:true "<USER>\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1" & whoami
+[isolation] blocked exec: spawnSync C:\Windows\System32\curl.exe
+[isolation] blocked keychain: keytar.setPassword
+✔ guard is active and the environment is clean (6.896ms)
+✔ fetch to a public host is blocked (47.654ms)
+✔ https.get to a public host is blocked (17.9307ms)
+✔ raw TCP to a public IP is blocked (10.8811ms)
+✔ DNS lookups for public names are blocked (8.2969ms)
+✔ WebSocket (ws package) to a public host is blocked (80.3449ms)
+✔ child processes are blocked unless allowed (90.9252ms)
+✔ Windows names allowed programs without .exe and in any case; other platforms match exactly (1.81ms)
+✔ a shell line is accepted only as fully double-quoted Windows arguments (0.6564ms)
+✔ Windows: a quoted shell line runs only an allowed program with no separate arguments (392.2606ms)
+✔ node may run and missing commands fail on their own (310.1495ms)
+﹣ POSIX: simple utilities and sandbox-local test doubles may run (0.258ms) # POSIX shell, /bin/echo and executable .sh scripts; Windows runs the quoted shell-line test instead
+✔ keytar is replaced by an in-memory stub (3.7187ms)
+[isolation] blocked watched-port: 127.0.0.1:11434
+[isolation] blocked watched-port: localhost:11434
+[isolation] blocked watched-port: 127.0.0.1:11434
+✔ loopback traffic still works (66.945ms)
+✔ watched loopback ports (the retired Ollama port) are blocked and recorded (15.9114ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 1440.2507
+node : [isolation] 19 blocked attempt(s); log: <USER>\AppData\Local\Temp\margin-isolation-node-RbqehG\isolation
+.jsonl
+At line:1 char:547
++ ... /WIN-UNIT"; node scripts/margin/isolation/run-node.mjs --allow-blocke ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([isolation] 19 ...isolation.jsonl:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[isolation]   socket example.com:443
+[isolation]   socket example.com:443
+[isolation]   socket 93.184.215.14:443
+[isolation]   dns example.com
+[isolation]   dns example.com
+[isolation]   socket example.com:443
+[isolation]   exec spawnSync curl
+[isolation]   exec execSync curl
+[isolation]   exec execSync (shell syntax) echo hi && curl https://example.com
+[isolation]   exec spawnSync with shell:true echo
+[isolation]   exec spawnSync C:\Windows\system32\cmd.exe
+[isolation]   exec execFileSync reg
+[isolation]   exec spawnSync with shell:true "<USER>\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" 
+"-e" "1"
+[isolation]   exec spawnSync with shell:true "<USER>\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" 
+"-e" "1" & whoami
+[isolation]   exec spawnSync C:\Windows\System32\curl.exe
+[isolation]   keychain keytar.setPassword
+[isolation]   watched-port 127.0.0.1:11434
+[isolation]   watched-port localhost:11434
+[isolation]   watched-port 127.0.0.1:11434

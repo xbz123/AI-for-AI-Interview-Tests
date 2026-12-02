@@ -1,0 +1,190 @@
+## navigationPolicy.test.mjs (before fix, tests updated)
+TAP version 13
+# Subtest: only the bundled page counts as the app page; the dev origin only in an unpackaged dev run
+not ok 1 - only the bundled page counts as the app page; the dev origin only in an unpackaged dev run
+  ---
+  duration_ms: 144.76
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\electron\\margin\\__tests__\\navigationPolicy.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'File URL path must be absolute'
+  code: 'ERR_INVALID_FILE_URL_PATH'
+  name: 'TypeError'
+  stack: |-
+    getPathFromURLWin32 (node:internal/url:1484:11)
+    fileURLToPath (node:internal/url:1609:35)
+    Object.isAppPage (evalmachine.<anonymous>:67:73)
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:49:104)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.start (node:internal/test_runner/test:1096:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: links open externally only for https without userinfo, or macOS settings on macOS
+ok 2 - links open externally only for https without userinfo, or macOS settings on macOS
+  ---
+  duration_ms: 63.9187
+  type: 'test'
+  ...
+# Subtest: window.open and navigation away from the app page are refused without opening the browser
+not ok 3 - window.open and navigation away from the app page are refused without opening the browser
+  ---
+  duration_ms: 19.4999
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\electron\\margin\\__tests__\\navigationPolicy.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: file:///etc/hosts
+    Actual message: "File URL path must be absolute"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'File URL path must be absolute'
+  name: 'TypeError'
+  stack: |-
+    getPathFromURLWin32 (node:internal/url:1484:11)
+    fileURLToPath (node:internal/url:1609:35)
+    isAppPage (evalmachine.<anonymous>:67:73)
+    Object.will-navigate (evalmachine.<anonymous>:116:17)
+    file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:97:56
+    getActual (node:assert:580:5)
+    strict.doesNotThrow (node:assert:748:32)
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: navigation is refused when the app-page check itself throws
+not ok 4 - navigation is refused when the app-page check itself throws
+  ---
+  duration_ms: 14.8554
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\electron\\margin\\__tests__\\navigationPolicy.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "synthetic"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'synthetic'
+  stack: |-
+    get env (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:29:49)
+    isAppPage (evalmachine.<anonymous>:69:50)
+    Object.will-navigate (evalmachine.<anonymous>:116:17)
+    file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:116:54
+    getActual (node:assert:580:5)
+    strict.doesNotThrow (node:assert:748:32)
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:116:10)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/navigationPolicy.test.mjs:116:10)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 813.7162
+exit=1
+
+## outbound-renderer.test.mjs AG24 only (before fix, --test-name-pattern)
+TAP version 13
+# [main-output] ===== main-process output of failed case: app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser =====
+# --- app 1 of 1: last 40 lines ---
+# [isolation] blocked external-open: https://links.example/clicked
+# [isolation] blocked external-open: https://links.example/clicked-new-tab
+# console.warn [{"type":"string","length":34}]
+# console.warn [{"type":"string","length":34}]
+# [isolation] blocked external-open: https://links.example/api-clicked
+# console.error [{"type":"string","length":106}]
+# console.error [{"type":"string","length":119}]
+# console.error [{"type":"string","length":118}]
+# console.error [{"type":"string","length":104}]
+# console.error [{"type":"string","length":115}]
+# console.error [{"type":"string","length":102}]
+# console.error [{"type":"string","length":106}]
+# console.error [{"type":"string","length":106}]
+# console.error [{"type":"string","length":108}]
+# console.warn [{"type":"string","length":77}]
+# console.warn [{"type":"string","length":32}]
+# console.warn [{"type":"string","length":32}]
+# console.warn [{"type":"string","length":32}]
+# console.warn [{"type":"string","length":32}]
+# console.warn [{"type":"string","length":54}]
+# console.warn [{"type":"string","length":54}]
+# console.warn [{"type":"string","length":54}]
+# console.warn [{"type":"string","length":54}]
+# [CRITICAL] Uncaught Exception [{"type":"object"}]
+# console.error [{"type":"string","length":51}]
+# console.error [{"type":"string","length":91}]
+# console.log [{"type":"string","length":63}]
+# app-quitting []
+# Debugger ending on ws://127.0.0.1:51998/0a71cbe8-9011-4869-bd59-641acec62a5a
+# For help, see: https://nodejs.org/learn/getting-started/debugging
+# console.log [{"type":"string","length":63}]
+# app-quitting []
+# console.log [{"type":"string","length":34}]
+# console.log [{"type":"string","length":43}]
+# console.log [{"type":"string","length":35}]
+# console.log [{"type":"string","length":39}]
+# console.log [{"type":"string","length":36}]
+# console.log [{"type":"string","length":47}]
+# console.log [{"type":"string","length":40}]
+# [harness] main process exited code=0 signal=null
+# [main-output] ===== end of main-process output =====
+# Subtest: app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser
+not ok 1 - app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser
+  ---
+  duration_ms: 16549.1557
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\tests\\margin\\outbound-renderer.test.mjs:33:28'
+  failureType: 'testCodeFailure'
+  error: |-
+    a driveless file URL did not replace the app page
+    + actual - expected
+    
+    + 'chrome-error://chromewebdata/'
+    - 'file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher'
+  actual: 'chrome-error://chromewebdata/'
+  operator: 'strictEqual'
+  stack: |-
+    file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/outbound-renderer.test.mjs:1666:12
+    async withMainOutputOnFailure (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/tests/margin/main-eval.mjs:60:16)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18771.5346
+exit=1

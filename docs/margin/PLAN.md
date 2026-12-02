@@ -73,7 +73,7 @@
   - 纯文档提交不重跑 CI。
   - 已知偶发失败：`outbound-renderer` 的 AG34 “native launcher ... cancel delayed file reads”、`startup` 的 “macOS native termination exits after asynchronous cleanup”。遇到先重跑一次，再排查。
   - 工作流的 `no_cache`、`package_apps` 输入不属于每票流程。测试包走下一节的标签流程。
-- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在公开仓库运行，不算每票门禁。
+- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在公开仓库运行，不算每票门禁。除了类型检查、构建和 MSVC 原生模块，它还在隔离守卫下跑守卫自检和原生模块加载（同 `guard-selftest`，`--allow-blocked`）、`windows-isolation.node.test.mjs`，以及和 macOS 门禁相同的全部普通单测（`run-gates.mjs --only tests`，即 `TEST_GLOBS`），结果目录 `gates/` 随 `margin-windows-compile-<sha>` artifact 上传。只能在 macOS 上运行的子用例（如 `iconutil`）在 Windows 上显示为 skip 并写明原因。
 
 ## 测试包与发布
 
@@ -139,3 +139,9 @@
   - 2026-11-28 用户授权实现；剧本、记录去留和彩排声音的决定见 [Spec 剧本与声音](../product.md#practice)。实现在分支 `codex/practice-mode`：路线第 1–3 步（面试演示、笔试演示、彩排）已实现，本机门禁证据在 [evidence/PRACTICE](evidence/PRACTICE/)；第 4 步不做。
   - 还没做：macOS 门禁和公开 CI；同事按 PR 实测演示，并在真机上用真实服务走一场彩排（R7）；合回主线。
   - 执行时按架构路线逐步交付，每步单独跑门禁和公开 CI（R17、R18）；彩排一步调用真实服务，按 R7 逐次授权。
+- **NAV-HARDEN · 窗口导航与桥接加固**（2026-12-01 登记，暂不做）
+  - 来源：B-02 修复后的架构审查（Codex）和成本收益评估。B-02 和 B-03 已经修好，下面三项当前没有能走通的触发路径，所以只登记。
+  - `will-redirect` 检查：B-03 之后，打包版 5 个窗口都只加载本地文件，不会遇到 HTTP 重定向。CSP 加 `frame-src 'none'`：下次改 CSP 时顺手做，只改 `index.html` 一行。
+  - IPC 发送方校验：主进程核对每个请求是否来自已登记窗口的主框架和应用文档，覆盖 `safeHandle` / `safeOn` 和直接注册的监听器（如裁剪窗口的两个）。改动面大，误拒会打断正常使用。
+  - session 下载与网页权限统一策略：会议 PDF 导出本身就是一次下载，全局拦截可能把它弄坏；网页权限要和原生麦克风、录屏授权分开评估。
+  - 重新评估的条件：产品第一次在窗口里加载远程文档或第三方嵌入内容，或者出现了具体的非预期下载或权限请求。

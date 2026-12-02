@@ -45,23 +45,43 @@ test('real fetch, axios and Gemini SDK refuse 307 instead of forwarding content'
   const base = `http://127.0.0.1:${server.address().port}`;
   const oldFetch = globalThis.fetch;
   const oldGeminiBase = process.env.GOOGLE_GEMINI_BASE_URL;
+  // Each of the 8 calls is named, and must add exactly one request at the configured
+  // service. A failure names the call, how it ended (error name, code, cause code) and
+  // the paths that arrived, so an intermittent miss shows which client lost its request.
+  const describe = (outcome) => {
+    if (outcome.ok) return 'resolved';
+    const { error } = outcome;
+    const cause = error?.cause;
+    return [`rejected ${error?.name ?? typeof error}`, error?.code && `code=${error.code}`, cause && `cause=${cause.name ?? typeof cause}${cause.code ? `/${cause.code}` : ''}`,
+      `message=${JSON.stringify(String(error?.message ?? error).slice(0, 200))}`].filter(Boolean).join(' ');
+  };
+  const call = async (client, expected, run) => {
+    const before = initial.length;
+    let outcome;
+    try { outcome = { ok: true, value: await run() }; } catch (error) { outcome = { ok: false, error }; }
+    const reached = initial.slice(before);
+    assert.equal(reached.length, 1, `${client}: expected exactly one initial request at the configured service, got ${reached.length} ${JSON.stringify(reached)}; call ${describe(outcome)}`);
+    if (expected === 'reject') assert.equal(outcome.ok, false, `${client}: expected a rejection instead of following the 307; call ${describe(outcome)}`);
+    else if (!outcome.ok) throw outcome.error;
+    return outcome.value;
+  };
   try {
     installOutboundFetchPolicy();
     const installed = globalThis.fetch;
     installOutboundFetchPolicy(); assert.equal(globalThis.fetch, installed);
-    assert.equal(await (await fetch(new URL('/allowed', base))).text(), 'allowed');
-    await assert.rejects(fetch(base + '/redirect', { method: 'POST', body: 'synthetic', redirect: 'follow' }));
-    await assert.rejects(outboundAxios.post(base + '/redirect', 'synthetic', { maxRedirects: 10 }));
+    assert.equal(await (await call('fetch /allowed', 'resolve', () => fetch(new URL('/allowed', base)))).text(), 'allowed');
+    await call('fetch 307', 'reject', () => fetch(base + '/redirect', { method: 'POST', body: 'synthetic', redirect: 'follow' }));
+    await call('axios 307', 'reject', () => outboundAxios.post(base + '/redirect', 'synthetic', { maxRedirects: 10 }));
     const { GoogleGenAI } = require('@google/genai');
     process.env.GOOGLE_GEMINI_BASE_URL = base;
     const gemini = new GoogleGenAI({ apiKey: 'synthetic-only' });
-    assert.equal((await gemini.models.generateContent({ model: 'allowed', contents: 'synthetic' })).text, 'allowed');
-    await assert.rejects(gemini.models.generateContent({ model: 'test', contents: 'synthetic' }));
+    assert.equal((await call('gemini allowed', 'resolve', () => gemini.models.generateContent({ model: 'allowed', contents: 'synthetic' }))).text, 'allowed');
+    await call('gemini 307', 'reject', () => gemini.models.generateContent({ model: 'test', contents: 'synthetic' }));
     for (const [pkg, method] of [['openai', 'chat'], ['groq-sdk', 'chat'], ['@anthropic-ai/sdk', 'messages']]) {
       const Client = require(pkg).default;
       const client = new Client({ apiKey: 'synthetic-only', baseURL: base, maxRetries: 0, fetch: outboundFetch });
-      if (method === 'chat') await assert.rejects(client.chat.completions.create({ model: 'test', messages: [{ role: 'user', content: 'synthetic' }] }));
-      else await assert.rejects(client.messages.create({ model: 'test', max_tokens: 1, messages: [{ role: 'user', content: 'synthetic' }] }));
+      if (method === 'chat') await call(`${pkg} 307`, 'reject', () => client.chat.completions.create({ model: 'test', messages: [{ role: 'user', content: 'synthetic' }] }));
+      else await call(`${pkg} 307`, 'reject', () => client.messages.create({ model: 'test', max_tokens: 1, messages: [{ role: 'user', content: 'synthetic' }] }));
     }
     assert.equal(initial.length, 8, 'each explicit initial request reaches the configured service');
     assert.equal(targetRequests, 0, 'no secret or content is forwarded to the redirect target');

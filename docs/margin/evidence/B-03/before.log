@@ -1,0 +1,74 @@
+## helperWindowStartUrl (before fix, HEAD b3303bbf0)
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
+✖ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (571.0771ms)
+✔ darwin: an unpackaged development run loads the dev server in all five windows (251.9977ms)
+✔ darwin: an unpackaged production run loads the bundled page in all five windows (202.7928ms)
+✖ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (165.3678ms)
+✔ win32: an unpackaged development run loads the dev server in all five windows (178.2084ms)
+✔ win32: an unpackaged production run loads the bundled page in all five windows (178.7502ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2413.7236
+
+✖ failing tests:
+
+test at electron\margin\__tests__\helperWindowStartUrl.test.mjs:138:3
+✖ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (571.0771ms)
+  AssertionError [ERR_ASSERTION]: packaged+development: windows not loading the bundled page
+  + actual - expected
+  
+  + [
+  +   'settings -> http://localhost:5180?window=settings',
+  +   'model-selector -> http://localhost:5180?window=model-selector',
+  +   'cropper -> http://localhost:5180?window=cropper'
+  + ]
+  - []
+  
+      at assertBundled (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:133:10)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:139:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'settings -> http://localhost:5180?window=settings', 'model-selector -> http://localhost:5180?window=model-selector', 'cropper -> http://localhost:5180?window=cropper' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at electron\margin\__tests__\helperWindowStartUrl.test.mjs:138:3
+✖ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (165.3678ms)
+  AssertionError [ERR_ASSERTION]: packaged+development: windows not loading the bundled page
+  + actual - expected
+  
+  + [
+  +   'settings -> http://localhost:5180?window=settings',
+  +   'model-selector -> http://localhost:5180?window=model-selector',
+  +   'cropper -> http://localhost:5180?window=cropper'
+  + ]
+  - []
+  
+      at assertBundled (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:133:10)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:139:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'settings -> http://localhost:5180?window=settings', 'model-selector -> http://localhost:5180?window=model-selector', 'cropper -> http://localhost:5180?window=cropper' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+

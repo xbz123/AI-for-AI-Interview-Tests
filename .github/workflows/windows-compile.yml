@@ -5,9 +5,10 @@
 # platform-branch code still builds on Windows x64 (type checks, renderer, Electron
 # main process) and that the native module compiles with MSVC through the WASAPI
 # branch. Since AG-71 it also runs the checks that need no audio device on that
-# runner: the WASAPI loopback helper's unit tests, loading the built native module in
-# Node, and the audio lifecycle and Windows isolation tests under the isolation guard
-# (native audio is replaced by the guard's device double). Without package_apps it
+# runner: the WASAPI loopback helper's unit tests, the isolation guard self-test,
+# loading the built native module in Node, the Windows isolation test and every
+# ordinary unit test of the macOS gates (run-gates.mjs --only tests) under the
+# isolation guard (native audio is replaced by the guard's device double). Without package_apps it
 # packages nothing; it uses no secrets and uploads only its logs and build record.
 # Passing here is not a Windows 10/11 device test: nothing captures real audio.
 #
@@ -53,7 +54,8 @@ jobs:
           cd native-module && rustup toolchain install && rustc -V && cargo -V
 
       # .npmrc sets ignore-scripts=true, so this installs no Electron binary and runs
-      # no dependency install scripts; none of the steps below need them.
+      # no dependency install scripts. The Electron binary the unit tests need is
+      # installed explicitly below (setup:native step 1).
       - run: npm ci
 
       - name: Type checks
@@ -84,26 +86,43 @@ jobs:
             "$RUNNER_TEMP/windows-compile/$name-tests.exe" 2>&1 | tee -a "$RUNNER_TEMP/windows-compile/$name-tests.log"
           done
 
-      # Loads index.win32-x64-msvc.node in Node and runs the mock lifecycle tests. The
-      # guard redirects USERPROFILE/APPDATA/TEMP into a sandbox and wraps the audio
-      # module so no device is enumerated or opened. Loading the module is recorded as
-      # a device stand-in, so that one file runs with --allow-blocked, as in the
-      # guard-selftest gate step; every other test runs with any block failing it.
-      - name: Native load, audio lifecycle, Windows UI logic and isolation tests
+      # Step 1 of setup:native only: many unit tests require('electron'), which without
+      # node_modules/electron/dist tries to download Electron at test time and is blocked
+      # by the guard. The macOS gates get it from the full setup:native. The packaging
+      # setup:native below sees the binary present and skips its own step 1.
+      - name: Install the Electron binary for the unit tests (setup:native step 1)
         run: |
           set -o pipefail
+          if [ -d node_modules/electron/dist ]; then echo "Electron binary already present"; else
+            node node_modules/electron/install.js 2>&1 | tee "$RUNNER_TEMP/windows-compile/electron-install.log"
+          fi
+
+      # The guard redirects USERPROFILE/APPDATA/TEMP into a sandbox and wraps the audio
+      # module so no device is enumerated or opened. Exactly as the guard-selftest gate
+      # step, the guard self-test and loading index.win32-x64-msvc.node (recorded as a
+      # device stand-in) run together with --allow-blocked. The Windows isolation test
+      # is not in the gates' test globs, so it runs on its own. All ordinary unit tests
+      # then run as the macOS `tests` gate step does: every file of run-gates.mjs
+      # TEST_GLOBS in its own guarded process, any blocked attempt failing it. That step
+      # reads dist-electron and the native module built above. Its summary.json,
+      # tests.files.json, tests.tap and test-failures.txt land in the gates directory,
+      # which the last step uploads with the rest of windows-compile/, also on failure.
+      # Each command runs even when an earlier one failed, so one run reports them all;
+      # the step still fails if any did.
+      - name: Guard self-test, native load, Windows isolation and all unit tests (gates tests step)
+        run: |
+          set -o pipefail
+          status=0
           node scripts/margin/isolation/run-node.mjs --allow-blocked --test \
-            scripts/margin/isolation/__tests__/native-exports.node.test.mjs 2>&1 | tee "$RUNNER_TEMP/windows-compile/native-load.log"
+            scripts/margin/isolation/__tests__/guard.node.test.mjs \
+            scripts/margin/isolation/__tests__/native-exports.node.test.mjs \
+            2>&1 | tee "$RUNNER_TEMP/windows-compile/guard-selftest.log" || status=1
           node scripts/margin/isolation/run-node.mjs --test \
             scripts/margin/isolation/__tests__/windows-isolation.node.test.mjs \
-            'electron/audio/__tests__/*.test.mjs' \
-            electron/utils/__tests__/validateImagePath.test.mjs \
-            electron/services/__tests__/ImagePathValidation.test.mjs \
-            electron/services/__tests__/ScreenshotDisplayCapture.test.mjs \
-            electron/services/__tests__/WindowPreferences.test.mjs \
-            electron/services/__tests__/WindowPreferencePersistence.test.mjs \
-            electron/margin/__tests__/windowsPackage.test.mjs \
-            2>&1 | tee "$RUNNER_TEMP/windows-compile/node-tests.log"
+            2>&1 | tee "$RUNNER_TEMP/windows-compile/windows-isolation.log" || status=1
+          node scripts/margin/run-gates.mjs --only tests --out "$RUNNER_TEMP/windows-compile/gates" \
+            2>&1 | tee "$RUNNER_TEMP/windows-compile/gates-tests.log" || status=1
+          exit "$status"
 
       # AG-73. setup:native installs the Electron binary (node_modules/electron/install.js)
       # and rebuilds better-sqlite3 and keytar for Electron, as on macOS; its Info.plist

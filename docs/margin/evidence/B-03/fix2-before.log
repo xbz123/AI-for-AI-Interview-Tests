@@ -1,0 +1,73 @@
+## MUTATION: three helpers reverted to HEAD (pre-fix isDev); expect packaged+development failures
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
+✖ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (398.9385ms)
+✔ darwin: an unpackaged development run loads the dev server in all five windows (190.8038ms)
+✔ darwin: an unpackaged production run loads the bundled page in all five windows (153.4016ms)
+✖ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (117.6732ms)
+✔ win32: an unpackaged development run loads the dev server in all five windows (125.5364ms)
+✔ win32: an unpackaged production run loads the bundled page in all five windows (135.2246ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2058.6571
+
+✖ failing tests:
+
+test at electron\margin\__tests__\helperWindowStartUrl.test.mjs:148:3
+✖ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (398.9385ms)
+  AssertionError [ERR_ASSERTION]: packaged+development: windows not loading the bundled page
+  + actual - expected
+  
+  + [
+  +   'settings -> http://localhost:5180?window=settings (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)',
+  +   'model-selector -> http://localhost:5180?window=model-selector (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)',
+  +   'cropper -> http://localhost:5180?window=cropper (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)'
+  + ]
+  - []
+  
+      at assertBundled (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:141:10)
+      at TestContext.<anonymous> (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:149:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'settings -> http://localhost:5180?window=settings (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)', 'model-selector -> http://localhost:5180?window=model-selector (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)', 'cropper -> http://localhost:5180?window=cropper (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at electron\margin\__tests__\helperWindowStartUrl.test.mjs:148:3
+✖ win32: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (117.6732ms)
+  AssertionError [ERR_ASSERTION]: packaged+development: windows not loading the bundled page
+  + actual - expected
+  
+  + [
+  +   'settings -> http://localhost:5180?window=settings (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)',
+  +   'model-selector -> http://localhost:5180?window=model-selector (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)',
+  +   'cropper -> http://localhost:5180?window=cropper (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)'
+  + ]
+  - []
+  
+      at assertBundled (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:141:10)
+      at TestContext.<anonymous> (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b03-helper-dev/electron/margin/__tests__/helperWindowStartUrl.test.mjs:149:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'settings -> http://localhost:5180?window=settings (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)', 'model-selector -> http://localhost:5180?window=model-selector (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)', 'cropper -> http://localhost:5180?window=cropper (expected file://<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b03-helper-dev\\dist\\index.html)' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
