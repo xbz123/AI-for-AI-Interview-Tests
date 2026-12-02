@@ -1,0 +1,31 @@
+✖ B-01 packaged build resets the current identity appId (40.0191ms)
+✔ B-01 dev build resets com.github.Electron (4.9218ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1308.7312
+
+✖ failing tests:
+
+test at electron\services\__tests__\TccRepairBundleId.test.mjs:46:3
+✖ B-01 packaged build resets the current identity appId (40.0191ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'com.electron.meeting-notes'
+  - 'io.example.synthetic-test'
+  
+      at TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-tcc-bundle-id/electron/services/__tests__/TccRepairBundleId.test.mjs:50:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'com.electron.meeting-notes',
+    expected: 'io.example.synthetic-test',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

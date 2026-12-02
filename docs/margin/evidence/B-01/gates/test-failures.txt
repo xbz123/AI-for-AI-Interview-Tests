@@ -1,0 +1,47 @@
+electron\margin\__tests__\appIdentity.test.mjs :: recursive and directory operations refuse parents containing protected data
+electron\margin\__tests__\appIdentity.test.mjs :: synthetic protected directories reject reads, writes, alternate APIs and symlink aliases
+electron\margin\__tests__\credentialTransactions.test.mjs :: AG31 complete configuration saves key, endpoint, protocol, model and matching default atomically across restart
+electron\margin\__tests__\credentialTransactions.test.mjs :: S45 gateway origin change requires a reentered key and official providers never take a custom address
+electron\margin\__tests__\credentialTransactions.test.mjs :: S45 gateway removal keeps official credentials, refuses a selected gateway and leaves no fallback
+electron\margin\__tests__\credentialTransactions.test.mjs :: S45 gateway save and removal handlers apply only after a committed write and leave official runtime alone
+electron\margin\__tests__\credentialTransactions.test.mjs :: S47 a legacy single-model configuration reads unchanged as one candidate; S48 its older settings never reach the resolved target
+electron\margin\__tests__\credentialTransactions.test.mjs :: S48 P2 a pending legacy setting follows a provider protocol save exactly as a cold start; session override, in-flight task and failed saves are kept
+electron\margin\__tests__\credentialTransactions.test.mjs :: S48 an older configuration: the saved primary model's own setting is the initial value, a lossy one stays pending, and a saved choice replaces it
+electron\margin\__tests__\credentialTransactions.test.mjs :: S48 default reasoning saves through the real handler, reaches the running helper and a cold start; stale, illegal and failed writes change nothing
+electron\margin\__tests__\credentialTransactions.test.mjs :: a decrypt failure reaches settings, and only a confirmed discard crosses IPC and preload
+electron\margin\__tests__\credentialTransactions.test.mjs :: a failed backup during discard keeps the unreadable file and the save block
+electron\margin\__tests__\credentialTransactions.test.mjs :: a warm instance clears old memory and stays locked until a successful reload
+electron\margin\__tests__\credentialTransactions.test.mjs :: an exclusive-create collision never deletes the pre-existing temporary file
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects decrypt without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects encrypt without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects load-unavailable without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects parse without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects read without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects rename without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects unavailable without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: credential transaction rejects write without losing memory or the old ciphertext
+electron\margin\__tests__\credentialTransactions.test.mjs :: legacy plaintext is removed without being read or used as credentials
+electron\margin\__tests__\credentialTransactions.test.mjs :: storage failures cross the real manager, IPC, preload and renderer without committing live state
+electron\margin\__tests__\credentialTransactions.test.mjs :: unreadable credentials are offered for discard only after a decrypt or parse failure
+electron\margin\__tests__\icons.test.mjs :: generation is repeatable in synthetic directories and system iconutil decodes the ICNS
+electron\margin\__tests__\licenseInventory.test.mjs :: Electron notices record a digest for each packaged target (AG-73)
+electron\margin\__tests__\licenseInventory.test.mjs :: cargo: installed metadata is a file symlink
+electron\margin\__tests__\licenseInventory.test.mjs :: metadata acceptance rejects unapproved identities and incomplete or changed evidence
+electron\margin\__tests__\licenseInventory.test.mjs :: notice symlinks and escaped destinations fail closed
+electron\margin\__tests__\loggingPrivacy.test.mjs :: real bootstrap protects import-time logs and all console exits including stdout/stderr
+electron\margin\__tests__\loggingPrivacy.test.mjs :: real log IPC uses identity logs and hostile forwarded payloads stay opaque
+electron\margin\__tests__\navigationPolicy.test.mjs :: only the bundled page counts as the app page; the dev origin only in an unpackaged dev run
+electron\margin\__tests__\navigationPolicy.test.mjs :: window.open and navigation away from the app page are refused without opening the browser
+electron\services\__tests__\ImagePathValidation.test.mjs :: AG33 real registered gemini-chat rejects malformed, traversal, missing, sensitive and symlink-escape images before generation
+electron\services\__tests__\ImagePathValidation.test.mjs :: AG33 real registered gemini-chat-stream rejects malformed, traversal, missing, sensitive and symlink-escape images before generation
+electron\services\__tests__\ImagePathValidation.test.mjs :: AG33 real registered generate-code-hint rejects malformed, traversal, missing, sensitive and symlink-escape images before generation
+electron\services\__tests__\ImagePathValidation.test.mjs :: AG33 real registered generate-what-to-say rejects malformed, traversal, missing, sensitive and symlink-escape images before generation
+electron\services\__tests__\ImagePathValidation.test.mjs :: R3-2 generate-code-hint validates selected queue once before generation and uses canonical symlinks
+electron\services\__tests__\ImagePathValidation.test.mjs :: R3-2 what-to-say canonicalizes explicit images and never selects the screenshot queue
+electron\services\__tests__\IntelligenceEngineRetryQuestion.test.mjs :: electron\\services\\__tests__\\IntelligenceEngineRetryQuestion.test.mjs
+electron\services\__tests__\LocalContext.test.mjs :: AG50 clear replaces unreadable storage without parsing it, including an unreadable file mode
+electron\services\__tests__\LocalContext.test.mjs :: AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversize without partial saves
+electron\services\__tests__\PromptSkillConsumerChain.test.mjs :: AG51 rejects non-text/link imports and excess installs without partial writes
+electron\services\__tests__\ResetConversation.test.mjs :: electron\\services\\__tests__\\ResetConversation.test.mjs
+electron\services\__tests__\RetryHistoryPersistence.test.mjs :: electron\\services\\__tests__\\RetryHistoryPersistence.test.mjs
+electron\services\__tests__\SpeechActions.test.mjs :: <did not finish>

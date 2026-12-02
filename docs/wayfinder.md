@@ -14,6 +14,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
+- **macOS 修复权限标识（B-01）** — “修复权限”按钮在打包版里重置的是旧上游标识；2026-12-01 在分支 `claude/tcc-bundle-id` 改为当前应用身份的 `appId`，相关单测在 Windows 上通过。Mac 实机、完整门禁和公开 CI 未跑，尚未合并；resume：[记录](margin/evidence/B-01/acceptance.md)。
 
 ## Watching
 
