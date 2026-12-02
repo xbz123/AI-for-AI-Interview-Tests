@@ -8,39 +8,16 @@ import type { GenerationTask } from './llm/generateTask';
 import { prepareManualAnswer, isPendingAnswerSentinel, latestInterviewerQuestion } from './llm/answerGeneration';
 import type { PreparedInput } from './llm/preparedInput';
 import { manualAnswerError, MANUAL_ANSWER_CANCELLED } from './direct-assist/errors';
-import { SessionTracker, TranscriptSegment, type TranscriptView } from './SessionTracker';
+import { SessionTracker, type TranscriptView } from './SessionTracker';
 import {
     AnswerLLM, ClarifyLLM, CodeHintLLM, FollowUpLLM, RecapLLM,
     FollowUpQuestionsLLM, WhatToAnswerLLM,
     prepareTranscriptForWhatToAnswer, buildTemporalContext, classifyIntent
 } from './llm';
-import { ScreenContext } from './services/screen/ScreenContextService';
 import { buildPreparedTranscriptContext as assemblePreparedTranscriptContext } from './utils/preparedTranscriptContext';
 
 // Mode types
 export type IntelligenceMode = 'idle' | 'what_to_say' | 'follow_up' | 'recap' | 'clarify' | 'follow_up_questions' | 'code_hint';
-
-// Refinement intent detection (refined to avoid false positives)
-function detectRefinementIntent(userText: string): { isRefinement: boolean; intent: string } {
-    const lowercased = userText.toLowerCase().trim();
-    const refinementPatterns = [
-        { pattern: /make it longer|expand on this|elaborate more/i, intent: 'expand' },
-        { pattern: /rephrase that|say it differently|put it another way/i, intent: 'rephrase' },
-        { pattern: /give me an example|provide an instance/i, intent: 'add_example' },
-        { pattern: /make it more confident|be more assertive|sound stronger/i, intent: 'more_confident' },
-        { pattern: /make it casual|be less formal|sound relaxed/i, intent: 'more_casual' },
-        { pattern: /make it formal|be more professional|sound professional/i, intent: 'more_formal' },
-        { pattern: /simplify this|make it simpler|explain specifically/i, intent: 'simplify' },
-    ];
-
-    for (const { pattern, intent } of refinementPatterns) {
-        if (pattern.test(lowercased)) {
-            return { isRefinement: true, intent };
-        }
-    }
-
-    return { isRefinement: false, intent: '' };
-}
 
 // Events emitted by IntelligenceEngine
 export interface IntelligenceModeEvents {
@@ -54,7 +31,6 @@ export interface IntelligenceModeEvents {
     'clarify_token': (token: string) => void;
     'follow_up_questions_update': (questions: string) => void;
     'follow_up_questions_token': (token: string) => void;
-    'mode_changed': (mode: IntelligenceMode) => void;
     'error': (error: Error, mode: IntelligenceMode) => void;
 }
 
@@ -73,7 +49,6 @@ export class IntelligenceEngine extends EventEmitter {
 
     // Concurrency tracking
     private currentGenerationId: number = 0;
-    private activeGenerationController?: AbortController;
     private activeGenerationTask?: GenerationTask<any>;
     private generationMetadata() {
         const task = this.llmHelper.getCurrentGenerationTask();
@@ -197,7 +172,6 @@ export class IntelligenceEngine extends EventEmitter {
         if (inherited) (this.generationRequested ??= new WeakSet()).add(inherited);
         if (inherited && this.activeGenerationTask === inherited) return this.llmHelper.runGeneration(factory);
         this.activeGenerationTask?.controller.abort(new DOMException('Superseded generation', 'AbortError'));
-        this.activeGenerationController?.abort(new DOMException('Superseded generation', 'AbortError'));
         const task = inherited ?? this.llmHelper.beginGenerationTask();
         this.activeGenerationTask = task;
         let recordedPartial = false;
@@ -229,10 +203,7 @@ export class IntelligenceEngine extends EventEmitter {
             if (this.activeGenerationTask === task) {
                 // An aborted task cannot call setMode; its owner performs the final cleanup.
                 this.activeGenerationTask = undefined;
-                if (this.activeMode !== 'idle') {
-                    this.activeMode = 'idle';
-                    super.emit('mode_changed', 'idle', this.llmHelper.getTaskMetadata(task), task.rendererOwner);
-                }
+                this.activeMode = 'idle';
             }
             super.emit('generation_terminal', { ...this.llmHelper.getTaskMetadata(task), error: terminalError ?? task.errorMessage }, task.rendererOwner);
         });
@@ -282,10 +253,6 @@ export class IntelligenceEngine extends EventEmitter {
     // Reference to SessionTracker for context
     private session: SessionTracker;
 
-    // Timestamps for tracking
-    private lastTriggerTime: number = 0;
-    private readonly triggerCooldown: number = 3000; // 3 seconds
-
     private static isNonAnswerSentinel(answer: string): boolean {
         const normalized = answer.trim().toLowerCase().replace(/[.!?]+$/g, '');
         return normalized === 'nothing actionable right now'
@@ -301,10 +268,6 @@ export class IntelligenceEngine extends EventEmitter {
 
     getLLMHelper(): LLMHelper {
         return this.llmHelper;
-    }
-
-    getRecapLLM(): RecapLLM | null {
-        return this.recapLLM;
     }
 
     // ============================================
@@ -328,25 +291,6 @@ export class IntelligenceEngine extends EventEmitter {
 
     reinitializeLLMs(): void {
         this.initializeLLMs();
-    }
-
-    // ============================================
-    // Transcript Handling (delegates to SessionTracker)
-    // ============================================
-
-    /**
-     * Process transcript from native audio, and trigger follow-up if appropriate
-     */
-    handleTranscript(segment: TranscriptSegment, skipRefinementCheck: boolean = false): void {
-        const result = this.session.handleTranscript(segment);
-
-        // Check for follow-up intent if user is speaking
-        if (result && !skipRefinementCheck && result.role === 'user' && this.session.getLastAssistantMessage()) {
-            const { isRefinement, intent } = detectRefinementIntent(segment.text.trim());
-            if (isRefinement) {
-                this.runFollowUp(intent, segment.text.trim());
-            }
-        }
     }
 
     // ============================================
@@ -384,23 +328,13 @@ export class IntelligenceEngine extends EventEmitter {
         });
     }
 
-    async runWhatShouldISayInner(question?: string, confidence: number = 0.8, imagePaths?: string[], options?: { manual?: boolean; beforeGenerate?: (signal: AbortSignal) => Promise<TranscriptView | void>; skipCooldown?: boolean; errorDelivery?: 'caller'; screenContext?: ScreenContext; view?: TranscriptView }): Promise<string | null> {
+    async runWhatShouldISayInner(question?: string, confidence: number = 0.8, imagePaths?: string[], options?: { manual?: boolean; beforeGenerate?: (signal: AbortSignal) => Promise<TranscriptView | void>; errorDelivery?: 'caller'; view?: TranscriptView }): Promise<string | null> {
         const task = this.llmHelper.getCurrentGenerationTask();
         if (task) task.deferVisibleText = true;
         // A manual action reads the transcript frozen for it; live history writes are unchanged.
         const view = options?.view ?? this.session;
-        const now = Date.now();
-        const skipCooldown = options?.manual === true || options?.skipCooldown === true;
-
-        // Cooldown bypass: explicit images (user intent) or test harness.
-        const hasImages = imagePaths && imagePaths.length > 0;
-        if (!hasImages && !skipCooldown && now - this.lastTriggerTime < this.triggerCooldown) {
-            return null;
-        }
-
 
         this.setMode('what_to_say');
-        this.lastTriggerTime = now;
         this.rememberQuestion('assist', question || 'What to Answer');
 
         try {
@@ -468,14 +402,11 @@ export class IntelligenceEngine extends EventEmitter {
                 view.getAssistantResponseHistory().length
             );
 
-            const screenContext = options?.screenContext;
             console.log('[IntelligenceEngine] Temporal RAG', {
                 previousResponses: temporalContext.previousResponses.length,
                 tone: temporalContext.toneSignals[0]?.type || 'neutral',
                 intent: intentResult.intent,
                 imageCount: imagePaths?.length || 0,
-                screenOcrAvailable: Boolean(screenContext?.ocrText),
-                screenOcrTextLength: screenContext?.ocrText?.length || 0,
             });
 
             const generationId = ++this.currentGenerationId;
@@ -490,7 +421,7 @@ export class IntelligenceEngine extends EventEmitter {
             };
             // RC-03 fix: hold a reference to the generator so we can call .return()
             // to properly terminate the network request when a new generation starts.
-            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, intentResult, imagePaths, screenContext, interviewerQuestion);
+            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, intentResult, imagePaths, interviewerQuestion);
             let streamAborted = false;
 
             try { for await (const token of stream) {
@@ -937,10 +868,7 @@ export class IntelligenceEngine extends EventEmitter {
     private setMode(mode: IntelligenceMode): void {
         const task = this.llmHelper.getCurrentGenerationTask();
         if (task && (task !== this.activeGenerationTask || task.signal.aborted)) return;
-        if (this.activeMode !== mode) {
-            this.activeMode = mode;
-            this.emit('mode_changed', mode);
-        }
+        this.activeMode = mode;
     }
 
     getActiveMode(): IntelligenceMode {
@@ -952,7 +880,6 @@ export class IntelligenceEngine extends EventEmitter {
      */
     reset(): void {
         this.activeGenerationTask?.controller.abort(new DOMException('Session reset', 'AbortError'));
-        this.activeGenerationController?.abort(new DOMException('Session reset', 'AbortError'));
         this.activeMode = 'idle';
         this.currentGenerationId++; // Increment to break all active LLM streams
     }

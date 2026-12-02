@@ -345,7 +345,3 @@ export function webSocketAgentFor(input: string | URL): http.Agent | undefined {
   const agents = routingAgents();
   return /^wss:/i.test(String(input)) ? agents.https : agents.http;
 }
-
-export function isProxyError(error: unknown): error is ProxyError {
-  return error instanceof Error && error.name === 'ProxyError';
-}

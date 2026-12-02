@@ -111,10 +111,8 @@ test('in-meeting Reset clears the AI conversation', () => {
 
 test('a follow-up right after Reset has no prior answer to refine', async () => {
   const { session } = meetingWithReset();
-  let followUps = 0;
-  const engine = Object.assign(Object.create(IntelligenceEngine.prototype), { session, runFollowUp: () => { followUps++; } });
-  engine.handleTranscript(final('user', 'Make it shorter', Date.now()));
-  assert.equal(followUps, 0, 'spoken refine is not triggered against the cleared answer');
+  // REF-10: spoken refine detection (IntelligenceEngine.handleTranscript) was unreachable and removed;
+  // a refine is only the explicit follow-up action below.
   const asked = [];
   const result = await IntelligenceEngine.prototype.runFollowUpInner.call(
     { rememberQuestion: (...args) => asked.push(args), setMode() { throw new Error('must not start a refine'); } },
@@ -148,7 +146,7 @@ test('Reset mid-stream cancels first, then clears the partial answer the cancel 
   session.addTranscript(final('interviewer', 'How would you reverse a linked list?', Date.now()));
   const engine = new IntelligenceEngine(llm, session); engine.on('error', () => {});
   const manager = Object.assign(Object.create(IntelligenceManager.prototype), { session, engine });
-  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true });
+  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, {});
   await streamed.promise;
   assert.equal(engine.activeGenerationTask.displayedText, 'partial answer', 'some text was already displayed');
 

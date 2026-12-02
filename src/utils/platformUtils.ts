@@ -25,22 +25,3 @@ export function getModifierSymbol(modifier: 'commandorcontrol' | 'ctrl' | 'contr
     }
     return modifier;
 }
-
-export function getPlatformShortcut(keys: string[]): string[] {
-    return keys.map(key => {
-        const k = key.toLowerCase();
-        if (k === '⌘' || k === 'command' || k === 'meta' || k === 'cmd') {
-            return isMac ? '⌘' : 'Ctrl';
-        }
-        if (k === '⌃' || k === 'control' || k === 'ctrl') {
-            return isMac ? '⌃' : 'Ctrl';
-        }
-        if (k === '⌥' || k === 'option' || k === 'alt') {
-            return isMac ? '⌥' : 'Alt';
-        }
-        if (k === '⇧' || k === 'shift') {
-            return isMac ? '⇧' : 'Shift';
-        }
-        return key;
-    });
-}

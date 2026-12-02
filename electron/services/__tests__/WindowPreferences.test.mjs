@@ -106,7 +106,8 @@ test('AG61: passthrough failure restores old preference without saving, showing 
 test('AG61: protection no-op still reconciles consumers but does not churn native policy', async () => {
   const f = mainFixture(); assert.equal((await f.state.setUndetectable(false)).success, true);
   assert.deepEqual(f.calls, []);
-  assert.ok(f.events.some(event => event[0] === 'undetectable-changed' && event[1] === false));
+  // REF-10: the legacy undetectable-changed broadcast had no listener; window-preferences:result is the consumer channel.
+  assert.ok(f.events.some(event => event[0] === 'window-preferences:result' && event[1].kind === 'protection' && event[1].value === false && event[1].success === true));
 });
 
 test('AG61: a same-value request cannot strand the temporary Settings blur guard', async () => {

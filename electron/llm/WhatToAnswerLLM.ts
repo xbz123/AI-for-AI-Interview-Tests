@@ -3,7 +3,6 @@ import { scenarioPrompt } from './scenarioPrompts';
 import { estimateTokens } from "./modelCapabilities";
 import { TemporalContext } from "./TemporalContextBuilder";
 import { IntentResult } from "./IntentClassifier";
-import { ScreenContext } from "../services/screen/ScreenContextService";
 import { PromptAssembler } from "../services/context/PromptAssembler";
 import { checkAnswerForCodeBugs } from "./CodeSanityCheck";
 import type { ProviderDataScope } from "./ProviderRouter";
@@ -42,7 +41,6 @@ export class WhatToAnswerLLM {
         temporalContext?: TemporalContext,
         intentResult?: IntentResult,
         imagePaths?: string[],
-        screenContext?: ScreenContext,
         /** The interviewer's latest words, sent as the explicit question. */
         currentQuestion?: string,
     ): AsyncGenerator<string> {
@@ -80,7 +78,6 @@ ANSWER SHAPE: ${intentResult.answerShape}
         // returns unchanged so we must estimate conservatively.
         const assemblerBudget = 2000
             + estimateTokens(intentContext || '')
-            + estimateTokens(screenContext?.ocrText || '')
             + estimateTokens(currentQuestion || '')
             + estimateTokens((temporalContext?.previousResponses || []).join('\n'));
         const reservedForFit =
@@ -101,7 +98,6 @@ ANSWER SHAPE: ${intentResult.answerShape}
         const assembler = new PromptAssembler();
         const packet = assembler.assemble({
             transcript: workingTranscript, currentQuestion, hasImages: hasAttachedImages,
-            screenContext,
             priorResponses: includePriorResponses ? temporalContext!.previousResponses : undefined,
             intentContext,
             tokenBudget: Math.max(1000, assemblerBudget),
@@ -120,7 +116,7 @@ ANSWER SHAPE: ${intentResult.answerShape}
         const streamedBuffer: string[] = [];
         const packetScopes: ProviderDataScope[] = [];
         if (includePriorResponses) packetScopes.push('profile_history');
-        for await (const token of this.llmHelper.streamChat(packet.userMessage, imagePaths, undefined, finalPromptOverride, true, true, packetScopes)) {
+        for await (const token of this.llmHelper.streamChat(packet.userMessage, imagePaths, undefined, finalPromptOverride, true, packetScopes)) {
             if (MEASURE) {
                 const now = performance.now();
                 if (tPrevToken > 0) interTokenLatencies.push(now - tPrevToken);

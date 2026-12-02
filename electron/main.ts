@@ -596,19 +596,8 @@ export class AppState {
     // Initialize ThemeManager
     this.themeManager = ThemeManager.getInstance()
 
-    // Restore toggle states that live in LLMHelper memory.
-    // This MUST happen here so that it runs unconditionally.
-    {
-      const llmHelper = this.processingHelper.getLLMHelper();
-      // Restore custom notes
-      try {
-        const savedNotes = DatabaseManager.getInstance().getCustomNotes();
-        if (savedNotes) {
-          llmHelper.setCustomNotes(savedNotes);
-        }
-      } catch (_) {}
-    }
-
+    // Open the local database at startup, as the removed custom-notes restore did (REF-10).
+    try { DatabaseManager.getInstance(); } catch (_) {}
 
     this.setupIntelligenceEvents()
 
@@ -1888,10 +1877,6 @@ export class AppState {
     return this.windowHelper.isVisible()
   }
 
-  public getScreenshotHelper(): ScreenshotHelper {
-    return this.screenshotHelper
-  }
-
   public getScreenshotQueue(): string[] {
     return this.screenshotHelper.getScreenshotQueue()
   }
@@ -2221,8 +2206,6 @@ export class AppState {
   private publishWindowPreference(result: WindowPreferenceResult): WindowPreferenceResult {
     this._windowPreferenceResults[result.kind] = result;
     this._broadcastToAllWindows('window-preferences:result', result);
-    const channel = result.kind === 'protection' ? 'undetectable-changed' : result.kind === 'passthrough' ? 'overlay-mouse-passthrough-changed' : 'disguise-changed';
-    this._broadcastToAllWindows(channel, result.value);
     return result;
   }
 
@@ -2267,7 +2250,6 @@ export class AppState {
       for (const timer of this._disguiseTimers) clearTimeout(timer);
       this._disguiseTimers = [];
     }
-    this._broadcastToAllWindows('undetectable-changed', state);
     if (process.platform === 'darwin') {
       // Debounce without abandoning the earlier caller's Promise.
       await new Promise<void>(resolve => setTimeout(resolve, 150));
@@ -2327,7 +2309,6 @@ export class AppState {
     // RC-2 fix (see setUndetectable): always reconcile the renderer with the
     // authoritative state, even on a no-op, so the UI can never stay desynced.
     if (!decision.changed && !this._passthroughApplyFailed) {
-      this._broadcastToAllWindows('overlay-mouse-passthrough-changed', this.overlayMousePassthrough);
       return this.publishWindowPreference(this.windowPreferenceResult('passthrough'));
     }
 

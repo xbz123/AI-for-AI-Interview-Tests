@@ -344,10 +344,6 @@ export function initializeIpcHandlers(appState: AppState): void {
     appState.hideMainWindow();
   });
 
-  safeHandle('hide-overlay', async () => {
-    appState.getWindowHelper().hideOverlay();
-  });
-
   safeHandle('get-meeting-active', async () => {
     return appState.getIsMeetingActive();
   });
@@ -374,63 +370,6 @@ export function initializeIpcHandlers(appState: AppState): void {
     // A silent Stop with recent interviewer speech can be answered through generate-what-to-say with this id.
     return { speechActionId: action.id, question: action.question, interviewerHeard: !!frozen.interviewerHeard };
   });
-
-  safeHandle(
-    'gemini-chat',
-    async (
-      event,
-      message: string,
-      imagePaths?: string[],
-      context?: string,
-      options?: { skipSystemPrompt?: boolean },
-    ) => {
-      try {
-        imagePaths = validateImages(imagePaths);
-        const result = await appState.processingHelper
-          .getLLMHelper()
-          .chatWithGemini(message, imagePaths, context, options?.skipSystemPrompt);
-
-        console.log(`[IPC] gemini - chat response received`, { length: result?.length ?? 0 });
-
-        // Don't process empty responses
-        if (!result || result.trim().length === 0) {
-          console.warn('[IPC] Empty response from LLM, not updating IntelligenceManager');
-          return "I apologize, but I couldn't generate a response. Please try again.";
-        }
-
-        // Sync with IntelligenceManager so Follow-Up/Recap work
-        const intelligenceManager = appState.getIntelligenceManager();
-
-        // 1. Add user question to context (as 'user')
-        // CRITICAL: Skip refinement check to prevent auto-triggering follow-up logic
-        // The user's manual question is a NEW input, not a refinement of previous answer.
-        intelligenceManager.addTranscript(
-          {
-            text: message,
-            speaker: 'user',
-            timestamp: Date.now(),
-            final: true,
-          },
-          true,
-        );
-
-        // 2. Add assistant response and set as last message
-        console.log(`[IPC] Updating IntelligenceManager with assistant message...`);
-        intelligenceManager.addAssistantMessage(result);
-        console.log(`[IPC] Updated IntelligenceManager.Last message`, {
-          length: intelligenceManager.getLastAssistantMessage()?.length ?? 0,
-        });
-
-        // Log Usage
-        intelligenceManager.logUsage('chat', message, result);
-
-        return result;
-      } catch (error: any) {
-        // console.error("Error in gemini-chat handler:", error);
-        throw error;
-      }
-    },
-  );
 
   // Streaming IPC Handler
   let _chatStreamId = 0;
@@ -524,7 +463,7 @@ export function initializeIpcHandlers(appState: AppState): void {
       message: string,
       imagePaths?: string[],
       context?: string,
-      options?: { skipSystemPrompt?: boolean; ignoreKnowledgeMode?: boolean; clientStreamId?: number; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; owner?: string; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
+      options?: { skipSystemPrompt?: boolean; clientStreamId?: number; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; owner?: string; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
     ) => {
       let myController: AbortController | null = null;
       let chatTask: GenerationTask<any> | undefined;
@@ -539,7 +478,7 @@ export function initializeIpcHandlers(appState: AppState): void {
         if (options?.examGeneration !== undefined) {
           if (event.sender !== examOwner || !examFrame || options.examGeneration !== examFrame.generation
             || imagePaths?.length !== 1 || imagePaths[0] !== examFrame.path || options.generationKind !== 'written'
-            || options.speechActionId !== undefined || options.skipSystemPrompt || options.ignoreKnowledgeMode
+            || options.speechActionId !== undefined || options.skipSystemPrompt
             || appState.processingHelper.getLLMHelper().isGenerationBusy() || !exam?.accept(options.examGeneration)) {
             throw new Error('Automatic capture is no longer available.');
           }
@@ -602,7 +541,6 @@ export function initializeIpcHandlers(appState: AppState): void {
           if (identityHit) {
             intelligenceManager.addTranscript(
               { text: message, speaker: 'user', timestamp: Date.now(), final: true },
-              true,
             );
             // Guard against a newer chat stream having taken over while we were computing
             // the canned reply — matches the protection the LLM path uses around its token
@@ -663,7 +601,6 @@ export function initializeIpcHandlers(appState: AppState): void {
               final: true,
               ...(dictationKeys.length === 1 ? { segmentId: dictationKeys[0], provisional: true } : {}),
             },
-            true,
           );
         }
 
@@ -690,7 +627,6 @@ export function initializeIpcHandlers(appState: AppState): void {
             imagePaths,
             context,
             systemPromptOverride,
-            options?.ignoreKnowledgeMode,
             true, // scenarioPrompt already includes the settled default layers
             declaredScopes, // extraDataScopes
             myController!.signal,
@@ -839,21 +775,9 @@ export function initializeIpcHandlers(appState: AppState): void {
     return appState.setDisguise(mode);
   });
 
-  safeHandle('get-undetectable', async () => {
-    return appState.getUndetectable();
-  });
-
   // Adapted from public PR #113
   safeHandle('set-overlay-mouse-passthrough', async (_, enabled: boolean) => {
     return appState.setOverlayMousePassthrough(enabled);
-  });
-
-  safeHandle('get-overlay-mouse-passthrough', async () => {
-    return appState.getOverlayMousePassthrough();
-  });
-
-  safeHandle('get-disguise', async () => {
-    return appState.getDisguise();
   });
 
   safeHandle('set-open-at-login', async (_, openAtLogin: boolean) => {
@@ -1941,10 +1865,6 @@ export function initializeIpcHandlers(appState: AppState): void {
         task = inherited ?? helper.beginGenerationTask('interview');
         task.rendererOwner = _.sender;
         imagePaths = validateImages(imagePaths);
-        let screenContext: any;
-        let screenContextStatus: 'not_available' | 'available' | 'failed' = 'not_available';
-        let visionFailureReason: string | undefined;
-
         const validatedImagePaths = imagePaths?.length ? imagePaths : undefined;
 
         const intelligenceManager = appState.getIntelligenceManager();
@@ -1957,20 +1877,17 @@ export function initializeIpcHandlers(appState: AppState): void {
             manual: true,
             beforeGenerate: async () => freeze?.(),
             errorDelivery: 'caller',
-            screenContext,
           },
         ), 'interview', undefined, task);
         const metadata = helper.getTaskMetadata(task);
         return {
           answer,
           question: question || 'inferred from context',
-          screenContextStatus,
           visionProviderUsed: metadata.usedImageInput ? metadata.provider : undefined,
           visionModelUsed: metadata.usedImageInput ? metadata.model : undefined,
           visionAttempts: metadata.attempts,
           generationStatus: metadata.status,
           ...metadata,
-          visionFailureReason,
           imageCount: metadata.imageCount,
           usedImageInput: metadata.usedImageInput,
         };
@@ -2102,7 +2019,6 @@ export function initializeIpcHandlers(appState: AppState): void {
             timestamp: segment.timestamp ?? Date.now(),
             final: segment.final ?? true,
           },
-          true,
         );
         return { success: true };
       } catch (error: any) {

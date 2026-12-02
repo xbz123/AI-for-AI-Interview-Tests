@@ -1,0 +1,71 @@
+{
+  "startedAt": "2026-12-02T05:50:21.743Z",
+  "head": "70b784dedd0829719872abeac9bae00043c34bdd",
+  "uncommittedPaths": 1,
+  "uncommittedPathList": [
+    "?? docs/margin/evidence/REF-10/merged/"
+  ],
+  "steps": [
+    {
+      "id": "retired",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 8842,
+      "log": "docs\\margin\\evidence\\REF-10\\merged-gates\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 159,
+      "log": "docs\\margin\\evidence\\REF-10\\merged-gates\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 357,
+      "log": "docs\\margin\\evidence\\REF-10\\merged-gates\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 118229,
+      "log": "docs\\margin\\evidence\\REF-10\\merged-gates\\tests.log",
+      "tap": "docs\\margin\\evidence\\REF-10\\merged-gates\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\REF-10\\merged-gates\\tests.files.json",
+      "files": 158,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1383,
+        "pass": 1368,
+        "fail": 13,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 13
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-02T05:52:29.339Z",
+  "allPassed": false
+}

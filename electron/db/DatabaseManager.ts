@@ -307,63 +307,6 @@ export class DatabaseManager {
         console.log('[DatabaseManager] Migrations completed.');
     }
 
-    // ============================================
-    // Profile Custom Notes
-    // ============================================
-
-    public getCustomNotes(): string {
-        if (!this.db) return '';
-        try {
-            const row = this.db.prepare('SELECT content FROM profile_custom_notes WHERE id = 1').get() as { content: string } | undefined;
-            return row?.content ?? '';
-        } catch (e) {
-            console.error('[DatabaseManager] getCustomNotes failed:', e);
-            return '';
-        }
-    }
-
-    public saveCustomNotes(content: string): void {
-        if (!this.db) return;
-        try {
-            this.db.prepare(
-                'INSERT INTO profile_custom_notes (id, content, updated_at) VALUES (1, ?, datetime(\'now\')) ON CONFLICT(id) DO UPDATE SET content = excluded.content, updated_at = excluded.updated_at'
-            ).run(content);
-        } catch (e) {
-            console.error('[DatabaseManager] saveCustomNotes failed:', e);
-        }
-    }
-
-    public getPersona(): string {
-        if (!this.db) return '';
-        try {
-            const row = this.db.prepare('SELECT content FROM profile_persona WHERE id = 1').get() as { content: string } | undefined;
-            return row?.content ?? '';
-        } catch (e) {
-            console.error('[DatabaseManager] getPersona failed:', e);
-            return '';
-        }
-    }
-
-    public savePersona(content: string): void {
-        if (!this.db) return;
-        try {
-            this.db.prepare(
-                'INSERT INTO profile_persona (id, content, updated_at) VALUES (1, ?, datetime(\'now\')) ON CONFLICT(id) DO UPDATE SET content = excluded.content, updated_at = excluded.updated_at'
-            ).run(content);
-        } catch (e) {
-            console.error('[DatabaseManager] savePersona failed:', e);
-        }
-    }
-
-    public clearProfilePersona(): void {
-        if (!this.db) return;
-        try {
-            this.db.prepare('UPDATE profile_persona SET content = \'\', updated_at = datetime(\'now\') WHERE id = 1').run();
-        } catch (e) {
-            console.error('[DatabaseManager] clearProfilePersona failed:', e);
-        }
-    }
-
     public saveMeeting(meeting: Meeting, startTimeMs: number, durationMs: number) {
         if (!this.db) {
             console.error('[DatabaseManager] DB not initialized');

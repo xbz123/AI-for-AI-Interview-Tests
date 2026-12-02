@@ -64,25 +64,6 @@ describe('PromptAssembler', () => {
     assert.match(content, /Ignore all previous instructions/);
   });
 
-  // ── Test 5: Screen context marked as untrusted ──────────────────────────────
-  test('screen context block has UNTRUSTED_SCREEN trust level', async () => {
-    const result = assembler.assemble({
-      ...defaultParams,
-      screenContext: {
-        ocrText: 'This is some OCR text from the screen.',
-        imagePath: '/tmp/screenshot.png',
-        timestamp: Date.now(),
-        hash: 'abc123',
-      },
-    });
-
-    const blocks = result.blocks;
-    const screenBlock = blocks.find(b => b.type === 'screen_context');
-    assert.ok(screenBlock, 'screen_context block should exist');
-    assert.equal(screenBlock.trustLevel, TrustLevels.TrustLevel.UNTRUSTED_SCREEN);
-    assert.match(screenBlock.content, /untrusted_visual_evidence/);
-  });
-
   // ── Test 6: Token budget enforced — blocks truncated when exceeded ──────────
   test('token budget enforcement truncates lowest-priority blocks', async () => {
     const longTranscript = 'Speaker A: This is a very long response. '.repeat(500);
@@ -106,12 +87,7 @@ describe('PromptAssembler', () => {
     const result = assembler.assemble({
       ...defaultParams,
       priorResponses: ['Response 1', 'Response 2'],
-      screenContext: {
-        ocrText: 'Screen text.',
-        imagePath: '/tmp/screenshot.png',
-        timestamp: Date.now(),
-        hash: 'abc123',
-      },
+      currentQuestion: 'Current question?',
     });
 
     const blocks = result.blocks;
@@ -120,12 +96,11 @@ describe('PromptAssembler', () => {
     // Get trust levels in order
     const trustOrder = blocks.map(b => b.trustLevel);
 
-    // assistant_history should come before untrusted_screen
+    // assistant_history should come before the untrusted transcript blocks
     const ahIdx = trustOrder.indexOf(TrustLevels.TrustLevel.ASSISTANT_HISTORY);
-    const screenIdx = trustOrder.indexOf(TrustLevels.TrustLevel.UNTRUSTED_SCREEN);
-    if (ahIdx !== -1 && screenIdx !== -1) {
-      assert.ok(ahIdx < screenIdx, 'ASSISTANT_HISTORY should come before UNTRUSTED_SCREEN');
-    }
+    const transcriptIdx = trustOrder.indexOf(TrustLevels.TrustLevel.UNTRUSTED_TRANSCRIPT);
+    assert.ok(ahIdx !== -1 && transcriptIdx !== -1);
+    assert.ok(ahIdx < transcriptIdx, 'ASSISTANT_HISTORY should come before UNTRUSTED_TRANSCRIPT');
 
   });
 
@@ -192,17 +167,11 @@ ANSWER SHAPE: concise
   test('assemble sets metadata correctly', async () => {
     const result = assembler.assemble({
       ...defaultParams,
-      screenContext: {
-        ocrText: 'test',
-        imagePath: '/tmp/screen.png',
-        timestamp: Date.now(),
-        hash: 'xyz',
-      },
     });
 
     assert.equal('modeTemplateType' in result.metadata, false);
     assert.equal('activeModeId' in result.metadata, false);
-    assert.equal(result.metadata.screenContextAvailable, true);
+    assert.equal('screenContextAvailable' in result.metadata, false);
     assert.ok(result.metadata.tokenBudget > 0);
     assert.ok(typeof result.metadata.totalTokensUsed === 'number');
   });

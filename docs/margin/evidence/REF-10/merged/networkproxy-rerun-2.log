@@ -1,0 +1,30 @@
+[NetworkProxy] Unsupported system proxy entry; connecting directly.
+[NetworkProxy] Unsupported system proxy entry; connecting directly.
+[NetworkProxy] Unsupported system proxy entry; connecting directly.
+[NetworkProxy] System proxy lookup failed; connecting directly.
+[NetworkProxy] Unsupported proxy environment variable; connecting directly.
+✔ settings validation canonicalises hosts and bypass entries and rejects ambiguous input (16.7707ms)
+✔ built-in domestic services, loopback, private literals and bypass are direct in every mode; off is direct (8.0038ms)
+✔ system mode: environment variables first (with NO_PROXY), then the injected system resolver, cached per origin (7.6119ms)
+✔ fetch, axios and ws reach a local target through a http proxy; the target never sees proxy credentials (128.6481ms)
+✔ fetch, axios and ws reach a local target through a http-auth proxy; the target never sees proxy credentials (38.0106ms)
+✔ fetch, axios and ws reach a local target through a socks5 proxy; the target never sees proxy credentials (40.3882ms)
+✔ fetch, axios and ws reach a local target through a socks5-auth proxy; the target never sees proxy credentials (32.616ms)
+✔ direct targets keep the unchanged path: no dispatcher, no agent, IPv4 lookup kept (13.3946ms)
+(node:23324) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ OpenAI, Anthropic, Groq and Gemini SDKs reach the service through the proxy and still refuse 307 (1969.6464ms)
+✔ a rejected proxy password reaches every SDK caller as the fixed proxy error, not a generic connection failure (28.8735ms)
+✔ HTTPS targets through a CONNECT proxy verify the target certificate and the proxy sees only ciphertext (94.759ms)
+✔ an HTTPS proxy is reached over verified TLS before CONNECT (36.1374ms)
+✔ 407, wrong credentials, unreachable proxies and proxy redirects fail with fixed errors and never fall back (91.811ms)
+✔ tunnel limits: oversized CONNECT response, timeout and abort destroy the socket with fixed errors (285.1834ms)
+✔ production code never disables certificate verification (237.3033ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3500.709

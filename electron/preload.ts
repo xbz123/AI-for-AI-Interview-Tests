@@ -198,12 +198,10 @@ interface ElectronAPI {
     answer: string | null;
     question?: string;
     error?: string;
-    screenContextStatus?: 'not_available' | 'available' | 'failed';
     visionProviderUsed?: string;
     visionModelUsed?: string;
     visionAttempts?: number;
     generationStatus?: string;
-    ocrTextLength?: number;
     imageCount?: number;
     usedImageInput?: boolean;
   }>;
@@ -289,7 +287,6 @@ interface ElectronAPI {
   // Windows
   showWindow: () => Promise<void>;
   hideWindow: () => Promise<void>;
-  hideOverlay: () => Promise<void>;
   getMeetingActive: () => Promise<boolean>;
   onMeetingStateChanged: (callback: (data: { isActive: boolean }) => void) => () => void;
   getPracticeState: () => Promise<PracticeKind | null>;
@@ -303,14 +300,13 @@ interface ElectronAPI {
   openSettingsTab: (tab: string) => Promise<void>;
   onOpenSettingsTab: (callback: (tab: string) => void) => () => void;
   setOverlayMousePassthrough: (enabled: boolean) => Promise<WindowPreferenceResult>;
-  getOverlayMousePassthrough: () => Promise<boolean>;
 
   // Streaming listeners
   streamGeminiChat: (
     message: string,
     imagePaths?: string[],
     context?: string,
-    options?: { skipSystemPrompt?: boolean; ignoreKnowledgeMode?: boolean; owner?: string; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
+    options?: { skipSystemPrompt?: boolean; owner?: string; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
   ) => Promise<void>;
   onGeminiStreamToken: (callback: (token: string, metadata?: GenerationMetadata) => void, owner?: string) => () => void;
   enableGenerationPresentation: () => Promise<void>;
@@ -570,7 +566,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   toggleWindow: () => ipcRenderer.invoke('toggle-window'),
   showWindow: (inactive?: boolean) => ipcRenderer.invoke('show-window', inactive),
   hideWindow: () => ipcRenderer.invoke('hide-window'),
-  hideOverlay: () => ipcRenderer.invoke('hide-overlay'),
   getMeetingActive: () => ipcRenderer.invoke('get-meeting-active'),
   getPracticeState: () => ipcRenderer.invoke('get-practice-state'),
   onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => {
@@ -633,15 +628,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // Renderer should show the `message` and prompt the user to fully quit and reopen.
   repairTccPermissions: () => ipcRenderer.invoke('repair-tcc-permissions'),
   setUndetectable: (state: boolean) => ipcRenderer.invoke('set-undetectable', state),
-  getUndetectable: () => ipcRenderer.invoke('get-undetectable'),
   setOverlayMousePassthrough: (enabled: boolean) =>
     ipcRenderer.invoke('set-overlay-mouse-passthrough', enabled),
-  getOverlayMousePassthrough: () => ipcRenderer.invoke('get-overlay-mouse-passthrough'),
   setOpenAtLogin: (open: boolean) => ipcRenderer.invoke('set-open-at-login', open),
   getOpenAtLogin: () => ipcRenderer.invoke('get-open-at-login'),
   setDisguise: (mode: 'terminal' | 'settings' | 'activity' | 'none') =>
     ipcRenderer.invoke('set-disguise', mode),
-  getDisguise: () => ipcRenderer.invoke('get-disguise'),
 
   onSettingsVisibilityChange: (callback: (isVisible: boolean) => void) => {
     const subscription = (_: any, isVisible: boolean) => callback(isVisible);
@@ -941,7 +933,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     message: string,
     imagePaths?: string[],
     context?: string,
-    options?: { skipSystemPrompt?: boolean; ignoreKnowledgeMode?: boolean; owner?: string; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
+    options?: { skipSystemPrompt?: boolean; owner?: string; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
   ) => {
     const clickedAt = options?.clickedAt ?? Date.now();
     const clientStreamId = ++chatStreamSeq;
