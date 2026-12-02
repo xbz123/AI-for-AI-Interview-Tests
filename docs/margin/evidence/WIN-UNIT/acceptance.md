@@ -80,9 +80,20 @@ Windows CI（`windows-compile.yml`）原来只跑一份手写清单，现在改�
 - 剩下的 13 条失败都是本机不能创建 symlink（EPERM）：12 条直接报错，另有 1 条父用例因为子用例失败而失败。分布在 `appIdentity`、`licenseInventory`、`ImagePathValidation`、`LocalContext`、`PromptSkillConsumerChain`。
 - 这些日志没有入库。
 
+## 公开 CI（2026-12-02）
+
+本分支临时推到公开仓库 `xbz123/margin`，按分支手动触发两套 CI。
+
+| 提交 | Windows compile | macOS gates |
+| --- | --- | --- |
+| `b9008dbc3`（已合入 B-02、B-03） | failure：150 个文件、1326 条，2 条失败 | success，9 分 20 秒 |
+| `0510c4787`（加 B-04 修复） | success：151 个文件、1341 条，0 失败，2 条按平台 skip，4 分 31 秒 | success，9 分 46 秒 |
+
+- runner 能创建 symlink，本机那 13 条 EPERM 在 CI 上都通过。
+- 第一次运行剩下的 2 条（AG50、AG51）暴露出产品问题 B-04：Windows 上没有 `O_NOFOLLOW`，导入时会跟随链接。B-04 已在本分支修复，见 [B-04 记录](../B-04/verification.md)。
+- 用时：Windows 整次约 3–4.5 分钟，之前是 2 分 15 秒到 4 分 36 秒。测试相关部分多了约 50 秒：装 Electron 14 秒，全量单测约 56 秒，以前那一步是 17–22 秒。macOS 和以前持平。
+
 ## 未验证
 
-- GitHub Windows runner 能不能创建 symlink。
-- runner 上 Electron 的下载，以及 `gates/` 目录的上传。
-- macOS 上的回归：只按代码论证了 darwin 分支没变。
-- 本机没编原生模块，所以 native-exports 没在本机跑。
+- 本机没编原生模块，native-exports 没在本机跑；CI 上它和守卫自检在同一步运行并通过。
+- Windows 端到端（startup、storage、outbound-renderer、regression）还没接入 Windows CI，留给后续步骤。

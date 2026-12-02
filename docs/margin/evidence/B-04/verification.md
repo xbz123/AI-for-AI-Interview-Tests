@@ -95,3 +95,15 @@ helper 另 3 条：有 `O_NOFOLLOW` 时 flags 包含它；`ino` 为 0 时拒绝�
 | 再跑 `node scripts/build-electron.js` 恢复 esbuild 输出，然后跑测试 | 0 / 0 | 15/15 |
 
 日志：[fix2-require-resolution.log](fix2-require-resolution.log)。旧 store 代码的 esbuild 构建产物里没有相对 require（只有 `node:fs`、`node:path`、`node:crypto`），所以这次改动不影响它在旧代码上的失败结果，[before.log](before.log) 的 8 条失败仍然成立；这次没有重跑 before。tsc 构建可能在 `dist-electron` 里留下 esbuild 不会生成的额外文件，那是构建输出目录，不在版本库里。
+## 公开 CI 复验（2026-12-02，主线程）
+
+本分支提交 `0510c4787` 后，推到公开仓库的临时分支，手动触发两套 CI，两次运行的 `headSha` 都是 `0510c4787`：
+
+- Windows compile（run 46807877026）：success，用时 4 分 31 秒。
+  - 全部单测：151 个文件、1341 条，1339 通过、0 失败、2 条按平台 skip（`iconutil`、`chmod 0o000`）。
+  - 用真实文件 symlink 的 AG50 和 AG51 在 runner 上通过：`LocalContext` 8/9（另 1 条 skip），`PromptSkillConsumerChain` 6/6。
+  - `RegularFileOpen` 15/15。
+  - 守卫自检 15 通过、1 条 skip；`windows-isolation` 4/4。
+- Margin gates（macOS，run 46807881169）：success，用时 9 分 46 秒。15 步门禁、S42 必需证据检查和两项身份契约检查都通过。
+
+所以这个修复在 Windows 和 macOS 上都已经在 CI 上验证过。
