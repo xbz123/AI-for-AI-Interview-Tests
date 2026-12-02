@@ -72,7 +72,7 @@
   - 纯文档提交不重跑 CI。
   - 已知偶发失败：`outbound-renderer` 的 AG34 “native launcher ... cancel delayed file reads”、`startup` 的 “macOS native termination exits after asynchronous cleanup”。遇到先重跑一次，再排查。
   - 工作流的 `no_cache`、`package_apps` 输入不属于每票流程。测试包走下一节的标签流程。
-- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在公开仓库运行，不算每票门禁。
+- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在公开仓库运行，不算每票门禁。除了类型检查、构建和 MSVC 原生模块，它还在隔离守卫下跑守卫自检和原生模块加载（同 `guard-selftest`，`--allow-blocked`）、`windows-isolation.node.test.mjs`，以及和 macOS 门禁相同的全部普通单测（`run-gates.mjs --only tests`，即 `TEST_GLOBS`），结果目录 `gates/` 随 `margin-windows-compile-<sha>` artifact 上传。只能在 macOS 上运行的子用例（如 `iconutil`）在 Windows 上显示为 skip 并写明原因。
 
 ## 测试包与发布
 

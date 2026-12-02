@@ -12,6 +12,7 @@
 - **Mac 实测** — Mac 上还没有实测统一分支的测试包，包括 Answer / Stop 口述（test.9 起）和代理；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
+- **Windows CI 跑全部单测** — 分支 `claude/windows-ci-unit-tests`：`windows-compile.yml` 改为跑 `run-gates.mjs --only tests` 全部普通单测并加守卫自检，修了两处写死 POSIX 路径的测试夹具，macOS 专属子用例在 Windows 上 skip。已提交到本分支，未推送，也没在 CI 上跑过（runner 上 symlink 能否创建未知）；依赖 B-02 的导航测试修复，合回主线的顺序为 B-02 → B-03 → 本分支；resume：[验证记录](margin/evidence/WIN-UNIT/verification.md)、[验收](margin/evidence/WIN-UNIT/acceptance.md)。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
 
