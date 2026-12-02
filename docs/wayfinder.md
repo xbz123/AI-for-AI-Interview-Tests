@@ -4,7 +4,7 @@
 
 **Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付；正式发布、正式 Margin 身份和签名仍未决定。
 
-**Current focus:** 最新测试包 test.25（`7bbf55493`，2026-11-28），公开 CI gates 通过，包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
+**Current focus:** 最新测试包 test.28（`efa18f29d`，2026-12-02），公开 CI gates 和 Windows 单元测试都通过，包含 B-01–B-04、WIN-UNIT、练习模式和 REF-10，还没实测。test.25（`7bbf55493`，2026-11-28）包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
 
 ## In progress
 
