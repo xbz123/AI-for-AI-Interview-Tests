@@ -116,12 +116,47 @@ test('missing or substituted Chromium notice cannot pass package checks', async 
   assert.throws(() => verifyBundle(resources, options.root), /missing\/changed notice/);
 });
 
-test('Electron notices record a digest for each packaged target (AG-73)', (t) => {
-  // The inventory is collected on macOS arm64 from the installed distribution; the
-  // Windows x64 digests are pinned from the official release zip.
-  const manifest = json(path.join(ROOT, 'licenses/manifest.json'));
-  assert.deepEqual(electronNotices(ROOT, manifest.electronVersion, 'darwin-arm64'), manifest.deferred);
-  const chromium = manifest.deferred.find((item) => item.file === 'electron/LICENSES.chromium.html');
+// The inventory is collected on macOS arm64 from the installed distribution; the
+// Windows x64 digests are pinned from the official release zip (collect-licenses.mjs).
+// So the installed distribution is compared with the digest recorded for the target
+// this host actually installs.
+// The packaged targets, as package-check.cjs packageTarget() builds them (AG-25,
+// AG-73); no exported list exists to reuse. On these hosts the check never skips.
+const PACKAGED_TARGETS = ['darwin-arm64', 'win32-x64'];
+const COLLECTION_TARGET = 'darwin-arm64';
+const HOST_TARGET = `${process.platform}-${process.arch}`;
+const inventory = json(path.join(ROOT, 'licenses/manifest.json'));
+
+test('Electron notices record a digest for each packaged target (AG-73)', {
+  skip: !PACKAGED_TARGETS.includes(HOST_TARGET) && `${HOST_TARGET} is not a packaged target (${PACKAGED_TARGETS.join(', ')}); its Electron notices are not inventoried`,
+}, () => {
+  const manifest = inventory;
+  for (const item of manifest.deferred) {
+    assert.ok(typeof item.targets?.[HOST_TARGET] === 'string' && item.targets[HOST_TARGET].length > 0,
+      `licenses/manifest.json: ${item.file} has no ${HOST_TARGET} digest`);
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'node_modules/electron/dist/LICENSE')),
+    `the ${HOST_TARGET} Electron distribution is not installed: run node node_modules/electron/install.js (setup:native step 1)`);
+  if (HOST_TARGET === COLLECTION_TARGET) {
+    assert.deepEqual(electronNotices(ROOT, manifest.electronVersion, COLLECTION_TARGET), manifest.deferred);
+  } else {
+    // electronNotices also throws when the installed file differs from the pinned digest.
+    const installed = electronNotices(ROOT, manifest.electronVersion, HOST_TARGET);
+    assert.deepEqual(installed.map((item) => item.file), manifest.deferred.map((item) => item.file));
+    for (const [i, item] of manifest.deferred.entries()) {
+      assert.equal(installed[i].sourcePath, item.sourcePath);
+      assert.equal(installed[i].sha256, item.targets[HOST_TARGET], `${item.file}: installed ${HOST_TARGET} digest`);
+    }
+  }
+});
+
+test('Electron notice digests differ per target and a mismatching pinned target fails closed (AG-73)', (t) => {
+  for (const item of inventory.deferred) {
+    for (const target of PACKAGED_TARGETS) {
+      assert.ok(typeof item.targets?.[target] === 'string' && item.targets[target].length > 0, `licenses/manifest.json: ${item.file} has no ${target} digest`);
+    }
+  }
+  const chromium = inventory.deferred.find((item) => item.file === 'electron/LICENSES.chromium.html');
   assert.notEqual(chromium.targets['darwin-arm64'], chromium.targets['win32-x64']);
   const options = fixture(t);
   assert.deepEqual(electronNotices(options.root, '99.0.0', 'darwin-arm64').map((item) => Object.keys(item.targets)), [['darwin-arm64'], ['darwin-arm64']]);

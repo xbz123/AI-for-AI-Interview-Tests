@@ -48,19 +48,29 @@ test('AG50 enforces inclusive byte and count boundaries', () => {
   assert.throws(() => many.addFiles([fixture('ninth.md', 'x')]), /8 files/);
 });
 
-test('AG50 clear replaces unreadable storage without parsing it, including an unreadable file mode', () => {
+function assertClearReplacesUnreadable(s, file, content, { unreadableMode = false } = {}) {
+  fs.writeFileSync(file, content);
+  if (unreadableMode) fs.chmodSync(file, 0o000);
+  try {
+    assert.throws(() => s.list(), { name: 'LocalContextError', message: 'Local Context could not be read. Check its local storage.' });
+    assert.deepEqual(s.clear(), []);
+    assert.deepEqual(s.list(), []);
+    assert.equal(fs.readFileSync(file, 'utf8'), '[]');
+  } finally { if (unreadableMode) fs.chmodSync(file, 0o600); }
+}
+
+test('AG50 clear replaces unreadable storage without parsing it', () => {
   const file = path.join(root, 'recovery.json');
   const s = new LocalContextStore(file);
-  for (const content of ['{broken', '{}', 'x'.repeat(512 * 1024 + 1), '[]']) {
-    fs.writeFileSync(file, content);
-    if (content === '[]') fs.chmodSync(file, 0o000);
-    try {
-      assert.throws(() => s.list(), { name: 'LocalContextError', message: 'Local Context could not be read. Check its local storage.' });
-      assert.deepEqual(s.clear(), []);
-      assert.deepEqual(s.list(), []);
-      assert.equal(fs.readFileSync(file, 'utf8'), '[]');
-    } finally { fs.chmodSync(file, 0o600); }
-  }
+  for (const content of ['{broken', '{}', 'x'.repeat(512 * 1024 + 1)]) assertClearReplacesUnreadable(s, file, content);
+});
+
+// chmod(0o000) only clears the write bit on Windows, so the file stays readable there.
+test('AG50 clear replaces storage with an unreadable file mode', {
+  skip: process.platform === 'win32' && 'chmod(0o000) does not make a file unreadable on Windows; runs on POSIX hosts',
+}, () => {
+  const file = path.join(root, 'recovery-mode.json');
+  assertClearReplacesUnreadable(new LocalContextStore(file), file, '[]', { unreadableMode: true });
 });
 
 test('AG50 mock wire has fixed reference-first position, no scope tag, and changes after removal', async () => {

@@ -17,7 +17,13 @@ export function isAppPage(url: string): boolean {
   let parsed: URL;
   try { parsed = new URL(url); } catch { return false; }
   if (parsed.protocol === 'file:') {
-    return path.resolve(fileURLToPath(parsed)) === path.join(app.getAppPath(), 'dist', 'index.html');
+    // fileURLToPath throws for file URLs it cannot map to a local path (no drive on
+    // Windows, encoded / or \); those are not the app page.
+    try {
+      return path.resolve(fileURLToPath(parsed)) === path.join(app.getAppPath(), 'dist', 'index.html');
+    } catch {
+      return false;
+    }
   }
   return !app.isPackaged && process.env.NODE_ENV === 'development' && parsed.origin === DEV_ORIGIN;
 }
@@ -50,7 +56,10 @@ export function installNavigationPolicy(): void {
       return { action: 'deny' };
     });
     contents.on('will-navigate', (event) => {
-      if (isAppPage(event.url)) return;
+      // Fail closed: an exception here would skip preventDefault and let the navigation through.
+      let allowed = false;
+      try { allowed = isAppPage(event.url); } catch { /* refused below */ }
+      if (allowed) return;
       event.preventDefault();
       console.warn('[Navigation] Refused navigation away from the app page');
     });

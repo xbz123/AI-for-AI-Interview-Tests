@@ -1,0 +1,100 @@
+﻿{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":1,"unresolved":3,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":2,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":4,"uniqueTexts":3,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":4,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":3,"uniqueTexts":3,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":4,"uniqueTexts":5,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":4,"uniqueTexts":5,"excluded":0,"unresolved":0,"deferred":2}
+{"candidates":4,"uniqueTexts":4,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":5,"uniqueTexts":5,"excluded":0,"unresolved":1,"deferred":2}
+{"candidates":3,"uniqueTexts":4,"excluded":0,"unresolved":0,"deferred":2}
+✔ collection preserves exact CRLF notice bytes and validates copied Resources (291.3849ms)
+✔ README license detection keeps all holders and original surrounding bytes (124.77ms)
+✔ missing required and compatible optional candidates remain unresolved (242.0953ms)
+✔ installed version cannot borrow a different lock version integrity (75.2716ms)
+✔ cached remote notices require matching integrity and exact Git metadata (217.346ms)
+✔ missing or substituted Chromium notice cannot pass package checks (284.7722ms)
+✔ Electron notices record a digest for each packaged target (AG-73) (65.6298ms)
+✔ Electron notice digests differ per target and a mismatching pinned target fails closed (AG-73) (79.1856ms)
+✔ known official repo mapping preserves a missing-repository crate cache offline (195.9388ms)
+✖ notice symlinks and escaped destinations fail closed (148.9336ms)
+✔ changed locks invalidate inventory and generated Cargo metadata is strict (178.9928ms)
+✔ summary regeneration preserves legal prose, ignores unlisted leftovers and includes mapped dev candidates (209.8774ms)
+✔ missing or duplicated inventory markers fail rather than overwrite legal prose (161.0286ms)
+✔ approved exact MIT metadata and standard terms remain a separate evidence category (413.4655ms)
+▶ metadata acceptance rejects unapproved identities and incomplete or changed evidence
+  ✔ cargo: missing category cannot use the ordinary binding (161.7976ms)
+  ✔ cargo: wrong package (154.7837ms)
+  ✔ cargo: wrong version (170.6716ms)
+  ✔ cargo: missing approval artifact pin (158.9841ms)
+  ✔ cargo: changed approval artifact pin (160.6318ms)
+  ✔ cargo: missing current artifact pin (161.0037ms)
+  ✔ cargo: changed current artifact pin (171.0556ms)
+  ✔ cargo: missing metadata pin (161.9955ms)
+  ✔ cargo: changed metadata pin (166.9067ms)
+  ✔ cargo: changed installed metadata bytes (174.9869ms)
+  ✖ cargo: installed metadata is a file symlink (104.0274ms)
+  ✔ cargo: changed original metadata even with updated container hashes (170.2613ms)
+  ✔ cargo: metadata license mismatch (168.3121ms)
+  ✔ cargo: missing original declaration (165.2433ms)
+  ✔ cargo: missing SPDX hash (162.0919ms)
+  ✔ cargo: missing SPDX Git blob (165.0676ms)
+  ✔ cargo: changed SPDX Git blob (151.7821ms)
+  ✔ cargo: changed SPDX reference (161.8432ms)
+  ✔ cargo: replaced SPDX text with matching invented hashes (170.985ms)
+✖ metadata acceptance rejects unapproved identities and incomplete or changed evidence (3067.3845ms)
+✔ metadata alone and a remaining unrelated missing notice cannot pass inventory checks (562.6913ms)
+✔ local supplemental notices keep verbatim bytes, reject changed inputs and bind the packaged inventory (369.5334ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 33
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6924.2455
+
+✖ failing tests:
+
+test at electron\margin\__tests__\licenseInventory.test.mjs:186:1
+✖ notice symlinks and escaped destinations fail closed (148.9336ms)
+  Error: EPERM: operation not permitted, symlink '<USER>\AppData\Local\Temp\margin-isolation-node-JDqUd4\tmp\margin-license-synthetic-Qw06qy\node_modules\example\LICENSE' -> '<USER>\AppData\Local\Temp\margin-isolation-node-JDqUd4\tmp\margin-license-synthetic-Qw06qy\synthetic-resources\licenses\texts\82f38e821068f70c73e3c96a322166d5ec310e5936e9732345266cdd00e7ffb8.txt'
+      at Object.symlinkSync (node:fs:1853:11)
+      at Object.guarded [as symlinkSync] (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/margin/__tests__/licenseInventory.test.mjs:193:6)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: '<USER>\\AppData\\Local\\Temp\\margin-isolation-node-JDqUd4\\tmp\\margin-license-synthetic-Qw06qy\\node_modules\\example\\LICENSE',
+    dest: '<USER>\\AppData\\Local\\Temp\\margin-isolation-node-JDqUd4\\tmp\\margin-license-synthetic-Qw06qy\\synthetic-resources\\licenses\\texts\\82f38e821068f70c73e3c96a322166d5ec310e5936e9732345266cdd00e7ffb8.txt'
+  }
+
+test at electron\margin\__tests__\licenseInventory.test.mjs:365:82
+✖ cargo: installed metadata is a file symlink (104.0274ms)
+  Error: EPERM: operation not permitted, symlink 'Cargo.toml.orig.original' -> '<USER>\AppData\Local\Temp\margin-isolation-node-JDqUd4\tmp\margin-license-synthetic-uMSzhg\cargo-cache\realfft-3.5.0\Cargo.toml.orig'
+      at Object.symlinkSync (node:fs:1853:11)
+      at Object.guarded [as symlinkSync] (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/margin/__tests__/licenseInventory.test.mjs:336:10
+      at TestContext.<anonymous> (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/margin/__tests__/licenseInventory.test.mjs:369:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at TestContext.test (node:internal/test_runner/test:377:20)
+      at TestContext.<anonymous> (file:///<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/margin/__tests__/licenseInventory.test.mjs:365:82)
+      at async Test.run (node:internal/test_runner/test:1208:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'Cargo.toml.orig.original',
+    dest: '<USER>\\AppData\\Local\\Temp\\margin-isolation-node-JDqUd4\\tmp\\margin-license-synthetic-uMSzhg\\cargo-cache\\realfft-3.5.0\\Cargo.toml.orig'
+  }
