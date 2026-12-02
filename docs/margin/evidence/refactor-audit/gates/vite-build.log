@@ -1,0 +1,3 @@
+
+--- stderr ---
+Error: spawn <HOME>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-refactor-audit\node_modules\.bin\vite ENOENT
