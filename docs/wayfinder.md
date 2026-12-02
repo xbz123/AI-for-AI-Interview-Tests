@@ -17,6 +17,7 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
+- **macOS 修复权限标识（B-01）** — “修复权限”按钮在打包版里重置的是旧上游标识；2026-12-01 在分支 `claude/tcc-bundle-id` 改为当前应用身份的 `appId`，相关单测在 Windows 上通过，已提交并并入最新 main。Mac 实机未测，公开 CI 待跑，尚未合回 main；resume：[记录](margin/evidence/B-01/acceptance.md)。
 
 ## Watching
 
