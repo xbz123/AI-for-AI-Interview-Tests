@@ -1,0 +1,12 @@
+✔ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (30843.2626ms)
+✔ a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service (1065.4942ms)
+✔ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (6732.5047ms)
+✔ with "do not save meetings" on, a practice is not saved either (4380.6359ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43587.011

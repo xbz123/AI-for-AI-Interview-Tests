@@ -239,6 +239,10 @@ import { AliyunStreamingSTT } from './audio/AliyunStreamingSTT';
 import { DoubaoStreamingSTT } from './audio/DoubaoStreamingSTT';
 import { ThemeManager } from "./ThemeManager"
 import { DatabaseManager } from "./db/DatabaseManager"
+import { PracticeSession, type PracticeKind } from './practice/PracticeSession';
+import type { RehearsalEvent } from '../src/types/practice';
+import { ScenarioStore, type PracticeLanguage } from './practice/scenario';
+import { devPracticeScript } from './margin/devOverrides';
 
 /** Unified type for all STT providers with optional extended capabilities */
 type STTProvider = (RestSTT | SonioxStreamingSTT | OpenAIStreamingSTT | AliyunStreamingSTT | DoubaoStreamingSTT) & {
@@ -282,6 +286,9 @@ import { SettingsManager } from "./services/SettingsManager"
 import { mainText } from "./services/mainStrings"
 /** English key; the renderer shows it through t() as 最后一段转写未完成。 */
 const TRANSCRIPT_TAIL_INCOMPLETE = 'The last part of the transcript was not completed.'
+/** English keys of start refusals; the launcher shows them through t(). */
+const PRACTICE_REFUSED_MEETING_RUNNING = 'A meeting is running. End it before starting a practice.'
+const PRACTICE_REFUSED_PRACTICE_RUNNING = 'A practice is running. End it before starting a meeting.'
 import { setVerboseLoggingFlag } from "./verboseLog"
 import { decideToggle } from './services/toggleStateReducer'
 import { isDisguiseMode, type WindowPreferenceKind, type WindowPreferenceResult } from '../src/types/windowPreferences';
@@ -291,6 +298,8 @@ export class AppState {
   public pauseWrittenExam?: () => void;
   public syncWrittenExam?: (active: boolean, manual?: boolean) => void;
   private writtenMeeting = false;
+  // The practice (demo) in progress, from its start until its meeting has ended and been saved.
+  private practice: PracticeSession | null = null;
   private endingMeeting = false;
   private meetingAudioOptions?: { inputDeviceId?: string | null; outputDeviceId?: string | null };
   public cancelCaptureAction?: (owner: Electron.WebContents, speechActionId: string) => void;
@@ -707,11 +716,14 @@ export class AppState {
   private handleSttTranscript(event: SessionTranscript): void {
     if (event.sessionId !== this.activeAudioSession || (!this.isMeetingActive && !(this._isDraining && event.final))) return;
     const payload = { speaker: event.channel, text: event.text, timestamp: event.timestamp, final: event.final, confidence: event.confidence };
+    this.practice?.pacer?.transcript(event.channel, event.final);
     this.intelligenceManager.handleTranscript({ ...payload, segmentId: event.segmentId });
     this.transcriptDisplay.send(payload);
   }
 
   private createSTTProvider(speaker: 'interviewer' | 'user'): STTProvider | null {
+    // A demo reads no credentials and opens no connection: its channels replay the script.
+    if (this.practice?.scripted) return this.practice.createStt(speaker) as unknown as STTProvider;
     const { CredentialsManager } = require('./services/CredentialsManager');
     const sttProvider = CredentialsManager.getInstance().getSttProvider();
     const sttLanguage = CredentialsManager.getInstance().getSttLanguage();
@@ -1464,35 +1476,94 @@ export class AppState {
   }
 
 
+  public getPracticeKind(): PracticeKind | null { return this.practice?.kind ?? null; }
+
+  private setPractice(next: PracticeSession | null): void {
+    this.practice?.stop();
+    this.practice = next;
+    const settings = SettingsManager.getInstance();
+    const llm = this.processingHelper.getLLMHelper();
+    llm.setPracticeAnswers(next?.answers ?? null);
+    this.screenshotHelper.setPracticeImage(next?.imagePath ?? null);
+    if (next) settings.beginPracticeExam();
+    else {
+      settings.endPracticeExam();
+      llm.setCodeOutputFormat(settings.getWrittenExamSettings().codeOutputFormat);
+    }
+    this.broadcast('practice-state-changed', { kind: next?.kind ?? null });
+  }
+
+  private startPracticeChannels(): void {
+    this.practice?.clock.resume();
+    for (const channel of ['interviewer', 'user'] as const) this.meetingStt.ensure(channel)?.start?.();
+  }
+
+  private loadPractice(kind: PracticeKind): PracticeSession {
+    const language: PracticeLanguage = SettingsManager.getInstance().getUiLanguage();
+    const assetsDir = path.join(app.isPackaged ? process.resourcesPath : app.getAppPath(), 'assets');
+    const loaded = new ScenarioStore({ assetsDir, devScript: devPracticeScript() }).get(language);
+    // A rehearsal's interviewer is spoken by the overlay (system speech); main only decides when.
+    const send = (event: RehearsalEvent) => { this.sendToWindow(this.windowHelper.getOverlayWindow(), 'rehearsal-event', event); };
+    return new PracticeSession(loaded, kind, kind === 'rehearsal' ? {
+      speak: (line, playback) => send({ type: 'speak', id: line.id, playback, text: line.text, language }),
+      cancelSpeech: () => send({ type: 'cancel' }),
+      notice: notice => send({ type: 'notice', notice }),
+    } : undefined);
+  }
+
+  /** The overlay finished speaking one playback of a rehearsal line. */
+  public rehearsalLineEnded(id: string, playback: number): void { this.practice?.pacer?.lineEnded(id, playback); }
+
   public async startMeeting(metadata?: any): Promise<void> {
+    const kind: PracticeKind | undefined = metadata?.practice === 'demo' || metadata?.practice === 'rehearsal' ? metadata.practice : undefined;
+    // A practice and a real meeting never run together; end the one that runs first. Inline: tests lift this method's source.
+    if (kind && this.isMeetingActive) throw new Error(PRACTICE_REFUSED_MEETING_RUNNING);
+    if (!kind && this.practice && this.isMeetingActive) throw new Error(PRACTICE_REFUSED_PRACTICE_RUNNING);
     return this.meetingLifecycle.start(async () => {
+      if (kind && this.isMeetingActive) throw new Error(PRACTICE_REFUSED_MEETING_RUNNING);
+      if (!kind && this.practice) throw new Error(PRACTICE_REFUSED_PRACTICE_RUNNING);
       // Before any STT, permission, audio or window step: a meeting whose save failed
       // must be saved or discarded first (PLAN §8, failed meeting save).
       if (this.intelligenceManager.getUnsavedMeeting()) {
         throw Object.assign(new Error('Save or discard the unsaved meeting before starting a new one.'), { code: 'pending-unsaved-meeting' });
       }
       if (this._isQuitting) throw new Error('Application is quitting');
-      const written = SettingsManager.getInstance().getWrittenExamSettings().enabled;
-      if (!written) CredentialsManager.getInstance().requireSttConfigured();
+      // A practice starts as an interview. A demo needs no speech service or microphone; a rehearsal
+      // runs the real start checks below.
+      const practice = kind ? this.loadPractice(kind) : null;
+      const written = practice ? false : SettingsManager.getInstance().getWrittenExamSettings().enabled;
+      if (!written && !practice?.scripted) CredentialsManager.getInstance().requireSttConfigured();
       await this.meetingAudio.waitForRelease();
-      if (!written && !(await ensureMacMicrophoneAccess('meeting start'))) throw new Error(formatPermissionMessage('mic-denied'));
+      if (!written && !practice?.scripted && !(await ensureMacMicrophoneAccess('meeting start'))) throw new Error(formatPermissionMessage('mic-denied'));
       if (this._isQuitting) throw new Error('Application is quitting');
       await this.stopAudioTest();
-      if (written) await this.meetingStt.stopChannels();
-      this.windowHelper.resetOverlayPosition();
-      this.windowHelper.setWindowMode('overlay');
-      this.intelligenceManager.reset();
-      if (metadata) this.intelligenceManager.setMeetingMetadata(metadata);
-      this.activeAudioSession = crypto.randomUUID();
-      this.meetingStt.begin(this.activeAudioSession);
-      this.writtenMeeting = written;
-      this.meetingAudioOptions = metadata?.audio;
-      this.endingMeeting = false;
-      this.isMeetingActive = true;
-      this.broadcastMeetingState();
-      this.sendToMeetingSurfaces('session-reset');
-      if (!written) this.meetingAudio.begin({ audio: metadata?.audio });
-      this.syncWrittenExam?.(true);
+      // A demo replays the script: drop any real provider bound earlier (prewarmed at launch or kept
+      // from a meeting) so startPracticeChannels() creates scripted ones and nothing real connects.
+      if (written || practice?.scripted) await this.meetingStt.stopChannels();
+      try {
+        if (practice) this.setPractice(practice); // a real meeting never touches practice state
+        this.windowHelper.resetOverlayPosition();
+        this.windowHelper.setWindowMode('overlay');
+        this.intelligenceManager.reset();
+        // Only main decides a meeting is a practice; the renderer's metadata never sets the flag.
+        if (practice) this.intelligenceManager.setMeetingMetadata({ ...metadata, title: practice.scenario.title, practice: true });
+        else if (metadata) this.intelligenceManager.setMeetingMetadata(metadata);
+        this.activeAudioSession = crypto.randomUUID();
+        this.meetingStt.begin(this.activeAudioSession);
+        this.writtenMeeting = written;
+        this.meetingAudioOptions = metadata?.audio;
+        this.endingMeeting = false;
+        this.isMeetingActive = true;
+        this.broadcastMeetingState();
+        this.sendToMeetingSurfaces('session-reset');
+        if (practice?.scripted) this.startPracticeChannels();
+        else if (!written) this.meetingAudio.begin({ audio: metadata?.audio });
+        practice?.pacer?.start();
+        this.syncWrittenExam?.(true);
+      } catch (error) {
+        if (practice) { await this.meetingStt.cancel().catch(() => {}); this.isMeetingActive = false; this.activeAudioSession = null; this.broadcastMeetingState(); this.setPractice(null); }
+        throw error;
+      }
     });
   }
 
@@ -1507,13 +1578,16 @@ export class AppState {
       if (toInterview) {
         this.pauseWrittenExam?.();
         try {
-          CredentialsManager.getInstance().requireSttConfigured();
-          if (!(await ensureMacMicrophoneAccess('interview mode'))) throw new Error(formatPermissionMessage('mic-denied'));
+          if (!this.practice?.scripted) {
+            CredentialsManager.getInstance().requireSttConfigured();
+            if (!(await ensureMacMicrophoneAccess('interview mode'))) throw new Error(formatPermissionMessage('mic-denied'));
+          }
           await this.stopAudioTest();
           await this.meetingAudio.waitForRelease();
           if (this.endingMeeting || this._isQuitting) throw new Error('Wait until the session has ended.');
           this.writtenMeeting = false;
-          await this.meetingAudio.startChecked(this.meetingAudioOptions);
+          if (this.practice?.scripted) this.startPracticeChannels(); else await this.meetingAudio.startChecked(this.meetingAudioOptions);
+          this.practice?.pacer?.resume();
           if (this.endingMeeting || this._isQuitting) throw new Error('Wait until the session has ended.');
           manager.saveWrittenExamSettings(candidate);
           this.processingHelper.getLLMHelper().cancelGenerationTasks('Session mode changed');
@@ -1535,6 +1609,8 @@ export class AppState {
           await this.meetingAudio.abortInit();
           await this.meetingAudio.detachAndDestroy();
           await this.meetingStt.stopChannels();
+          this.practice?.clock.pause();
+          this.practice?.pacer?.pause();
           this.transcriptDisplay.clear();
         }
       }
@@ -1552,6 +1628,7 @@ export class AppState {
     // the next meeting's begin() clears any mark a stop that did not drain left behind.
     if (this.isMeetingActive) this.meetingStt.markEnding();
     this.endingMeeting = true;
+    this.practice?.pacer?.stop(); // the interviewer falls silent the moment the user ends the meeting
     if (this.syncWrittenExam) this.syncWrittenExam(false);
     else this.pauseWrittenExam?.();
     this.processingHelper.getLLMHelper().cancelGenerationTasks('Session ended');
@@ -1584,6 +1661,8 @@ export class AppState {
             failedChannels: result.failedChannels, timedOut: result.timedOut, channelOutcomes: result.channels });
         }
         const stopped = await this.intelligenceManager.stopMeeting();
+        // The practice's own review opens once its record is saved.
+        if (this.practice && stopped?.status === 'saved') this.broadcast('practice-review', { id: stopped.id });
         // An unsaved meeting is still pending; its session override stays until it is saved or discarded.
         if (stopped?.status !== 'failed') this.processingHelper.getLLMHelper().clearSessionReasoning();
         try {
@@ -1599,6 +1678,7 @@ export class AppState {
         this.endingMeeting = false;
         this._isDraining = false;
         this.transcriptDisplay.clear();
+        if (this.practice) this.setPractice(null);
       }
     }).finally(() => { this.endingMeeting = false; });
   }
@@ -1964,7 +2044,8 @@ export class AppState {
     return this.withScreenshotCaptureSession('selective', restoreFocus, async () => {
       let captureArea: Electron.Rectangle | undefined;
 
-      if (process.platform === 'win32' || process.platform === 'darwin') {
+      // A demo hands over its built-in problem picture, so there is no screen area to choose.
+      if (!this.practice?.scripted && (process.platform === 'win32' || process.platform === 'darwin')) {
         captureArea = await this.cropperWindowHelper.showCropper();
 
         if (!captureArea) {

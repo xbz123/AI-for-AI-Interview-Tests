@@ -6,6 +6,10 @@
 
 **Current focus:** 最新测试包 test.25（`7bbf55493`，2026-11-28），公开 CI gates 通过，包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
 
+## In progress
+
+- **练习模式** — running；首发包含。演示和彩排已于 2026-12-02 合回 `main`（`f7496178a`，PR #2），合并前在并入最新 main 的分支上跑公开 CI（Windows 158 个单测文件全过、macOS 门禁）都通过；Windows 上两场真实服务彩排（test.26、test.27）通过；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)；next：Mac 上实测彩排能否收到面试官声音。
+
 ## Waiting
 
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
@@ -13,8 +17,7 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
-- **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
-- **REF-10 删除死路径** — 2026-12-01 在分支 `claude/ref-10-dead-paths` 分三批删除屏幕上下文、追问细化与冷却、旧聊天通道和事件、自定义笔记等无效代码，数据库结构和已存字段保留。Windows 上单测相对基线无新增失败，启动冒烟通过；macOS、回归与存储套件、公开 CI 未跑，尚未提交和合并。与 `origin/codex/practice-mode` 改到部分相同文件，合并时可能有文本冲突；resume：[验收记录](margin/evidence/REF-10/acceptance.md)。
+- **REF-10 删除死路径** — 2026-12-01 在分支 `claude/ref-10-dead-paths` 分三批删除屏幕上下文、追问细化与冷却、旧聊天通道和事件、自定义笔记等无效代码，数据库结构和已存字段保留。Windows 上单测相对基线无新增失败，启动冒烟通过；已提交并并入最新 main（含练习模式），代码无文本冲突，正在重新核对与复跑；macOS、回归与存储套件、公开 CI 待跑，尚未合回 main；resume：[验收记录](margin/evidence/REF-10/acceptance.md)。
 
 ## Watching
 
@@ -25,6 +28,7 @@
 
 ## Done (rolling)
 
+- 导航与导入加固、Windows CI 全量单测（2026-12-01 至 12-02，合入 `main` 的 `9bd1b2270`）：B-02 导航检查抛异常时也拒绝导航；B-03 设置、模型选择、裁剪窗口在打包版一律加载包内页面；B-04 Windows 上导入本地资料和 SKILL.md 拒绝 symlink（原来依赖 Windows 没有的 `O_NOFOLLOW`）；WIN-UNIT Windows CI 改跑全部普通单测和守卫自检。公开 CI 在 `0510c4787` 上 Windows（151 个单测文件全过）和 macOS 门禁都通过，`main` 上 macOS 门禁再次通过。打包版实机未测，Windows 端到端用例还没接入 Windows CI；记录：[B-02](margin/evidence/B-02/acceptance.md)、[B-03](margin/evidence/B-03/acceptance.md)、[B-04](margin/evidence/B-04/verification.md)、[WIN-UNIT](margin/evidence/WIN-UNIT/acceptance.md)；其余导航加固见 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。
 - 主线改名为 `main`（2026-11-28）：私有和公开仓库都只剩 `main`，公开仓库的默认分支和分支保护已移到 `main`，旧线存为标签；见 [PLAN R15、R16](margin/PLAN.md#执行规则)。
 - 文档精简（2026-11-28）：spec 按现行代码和用户决定改写；PLAN 只留现行执行规则和未完成 ticket，原文归档到 [archive](margin/archive/PLAN-2026-10.md)。面试精简提示的回答质量由用户确认完成。
 

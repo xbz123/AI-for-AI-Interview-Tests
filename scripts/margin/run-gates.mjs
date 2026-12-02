@@ -66,6 +66,8 @@ const steps = [
     '--test-timeout=180000', 'tests/margin/answer-regression.test.mjs'], timeoutMs: 600_000, counts: 'node-test' },
   { id: 'storage', cmd: NODE, args: ['scripts/margin/isolation/run-node.mjs', '--allow-exec', 'Electron', '--test',
     '--test-timeout=240000', 'tests/margin/meeting-storage.test.mjs'], timeoutMs: 600_000, counts: 'node-test' },
+  { id: 'practice-demo', cmd: NODE, args: ['scripts/margin/isolation/run-node.mjs', '--allow-exec', 'Electron', '--test',
+    '--test-timeout=240000', 'tests/margin/practice-demo.test.mjs'], timeoutMs: 600_000, counts: 'node-test' },
   { id: 'startup', cmd: NODE, args: ['scripts/margin/isolation/run-node.mjs', '--allow-exec', 'Electron:osascript', '--test',
     '--test-timeout=180000', 'tests/margin/startup-smoke.test.mjs'], timeoutMs: 300_000, counts: 'node-test' },
   { id: 'outbound-renderer', cmd: NODE, args: ['scripts/margin/isolation/run-node.mjs', '--allow-exec', 'Electron:esbuild', '--test',

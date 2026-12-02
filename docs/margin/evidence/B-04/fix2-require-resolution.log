@@ -1,0 +1,99 @@
+# B-04 fix2: vm require resolves relative deps from the loaded file; node v26.0.0
+## node scripts/build-electron.js
+[build-electron] Done in 3207ms
+
+# exit code: 0
+
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/RegularFileOpen.test.mjs  (esbuild bundle)
+✔ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (17.0777ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (9.9242ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (9.2095ms)
+✔ B-04 LocalContextStore: a regular file imports with valid flags when O_NOFOLLOW is absent (19.7362ms)
+✔ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (15.1411ms)
+✔ B-04 LocalContextStore: a missing file still raises ENOENT (7.0506ms)
+✔ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (6.133ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (7.3709ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (7.0636ms)
+✔ B-04 PromptSettingsStore: a regular file imports with valid flags when O_NOFOLLOW is absent (7.2935ms)
+✔ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (13.2389ms)
+✔ B-04 PromptSettingsStore: a missing file still raises ENOENT (3.8375ms)
+✔ B-04 openRegularFile keeps O_NOFOLLOW where the platform defines it (7.2195ms)
+✔ B-04 openRegularFile rejects a file without a usable inode or file ID (5.6576ms)
+✔ B-04 openRegularFile rejects an fd that is no longer a regular file and closes it (5.965ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.6008
+
+# exit code: 0
+
+## npm run build:electron:tsc  (tsc -p electron/tsconfig.json, writes dist-electron)
+
+# exit code: 0
+
+## tsc output keeps the relative require
+LocalContextStore.js: const regularFileOpen_1 = require("./regularFileOpen");
+PromptSettingsStore.js: const regularFileOpen_1 = require("./regularFileOpen");
+
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/RegularFileOpen.test.mjs  (tsc output)
+✔ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (19.6717ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (11.6135ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (9.7777ms)
+✔ B-04 LocalContextStore: a regular file imports with valid flags when O_NOFOLLOW is absent (21.5716ms)
+✔ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (14.5902ms)
+✔ B-04 LocalContextStore: a missing file still raises ENOENT (6.4399ms)
+✔ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (11.077ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (8.9697ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (9.745ms)
+✔ B-04 PromptSettingsStore: a regular file imports with valid flags when O_NOFOLLOW is absent (8.9716ms)
+✔ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (14.3275ms)
+✔ B-04 PromptSettingsStore: a missing file still raises ENOENT (5.7716ms)
+✔ B-04 openRegularFile keeps O_NOFOLLOW where the platform defines it (6.0167ms)
+✔ B-04 openRegularFile rejects a file without a usable inode or file ID (5.6628ms)
+✔ B-04 openRegularFile rejects an fd that is no longer a regular file and closes it (6.1355ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 379.5605
+
+# exit code: 0
+
+## node scripts/build-electron.js  (restore esbuild output)
+[build-electron] Done in 3347ms
+
+# exit code: 0
+
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/RegularFileOpen.test.mjs  (esbuild bundle, after restore)
+✔ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (16.8301ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (11.0907ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (10.1113ms)
+✔ B-04 LocalContextStore: a regular file imports with valid flags when O_NOFOLLOW is absent (21.2916ms)
+✔ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (14.4064ms)
+✔ B-04 LocalContextStore: a missing file still raises ENOENT (6.1259ms)
+✔ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (8.4599ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (7.8574ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (9.1518ms)
+✔ B-04 PromptSettingsStore: a regular file imports with valid flags when O_NOFOLLOW is absent (6.9489ms)
+✔ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (12.8848ms)
+✔ B-04 PromptSettingsStore: a missing file still raises ENOENT (3.6726ms)
+✔ B-04 openRegularFile keeps O_NOFOLLOW where the platform defines it (6.9265ms)
+✔ B-04 openRegularFile rejects a file without a usable inode or file ID (6.3324ms)
+✔ B-04 openRegularFile rejects an fd that is no longer a regular file and closes it (6.5348ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.7609
+
+# exit code: 0

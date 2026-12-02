@@ -1,0 +1,13 @@
+﻿## node scripts/build-electron.js
+[build-electron] Done in 4568ms
+
+# exit code: 0
+
+## node_modules/.bin/tsc.cmd -p electron/tsconfig.json --noEmit
+
+# exit code: 0
+
+## node_modules/.bin/tsc.cmd --noEmit -p .
+
+# exit code: 0
+
