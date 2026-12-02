@@ -17,7 +17,6 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
-- **macOS 修复权限标识（B-01）** — “修复权限”按钮在打包版里重置的是旧上游标识；2026-12-01 在分支 `claude/tcc-bundle-id` 改为当前应用身份的 `appId`，相关单测在 Windows 上通过，已提交并并入最新 main。Mac 实机未测，公开 CI 待跑，尚未合回 main；resume：[记录](margin/evidence/B-01/acceptance.md)。
 
 ## Watching
 
@@ -28,6 +27,7 @@
 
 ## Done (rolling)
 
+- macOS“修复权限”按钮的应用标识（B-01，2026-12-02 合入 `main`）：打包版改为重置当前应用身份的 `appId`，不再是旧上游标识；公开 CI 在 `902753f2c` 上 Windows 和 macOS 门禁都通过。Mac 实机点击“修复权限”未测；[记录](margin/evidence/B-01/acceptance.md)。
 - 导航与导入加固、Windows CI 全量单测（2026-12-01 至 12-02，合入 `main` 的 `9bd1b2270`）：B-02 导航检查抛异常时也拒绝导航；B-03 设置、模型选择、裁剪窗口在打包版一律加载包内页面；B-04 Windows 上导入本地资料和 SKILL.md 拒绝 symlink（原来依赖 Windows 没有的 `O_NOFOLLOW`）；WIN-UNIT Windows CI 改跑全部普通单测和守卫自检。公开 CI 在 `0510c4787` 上 Windows（151 个单测文件全过）和 macOS 门禁都通过，`main` 上 macOS 门禁再次通过。打包版实机未测，Windows 端到端用例还没接入 Windows CI；记录：[B-02](margin/evidence/B-02/acceptance.md)、[B-03](margin/evidence/B-03/acceptance.md)、[B-04](margin/evidence/B-04/verification.md)、[WIN-UNIT](margin/evidence/WIN-UNIT/acceptance.md)；其余导航加固见 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。
 - 主线改名为 `main`（2026-11-28）：私有和公开仓库都只剩 `main`，公开仓库的默认分支和分支保护已移到 `main`，旧线存为标签；见 [PLAN R15、R16](margin/PLAN.md#执行规则)。
 - 文档精简（2026-11-28）：spec 按现行代码和用户决定改写；PLAN 只留现行执行规则和未完成 ticket，原文归档到 [archive](margin/archive/PLAN-2026-10.md)。面试精简提示的回答质量由用户确认完成。
