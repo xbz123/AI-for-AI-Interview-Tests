@@ -14,6 +14,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **Windows CI 跑全部单测** — 分支 `claude/windows-ci-unit-tests`：`windows-compile.yml` 改为跑 `run-gates.mjs --only tests` 全部普通单测并加守卫自检，修了两处写死 POSIX 路径的测试夹具，macOS 专属子用例在 Windows 上 skip。已提交到本分支，未推送，也没在 CI 上跑过（runner 上 symlink 能否创建未知）；依赖 B-02 的导航测试修复，合回主线的顺序为 B-02 → B-03 → 本分支；resume：[验证记录](margin/evidence/WIN-UNIT/verification.md)、[验收](margin/evidence/WIN-UNIT/acceptance.md)。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
+- **辅助窗口入口（B-03）** — 2026-12-01：设置、模型选择、裁剪三个窗口判断开发模式只看 `NODE_ENV`，打包版若带 `NODE_ENV=development` 就会加载 `localhost:5180`。已改成和启动器一样要求未打包，新加的 5 个窗口入口测试在 Windows 上通过，两轮 Codex 审查的意见已处理。已提交到本分支，未推送；打包版实机、macOS、公开 CI 都没验证。其余导航加固只登记为 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。resume：分支 `claude/helper-window-dev-url` 的[记录](margin/evidence/B-03/verification.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
 - **导航拦截异常（B-02）** — 2026-12-01 在 Windows 实测：无盘符或含编码分隔符的 file URL 让拦截处理器抛异常、导航被放行，但目标加载不了，外来脚本未执行。已改为检查出异常时也拒绝导航；经 Codex 审查后，AG24 改用沙箱里带 `%2F` 的地址，三个实验脚本冻结为历史记录；第四轮审查没有新意见。Windows 上单测和 outbound-renderer 通过，已提交到本分支，未推送；macOS、公开 CI 未验证；resume：分支 `claude/navigation-file-url` 的[记录](margin/evidence/B-02/verification.md)和[验收](margin/evidence/B-02/acceptance.md)。
 
