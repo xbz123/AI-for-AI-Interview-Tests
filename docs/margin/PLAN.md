@@ -81,7 +81,7 @@
 - **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v2.7.0-test.<n>-windows` 和 `margin-v2.7.0-test.<n>-macos`，由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布：
   - Windows：x64 NSIS 安装包。
   - macOS：arm64 的 zip 和 dmg。
-  - `<n>` 每次加 1，目前最新是 test.25（`7bbf55493`）。
+  - `<n>` 每次加 1，目前最新是 test.28（`efa18f29d`）。
   - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
   - `temp` 测试包不代替正式身份，也不算发布。
 - **R12 · 签名（D6）**：不做 Developer ID 签名和 Apple 公证，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。未签名的包要如实说明 Gatekeeper / SmartScreen 警告。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
@@ -98,7 +98,7 @@
   - 去掉设置文件读不出时的特殊处理，原来的 fail-secure 条款不再保留。
   - DeepSeek（`api.deepseek.com`）和阿里云、豆包语音一样始终直连（[网络与代理](../product.md#network-proxy)）。
   - 另外删除了快速回答模式。
-  - 现状：代码已推送到 `1182c0d76`，[OUTBOUND](OUTBOUND.md) 已同步，公开 CI gates 通过（run 46150067737）。test.25（`7bbf55493`）两个平台已构建并发布为预发布版，还没实测。
+  - 现状：代码已推送到 `1182c0d76`，[OUTBOUND](OUTBOUND.md) 已同步，公开 CI gates 通过（run 46150067737）。test.25（`7bbf55493`）两个平台已构建并发布为预发布版，还没实测。2026-12-02 已出 test.28（`efa18f29d`，含 B-01–B-04、WIN-UNIT、练习模式、REF-10），两个平台发布为预发布版，还没实测。
 - **PROXY-CN · 代理国内实测**（等用户的朋友试用）
   - 已完成：test.24 在 Windows 上测过手动 HTTP 代理和中文错误提示。
   - 还没测：在国内用 Clash 等工具实际使用、带密码的代理、SOCKS5 和 HTTPS 代理、转写经代理、英文界面、macOS。
