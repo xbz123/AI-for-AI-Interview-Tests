@@ -268,6 +268,9 @@ flowchart LR
 | REF-08 | IPC 契约单一来源 | 5 | 1 | 4 | 20 | 3 |
 | REF-09 | 重构护栏 | 5 | 1 | 4 | 20 | 3 |
 | REF-10 | 删除死路径 | 4 | 2 | 2 | 16 | 3 |
+| REF-11 | 会议使用记录的类型与旧格式解码 | 3 | 2 | 4 | 24 | 2 |
+
+REF-11 来自[独立审计交叉核对](#与独立审计的交叉核对)，审计后补入，编号不代表排名；按分数应排在 REF-07 之后。
 
 一个“批次”指一次可单独验收、单独跑门禁与 CI（R17、R18）的交付。所有票都要求行为不变；行为变化另行决定。
 
@@ -367,6 +370,7 @@ flowchart LR
 ### REF-08 IPC 契约单一来源
 
 - **问题与证据：** D-12 与“对外契约”。通道名和参数在处理器、preload 接口、preload 实现、`electron.d.ts` 四处手写；preload 56 次提交、13 次修复。
+  - 独立审计的补充数据（AST 计数，本次未复算）：`src/types/electron.d.ts:13` 声明 198 个成员，`preload.ts:57` 的同名接口 178 个，桥接对象实际提供 200 个，末尾以 `as ElectronAPI`（`preload.ts:1206`）收口。已复核的实例：`updateContentDimensionsCentered` 已实现，渲染层（`NativelyInterface.tsx:959` 起）却要绕过类型调用；`testInjectTranscript` 只在 preload 中声明（`:214`、`:779`），被 `tests/margin/meeting-storage.test.mjs` 使用，需要独立的测试扩展类型。两个契约检查脚本都不验证参数和回调载荷。
 - **方案：**
   - A（推荐）：保留一份 `ElectronAPI`（放共享类型文件），preload 用 `satisfies` 对照实现，删去 `as`；门禁改为双向检查（声明与实现、处理器与调用方）。
   - B：定义通道表，由表推导处理器与桥接类型。约束更强，改动面大，可在 A 之后评估。
@@ -409,6 +413,19 @@ flowchart LR
 - **预估批次：** 3。
 - **需要决策：** `gemini-chat` 的图片路径校验测试改挂 `gemini-chat-stream` 是否可接受；`PRACTICE` 或未来功能是否需要屏幕上下文占位（默认删除）。
 
+### REF-11 会议使用记录的类型与旧格式解码
+
+- **问题与证据：** 写入端 `SessionTracker.pushUsage(entry: any)`（`SessionTracker.ts:563`）没有类型。`DatabaseManager.ts` 写入时（约 403 行起）按 `items`、数组形态的 `answer` 等多种形状拼 `metadata_json`，读出时（约 528 行起）再反向重建 `items`、生成信息和 `displayQuestion`。消费端 `MeetingDetails.tsx:33` 与 `pdfGenerator.ts:16` 各自手写一份相同的 `usage` 形状。相关修复：`7d91e678f`（保存后 Retry 关联）、`4fccb66f5`（导出显示的问题）。展示规则已共用 `src/lib/meetingUsageExport.mjs`，本票不动它。
+- **方案：**
+  - A（推荐）：在数据库边界提出一对编码、解码函数，区分新写入的规范记录、历史磁盘行和读出的界面记录三种类型；详情页和 PDF 引用读出类型，删掉两份手写形状。不改表，不重写已有数据。
+  - B：只给 `pushUsage` 加类型。写入端有约束，读出端仍是三份。
+- **涉及文件：** `electron/SessionTracker.ts`、`electron/db/DatabaseManager.ts`、`src/components/MeetingDetails.tsx`、`src/utils/pdfGenerator.ts`、`src/types/generationMetadata.ts`、对应测试。
+- **预期收益：** 新增一种使用记录字段时只改编解码一处；旧数据兼容规则集中、可单测。
+- **风险：** `metadata_json` 有空值、裸数组、对象三种历史形状，旧记录可能缺 `entryPoint`；用户自己输入的 “Recap Meeting” 不能因文本相同被当成动作标签。
+- **验证方法：** 先为三种历史形状写编解码往返测试；扩展 `tests/margin/meeting-storage.test.mjs` 的真实 SQLite 往返，并对照历史页和 PDF 输出。
+- **预估批次：** 2。
+- **需要决策：** 无产品决策。`practice-mode` 分支也改了 `DatabaseManager.ts`，与 REF-01 等同样要先定先后。
+
 ## 建议执行顺序与总体决策
 
 分数反映哪里最值得改，执行顺序还要看依赖：
@@ -416,7 +433,7 @@ flowchart LR
 1. REF-09 批次 1（`strict`）与 REF-10：便宜，缩小后续改动面。
 2. REF-07、REF-08：独立，与热点重叠少。
 3. REF-05 → REF-01 → REF-03。
-4. REF-02、REF-04、REF-06。
+4. REF-02、REF-04、REF-06、REF-11（REF-11 与练习模式分支重叠在 `DatabaseManager.ts`）。
 
 需要先定的事：
 
@@ -424,6 +441,22 @@ flowchart LR
 2. **是否在首发前做重构。** 建议首发前只做 REF-09 批次 1、REF-10 和缺陷 B-01，其余排到练习模式之后。
 3. **B-01、B-02 是否单独立缺陷票。**
 4. 各票“需要决策”项。
+
+## 与独立审计的交叉核对
+
+2026-12-02 用 Codex（`gpt-6.2-astra`，high）在同一基线 `b3303bbf0` 上做了一次独立审计，它没有读取本文。它的沙箱不能写 `.git`，所以只有静态分析，没有跑门禁和测试，也没有提交；原文保存在仓库外。它给出 7 张票（CRF-01 至 CRF-07），与本文的对应关系：
+
+| 独立审计 | 本文 | 说明 |
+| --- | --- | --- |
+| CRF-01 统一回答终态的历史写入 | REF-01、REF-05 | 范围更窄：只统一写使用记录的入口，3 批 |
+| CRF-02 会议结束流程交给可实例化的生命周期对象 | REF-03 | 指出测试夹具从源码提取方法拼类，无法验证生产接线 |
+| CRF-03 集中快捷动作的并发收尾 | REF-02、REF-05 | 只提取开始、异常归属和结束逻辑 |
+| CRF-04 用同一份公共类型检查 preload | REF-08 | 成员计数等数据已补入 REF-08 |
+| CRF-05 复用设置的事务写入原语 | REF-06 | 可作为 REF-06 的第一批，1 批 |
+| CRF-06 会议使用记录的写入类型与旧格式解码 | REF-11 | 本文原先没有，已补为 REF-11 |
+| CRF-07 移除服务回指 `main` 的两条依赖 | REF-03 批次 4 | 一致 |
+
+两份审计独立指出的热点相同：`ipcHandlers.ts`、`main.ts`、`NativelyInterface.tsx`、`preload.ts`，以及 `KeybindManager`、`StealthKeyboardManager` 对 `main` 的回指。本文的 REF-04、REF-07、REF-09、REF-10 在独立审计中没有对应票（它把死代码只列为疑似）。执行时，若某张 REF 票的首批改动面过大，可以先按对应 CRF 票的窄范围做。
 
 ## 本次没做
 
