@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-01T19:25:22.560Z",
+  "head": "b3303bbf0593c675811b8b9981bdef963d54a54b",
+  "uncommittedPaths": 5,
+  "uncommittedPathList": [
+    "M .github/workflows/windows-compile.yml",
+    " M docs/margin/PLAN.md",
+    " M docs/margin/WINDOWS-DEVELOPMENT.md",
+    " M docs/wayfinder.md",
+    "?? docs/margin/evidence/WIN-UNIT/"
+  ],
+  "note": "before: origin/main b3303bbf0 test files; Windows 11 local; npm ci (ignore-scripts) + node node_modules/electron/install.js; native module not built",
+  "steps": [
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 121088,
+      "log": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.log",
+      "tap": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\WIN-UNIT\\before\\tests.files.json",
+      "files": 149,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1317,
+        "pass": 1274,
+        "fail": 43,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 43
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-01T19:27:23.657Z",
+  "allPassed": false
+}
