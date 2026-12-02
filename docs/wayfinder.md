@@ -8,7 +8,7 @@
 
 ## In progress
 
-- **练习模式** — running；首发包含。演示和彩排在分支 `codex/practice-mode`，公开 CI 通过，Windows 上两场真实服务彩排（test.26、test.27）通过；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、PR #2；next：Mac 上实测彩排能否收到面试官声音，然后合回主线。
+- **练习模式** — running；首发包含。演示和彩排已于 2026-12-02 合回 `main`（`f7496178a`，PR #2），合并前在并入最新 main 的分支上跑公开 CI（Windows 158 个单测文件全过、macOS 门禁）都通过；Windows 上两场真实服务彩排（test.26、test.27）通过；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)；next：Mac 上实测彩排能否收到面试官声音。
 
 ## Waiting
 
