@@ -17,7 +17,6 @@
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
-- **REF-10 删除死路径** — 2026-12-01 在分支 `claude/ref-10-dead-paths` 分三批删除屏幕上下文、追问细化与冷却、旧聊天通道和事件、自定义笔记等无效代码，数据库结构和已存字段保留。Windows 上单测相对基线无新增失败，启动冒烟通过；已提交并并入最新 main（含练习模式），代码无文本冲突，正在重新核对与复跑；macOS、回归与存储套件、公开 CI 待跑，尚未合回 main；resume：[验收记录](margin/evidence/REF-10/acceptance.md)。
 
 ## Watching
 
@@ -28,6 +27,7 @@
 
 ## Done (rolling)
 
+- 删除死代码路径（REF-10，2026-12-02 合入 `main`）：按架构审计分三批删除屏幕上下文链路、追问细化与冷却、无人调用的通道、事件和桥接成员、自定义笔记等，数据库结构保留；发往模型的提示词删前删后逐字节一致，并入练习模式后重新核对仍无人使用。公开 CI 在 `6d931c3ca` 上 Windows 和完整 macOS 门禁（含 regression、storage、practice-demo）都通过；[记录](margin/evidence/REF-10/acceptance.md)。
 - macOS“修复权限”按钮的应用标识（B-01，2026-12-02 合入 `main`）：打包版改为重置当前应用身份的 `appId`，不再是旧上游标识；公开 CI 在 `902753f2c` 上 Windows 和 macOS 门禁都通过。Mac 实机点击“修复权限”未测；[记录](margin/evidence/B-01/acceptance.md)。
 - 导航与导入加固、Windows CI 全量单测（2026-12-01 至 12-02，合入 `main` 的 `9bd1b2270`）：B-02 导航检查抛异常时也拒绝导航；B-03 设置、模型选择、裁剪窗口在打包版一律加载包内页面；B-04 Windows 上导入本地资料和 SKILL.md 拒绝 symlink（原来依赖 Windows 没有的 `O_NOFOLLOW`）；WIN-UNIT Windows CI 改跑全部普通单测和守卫自检。公开 CI 在 `0510c4787` 上 Windows（151 个单测文件全过）和 macOS 门禁都通过，`main` 上 macOS 门禁再次通过。打包版实机未测，Windows 端到端用例还没接入 Windows CI；记录：[B-02](margin/evidence/B-02/acceptance.md)、[B-03](margin/evidence/B-03/acceptance.md)、[B-04](margin/evidence/B-04/verification.md)、[WIN-UNIT](margin/evidence/WIN-UNIT/acceptance.md)；其余导航加固见 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。
 - 主线改名为 `main`（2026-11-28）：私有和公开仓库都只剩 `main`，公开仓库的默认分支和分支保护已移到 `main`，旧线存为标签；见 [PLAN R15、R16](margin/PLAN.md#执行规则)。
