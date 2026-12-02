@@ -17,7 +17,7 @@
 
 ## 已定位入口
 
-- `.github/workflows/windows-compile.yml`（AG-70）：现有手动公开 workflow 仅类型/renderer/main/MSVC 编译，不运行测试、不打包，不能证明 Win10/11 运行。
+- `.github/workflows/windows-compile.yml`（AG-70）：手动公开 workflow，做类型/renderer/main/MSVC 编译，并在隔离守卫下跑守卫自检、原生模块加载、Windows 隔离测试和全部普通单测（见 [PLAN R19](PLAN.md#门禁与-ci)）；默认不打包，不能证明 Win10/11 运行。
 - `native-module/src/speaker/windows.rs`、`native-module/src/lib.rs`、`native-module/Cargo.toml`：已有 WASAPI/CPAL 分支，存在 multimedia/communications 默认设备差异的注释，先核对设备选择链，不凭注释新增自动路由或双采集。
 - `electron/audio/{SystemAudioCapture,MicrophoneCapture,MeetingAudioPipeline}.ts` 及 main 会议消费者：沿用生命周期和清理契约。
 - `electron/WindowHelper.ts`、其他窗口 helper、相关设置 IPC、native keyboard/stealth 分支：检查 Windows 行为，Mac 特有 API 不算 Windows 实现。

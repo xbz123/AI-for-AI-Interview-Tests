@@ -1,0 +1,13 @@
+﻿✔ explicit HTTP/HTTPS endpoints survive; ambiguous URL syntax is rejected (2.3414ms)
+✔ fetch wrapper is idempotent and preserves Request, signal, stream and receiver (23.4054ms)
+(node:27124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ real fetch, axios and Gemini SDK refuse 307 instead of forwarding content (2179.9475ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2614.0487

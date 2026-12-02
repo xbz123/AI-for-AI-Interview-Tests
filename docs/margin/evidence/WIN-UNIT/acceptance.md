@@ -1,0 +1,73 @@
+# WIN-UNIT 主线程验收（2026-12-01）
+
+补充 [verification.md](verification.md)。
+
+- 基线：`b3303bbf0593c675811b8b9981bdef963d54a54b`，加本分支 `claude/windows-ci-unit-tests` 未提交的改动。
+- 环境：Windows 11，Node 26.0.0。
+
+## 范围
+
+Windows CI（`windows-compile.yml`）原来只跑一份手写清单，现在改为和 macOS 门禁一样跑全部普通单测（`run-gates.mjs --only tests`）。另外：
+
+- 先清掉 Windows 上可以预见的假失败。
+- 补上守卫自检里只在 Windows 执行的那段。
+- 产品代码没动。
+
+这次是在和 Codex 一起核对 CI 测试范围之后做的第一步。
+
+## 差异审查
+
+- **夹具路径**：`credentialTransactions`、`loggingPrivacy` 的合成路径改为和产品代码一样用宿主的 `path.join` 构造，断言仍是逐字相等。
+- **平台限定**：只在 macOS 或 POSIX 上成立的子用例，在 Windows 上 skip 并写明原因：
+  - `icons` 的 `iconutil` 生成与解码；
+  - `LocalContext` 的 `chmod 0o000`。
+
+  同一文件里的其它断言两端照跑。
+- **`licenseInventory`（AG-73）**：
+  - 宿主是打包目标（darwin-arm64、win32-x64）时，不允许 skip。清单缺摘要、或者没装分发件，都会失败。
+  - darwin-arm64 上仍做原来的深相等。
+  - 这样改是按 Codex 第一轮 P2 修的。
+- **`OutboundBoundary`**：只加诊断，8 次调用各标客户端名并逐次核对，断言没有放宽。这个用例单独连跑 3 次都通过，此前那次失败没有复现。
+- **`guard.node.test.mjs`**：
+  - POSIX 专属的执行检查只在非 Windows 跑。
+  - Windows 改为检查 `%ComSpec%` 和 `reg` 会被拦截。
+  - 原来只在 Windows 执行的那段，现在会真正执行。
+- **workflow**：
+  - 新增 Electron 程序安装步骤。原因是 `.npmrc` 设了 `ignore-scripts=true`，`npm ci` 不会装 Electron；不装的话，有 14 个文件在运行时下载 Electron，会被隔离守卫拦下。
+  - 测试步骤拆成三条命令：守卫自检加原生模块加载、`windows-isolation`、全量单测。
+  - 前一条失败不会阻止后一条运行，但只要有任何一条失败，这个步骤就判为失败。
+  - 结果目录随现有上传步骤一起上传，失败时也上传。
+- **文档**：同步更新了 PLAN R19、WINDOWS-DEVELOPMENT、wayfinder。
+
+## 独立复跑
+
+| 步骤 | 结果 |
+| --- | --- |
+| `guard.node.test.mjs`（`--allow-blocked`） | 14 通过，1 条 POSIX 专属用例跳过，退出 0 |
+| 全量单测 `run-gates.mjs --only tests` | 149 个文件、1319 条：1302 通过、15 失败 |
+| `licenseInventory`（P2 修正后） | 33 通过，3 失败（都是 symlink） |
+
+全量单测剩下的 15 条失败分两类：
+
+- 13 条：本机没开开发者模式，不能创建 symlink（EPERM）。涉及 `appIdentity`、`licenseInventory`、`ImagePathValidation`、`LocalContext`、`PromptSkillConsumerChain`。
+- 2 条：`navigationPolicy`，由 B-02 修，本分支没动。
+
+子代理还做了反向验证：把清单里的 win32-x64 摘要改坏或删掉，测试都会失败，不会跳过。验证完清单已恢复，`licenses/` 没有残留改动。
+
+## Codex 审查
+
+- **第一轮**：
+  - P1：`navigationPolicy` 在本分支会失败。见下文的合并依赖。
+  - P2：`licenseInventory` 在打包目标上会静默跳过。已修。
+- **第二轮**：只剩上面那条 P1。
+
+## 合并依赖
+
+本分支要在包含 B-02 修复的基线上，Windows CI 的单测步骤才会通过。合并顺序：B-02（`claude/navigation-file-url`）→ B-03（`claude/helper-window-dev-url`）→ 本分支。导航用例不跳过，因为 R19 要求 Windows 跑全部普通单测。
+
+## 未验证
+
+- GitHub Windows runner 能不能创建 symlink。
+- runner 上 Electron 的下载，以及 `gates/` 目录的上传。
+- macOS 上的回归：只按代码论证了 darwin 分支没变。
+- 本机没编原生模块，所以 native-exports 没在本机跑。
