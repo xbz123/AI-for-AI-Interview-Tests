@@ -3,7 +3,6 @@
 // Cloud and large hosted models -> 'full' prompts. Small hosted models (for example
 // small Groq models) -> 'tiny' prompts.
 
-import type { TranscriptTurn } from './transcriptCleaner';
 
 export type ModelTier = 'cloud' | 'local-large' | 'local-small';
 export type PromptTier = 'full' | 'tiny';
@@ -111,19 +110,4 @@ export function selectPromptTier(modelId: string): PromptTier {
 export function estimateTokens(text: string): number {
   if (!text) return 0;
   return Math.ceil(text.length / 4);
-}
-
-// Drop oldest turns until the joined transcript fits the token budget. Most recent turns are preserved.
-export function truncateTranscriptToFit(
-  transcript: TranscriptTurn[],
-  budgetTokens: number
-): TranscriptTurn[] {
-  if (!transcript?.length || budgetTokens <= 0) return transcript ?? [];
-  const total = (turns: TranscriptTurn[]) => turns.reduce((s, t) => s + estimateTokens(t.text) + 6, 0);
-  if (total(transcript) <= budgetTokens) return transcript;
-  const kept = [...transcript];
-  while (kept.length > 1 && total(kept) > budgetTokens) {
-    kept.shift();
-  }
-  return kept;
 }

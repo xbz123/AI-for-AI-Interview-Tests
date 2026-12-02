@@ -372,7 +372,7 @@ test('generateWhatToSay uses the actual preload/IPC and sends one answer request
     return window.electronAPI.generateWhatToSay('Explain the screen', [screenshot.path]);
   });
   assert.equal(result.answer, 'AG32 direct image answer.');
-  assert.equal(result.screenContextStatus, 'not_available', 'no fabricated extracted screen facts');
+  assert.equal('screenContextStatus' in result, false, 'no screen-context status (REF-10: never produced)');
   assert.equal(result.usedImageInput, true); assert.equal(result.visionModelUsed, MODEL);
   assert.equal(result.visionAttempts, 1); assert.equal(result.generationStatus, 'completed');
   const requests = mock.chatRequests().slice(before);

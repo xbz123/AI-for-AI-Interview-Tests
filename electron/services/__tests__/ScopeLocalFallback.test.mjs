@@ -74,7 +74,7 @@ for (const construction of ['first configuration', 'reconfiguration']) {
 
 test('vision denial is terminal without another send', async () => {
   const self = helperWith({ screenshots: false }, geminiClient(() => { throw Error('must not send'); }));
-  await assert.rejects(() => drain(self.streamChat('QUESTION', NO_IMAGE, undefined, undefined, true, true, ['screenshots'])), { name: 'ProviderScopeError' });
+  await assert.rejects(() => drain(self.streamChat('QUESTION', NO_IMAGE, undefined, undefined, true, ['screenshots'])), { name: 'ProviderScopeError' });
 });
 
 test('Gemini explicit backup preserves refusal without a speculative sibling', async () => {
@@ -96,7 +96,7 @@ test('Gemini explicit backup recovers a transient failure, while cancellation te
   assert.equal(await collect(self.streamChat('QUESTION')), 'BACKUP_RESULT');
   assert.deepEqual(attempted, ['gemini-3.1-flash-lite', 'backup']);
   const controller = new AbortController(); controller.abort();
-  await assert.rejects(() => collect(self.streamChat('QUESTION', undefined, undefined, undefined, false, false, [], controller.signal)), { name: 'AbortError' });
+  await assert.rejects(() => collect(self.streamChat('QUESTION', undefined, undefined, undefined, false, [], controller.signal)), { name: 'AbortError' });
   assert.equal(attempted.length, 2);
 });
 
@@ -104,7 +104,7 @@ test('an aborted Gemini collection cannot send after its cache wait', async () =
   const controller = new AbortController(); let sends = 0;
   const self = helperWith({}, geminiClient(() => { sends++; return complete(); }));
   self.geminiPromptCache.getOrCreate = async () => { controller.abort(); return null; };
-  await assert.rejects(() => collect(self.streamChat('QUESTION', undefined, undefined, 'SYSTEM', true, true, [], controller.signal)), { name: 'AbortError' });
+  await assert.rejects(() => collect(self.streamChat('QUESTION', undefined, undefined, 'SYSTEM', true, [], controller.signal)), { name: 'AbortError' });
   assert.equal(sends, 0);
 });
 
@@ -158,7 +158,7 @@ test('WhatToSay emits the refusal and rejects without a fabricated answer', asyn
   await assert.rejects(() => engine.runWhatShouldISay('QUESTION'), error => error === denied);
   assert.deepEqual(events, [['mode', 'what_to_say'], ['error', denied, 'what_to_say'], ['mode', 'idle']]);
   events.length = 0;
-  await assert.rejects(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true, errorDelivery: 'caller' }), error => error === denied);
+  await assert.rejects(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, { errorDelivery: 'caller' }), error => error === denied);
   assert.deepEqual(events, [['mode', 'what_to_say'], ['mode', 'idle']], 'IPC caller displays the rejection without an unaddressed duplicate event');
 });
 
@@ -229,7 +229,7 @@ const geminiClient = send => ({ ...chosen('gemini', 'gemini', 'gemini-3.1-flash-
 const NO_IMAGE = ['/margin-test/screenshot-synthetic.png'];
 const directSends = [['Claude', claudeClient], ['OpenAI images', send => openaiClient(send)], ['Gemini images', geminiClient]];
 for (const [name, makeClient] of directSends) test(`${name} sends nothing when a declared transcript or screenshot scope is denied`, async () => {
-  const call = self => drain(self.streamChat('TRANSCRIPT_SENTINEL said hello', NO_IMAGE, undefined, undefined, true, true, ['screenshots']));
+  const call = self => drain(self.streamChat('TRANSCRIPT_SENTINEL said hello', NO_IMAGE, undefined, undefined, true, ['screenshots']));
   const allowed = await sendWith({}, makeClient, call);
   assert.match(String(allowed.error?.message), new RegExp(SEND_STUB)); assert.equal(allowed.requests.length, 1);
   assert.match(JSON.stringify(allowed.requests), /TRANSCRIPT_SENTINEL/);
@@ -271,7 +271,7 @@ const openaiClient = (send) => ({ ...chosen('openai', 'chat-completions', 'gpt-5
 
 test('streamChat refuses a request whose declared scope is denied, before anything is sent', async () => {
   const run = (self) => (async () => {
-    for await (const _ of self.streamChat('PRIOR_ANSWER_SENTINEL in the message', undefined, undefined, undefined, true, true, ['profile_history'])) { /* drain */ }
+    for await (const _ of self.streamChat('PRIOR_ANSWER_SENTINEL in the message', undefined, undefined, undefined, true, ['profile_history'])) { /* drain */ }
   })();
   const allowed = await sendWith({}, openaiClient, run);
   assert.equal(allowed.requests.length, 1, 'with every scope allowed the request is sent');
@@ -299,7 +299,7 @@ async function whatToAnswerWith(deniedScopes) {
   const temporal = { hasRecentResponses: true, previousResponses: ['PRIOR_ANSWER_SENTINEL from before'], recentTranscript: '', roleContext: '' };
   for await (const _ of new WhatToAnswerLLM(helper).generateStream('Interviewer: TRANSCRIPT_SENTINEL what next?', temporal)) { /* drain */ }
   assert.equal(calls.length, 1);
-  return { message: calls[0][0], scopes: calls[0][6] };
+  return { message: calls[0][0], scopes: calls[0][5] };
 }
 
 test('WhatToAnswer sends earlier answers only while profile_history is allowed', async () => {
@@ -325,7 +325,7 @@ test('streamChat keeps declared and inferred context scopes through the limiter 
     const policy = {}; const requests = [];
     const self = helperWith(policy, geminiClient(body => { requests.push(body); return complete(); }));
     self.rateLimiters.gemini.acquire = async () => { policy.profile_history = false; };
-    await assert.rejects(() => drain(self.streamChat('QUESTION', undefined, 'MEETING: Weekly sync\nCHAT_SENTINEL', undefined, true, true, declared)), { name: 'ProviderScopeError' });
+    await assert.rejects(() => drain(self.streamChat('QUESTION', undefined, 'MEETING: Weekly sync\nCHAT_SENTINEL', undefined, true, declared)), { name: 'ProviderScopeError' });
     assert.equal(requests.length, 0);
   }
   for (const revoke of [true, false]) {

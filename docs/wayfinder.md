@@ -14,6 +14,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
+- **REF-10 删除死路径** — 2026-12-01 在分支 `claude/ref-10-dead-paths` 分三批删除屏幕上下文、追问细化与冷却、旧聊天通道和事件、自定义笔记等无效代码，数据库结构和已存字段保留。Windows 上单测相对基线无新增失败，启动冒烟通过；macOS、回归与存储套件、公开 CI 未跑，尚未提交和合并。与 `origin/codex/practice-mode` 改到部分相同文件，合并时可能有文本冲突；resume：[验收记录](margin/evidence/REF-10/acceptance.md)。
 
 ## Watching
 

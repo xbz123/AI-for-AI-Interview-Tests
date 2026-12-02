@@ -143,7 +143,7 @@ test('AG51 import -> install -> select -> manual answer -> mock protocol, append
     });
     const intelligence = new IntelligenceManager(helper);
     intelligence.on('error', () => {});
-    intelligence.addTranscript({ text: 'Explain a hash table', speaker: 'interviewer', timestamp: Date.now(), final: true }, true);
+    intelligence.addTranscript({ text: 'Explain a hash table', speaker: 'interviewer', timestamp: Date.now(), final: true });
     const handlers = new Map();
     const deliveries = [];
     const sender = { id: 51, send: (...args) => deliveries.push(args), isDestroyed: () => false, once() {}, removeListener() {} };
@@ -210,11 +210,9 @@ test('AG51 import -> install -> select -> manual answer -> mock protocol, append
     assert.ok(writtenSkill.indexOf('</coding>') < writtenSkill.indexOf('<user_guidance>'));
     assert.match(writtenSkill.slice(writtenSkill.indexOf('<user_guidance>')), /SKILL_MARKER[^\n]*WRITTEN_ADD_MARKER/);
     assert.equal((await invoke('prompt-settings:save', { scene: 'written', skillId: null, additional: '' })).ok, true);
-    for (const channel of ['gemini-chat-stream', 'gemini-chat']) {
-      await invoke(channel, 'EXPLICIT NO SYSTEM', undefined, 'CONTEXT MARKER', { skipSystemPrompt: true });
-      assert.equal(sent.at(-1).messages.some(message => message.role === 'system'), false);
-      assert.match(JSON.stringify(sent.at(-1)), /CONTEXT MARKER/);
-    }
+    await invoke('gemini-chat-stream', 'EXPLICIT NO SYSTEM', undefined, 'CONTEXT MARKER', { skipSystemPrompt: true });
+    assert.equal(sent.at(-1).messages.some(message => message.role === 'system'), false);
+    assert.match(JSON.stringify(sent.at(-1)), /CONTEXT MARKER/);
     policy = { transcript: false };
     const before = sent.length;
     assert.equal((await answer()).error, 'Data scope denied. Check Data Scopes in Settings.');
@@ -222,7 +220,6 @@ test('AG51 import -> install -> select -> manual answer -> mock protocol, append
     await invoke('gemini-chat-stream', 'DENIED WITHOUT SYSTEM', undefined, undefined, { skipSystemPrompt: true });
     assert.equal(deliveries.filter(event => event[0] === 'gemini-stream-error').length, errorCount + 1);
     assert.match(deliveries.at(-1)[1], /Data scope denied/);
-    await assert.rejects(() => invoke('gemini-chat', 'DENIED WITHOUT SYSTEM', undefined, undefined, { skipSystemPrompt: true }), { name: 'ProviderScopeError' });
     assert.equal(sent.length, before);
     assert.equal((await handlers.get('prompt-settings:clear')({ sender: {} })).ok, false);
     selection = { canceled: true, filePaths: [] };

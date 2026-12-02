@@ -259,7 +259,7 @@ for (const second of ['valid', 'invalid']) test(`explicit cache recovery ${secon
 for (const mode of ['cancel', 'switch', 'consumer-return']) test(`${mode} aborts underlying generation before first text and ignores late results`, async () => {
   const late = deferred(); const entered = deferred(); let transportSignal;
   const { self, requests } = helper(async args => { transportSignal = args.config.abortSignal; entered.resolve(); return late.promise; });
-  const controller = new AbortController(); const stream = self.streamChat('QUESTION', undefined, undefined, undefined, false, false, [], controller.signal);
+  const controller = new AbortController(); const stream = self.streamChat('QUESTION', undefined, undefined, undefined, false, [], controller.signal);
   const pending = stream.next(); await entered.promise;
   let returned;
   if (mode === 'switch') self.setModel(selector('gemini-new'));
@@ -351,7 +351,7 @@ test('actual separately bundled Engine and LLMHelper share the supplied logical 
   session.addTranscript({ speaker: 'interviewer', text: 'What should I answer?', timestamp: Date.now(), final: true });
   const engine = new IntelligenceEngine(self, session); engine.on('error', () => {});
   const task = self.beginGenerationTask();
-  const pending = self.runGeneration(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true }), 'interview', undefined, task);
+  const pending = self.runGeneration(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, {}), 'interview', undefined, task);
   await entered.promise;
   assert.equal(engine.activeGenerationTask, task, 'the Engine obtains ALS context from its own helper, not another bundle');
   assert.equal(task.sends, 1);
@@ -363,7 +363,7 @@ test('actual separately bundled Engine and LLMHelper share the supplied logical 
 for (const status of ['empty', 'refused', 'incomplete']) test(`AG33 actual Engine stores ${status} even without a visible partial`, async () => {
   const { self } = helper(() => packet('', status === 'empty' ? 'STOP' : status === 'refused' ? 'SAFETY' : 'MAX_TOKENS'));
   const session = new SessionTracker(), engine = new IntelligenceEngine(self, session); engine.on('error', () => {});
-  await engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true }).catch(() => {});
+  await engine.runWhatShouldISay('QUESTION', 0.8, undefined, {}).catch(() => {});
   const entry = session.getFullUsage().at(-1);
   assert.equal(entry.status, status); assert.equal(entry.model, 'gemini-3.1-flash-lite'); assert.equal(entry.partial, false);
 });
@@ -380,7 +380,7 @@ for (const visible of [false, true]) test(`actual Engine TTFT clears only at dis
   const engine = new IntelligenceEngine(self, session); const tokens = []; engine.on('error', () => {});
   engine.on('suggested_answer_token', token => tokens.push(token));
   const task = self.beginGenerationTask();
-  const pending = self.runGeneration(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true }), 'interview', undefined, task);
+  const pending = self.runGeneration(() => engine.runWhatShouldISay('QUESTION', 0.8, undefined, {}), 'interview', undefined, task);
   await waiting.promise;
   assert.equal(task.hasText, true, 'received content conservatively prevents retry');
   // The dash filter holds trailing whitespace until the next chunk or stream end.
@@ -399,14 +399,14 @@ for (const stop of ['timeout', 'model-switch']) test(`AG33 Engine ${stop} releas
   const { self, requests } = helper((_, number) => { if (number === 1) { entered.resolve(); return late.promise; } return packet('fresh answer'); });
   const session = new SessionTracker(); session.addTranscript({ speaker: 'interviewer', text: 'QUESTION', timestamp: Date.now(), final: true });
   const engine = new IntelligenceEngine(self, session); engine.on('error', () => {});
-  const modes = []; engine.on('mode_changed', mode => modes.push(mode));
-  const lifecycle = []; engine.on('mode_changed', mode => lifecycle.push(mode)); engine.on('generation_terminal', () => lifecycle.push('terminal'));
-  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true });
+  // REF-10: mode_changed was never forwarded past the engine and was removed; the mode is read directly.
+  const modeAtTerminal = []; engine.on('generation_terminal', () => modeAtTerminal.push(engine.getActiveMode()));
+  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, {});
   await entered.promise; assert.equal(engine.getActiveMode(), 'what_to_say');
   if (stop === 'timeout') t.mock.timers.tick(10_001); else self.setModel(selector('gemini-next'));
   await assert.rejects(pending, { name: stop === 'timeout' ? 'GenerationTimeoutError' : 'AbortError' });
-  assert.equal(engine.getActiveMode(), 'idle'); assert.equal(modes.at(-1), 'idle');
-  assert.deepEqual(lifecycle.slice(-2), ['idle', 'terminal'], 'idle is sent while main still retains the request owner');
+  assert.equal(engine.getActiveMode(), 'idle');
+  assert.deepEqual(modeAtTerminal, ['idle'], 'the mode is released before the terminal event');
   assert.equal(await engine.runRecap(), 'fresh answer', 'the completed cleanup must not leave the next mode locked out');
   assert.equal(requests.length, 2); assert.equal(engine.getActiveMode(), 'idle');
   late.resolve(packet('LATE OLD ANSWER'));
@@ -420,7 +420,7 @@ test('AG33 old Engine finally cannot reset the newer active request mode', async
   const { self } = helper((_, number) => { if (number === 1) { oldEntered.resolve(); return oldLate.promise; } freshEntered.resolve(); return freshLate.promise; });
   const session = new SessionTracker(); session.addTranscript({ speaker: 'interviewer', text: 'QUESTION', timestamp: Date.now(), final: true });
   const engine = new IntelligenceEngine(self, session); engine.on('error', () => {});
-  const old = engine.runWhatShouldISay('OLD', 0.8, undefined, { skipCooldown: true });
+  const old = engine.runWhatShouldISay('OLD', 0.8, undefined, {});
   await oldEntered.promise;
   const fresh = engine.runRecap(); const newTask = engine.activeGenerationTask;
   await assert.rejects(old, { name: 'AbortError' }); await freshEntered.promise;
@@ -493,7 +493,7 @@ test('AG33 actual Engine preserves a legitimate short answer and its request met
   const session = new SessionTracker();
   const engine = new IntelligenceEngine(self, session); const answers = [];
   engine.on('error', () => {}); engine.on('suggested_answer', (...args) => answers.push(args));
-  assert.equal(await engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true }), '是');
+  assert.equal(await engine.runWhatShouldISay('QUESTION', 0.8, undefined, {}), '是');
   assert.equal(answers[0][0], '是');
   assert.equal(typeof answers[0][3].requestId, 'string');
   assert.equal(session.getLastAssistantMessage(), '是');
@@ -504,7 +504,7 @@ test('AG33 outer cancellation fences late inner errors, held sentinel text and m
   const { self } = helper(() => (async function* () { yield packet('Nothing ', null); entered.resolve(); await late.promise; throw Error('late inner failure'); })());
   const engine = new IntelligenceEngine(self, new SessionTracker()); const events = [];
   engine.on('error', () => events.push('error')); engine.on('suggested_answer_token', () => events.push('token'));
-  const pending = engine.runWhatShouldISay('OLD', 0.8, undefined, { skipCooldown: true });
+  const pending = engine.runWhatShouldISay('OLD', 0.8, undefined, {});
   await entered.promise; engine.reset(); await assert.rejects(pending, { name: 'AbortError' });
   late.resolve(); await new Promise(resolve => setImmediate(resolve)); await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(events, []);
@@ -584,7 +584,7 @@ test('AG33 partial cancellation records exact target and cancelled status in exi
   const { self } = helper(() => (async function* () { yield packet('partial answer', null); entered.resolve(); await late.promise; yield packet('late'); })());
   const session = new SessionTracker(), engine = new IntelligenceEngine(self, session);
   engine.on('error', () => {});
-  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, { skipCooldown: true });
+  const pending = engine.runWhatShouldISay('QUESTION', 0.8, undefined, {});
   await entered.promise; engine.reset(); await assert.rejects(pending, { name: 'AbortError' }); late.resolve();
   const usage = session.getFullUsage().at(-1);
   assert.equal(usage.answer, 'partial answer'); assert.equal(usage.status, 'cancelled');

@@ -191,7 +191,7 @@ test('cache guard refusal is not swallowed and a stale cache can fall back to sy
     generateContent: async args => { requests.push(args); if (args.config.cachedContent) throw Object.assign(Error('explicit cache expired'), { status: 404, error: { details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'CACHED_CONTENT_EXPIRED' }] } }); return packet(); },
   } }, policy);
   const system = 'SYSTEM '.repeat(1000);
-  assert.equal((await drain(self.streamChat('QUESTION', undefined, undefined, system, true, true, [], undefined, false))).join(''), 'ok');
+  assert.equal((await drain(self.streamChat('QUESTION', undefined, undefined, system, true, [], undefined, false))).join(''), 'ok');
   assert.equal(requests.length, 2);
   assert.equal(requests[1].config.cachedContent, undefined);
   assert.deepEqual(requests[1].config.systemInstruction, { parts: [{ text: system }] });
@@ -205,7 +205,7 @@ test('the screenshot wrapper reaches the physical Gemini entry with separated co
   const self = helper({ models: { generateContentStream: async args => {
     requests.push(args); return (async function* () { yield packet('answer'); })();
   } } }, {}, { customNotes: 'NOTES', processImage: async () => ({ mimeType: 'image/jpeg', data: 'AAAA' }) });
-  await drain(self.streamChat('QUESTION', [import.meta.filename], undefined, 'SYSTEM', true, true));
+  await drain(self.streamChat('QUESTION', [import.meta.filename], undefined, 'SYSTEM', true));
   assert.equal(requests[0].contents[1].inlineData.data, 'AAAA');
 });
 

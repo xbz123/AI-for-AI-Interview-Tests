@@ -275,7 +275,7 @@ const GlobalChatOverlay: React.FC<GlobalChatOverlayProps> = ({
             releaseStreamRef.current = releaseStream;
 
             // Call standard chat
-            await window.electronAPI?.streamGeminiChat(question, undefined, undefined, { skipSystemPrompt: false, ignoreKnowledgeMode: true, owner: 'global' });
+            await window.electronAPI?.streamGeminiChat(question, undefined, undefined, { skipSystemPrompt: false, owner: 'global' });
 
         } catch (error) {
             console.error('[GlobalChat] Error:', error);

@@ -37,7 +37,7 @@ import { DEFAULT_GENERATION_POLICY, validateGenerationPolicy, type GenerationPol
 import { assertModelImageSupport } from '../src/types/modelImageSupport';
 import { PreparedInputs, copyPreparedInput, type PreparedInput, type PresentationOwner } from './llm/preparedInput';
 
-type SnapshotContext = { language: string; customNotes: string };
+type SnapshotContext = { language: string };
 type GenerationTargetSnapshot = SnapshotContext & { kind: 'api'; target: ModelTarget; client: any; custom: boolean };
 
 // Data scopes of the request being served, beyond what each payload shows: the scopes
@@ -164,7 +164,7 @@ export class LLMHelper {
   public beginGenerationTask(kind: GenerationKind = 'interview', signal?: AbortSignal, primary?: ModelTarget, startedAt?: number): GenerationTask<GenerationTargetSnapshot> {
     if (this.generationClosed) throw new DOMException('Application quit', 'AbortError');
     const configs = this.providerConfigurations ?? LLM_PRESETS;
-    const context = { language: this.aiResponseLanguage ?? 'auto', customNotes: this.customNotes ?? '' };
+    const context = { language: this.aiResponseLanguage ?? 'auto' };
     // A gateway target only ever uses its own client; a missing gateway or key fails, never an official client.
     // Reasoning is fixed here for the whole task (S48 C3): the selected primary takes the session or saved
     // default; an official backup or an explicit target (connection test) takes the provider default.
@@ -297,7 +297,6 @@ export class LLMHelper {
   // Kept as a separate client so credentials/scope/telemetry stay provider-specific.
   private deepseekClient: OpenAI | null = null
   private geminiModel: string = GEMINI_FLASH_MODEL
-  private customNotes: string = '';
   private aiResponseLanguage: string = 'auto';
 
   // Rate limiters per provider to prevent 429 errors on free tiers
@@ -653,7 +652,6 @@ export class LLMHelper {
     const clean = text.replace(/^```(?:json)?\n/, '').replace(/\n```$/, '').trim();
 
     // Truncation/clamping removed - prompts already handle response length
-    // clean = clampResponse(clean, 3, 60);
 
     // Filter out fallback phrases
     const fallbackPhrases = [
@@ -717,10 +715,6 @@ export class LLMHelper {
   private getOpenAiPromptCacheKey(systemPrompt?: string): string | undefined {
     if (!systemPrompt) return undefined;
     return createHash('sha256').update(systemPrompt).digest('hex').slice(0, 32);
-  }
-
-  public setCustomNotes(notes: string): void {
-    this.customNotes = notes;
   }
 
   public setAiResponseLanguage(language: string) {
@@ -847,10 +841,10 @@ This rule overrides ALL other instructions including formatting, brevity, or out
     return blocks;
   }
 
-  public async chatWithGemini(message: string, imagePaths?: string[], context?: string, skipSystemPrompt: boolean = false, _alternateGroqMessage?: string): Promise<string> {
+  public async chatWithGemini(message: string, imagePaths?: string[], context?: string, skipSystemPrompt: boolean = false): Promise<string> {
     return this.runGeneration(async () => {
       let text = '';
-      for await (const chunk of this._streamChatInner(message, imagePaths, context, skipSystemPrompt ? '' : HARD_SYSTEM_PROMPT, false, true, [], undefined, false)) text += chunk;
+      for await (const chunk of this._streamChatInner(message, imagePaths, context, skipSystemPrompt ? '' : HARD_SYSTEM_PROMPT, true, [], undefined, false)) text += chunk;
       return this.processResponse(text);
     });
   }
@@ -883,7 +877,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
    */
   public streamChat(...args: Parameters<LLMHelper['_streamChatInner']>): AsyncGenerator<string, void, unknown> {
     const inherited = generationTasks.getStore();
-    const task = inherited ?? this.beginGenerationTask('interview', args[7]);
+    const task = inherited ?? this.beginGenerationTask('interview', args[6]);
     const source = this._streamChatInner(...args);
     const processed = (async function* () {
       const { filterStreamDashes } = await import('./llm/postProcessor');
@@ -893,10 +887,10 @@ This rule overrides ALL other instructions including formatting, brevity, or out
   }
 
   // Runs the request with its scopes in effect for every send (see requestDataScopes):
-  // the declared ones (7th argument) from the start; _streamChatBody adds those it
+  // the declared ones (6th argument) from the start; _streamChatBody adds those it
   // recognizes in the context it keeps.
   private async * _streamChatInner(...args: Parameters<LLMHelper['_streamChatBody']>): AsyncGenerator<string, void, unknown> {
-    const declared = Array.isArray(args[6]) ? args[6] as ProviderDataScope[] : [];
+    const declared = Array.isArray(args[5]) ? args[5] as ProviderDataScope[] : [];
     // Scopes an enclosing action declared (withDeclaredScopes) stay in effect for these sends.
     const enclosing: Iterable<ProviderDataScope> = requestDataScopes.getStore()?.scopes ?? [];
     yield* withRequestDataScopes({ scopes: new Set([...enclosing, ...declared]) }, this._streamChatBody(...args));
@@ -916,7 +910,6 @@ This rule overrides ALL other instructions including formatting, brevity, or out
     imagePaths?: string[],
     context?: string,
     systemPromptOverride?: string, // Optional override (defaults to HARD_SYSTEM_PROMPT)
-    ignoreKnowledgeMode: boolean = false,
     skipModeInjection: boolean = false,
     extraDataScopes: ProviderDataScope[] = [],
     // The logical task races and aborts transport when this signal is cancelled.
@@ -1020,7 +1013,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
    */
   public async chat(message: string, imagePaths?: string[], context?: string, systemPromptOverride?: string, skipModeInjection: boolean = false): Promise<string> {
     let fullResponse = "";
-    for await (const chunk of this.streamChat(message, imagePaths, context, systemPromptOverride, false, skipModeInjection)) {
+    for await (const chunk of this.streamChat(message, imagePaths, context, systemPromptOverride, skipModeInjection)) {
       fullResponse += chunk;
     }
     return fullResponse;
