@@ -1817,19 +1817,13 @@ export function initializeIpcHandlers(appState: AppState): void {
       return { ok: false, error: 'TCC repair is macOS-only.' };
     }
 
-    // Bundle ID resolution: prefer the live Electron app identifier (handles
-    // signed packaged builds and dev-mode Electron alike). Falls back to the
-    // package.json appId if app.getAppPath() inspection somehow fails.
-    let bundleId: string;
-    try {
-      // app.isPackaged → packaged Info.plist CFBundleIdentifier
-      //                  (== package.json build.appId for electron-builder)
-      // !app.isPackaged → 'com.github.Electron' (the dev Electron binary's
-      //                   bundle id; TCC entries land here in dev mode)
-      bundleId = app.isPackaged ? 'com.electron.meeting-notes' : 'com.github.Electron';
-    } catch {
-      bundleId = 'com.electron.meeting-notes';
-    }
+    // Bundle ID resolution:
+    // app.isPackaged → the build identity's appId, which electron-builder writes
+    //                  as the packaged Info.plist CFBundleIdentifier
+    //                  (scripts/margin/app-identity.cjs)
+    // !app.isPackaged → 'com.github.Electron' (the dev Electron binary's
+    //                   bundle id; TCC entries land here in dev mode)
+    const bundleId = app.isPackaged ? APP_IDENTITY.appId : 'com.github.Electron';
 
     const { execFile } = require('node:child_process');
     const { promisify } = require('node:util');

@@ -1,0 +1,18 @@
+﻿✔ repair-tcc-permissions handler uses execFile, NOT shell exec (2.8903ms)
+✔ handler invokes tccutil with exact capitalized 'Microphone' service name (0.6275ms)
+✔ handler invokes tccutil with exact capitalized 'ScreenCapture' service name (0.6671ms)
+✔ handler is gated on process.platform === 'darwin' with early-return (1.6383ms)
+✔ handler passes a timeout option to execFile to prevent indefinite hang (0.8932ms)
+✔ preload.ts exposes repairTccPermissions bridging 'repair-tcc-permissions' (1.0724ms)
+✔ electron.d.ts declares repairTccPermissions with ok:boolean and message:string (0.5674ms)
+✔ NativelyInterface.tsx renders a Repair Permissions button gated by isMac (0.7244ms)
+✔ renderer button calls window.electronAPI?.repairTccPermissions (0.6676ms)
+✔ NEGATIVE: ipcHandlers.ts has no lowercase tccutil service names near tccutil (2.7839ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.4593
