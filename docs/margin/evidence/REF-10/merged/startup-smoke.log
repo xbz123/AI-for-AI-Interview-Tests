@@ -1,0 +1,12 @@
+﹣ macOS native termination exits after asynchronous cleanup (1.3674ms) # SKIP
+[startup-smoke] launcher ready 3721 ms; settings ready 3772 ms; observed 15000 ms; exit code 0; windows [{"url":"?window=model-selector","visible":false},{"url":"?window=settings","visible":true},{"url":"?window=overlay","visible":false},{"url":"?window=launcher","visible":true},{"url":"?window=cropper","visible":false}]
+✔ the app starts, opens the launcher and settings, stays up, and quits cleanly (20671.9163ms)
+ℹ launcher ready 3721 ms, settings ready 3772 ms, observed 15000 ms, exit code 0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 41711.0715
