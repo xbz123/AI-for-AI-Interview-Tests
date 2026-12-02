@@ -26,6 +26,8 @@ export interface Meeting {
         generation?: import('../../src/types/generationMetadata').GenerationMetadata;
     } & Partial<import('../../src/types/generationMetadata').GenerationMetadata>>;
     isProcessed?: boolean;
+    /** A practice (demo) rather than a real meeting; stored in `meetings.practice`, omitted for real ones. */
+    practice?: boolean;
 }
 
 // Thrown by saveMeeting when there is no open database, so a caller can tell it apart
@@ -292,6 +294,16 @@ export class DatabaseManager {
             this.db.pragma('user_version = 17');
         }
 
+        // Version 17 → 18: Mark practice meetings (product.md 练习模式; architecture.md irreversible point).
+        // One added column with a default, so older builds that open this file ignore it and read
+        // practice rows as ordinary meetings. Rolling back never drops the column.
+        if (version < 18) {
+            console.log('[DatabaseManager] Applying migration v17 → v18: Add meetings.practice');
+            const columns = this.db.prepare('PRAGMA table_info(meetings)').all() as Array<{ name: string }>;
+            if (!columns.some(column => column.name === 'practice')) this.db.exec('ALTER TABLE meetings ADD COLUMN practice INTEGER DEFAULT 0');
+            this.db.pragma('user_version = 18');
+        }
+
         console.log('[DatabaseManager] Migrations completed.');
     }
 
@@ -359,8 +371,8 @@ export class DatabaseManager {
         }
 
         const insertMeeting = this.db.prepare(`
-            INSERT OR REPLACE INTO meetings (id, title, start_time, duration_ms, summary_json, created_at, is_processed)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT OR REPLACE INTO meetings (id, title, start_time, duration_ms, summary_json, created_at, is_processed, practice)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `);
 
         const insertTranscript = this.db.prepare(`
@@ -385,7 +397,8 @@ export class DatabaseManager {
                 durationMs,
                 summaryJson,
                 meeting.date, // Using the ISO string as created_at for sorting simply
-                meeting.isProcessed ? 1 : 0
+                meeting.isProcessed ? 1 : 0,
+                meeting.practice ? 1 : 0
             );
 
             // 2. Insert Transcript
@@ -493,7 +506,8 @@ export class DatabaseManager {
                 duration: durationStr,
                 // We don't load full transcript/usage for list view to keep it light
                 transcript: [] as any[],
-                usage: [] as any[]
+                usage: [] as any[],
+                ...(row.practice === 1 ? { practice: true } : {})
             };
         });
     }
@@ -563,7 +577,8 @@ export class DatabaseManager {
             date: meetingRow.created_at,
             duration: durationStr,
             transcript: transcript,
-            usage: usage
+            usage: usage,
+            ...(meetingRow.practice === 1 ? { practice: true } : {})
         };
     }
 

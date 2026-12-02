@@ -11,6 +11,11 @@ const require = createRequire(import.meta.url);
 const ts = require('typescript');
 const read = file => fs.readFileSync(path.join(REPO, file), 'utf8');
 const CANARY = 'SYNTHETIC_AG23_PRIVATE_TEXT';
+// The modules under test join app.getPath('logs') with 'debug.log' through the host's
+// path module (passed in below), so the exact expected name is built the same way
+// ('\synthetic\temp\debug.log' on Windows).
+const SYNTHETIC_LOGS = '/synthetic/temp';
+const SYNTHETIC_LOG_FILE = path.join(SYNTHETIC_LOGS, 'debug.log');
 const compile = (source, fileName = 'module.ts') => {
   // Static imports run before a module body (as in the production esbuild bundle).
   // Keep that order in the dependency-free TypeScript/VM harness as well.
@@ -47,7 +52,7 @@ function runtime({ redactorFault, fileFault, terminalFault, verbose = false } = 
   const app = {
     isPackaged: true, setName() {}, setPath() {}, setAppUserModelId() {},
     setAppLogsPath() { enabled = true; },
-    getPath(name) { if (name === 'logs' && fileFault === 'path') throw Error(CANARY); return name === 'logs' ? (enabled ? '/synthetic/temp' : '/synthetic/wrong-log-root') : '/synthetic'; },
+    getPath(name) { if (name === 'logs' && fileFault === 'path') throw Error(CANARY); return name === 'logs' ? (enabled ? SYNTHETIC_LOGS : '/synthetic/wrong-log-root') : '/synthetic'; },
     requestSingleInstanceLock: () => false, exit() {}, on() {},
   };
   const electron = {
@@ -123,7 +128,7 @@ test('real bootstrap protects import-time logs and all console exits including s
   noCanary(r);
   assert.ok(r.terminal.length > 0);
   assert.ok(r.file.length > 0);
-  assert.ok(r.file.every(entry => entry.name === '/synthetic/temp/debug.log'));
+  assert.ok(r.file.every(entry => entry.name === SYNTHETIC_LOG_FILE));
   assert.equal(r.terminal.filter(entry => entry.name === 'error').length > 0, true);
   assert.equal(r.terminal.filter(entry => entry.name === 'log').length > 0, true);
   assert.equal(r.outboundImports, 1, 'the real outbound module evaluated its dependency inside the installed log boundary');
@@ -233,7 +238,7 @@ test('real log IPC uses identity logs and hostile forwarded payloads stay opaque
   const r = runtime(); r.load('electron/bootstrap.ts');
   r.load('electron/ipcHandlers.ts').initializeIpcHandlers({ getVerboseLogging: () => true });
   assert.equal((await r.ipcHandlers.get('open-log-file')()).success, true);
-  assert.deepEqual(r.sent, [['create', '/synthetic/temp/debug.log'], ['openPath', '/synthetic/temp/debug.log']]);
+  assert.deepEqual(r.sent, [['create', SYNTHETIC_LOG_FILE], ['openPath', SYNTHETIC_LOG_FILE]]);
   r.ipcEvents.get('forward-log-to-file')({ sender: { id: 1, once() {} } }, 'error', '\r\n[CRITICAL] ' + CANARY);
   noCanary(r);
   assertCriticalEvents(r.file.map(e => e.data).join(''), []);

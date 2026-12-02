@@ -62,8 +62,16 @@ test('child processes are blocked unless allowed', () => {
   assert.throws(() => childProcess.execSync('curl https://example.com'), isBlocked);
   assert.throws(() => childProcess.execSync('echo hi && curl https://example.com'), isBlocked);
   assert.throws(() => childProcess.spawnSync('echo', ['hi'], { shell: true }), isBlocked);
-  assert.throws(() => childProcess.spawnSync('/bin/sh', ['-c', 'curl https://example.com']), isBlocked);
-  assert.throws(() => childProcess.execFileSync('defaults', ['read']), isBlocked);
+  // An explicit shell program and a settings reader. /bin/sh and macOS `defaults` do not
+  // exist on Windows (a missing command is let through to fail with ENOENT), so Windows
+  // checks its own command interpreter and registry reader instead.
+  if (process.platform === 'win32') {
+    assert.throws(() => childProcess.spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', 'curl https://example.com']), isBlocked);
+    assert.throws(() => childProcess.execFileSync('reg', ['query', 'HKCU\\Environment']), isBlocked);
+  } else {
+    assert.throws(() => childProcess.spawnSync('/bin/sh', ['-c', 'curl https://example.com']), isBlocked);
+    assert.throws(() => childProcess.execFileSync('defaults', ['read']), isBlocked);
+  }
 });
 
 test('Windows names allowed programs without .exe and in any case; other platforms match exactly', () => {
@@ -97,12 +105,19 @@ test('Windows: a quoted shell line runs only an allowed program with no separate
   assert.throws(() => childProcess.spawnSync(line('C:\\Windows\\System32\\curl.exe', 'https://example.com'), [], { shell: true }), isBlocked);
 });
 
-test('node, simple utilities and sandbox-local test doubles may run', () => {
+test('node may run and missing commands fail on their own', () => {
   assert.equal(childProcess.execFileSync(process.execPath, ['-e', 'process.stdout.write("ok")']).toString(), 'ok');
-  assert.equal(childProcess.execSync('echo ok').toString().trim(), 'ok');
-  assert.equal(childProcess.execFileSync('/bin/echo', ['ok']).toString().trim(), 'ok');
   // Missing commands are not blocked; they fail on their own with ENOENT.
   assert.throws(() => childProcess.execFileSync('/nonexistent/margin-bin'), (e) => e.code === 'ENOENT');
+});
+
+// /bin/echo, a shell echo line and an executable .sh double exist only on POSIX hosts;
+// the Windows shell-line rules are checked by the win32-only test above.
+test('POSIX: simple utilities and sandbox-local test doubles may run', {
+  skip: process.platform === 'win32' && 'POSIX shell, /bin/echo and executable .sh scripts; Windows runs the quoted shell-line test instead',
+}, () => {
+  assert.equal(childProcess.execSync('echo ok').toString().trim(), 'ok');
+  assert.equal(childProcess.execFileSync('/bin/echo', ['ok']).toString().trim(), 'ok');
   const script = path.join(os.tmpdir(), `margin-guard-double-${process.pid}.sh`);
   fs.writeFileSync(script, '#!/bin/sh\necho double\n', { mode: 0o755 });
   assert.equal(childProcess.execFileSync(script).toString().trim(), 'double');

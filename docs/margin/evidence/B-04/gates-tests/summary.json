@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-12-02T04:02:41.166Z",
+  "head": "b9008dbc3eb11831afeb467c7d3ced8a6fd2cd02",
+  "uncommittedPaths": 5,
+  "uncommittedPathList": [
+    "M electron/services/LocalContextStore.ts",
+    " M electron/services/PromptSettingsStore.ts",
+    "?? docs/margin/evidence/B-04/",
+    "?? electron/services/__tests__/RegularFileOpen.test.mjs",
+    "?? electron/services/regularFileOpen.ts"
+  ],
+  "steps": [
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 124906,
+      "log": "docs\\margin\\evidence\\B-04\\gates-tests\\tests.log",
+      "tap": "docs\\margin\\evidence\\B-04\\gates-tests\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\B-04\\gates-tests\\tests.files.json",
+      "files": 151,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1341,
+        "pass": 1326,
+        "fail": 13,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 13
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-02T04:04:46.081Z",
+  "allPassed": false
+}

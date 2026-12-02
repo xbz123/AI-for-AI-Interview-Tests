@@ -352,6 +352,13 @@ export function initializeIpcHandlers(appState: AppState): void {
     return appState.getIsMeetingActive();
   });
 
+  // Which practice is running, if any: the windows mark it and the launcher keeps its entry out of the way.
+  safeHandle('get-practice-state', async () => appState.getPracticeKind());
+  // The overlay reports that it finished speaking a rehearsal's interviewer line (one playback of it); main's pacer decides what comes next.
+  safeHandle('rehearsal-line-ended', async (_, id: unknown, playback: unknown) => {
+    if (typeof id === 'string' && id.length <= 64 && Number.isSafeInteger(playback) && (playback as number) > 0) appState.rehearsalLineEnded(id, playback as number);
+  });
+
   // Begin returns at once: providers keep running and the action channel freezes the speech.
   safeHandle('speech-action:begin', (event, payload: unknown) => beginSpeech(event.sender, payload));
   safeHandle('dictation:begin', (event, payload: unknown) => {

@@ -1,0 +1,150 @@
+## loggingPrivacy
+$ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap electron/margin/__tests__/loggingPrivacy.test.mjs
+TAP version 13
+# Subtest: real bootstrap protects import-time logs and all console exits including stdout/stderr
+not ok 1 - real bootstrap protects import-time logs and all console exits including stdout/stderr
+  ---
+  duration_ms: 693.3451
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\electron\\margin\\__tests__\\loggingPrivacy.test.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(r.file.every(entry => entry.name === '/synthetic/temp/debug.log'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/loggingPrivacy.test.mjs:126:10)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.start (node:internal/test_runner/test:1096:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: sanitizer load failure stays closed in every exit and critical handler
+ok 2 - sanitizer load failure stays closed in every exit and critical handler
+  ---
+  duration_ms: 297.5383
+  type: 'test'
+  ...
+# Subtest: sanitizer call failure stays closed in every exit and critical handler
+ok 3 - sanitizer call failure stays closed in every exit and critical handler
+  ---
+  duration_ms: 273.3156
+  type: 'test'
+  ...
+# Subtest: isolated preload never emits raw console arguments even with verbose forwarding
+ok 4 - isolated preload never emits raw console arguments even with verbose forwarding
+  ---
+  duration_ms: 113.2307
+  type: 'test'
+  ...
+# Subtest: redactor suppresses arbitrary strings, errors, object keys and serialization hooks
+ok 5 - redactor suppresses arbitrary strings, errors, object keys and serialization hooks
+  ---
+  duration_ms: 12.2756
+  type: 'test'
+  ...
+# Subtest: main-world renderer protects business imports independently of preload
+ok 6 - main-world renderer protects business imports independently of preload
+  ---
+  duration_ms: 59.6685
+  type: 'test'
+  ...
+# Subtest: verbose toggling only forwards already-safe metadata
+ok 7 - verbose toggling only forwards already-safe metadata
+  ---
+  duration_ms: 105.6401
+  type: 'test'
+  ...
+# Subtest: duplicate bundled installers keep one console boundary and controlled events
+ok 8 - duplicate bundled installers keep one console boundary and controlled events
+  ---
+  duration_ms: 17.0006
+  type: 'test'
+  ...
+# Subtest: separate real build bundles share app events through the console marker
+ok 9 - separate real build bundles share app events through the console marker
+  ---
+  duration_ms: 249.1048
+  type: 'test'
+  ...
+# Subtest: critical evidence rejects missing, extra and unknown events and has no payload-prefix trust
+ok 10 - critical evidence rejects missing, extra and unknown events and has no payload-prefix trust
+  ---
+  duration_ms: 204.2374
+  type: 'test'
+  ...
+# Subtest: real log IPC uses identity logs and hostile forwarded payloads stay opaque
+not ok 11 - real log IPC uses identity logs and hostile forwarded payloads stay opaque
+  ---
+  duration_ms: 366.1237
+  type: 'test'
+  location: 'C:\\Users\\<USER>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\electron\\margin\\__tests__\\loggingPrivacy.test.mjs:232:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          'create',
+    +     '\\synthetic\\temp\\debug.log'
+    -     '/synthetic/temp/debug.log'
+        ],
+        [
+          'openPath',
+    +     '\\synthetic\\temp\\debug.log'
+    -     '/synthetic/temp/debug.log'
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'create'
+      1: '/synthetic/temp/debug.log'
+    1:
+      0: 'openPath'
+      1: '/synthetic/temp/debug.log'
+  actual:
+    0:
+      0: 'create'
+      1: '\\synthetic\\temp\\debug.log'
+    1:
+      0: 'openPath'
+      1: '\\synthetic\\temp\\debug.log'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/electron/margin/__tests__/loggingPrivacy.test.mjs:236:10)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: sink failures cannot expose data, throw or recurse through console
+ok 12 - sink failures cannot expose data, throw or recurse through console
+  ---
+  duration_ms: 1673.9258
+  type: 'test'
+  ...
+# Subtest: recursive inspectors and sinks are dropped without losing later safe events
+ok 13 - recursive inspectors and sinks are dropped without losing later safe events
+  ---
+  duration_ms: 31.0341
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 11
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4841.6792
+exit=1
+

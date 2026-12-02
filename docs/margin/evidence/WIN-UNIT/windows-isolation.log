@@ -1,0 +1,12 @@
+﻿✔ Windows profile, app data and temp point into the sandbox (1.6027ms)
+✔ a bare Windows command is found through its .exe or PATHEXT extension (0.7272ms)
+✔ a Windows path with backslashes is checked as a path (0.306ms)
+✔ POSIX lookup is unchanged: no extensions, backslash is not a separator (0.4154ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.8099

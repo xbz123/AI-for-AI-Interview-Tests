@@ -2,6 +2,7 @@ import type { AnswerReasoningState, ReasoningChoice } from '../src/types/answerR
 import type { WrittenExamSettings, WrittenExamStatus, WrittenExamCapture } from '../src/types/writtenExam';
 import type { ProviderConfiguration, ProviderConfigurationSave, LlmProvider, AnswerProvider, GatewayConfiguration, GatewayConfigurationSave, GatewaySummary } from '../src/types/llmTarget';
 import type { GenerationPolicy } from '../src/types/generationPolicy';
+import type { PracticeKind, RehearsalEvent } from '../src/types/practice';
 import type { GenerationMetadata } from '../src/types/generationMetadata';
 import type { AudioCaptureFailedPayload } from '../src/types/audioCaptureFailed';
 import { matchesDirectAssistAnswer } from '../src/lib/directAssistAnswerState';
@@ -291,6 +292,11 @@ interface ElectronAPI {
   hideOverlay: () => Promise<void>;
   getMeetingActive: () => Promise<boolean>;
   onMeetingStateChanged: (callback: (data: { isActive: boolean }) => void) => () => void;
+  getPracticeState: () => Promise<PracticeKind | null>;
+  onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => () => void;
+  onPracticeReview: (callback: (data: { id: string }) => void) => () => void;
+  onRehearsalEvent: (callback: (event: RehearsalEvent) => void) => () => void;
+  rehearsalLineEnded: (id: string, playback: number) => Promise<void>;
   onWindowMaximizedChanged: (callback: (isMaximized: boolean) => void) => () => void;
   onEnsureExpanded: (callback: () => void) => () => void;
   onToggleExpand: (callback: () => void) => () => void;
@@ -566,6 +572,29 @@ contextBridge.exposeInMainWorld('electronAPI', {
   hideWindow: () => ipcRenderer.invoke('hide-window'),
   hideOverlay: () => ipcRenderer.invoke('hide-overlay'),
   getMeetingActive: () => ipcRenderer.invoke('get-meeting-active'),
+  getPracticeState: () => ipcRenderer.invoke('get-practice-state'),
+  onPracticeStateChanged: (callback: (data: { kind: PracticeKind | null }) => void) => {
+    const subscription = (_: any, data: { kind: PracticeKind | null }) => callback(data);
+    ipcRenderer.on('practice-state-changed', subscription);
+    return () => {
+      ipcRenderer.removeListener('practice-state-changed', subscription);
+    };
+  },
+  rehearsalLineEnded: (id: string, playback: number) => ipcRenderer.invoke('rehearsal-line-ended', id, playback),
+  onRehearsalEvent: (callback: (event: RehearsalEvent) => void) => {
+    const subscription = (_: any, event: RehearsalEvent) => callback(event);
+    ipcRenderer.on('rehearsal-event', subscription);
+    return () => {
+      ipcRenderer.removeListener('rehearsal-event', subscription);
+    };
+  },
+  onPracticeReview: (callback: (data: { id: string }) => void) => {
+    const subscription = (_: any, data: { id: string }) => callback(data);
+    ipcRenderer.on('practice-review', subscription);
+    return () => {
+      ipcRenderer.removeListener('practice-review', subscription);
+    };
+  },
   onMeetingStateChanged: (callback: (data: { isActive: boolean }) => void) => {
     const subscription = (_: any, data: { isActive: boolean }) => callback(data);
     ipcRenderer.on('meeting-state-changed', subscription);
