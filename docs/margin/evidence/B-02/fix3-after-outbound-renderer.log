@@ -1,0 +1,122 @@
+## outbound-renderer.test.mjs
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 --test-reporter=tap tests/margin/outbound-renderer.test.mjs
+TAP version 13
+# Subtest: AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions
+ok 1 - AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions
+  ---
+  duration_ms: 53867.8912
+  type: 'test'
+  ...
+# Subtest: AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies
+ok 2 - AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies
+  ---
+  duration_ms: 45505.8244
+  type: 'test'
+  ...
+# Subtest: AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies
+ok 3 - AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies
+  ---
+  duration_ms: 39352.4776
+  type: 'test'
+  ...
+# Subtest: AG60a mounted Skills settings switch language without resetting controls or calling extra IPC
+ok 4 - AG60a mounted Skills settings switch language without resetting controls or calling extra IPC
+  ---
+  duration_ms: 16870.9997
+  type: 'test'
+  ...
+# Subtest: AG60 real launcher, overlay and menu share a saved interface language without losing drafts
+ok 5 - AG60 real launcher, overlay and menu share a saved interface language without losing drafts
+  ---
+  duration_ms: 36459.4457
+  type: 'test'
+  ...
+# (node:40000) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: AG60 mounted help, meeting history and a visible error fallback switch language while preserving content
+ok 6 - AG60 mounted help, meeting history and a visible error fallback switch language while preserving content
+  ---
+  duration_ms: 61051.0659
+  type: 'test'
+  ...
+# [LLMHelper] Switched to Model: gpt-5.4
+# Subtest: S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning
+ok 7 - S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning
+  ---
+  duration_ms: 48579.3227
+  type: 'test'
+  ...
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# Subtest: S49 mounted provider discards a late list after an external protocol update and can fetch again
+ok 8 - S49 mounted provider discards a late list after an external protocol update and can fetch again
+  ---
+  duration_ms: 28156.2714
+  type: 'test'
+  ...
+# [LLMHelper] Switched to Model: shared-model
+# [LLMHelper] Switched to Model: gpt-5.4
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# Subtest: S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper
+ok 9 - S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper
+  ---
+  duration_ms: 65259.0493
+  type: 'test'
+  ...
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# [LLMHelper] Switched to Model: claude-opus-5-5
+# [LLMHelper] Switched to Model: gpt-5.4
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# [LLMHelper] Switched to Model: gemini-3.1-flash-lite
+# [LLMHelper] Switched to Model: gemini-3.1-pro-preview
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# [LLMHelper] Switched to Model: claude-opus-5-5
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# [LLMHelper] Switched to Model: gw-model
+# [LLMHelper] Switched to Model: claude-sonnet-4-6
+# Subtest: S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest
+ok 10 - S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest
+  ---
+  duration_ms: 37653.3024
+  type: 'test'
+  ...
+# Subtest: S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys
+ok 11 - S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys
+  ---
+  duration_ms: 37984.9029
+  type: 'test'
+  ...
+# Subtest: AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record
+ok 12 - AG33 real Global React overlay preserves partial failure, fences closed callbacks and creates a new retry record
+  ---
+  duration_ms: 25759.8113
+  type: 'test'
+  ...
+# Subtest: all seven Markdown callers and streaming sanitize block image loads in a real renderer
+ok 13 - all seven Markdown callers and streaming sanitize block image loads in a real renderer
+  ---
+  duration_ms: 21995.4463
+  type: 'test'
+  ...
+# Subtest: app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser
+ok 14 - app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser
+  ---
+  duration_ms: 27182.0582
+  type: 'test'
+  ...
+# Subtest: mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard
+ok 15 - mounted Launcher unsaved meeting banner orders query and events, guards commands and confirms discard
+  ---
+  duration_ms: 42631.4001
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589665.0015
+exit=0
+

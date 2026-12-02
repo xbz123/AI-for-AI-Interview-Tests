@@ -1,0 +1,2428 @@
+{
+  "startUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+  "listenerSources": [
+    "(event) => {\n      if (isAppPage(event.url)) return;\n      event.preventDefault();\n      console.warn(\"[Navigation] Refused navigation away from the app page\");\n    }"
+  ],
+  "cases": [
+    {
+      "id": "ctrl-app-page",
+      "method": "href",
+      "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "resolved": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude-b02-navigation\\dist\\index.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+          "defaultPrevented": false
+        },
+        {
+          "ev": "did-navigate",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+          "code": 200
+        },
+        {
+          "ev": "page-title",
+          "title": "temp"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "ctrl-foreign-drive",
+      "method": "href",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "ctrl-foreign-drive",
+      "method": "trusted-click",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "ctrl-https",
+      "method": "href",
+      "url": "https://b02.invalid/x",
+      "resolved": "https://b02.invalid/x",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_URL_SCHEME: The URL must be of scheme file"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "https://b02.invalid/x",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "https://b02.invalid/x"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "https://b02.invalid/x"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "https://b02.invalid/x",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "etc-hosts",
+      "method": "href",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "assign",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "replace",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "anchor-synthetic",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "meta-refresh",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "form-get",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///etc/hosts?",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///etc/hosts?"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///etc/hosts?"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///etc/hosts?"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///etc/hosts?"
+        }
+      ],
+      "finalUrl": "file:///etc/hosts?",
+      "title": "hosts?",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "etc-hosts",
+      "method": "trusted-click",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "etc-hosts",
+      "method": "window-open",
+      "url": "file:///etc/hosts",
+      "resolved": "file:///etc/hosts",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "driveless-evil",
+      "method": "href",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "assign",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "replace",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "anchor-synthetic",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "meta-refresh",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "form-get",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html?",
+      "title": "evil.html?",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "driveless-evil",
+      "method": "trusted-click",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "driveless-evil",
+      "method": "window-open",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "href",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "assign",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "replace",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "anchor-synthetic",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "meta-refresh",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "form-get",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html?",
+      "title": "evil%2Fevil.html?",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "trusted-click",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "enc2F-evil",
+      "method": "window-open",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "enc5C-evil",
+      "method": "href",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc5C-evil",
+      "method": "assign",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc5C-evil",
+      "method": "anchor-synthetic",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "enc5C-evil",
+      "method": "trusted-click",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "driveless-enc2F",
+      "method": "href",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html"
+        }
+      ],
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "relative-driveless",
+      "method": "href",
+      "url": "/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "relative-driveless",
+      "method": "anchor-synthetic",
+      "url": "/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "relative-enc5C",
+      "method": "href",
+      "url": "/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "relative-enc5C",
+      "method": "anchor-synthetic",
+      "url": "/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must not include encoded \\ or / characters"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -2,
+          "desc": "ERR_FAILED",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html"
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "relative-enc5C",
+      "method": "trusted-click",
+      "url": "/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must not include encoded \\ or / characters",
+          "prevented": false
+        }
+      ],
+      "trigger": "clicked",
+      "events": [],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "localhost-drive",
+      "method": "href",
+      "url": "file://localhost/C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "localhost-driveless",
+      "method": "href",
+      "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute"
+      },
+      "directListenerCall": [
+        {
+          "threw": "ERR_INVALID_FILE_URL_PATH: File URL path must be absolute",
+          "prevented": false
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "uncaughtException",
+          "origin": "uncaughtException",
+          "code": "ERR_INVALID_FILE_URL_PATH",
+          "message": "File URL path must be absolute"
+        },
+        {
+          "ev": "did-fail-load",
+          "code": -6,
+          "desc": "ERR_FILE_NOT_FOUND",
+          "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "did-finish-load",
+          "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        }
+      ],
+      "finalUrl": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "newWindows": 0,
+      "navigatedAway": true,
+      "probe": {
+        "typeofElectronAPI": "object",
+        "body": "",
+        "html": "<html><head></head><body></body></html>",
+        "getThemeMode": {
+          "mode": "system",
+          "resolved": "light"
+        }
+      }
+    },
+    {
+      "id": "unc-loopback",
+      "method": "href",
+      "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "\\\\127.0.0.1\\C$\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "pipe-drive",
+      "method": "href",
+      "url": "file:///C|/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "single-slash-driveless",
+      "method": "href",
+      "url": "file:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    },
+    {
+      "id": "enc-colon",
+      "method": "href",
+      "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "resolved": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "fileURLToPath": {
+        "ok": "C:\\<HOME>\\AppData\\Local\\Temp\\margin-isolation-node-ehxO4n\\tmp\\margin-isolation-b02-9yVCfQ\\evil\\evil.html"
+      },
+      "directListenerCall": [
+        {
+          "threw": false,
+          "prevented": true
+        }
+      ],
+      "trigger": "ran",
+      "events": [
+        {
+          "ev": "did-start-navigation",
+          "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "sameDocument": false
+        },
+        {
+          "ev": "will-frame-navigate",
+          "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(before app)",
+          "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html"
+        },
+        {
+          "ev": "will-navigate(after app)",
+          "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+          "defaultPrevented": true
+        }
+      ],
+      "finalUrl": "file:///C:/<HOME>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-b02-navigation/dist/index.html?window=launcher",
+      "title": "temp",
+      "newWindows": 0,
+      "navigatedAway": false
+    }
+  ],
+  "loadControls": [
+    {
+      "id": "abs-drive",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "resolved",
+      "fail": null,
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "EVIL-LOADED|api=undefined|apiErr=Cannot read properties of undefined (reading 'getThemeMode')",
+      "body": "B02 evil page"
+    },
+    {
+      "id": "driveless",
+      "url": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "rejected: ERR_FILE_NOT_FOUND (-6) loading 'file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html'",
+      "fail": "-6 ERR_FILE_NOT_FOUND",
+      "finalUrl": "file:///<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "body": ""
+    },
+    {
+      "id": "enc2F",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "loaded": "rejected: ERR_FAILED (-2) loading 'file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html'",
+      "fail": "-2 ERR_FAILED",
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%2Fevil.html",
+      "title": "evil%2Fevil.html",
+      "body": ""
+    },
+    {
+      "id": "enc5C",
+      "url": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "loaded": "rejected: ERR_FAILED (-2) loading 'file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html'",
+      "fail": "-2 ERR_FAILED",
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil%5Cevil.html",
+      "title": "evil%5Cevil.html",
+      "body": ""
+    },
+    {
+      "id": "etc-hosts",
+      "url": "file:///etc/hosts",
+      "loaded": "rejected: ERR_FILE_NOT_FOUND (-6) loading 'file:///etc/hosts'",
+      "fail": "-6 ERR_FILE_NOT_FOUND",
+      "finalUrl": "file:///etc/hosts",
+      "title": "hosts",
+      "body": ""
+    },
+    {
+      "id": "localhost-driveless",
+      "url": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "rejected: ERR_FILE_NOT_FOUND (-6) loading 'file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html'",
+      "fail": "-6 ERR_FILE_NOT_FOUND",
+      "finalUrl": "file://localhost/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "evil.html",
+      "body": ""
+    },
+    {
+      "id": "unc-loopback",
+      "url": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "resolved",
+      "fail": null,
+      "finalUrl": "file://127.0.0.1/C$/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "EVIL-LOADED|api=undefined|apiErr=Cannot read properties of undefined (reading 'getThemeMode')",
+      "body": "B02 evil page"
+    },
+    {
+      "id": "enc-colon",
+      "url": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "resolved",
+      "fail": null,
+      "finalUrl": "file:///C%3A/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "EVIL-LOADED|api=undefined|apiErr=Cannot read properties of undefined (reading 'getThemeMode')",
+      "body": "B02 evil page"
+    },
+    {
+      "id": "pipe",
+      "url": "file:///C|/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "loaded": "resolved",
+      "fail": null,
+      "finalUrl": "file:///C:/<HOME>/AppData/Local/Temp/margin-isolation-node-ehxO4n/tmp/margin-isolation-b02-9yVCfQ/evil/evil.html",
+      "title": "EVIL-LOADED|api=undefined|apiErr=Cannot read properties of undefined (reading 'getThemeMode')",
+      "body": "B02 evil page"
+    }
+  ],
+  "externalOpens": [],
+  "blocked": [
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)",
+    "device native audio module wrapped (index.win32-x64-msvc.node)"
+  ],
+  "mainErrors": [
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must not include encoded \\ or / characters",
+    "uncaughtException: TypeError [ERR_INVALID_FILE_URL_PATH]: File URL path must be absolute"
+  ],
+  "mainOutputCritical": [
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "console.error [{\"type\":\"string\",\"length\":197}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":91}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":92}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":188}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "console.error [{\"type\":\"string\",\"length\":51}]",
+    "console.error [{\"type\":\"string\",\"length\":189}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":186}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":108}]",
+    "[CRITICAL] Uncaught Exception [{\"type\":\"object\"}]",
+    "console.error [{\"type\":\"string\",\"length\":43}]",
+    "console.error [{\"type\":\"string\",\"length\":185}]",
+    "console.error [{\"type\":\"string\",\"length\":106}]",
+    "console.error [{\"type\":\"string\",\"length\":119}]",
+    "console.error [{\"type\":\"string\",\"length\":118}]",
+    "console.error [{\"type\":\"string\",\"length\":104}]",
+    "console.error [{\"type\":\"string\",\"length\":115}]",
+    "console.error [{\"type\":\"string\",\"length\":102}]"
+  ]
+}

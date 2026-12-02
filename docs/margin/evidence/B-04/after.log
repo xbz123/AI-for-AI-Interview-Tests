@@ -1,0 +1,186 @@
+﻿# B-04 after fix, node v26.0.0, Microsoft Windows NT 10.0.26200.0
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/RegularFileOpen.test.mjs
+✔ B-04 LocalContextStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (20.8473ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (ino differs) is rejected and closed (13.0915ms)
+✔ B-04 LocalContextStore: file replaced between lstat and open (dev differs) is rejected and closed (34.729ms)
+✔ B-04 LocalContextStore: a regular file imports with valid flags when O_NOFOLLOW is absent (27.4625ms)
+✔ B-04 LocalContextStore: a junction or directory link is rejected on the real file system (20.1507ms)
+✔ B-04 LocalContextStore: a missing file still raises ENOENT (7.9865ms)
+✔ B-04 PromptSettingsStore: lstat reporting a link is rejected before open, without O_NOFOLLOW (8.7306ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (ino differs) is rejected and closed (7.9419ms)
+✔ B-04 PromptSettingsStore: file replaced between lstat and open (dev differs) is rejected and closed (9.1633ms)
+✔ B-04 PromptSettingsStore: a regular file imports with valid flags when O_NOFOLLOW is absent (9.9706ms)
+✔ B-04 PromptSettingsStore: a junction or directory link is rejected on the real file system (15.3487ms)
+✔ B-04 PromptSettingsStore: a missing file still raises ENOENT (3.9555ms)
+✔ B-04 openRegularFile keeps O_NOFOLLOW where the platform defines it (9.3814ms)
+✔ B-04 openRegularFile rejects a file without a usable inode or file ID (7.0052ms)
+✔ B-04 openRegularFile rejects an fd that is no longer a regular file and closes it (8.3195ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 474.0604
+
+# exit code: 0
+
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/LocalContext.test.mjs
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+(node:5752) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG50 imports complete UTF-8 snapshots, persists locally, and deletes them (72.5696ms)
+✖ AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversize without partial saves (86.6147ms)
+✔ AG50 enforces inclusive byte and count boundaries (124.8276ms)
+✔ AG50 clear replaces unreadable storage without parsing it (80.062ms)
+﹣ AG50 clear replaces storage with an unreadable file mode (0.2651ms) # chmod(0o000) does not make a file unreadable on Windows; runs on POSIX hosts
+✔ AG50 mock wire has fixed reference-first position, no scope tag, and changes after removal (65.2625ms)
+✔ S44 large Local Context is attached whole for a small model, with no capacity refusal, and preserves caller contents and roles (4.5696ms)
+✔ manual answer errors keep the fixed proxy reason chosen by code, through the cause chain (0.6074ms)
+✔ AG50 shared generation covers manual answer and text chat; existing scope denial stays terminal (474.976ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 1223.1128
+
+✖ failing tests:
+
+test at electron\services\__tests__\LocalContext.test.mjs:30:1
+✖ AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversize without partial saves (86.6147ms)
+  Error: EPERM: operation not permitted, symlink '<USER>\AppData\Local\Temp\margin-isolation-node-e7Cr9N\tmp\ag50-pquRQ5\good.txt' -> '<USER>\AppData\Local\Temp\margin-isolation-node-e7Cr9N\tmp\ag50-pquRQ5\link.txt'
+      at Object.symlinkSync (node:fs:1853:11)
+      at Object.guarded [as symlinkSync] (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/LocalContext.test.mjs:36:48)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-e7Cr9N\\tmp\\ag50-pquRQ5\\good.txt',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-e7Cr9N\\tmp\\ag50-pquRQ5\\link.txt'
+  }
+
+# exit code: 1
+
+## node scripts/margin/isolation/run-node.mjs --test electron/services/__tests__/PromptSkillConsumerChain.test.mjs
+[IntelligenceEngine] Initializing LLMs with LLMHelper
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 0,
+  tone: 'neutral',
+  intent: 'general',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 1
+[IPC] gemini-chat-stream started using LLMHelper.streamChat
+[IPC] Auto-injected 100s context for gemini-chat-stream (82 chars)
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 2
+[IPC] gemini-chat-stream started using LLMHelper.streamChat
+[IPC] Auto-injected 100s context for gemini-chat-stream (143 chars)
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 3
+[IPC] gemini-chat-stream started using LLMHelper.streamChat
+[IPC] Auto-injected 100s context for gemini-chat-stream (216 chars)
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 4
+[IPC] gemini-chat-stream started using LLMHelper.streamChat
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 5
+[IPC] gemini - chat response received { length: 11 }
+[IPC] Updating IntelligenceManager with assistant message...
+[SessionTracker] addAssistantMessage called { length: 11 }
+[SessionTracker] lastAssistantMessage updated, history size: 6
+[IPC] Updated IntelligenceManager.Last message { length: 11 }
+[IntelligenceEngine] Temporal RAG {
+  previousResponses: 3,
+  tone: 'neutral',
+  intent: 'follow_up',
+  imageCount: 0,
+  screenOcrAvailable: false,
+  screenOcrTextLength: 0
+}
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[IPC] generate-what-to-say error: ProviderScopeError: Data scope denied: transcript. Check Data Scopes in Settings.
+    at assertProviderDataScopes (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:108279:11)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109823:11
+    at AsyncGenerator.next (<anonymous>)
+    at generateTask (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109437:59)
+    at generateTask.next (<anonymous>)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109799:26
+    at AsyncGenerator.next (<anonymous>)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109341:89
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:61:14)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109341:66 {
+  provider: 'openai',
+  deniedScopes: [ 'transcript' ]
+}
+[IPC] gemini-chat-stream started using LLMHelper.streamChat
+[IPC] Auto-injected 100s context for gemini-chat-stream (432 chars)
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+[IPC] Streaming error: ProviderScopeError: Data scope denied: transcript. Check Data Scopes in Settings.
+    at assertProviderDataScopes (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:108279:11)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109823:11
+    at AsyncGenerator.next (<anonymous>)
+    at generateTask (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109437:59)
+    at generateTask.next (<anonymous>)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109799:26
+    at AsyncGenerator.next (<anonymous>)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109341:89
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:61:14)
+    at <USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\dist-electron\electron\LLMHelper.js:109341:66 {
+  provider: 'openai',
+  deniedScopes: [ 'transcript' ]
+}
+[ScopeFallback] transcript denied for cloud providers; omitting from context
+(node:33344) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ software interview uses one concise contract while written wording stays unchanged (3.5329ms)
+✔ written grounding and explicit Clarify behavior remain unchanged (1.0709ms)
+✔ S46-01 written coding contract retains complete-code and screenshot submission rules (1.0392ms)
+✔ AG51 validates, installs, selects by scene, bounds additions, persists and recovers (125.6764ms)
+✖ AG51 rejects non-text/link imports and excess installs without partial writes (35.3702ms)
+✔ AG51 import -> install -> select -> manual answer -> mock protocol, append-only and scope-safe (1136.541ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2187.5996
+
+✖ failing tests:
+
+test at electron\services\__tests__\PromptSkillConsumerChain.test.mjs:100:1
+✖ AG51 rejects non-text/link imports and excess installs without partial writes (35.3702ms)
+  Error: EPERM: operation not permitted, symlink '<USER>\AppData\Local\Temp\margin-isolation-node-RTt3VZ\tmp\ag51-kcgkrW\input.md' -> '<USER>\AppData\Local\Temp\margin-isolation-node-RTt3VZ\tmp\ag51-kcgkrW\link.md'
+      at Object.symlinkSync (node:fs:1853:11)
+      at Object.guarded [as symlinkSync] (<USER>\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude-windows-ci\scripts\margin\isolation\storage-guard.cjs:92:23)
+      at TestContext.<anonymous> (file:///C:/Users/<USER>/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude-windows-ci/electron/services/__tests__/PromptSkillConsumerChain.test.mjs:108:47)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-RTt3VZ\\tmp\\ag51-kcgkrW\\input.md',
+    dest: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\margin-isolation-node-RTt3VZ\\tmp\\ag51-kcgkrW\\link.md'
+  }
+
+# exit code: 1
+

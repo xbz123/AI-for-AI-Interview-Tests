@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { ADDITIONAL_INSTRUCTIONS_LIMIT, type PromptSettings, type PromptSkill, type PromptScene } from '../../src/types/promptSettings';
+import { openRegularFile } from './regularFileOpen';
 
 export class PromptSettingsError extends Error {
     constructor(message: string, readonly recovery = false) { super(message); this.name = 'PromptSettingsError'; }
@@ -20,10 +21,10 @@ function text(value: unknown, limit: number): asserts value is string {
 }
 
 export function readPromptFile(file: string, limit = SKILL_BYTES): string {
-    const fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
+    const invalid = () => new PromptSettingsError('Select a regular UTF-8 SKILL.md file up to 32 KiB.');
+    const { fd, size } = openRegularFile(file, invalid);
     try {
-        const stat = fs.fstatSync(fd);
-        if (!stat.isFile() || stat.size > limit) throw new PromptSettingsError('Select a regular UTF-8 SKILL.md file up to 32 KiB.');
+        if (size > limit) throw invalid();
         const buffer = Buffer.alloc(limit + 1);
         let used = 0;
         while (used < buffer.length) {
