@@ -1,0 +1,17 @@
+[gates] clean-dist ... exit 0 PASS (0s)
+[gates] build-electron ... exit 0 PASS (9s)
+[gates] vite-build ... exit null FAIL (0s)
+[gates] tsc-renderer ... exit null FAIL (0s)
+[gates] tsc-electron ... exit null FAIL (0s)
+[gates] retired ... exit 0 PASS (7s)
+[gates] preload-contract ... exit 0 PASS (0s)
+[gates] ipc-channels ... exit 0 PASS (0s)
+[gates] guard-selftest ... exit 1 FAIL (2s)
+[gates] tests ... exit 1 FAIL (139s)
+[gates] regression ... exit 1 FAIL (25s)
+[gates] storage ... exit 1 (timed out) FAIL (600s)
+[gates] startup ... exit 1 (timed out) FAIL (300s)
+[gates] outbound-renderer ... exit 1 (timed out) FAIL (300s)
+[gates] diff-check ... exit 0 PASS (0s)
+[gates] FAILED; summary: docs\margin\evidence\refactor-audit\gates\summary.json
+exit 1

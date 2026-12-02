@@ -1,0 +1,3 @@
+﹣ macOS native termination exits after asynchronous cleanup (1.5144ms) # SKIP
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 32540 /T /F
+✖ the app starts, opens the launcher and settings, stays up, and quits cleanly (60106.7368ms)

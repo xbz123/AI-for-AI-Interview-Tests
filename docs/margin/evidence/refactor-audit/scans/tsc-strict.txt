@@ -1,0 +1,97 @@
+HEAD b3303bbf0593c675811b8b9981bdef963d54a54b, TypeScript 5.9.3
+
+$ node node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit --strictNullChecks   (exit 2)
+electron/llm/preparedInput.ts(99,76): error TS18048: 'entry.task' is possibly 'undefined'.
+electron/main.ts(479,13): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(1983,9): error TS2322: Type 'Rectangle | null' is not assignable to type 'Rectangle | undefined'.
+  Type 'null' is not assignable to type 'Rectangle | undefined'.
+electron/main.ts(2205,13): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2209,19): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2375,37): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2480,7): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2664,9): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/services/proxy/index.ts(315,3): error TS2416: Property 'createConnection' in type 'RoutingHttpAgent' is not assignable to the same property in base type 'Agent'.
+  Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+    Types of parameters 'callback' and 'callback' are incompatible.
+      Types of parameters 'stream' and 'socket' are incompatible.
+        Type 'Socket | undefined' is not assignable to type 'Duplex'.
+          Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(323,3): error TS2416: Property 'createConnection' in type 'RoutingHttpsAgent' is not assignable to the same property in base type 'Agent'.
+  Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: RequestOptions, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+    Types of parameters 'callback' and 'callback' are incompatible.
+      Types of parameters 'stream' and 'socket' are incompatible.
+        Type 'Socket | undefined' is not assignable to type 'Duplex'.
+          Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,3): error TS2322: Type '{ http: Agent; https: Agent; } | { http: RoutingHttpAgent; https: RoutingHttpsAgent; }' is not assignable to type '{ http: Agent; https: Agent; }'.
+  Type '{ http: RoutingHttpAgent; https: RoutingHttpsAgent; }' is not assignable to type '{ http: Agent; https: Agent; }'.
+    The types of 'http.createConnection' are incompatible between these types.
+      Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+        Types of parameters 'callback' and 'callback' are incompatible.
+          Types of parameters 'stream' and 'socket' are incompatible.
+            Type 'Socket | undefined' is not assignable to type 'Duplex'.
+              Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,31): error TS2322: Type 'RoutingHttpAgent' is not assignable to type 'Agent'.
+  Types of property 'createConnection' are incompatible.
+    Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+      Types of parameters 'callback' and 'callback' are incompatible.
+        Types of parameters 'stream' and 'socket' are incompatible.
+          Type 'Socket | undefined' is not assignable to type 'Duplex'.
+            Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,81): error TS2322: Type 'RoutingHttpsAgent' is not assignable to type 'Agent'.
+  Types of property 'createConnection' are incompatible.
+    Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: RequestOptions, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+      Types of parameters 'callback' and 'callback' are incompatible.
+        Types of parameters 'stream' and 'socket' are incompatible.
+          Type 'Socket | undefined' is not assignable to type 'Duplex'.
+            Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/SettingsManager.ts(106,65): error TS2783: 'autoCaptureEnabled' is specified more than once, so this usage will be overwritten.
+
+$ node node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit --strict   (exit 2)
+electron/llm/preparedInput.ts(99,76): error TS18048: 'entry.task' is possibly 'undefined'.
+electron/LLMHelper.ts(431,44): error TS2345: Argument of type '(snapshot: GenerationTargetSnapshot | undefined) => boolean' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => unknown'.
+  Types of parameters 'snapshot' and 'value' are incompatible.
+    Type 'unknown' is not assignable to type 'GenerationTargetSnapshot | undefined'.
+electron/main.ts(479,13): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(1983,9): error TS2322: Type 'Rectangle | null' is not assignable to type 'Rectangle | undefined'.
+  Type 'null' is not assignable to type 'Rectangle | undefined'.
+electron/main.ts(2205,13): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2209,19): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2375,37): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2480,7): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/main.ts(2664,9): error TS18048: 'app.dock' is possibly 'undefined'.
+electron/services/outbound.ts(22,22): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+electron/services/proxy/index.ts(315,3): error TS2416: Property 'createConnection' in type 'RoutingHttpAgent' is not assignable to the same property in base type 'Agent'.
+  Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+    Types of parameters 'callback' and 'callback' are incompatible.
+      Types of parameters 'stream' and 'socket' are incompatible.
+        Type 'Socket | undefined' is not assignable to type 'Duplex'.
+          Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(323,3): error TS2416: Property 'createConnection' in type 'RoutingHttpsAgent' is not assignable to the same property in base type 'Agent'.
+  Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: RequestOptions, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+    Types of parameters 'callback' and 'callback' are incompatible.
+      Types of parameters 'stream' and 'socket' are incompatible.
+        Type 'Socket | undefined' is not assignable to type 'Duplex'.
+          Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,3): error TS2322: Type '{ http: Agent; https: Agent; } | { http: RoutingHttpAgent; https: RoutingHttpsAgent; }' is not assignable to type '{ http: Agent; https: Agent; }'.
+  Type '{ http: RoutingHttpAgent; https: RoutingHttpsAgent; }' is not assignable to type '{ http: Agent; https: Agent; }'.
+    The types of 'http.createConnection' are incompatible between these types.
+      Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+        Types of parameters 'callback' and 'callback' are incompatible.
+          Types of parameters 'stream' and 'socket' are incompatible.
+            Type 'Socket | undefined' is not assignable to type 'Duplex'.
+              Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,31): error TS2322: Type 'RoutingHttpAgent' is not assignable to type 'Agent'.
+  Types of property 'createConnection' are incompatible.
+    Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: ClientRequestArgs, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+      Types of parameters 'callback' and 'callback' are incompatible.
+        Types of parameters 'stream' and 'socket' are incompatible.
+          Type 'Socket | undefined' is not assignable to type 'Duplex'.
+            Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/proxy/index.ts(332,81): error TS2322: Type 'RoutingHttpsAgent' is not assignable to type 'Agent'.
+  Types of property 'createConnection' are incompatible.
+    Type '(options: any, callback?: Callback | undefined) => any' is not assignable to type '(options: RequestOptions, callback?: ((err: Error | null, stream: Duplex) => void) | undefined) => Duplex | null | undefined'.
+      Types of parameters 'callback' and 'callback' are incompatible.
+        Types of parameters 'stream' and 'socket' are incompatible.
+          Type 'Socket | undefined' is not assignable to type 'Duplex'.
+            Type 'undefined' is not assignable to type 'Duplex'.
+electron/services/SettingsManager.ts(106,65): error TS2783: 'autoCaptureEnabled' is specified more than once, so this usage will be overwritten.
