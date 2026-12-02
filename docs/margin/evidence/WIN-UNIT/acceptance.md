@@ -65,6 +65,21 @@ Windows CI（`windows-compile.yml`）原来只跑一份手写清单，现在改�
 
 本分支要在包含 B-02 修复的基线上，Windows CI 的单测步骤才会通过。合并顺序：B-02（`claude/navigation-file-url`）→ B-03（`claude/helper-window-dev-url`）→ 本分支。导航用例不跳过，因为 R19 要求 Windows 跑全部普通单测。
 
+## 合入 B-02、B-03 后复跑（2026-12-02）
+
+提交本分支（`1b7247370`）后，把 B-02（`01902f752`）和 B-03（`227fe0f2b`）依次合并进来，合并提交是 `318c9058e` 和 `6861893c6`，没有冲突。然后在本机 Windows 上复跑：
+
+| 步骤 | 结果 |
+| --- | --- |
+| 清空后重建 `dist-electron` | 退出 0 |
+| `tsc -p electron/tsconfig.json --noEmit` | 退出 0 |
+| `guard.node.test.mjs`（`--allow-blocked`） | 14 通过，1 条 POSIX 专属用例跳过 |
+| 全量单测 `run-gates.mjs --only tests` | 150 个文件、1326 条：1311 通过、13 失败 |
+
+- `navigationPolicy` 4/4，`helperWindowStartUrl` 6/6。Codex 提的 P1 在合并后的代码上不再出现。
+- 剩下的 13 条失败都是本机不能创建 symlink（EPERM）：12 条直接报错，另有 1 条父用例因为子用例失败而失败。分布在 `appIdentity`、`licenseInventory`、`ImagePathValidation`、`LocalContext`、`PromptSkillConsumerChain`。
+- 这些日志没有入库。
+
 ## 未验证
 
 - GitHub Windows runner 能不能创建 symlink。
