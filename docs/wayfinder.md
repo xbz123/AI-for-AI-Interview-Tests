@@ -12,12 +12,8 @@
 - **Mac 实测** — Mac 上还没有实测统一分支的测试包，包括 Answer / Stop 口述（test.9 起）和代理；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
-- **Windows CI 跑全部单测** — 分支 `claude/windows-ci-unit-tests`：`windows-compile.yml` 改为跑 `run-gates.mjs --only tests` 全部普通单测并加守卫自检，修了两处写死 POSIX 路径的测试夹具，macOS 专属子用例在 Windows 上 skip。本分支已合入 B-02、B-03，并临时推到公开仓库跑 CI（2026-12-02）：加上 B-04 修复后，`0510c4787` 的 Windows CI（151 个单测文件全部通过）和 macOS 门禁都通过。还没合回 main，公开仓库上的临时分支还在；resume：[验证记录](margin/evidence/WIN-UNIT/verification.md)、[验收](margin/evidence/WIN-UNIT/acceptance.md)。
-- **Windows 上导入跟随链接（B-04）** — 2026-12-02：公开 CI 的 Windows runner 上本地资料和 SKILL.md 导入会跟随 symlink（Windows 没有 `O_NOFOLLOW`），AG50/AG51 的 symlink 断言失败。已改为先 lstat 拒绝链接和非普通文件、open 后核对 dev/ino 的共享 helper，新加的替身测试和 junction 测试本机通过。已提交到分支 `claude/windows-ci-unit-tests`（`0510c4787`）；公开 CI 上 Windows runner 用真实文件 symlink 跑 AG50/AG51 通过，macOS 门禁也通过；resume：[记录](margin/evidence/B-04/verification.md)。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
-- **辅助窗口入口（B-03）** — 2026-12-01：设置、模型选择、裁剪三个窗口判断开发模式只看 `NODE_ENV`，打包版若带 `NODE_ENV=development` 就会加载 `localhost:5180`。已改成和启动器一样要求未打包，新加的 5 个窗口入口测试在 Windows 上通过，两轮 Codex 审查的意见已处理。已提交到本分支，未推送；打包版实机、macOS、公开 CI 都没验证。其余导航加固只登记为 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。resume：分支 `claude/helper-window-dev-url` 的[记录](margin/evidence/B-03/verification.md)。
 - **练习模式** — 2026-11-28 确认设计，并决定首发包含（在首发关键路径上）：Margin 扮演面试官，从开始会议走到会后回顾，分“演示”和“彩排”两档。待用户决定剧本内容、记录去留和彩排录音的播放方式，并授权实现；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)、[架构](architecture.md#练习模式的接入)。
-- **导航拦截异常（B-02）** — 2026-12-01 在 Windows 实测：无盘符或含编码分隔符的 file URL 让拦截处理器抛异常、导航被放行，但目标加载不了，外来脚本未执行。已改为检查出异常时也拒绝导航；经 Codex 审查后，AG24 改用沙箱里带 `%2F` 的地址，三个实验脚本冻结为历史记录；第四轮审查没有新意见。Windows 上单测和 outbound-renderer 通过，已提交到本分支，未推送；macOS、公开 CI 未验证；resume：分支 `claude/navigation-file-url` 的[记录](margin/evidence/B-02/verification.md)和[验收](margin/evidence/B-02/acceptance.md)。
 
 ## Watching
 
@@ -28,6 +24,7 @@
 
 ## Done (rolling)
 
+- 导航与导入加固、Windows CI 全量单测（2026-12-01 至 12-02，合入 `main` 的 `9bd1b2270`）：B-02 导航检查抛异常时也拒绝导航；B-03 设置、模型选择、裁剪窗口在打包版一律加载包内页面；B-04 Windows 上导入本地资料和 SKILL.md 拒绝 symlink（原来依赖 Windows 没有的 `O_NOFOLLOW`）；WIN-UNIT Windows CI 改跑全部普通单测和守卫自检。公开 CI 在 `0510c4787` 上 Windows（151 个单测文件全过）和 macOS 门禁都通过，`main` 上 macOS 门禁再次通过。打包版实机未测，Windows 端到端用例还没接入 Windows CI；记录：[B-02](margin/evidence/B-02/acceptance.md)、[B-03](margin/evidence/B-03/acceptance.md)、[B-04](margin/evidence/B-04/verification.md)、[WIN-UNIT](margin/evidence/WIN-UNIT/acceptance.md)；其余导航加固见 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。
 - 主线改名为 `main`（2026-11-28）：私有和公开仓库都只剩 `main`，公开仓库的默认分支和分支保护已移到 `main`，旧线存为标签；见 [PLAN R15、R16](margin/PLAN.md#执行规则)。
 - 文档精简（2026-11-28）：spec 按现行代码和用户决定改写；PLAN 只留现行执行规则和未完成 ticket，原文归档到 [archive](margin/archive/PLAN-2026-10.md)。面试精简提示的回答质量由用户确认完成。
 
