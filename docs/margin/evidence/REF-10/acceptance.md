@@ -25,3 +25,11 @@
 - `retired` 门禁规则没有为本次删除项增加条目（候选见 verification.md）。
 
 未验证：macOS、`regression`（本次改过其中一条断言）、`storage`、`guard-selftest`、公开 CI、真实服务。
+
+## Codex 审查与公开 CI（2026-12-02）
+
+- Codex（`codex review --base main`）静态审查没有发现产品行为回归。唯一一条 P2：要求在合并后的版本上跑完整门禁，包括 `regression`、`storage`、`guard-selftest`、`practice-demo`。
+- 分支并入含 B-01 的最新 `main` 后（`6d931c3ca`），推到公开仓库的临时分支，跑了两套 CI：
+  - Windows compile：通过。
+  - macOS 完整门禁：通过。tests 1385/1385，regression 24/24，storage 4/4，practice-demo 4/4，startup 2/2，outbound-renderer 15/15，guard-selftest 通过。
+- 2026-12-02 合入 `main`。
