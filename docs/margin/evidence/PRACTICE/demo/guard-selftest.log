@@ -1,0 +1,121 @@
+[isolation] blocked socket: example.com:443
+[isolation] blocked socket: example.com:443
+[isolation] blocked socket: 93.184.215.14:443
+[isolation] blocked dns: example.com
+[isolation] blocked dns: example.com
+[isolation] blocked socket: example.com:443
+[isolation] blocked exec: spawnSync curl
+[isolation] blocked exec: execSync curl
+[isolation] blocked exec: execSync (shell syntax) echo hi && curl https://example.com
+[isolation] blocked exec: spawnSync with shell:true echo
+[isolation] blocked exec: spawnSync with shell:true "C:\Program Files\nodejs\node.exe" "-e" "1"
+[isolation] blocked exec: spawnSync with shell:true "C:\Program Files\nodejs\node.exe" "-e" "1" & whoami
+[isolation] blocked exec: spawnSync C:\Windows\System32\curl.exe
+[isolation] blocked keychain: keytar.setPassword
+✔ guard is active and the environment is clean (0.9371ms)
+✔ fetch to a public host is blocked (11.9166ms)
+✔ https.get to a public host is blocked (4.8276ms)
+✔ raw TCP to a public IP is blocked (2.5014ms)
+✔ DNS lookups for public names are blocked (3.8887ms)
+✔ WebSocket (ws package) to a public host is blocked (29.8339ms)
+✖ child processes are blocked unless allowed (16.6027ms)
+✔ Windows names allowed programs without .exe and in any case; other platforms match exactly (0.8177ms)
+✔ a shell line is accepted only as fully double-quoted Windows arguments (0.1866ms)
+✔ Windows: a quoted shell line runs only an allowed program with no separate arguments (106.19ms)
+✖ node, simple utilities and sandbox-local test doubles may run (103.858ms)
+✔ keytar is replaced by an in-memory stub (1.8606ms)
+[isolation] blocked watched-port: 127.0.0.1:11434
+[isolation] blocked watched-port: localhost:11434
+✔ loopback traffic still works (18.1372ms)
+[isolation] blocked watched-port: 127.0.0.1:11434
+✔ watched loopback ports (the retired Ollama port) are blocked and recorded (6.3549ms)
+[isolation] blocked device: native audio module wrapped (index.js)
+[isolation] blocked device: native audio module wrapped (index.win32-x64-msvc.node)
+✔ native module exports audio and window helpers but no license functions (10.7594ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424.1705
+
+✖ failing tests:
+
+test at scripts\margin\isolation\__tests__\guard.node.test.mjs:60:1
+✖ child processes are blocked unless allowed (16.6027ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (isBlocked).
+      at TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/scripts/margin/isolation/__tests__/guard.node.test.mjs:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at scripts\margin\isolation\__tests__\guard.node.test.mjs:100:1
+✖ node, simple utilities and sandbox-local test doubles may run (103.858ms)
+  Error: spawnSync /bin/echo ENOENT
+      at Object.spawnSync (node:internal/child_process:1160:20)
+      at spawnSync (node:child_process:928:24)
+      at Object.execFileSync (node:child_process:971:15)
+      at Object.guarded [as execFileSync] (E:\Projects\Collaboration\Assessment-Assistant\.worktrees\codex-practice-mode\scripts\margin\isolation\guard.cjs:218:17)
+      at TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/scripts/margin/isolation/__tests__/guard.node.test.mjs:103:29)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'spawnSync /bin/echo',
+    path: '/bin/echo',
+    spawnargs: [ 'ok' ],
+    error: Error: spawnSync /bin/echo ENOENT
+        at Object.spawnSync (node:internal/child_process:1160:20)
+        at spawnSync (node:child_process:928:24)
+        at Object.execFileSync (node:child_process:971:15)
+        at Object.guarded [as execFileSync] (E:\Projects\Collaboration\Assessment-Assistant\.worktrees\codex-practice-mode\scripts\margin\isolation\guard.cjs:218:17)
+        at TestContext.<anonymous> (file:///E:/Projects/Collaboration/Assessment-Assistant/.worktrees/codex-practice-mode/scripts/margin/isolation/__tests__/guard.node.test.mjs:103:29)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12),
+    status: null,
+    signal: null,
+    output: null,
+    pid: 0,
+    stdout: undefined,
+    stderr: undefined
+  }
+
+--- stderr ---
+[isolation] 19 blocked attempt(s); log: C:\Users\CYZ\AppData\Local\Temp\margin-isolation-node-mwbTxI\isolation.jsonl
+[isolation]   socket example.com:443
+[isolation]   device native audio module wrapped (index.js)
+[isolation]   socket example.com:443
+[isolation]   device native audio module wrapped (index.win32-x64-msvc.node)
+[isolation]   socket 93.184.215.14:443
+[isolation]   dns example.com
+[isolation]   dns example.com
+[isolation]   socket example.com:443
+[isolation]   exec spawnSync curl
+[isolation]   exec execSync curl
+[isolation]   exec execSync (shell syntax) echo hi && curl https://example.com
+[isolation]   exec spawnSync with shell:true echo
+[isolation]   exec spawnSync with shell:true "C:\Program Files\nodejs\node.exe" "-e" "1"
+[isolation]   exec spawnSync with shell:true "C:\Program Files\nodejs\node.exe" "-e" "1" & whoami
+[isolation]   exec spawnSync C:\Windows\System32\curl.exe
+[isolation]   keychain keytar.setPassword
+[isolation]   watched-port 127.0.0.1:11434
+[isolation]   watched-port localhost:11434
+[isolation]   watched-port 127.0.0.1:11434

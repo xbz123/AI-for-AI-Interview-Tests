@@ -25,6 +25,7 @@ interface Meeting {
     title: string;
     date: string;
     duration: string;
+    practice?: boolean;
     transcript?: Array<{
         speaker: string;
         text: string;
@@ -169,6 +170,7 @@ const MeetingDetails: React.FC<MeetingDetailsProps> = ({ meeting: initialMeeting
                             {/* Date formatting could be improved to use meeting.date if it's an ISO string */}
                             <div className="text-xs text-text-tertiary font-medium mb-1">
                                 {new Date(meeting.date).toLocaleDateString(language === 'zh-CN' ? 'zh-CN' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
+                                {meeting.practice && <span className="ml-2 px-1.5 py-0.5 rounded-full border border-border-subtle text-[10px] text-text-secondary">{t('Practice')}</span>}
                             </div>
 
                             {/* Editable Title */}

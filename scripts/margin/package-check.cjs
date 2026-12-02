@@ -28,6 +28,9 @@ const WINDOWS_REQUIRED = [
   'app.asar.unpacked/node_modules/keytar/build/Release/keytar.node',
   'assets/icons/win/icon.ico', 'assets/icons/png/icon_16x16.png',
   'assets/fakeicon/win/terminal.png', 'assets/fakeicon/win/settings.png', 'assets/fakeicon/win/activity.png',
+  // Practice demo scripts and problem pictures (ScenarioStore reads them from resources/assets/practice).
+  'assets/practice/interview.en.json', 'assets/practice/interview.zh-CN.json',
+  'assets/practice/exam-problem.en.png', 'assets/practice/exam-problem.zh-CN.png',
 ];
 const PE_MACHINES = { 0x8664: 'x64', 0x14c: 'ia32', 0xaa64: 'arm64' };
 

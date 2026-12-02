@@ -5,9 +5,12 @@ import type Groq from 'groq-sdk';
 import { rethrowProviderScopeError } from './ProviderRouter';
 import type { GenerateEvent, GenerateRequest } from './generateContract';
 import { parseResponsesEvents } from './responsesEvents';
+import { isScriptedAnswerSource, type ScriptedAnswerSource } from '../practice/ScriptedAnswerSource';
+import { generationTasks } from './generateTask';
 
 export interface GenerateAccess {
-  client: GoogleGenAI | OpenAI | Anthropic | Groq;
+  /** A practice demo's in-process source stands in for an SDK client; it never reaches the network. */
+  client: GoogleGenAI | OpenAI | Anthropic | Groq | ScriptedAnswerSource;
   /** Reads current policy, including the logical request's declared scopes. */
   beforeSend: () => void;
   /** Keeps the unused legacy SDK proxy compatible without polluting event data. */
@@ -92,6 +95,7 @@ function turns(request: GenerateRequest): Array<{ role: 'user' | 'assistant'; pa
 
 /** One physical send, with protocol completion rather than EOF as the success signal. */
 export async function* generateOnce(request: GenerateRequest, access: GenerateAccess): AsyncGenerator<GenerateEvent> {
+  if (isScriptedAnswerSource(access.client)) { access.beforeSend(); yield* access.client.generate(request, generationTasks.getStore()); return; }
   if (request.protocol === 'gemini') { yield* generateGemini(request, access); return; }
   const controller = new AbortController();
   const signal = request.signal ? AbortSignal.any([request.signal, controller.signal]) : controller.signal;

@@ -101,7 +101,20 @@ export class SettingsManager {
         return isUiLanguage(this.settings.uiLanguage) ? this.settings.uiLanguage : 'en';
     }
 
+    // While a practice runs, written-exam choices (interview or exam, automatic capture, code format)
+    // live only here: a demo starts as an interview and never changes what the user saved.
+    private practiceExam: WrittenExamSettings | undefined;
+
+    public beginPracticeExam(): void {
+        this.practiceExam = { ...this.getWrittenExamSettings(), enabled: false, autoCaptureEnabled: false };
+    }
+
+    public endPracticeExam(): void {
+        this.practiceExam = undefined;
+    }
+
     public getWrittenExamSettings(): WrittenExamSettings {
+        if (this.practiceExam) return { ...this.practiceExam };
         const saved = this.settings.writtenExam;
         const migrated = saved && typeof saved === 'object' ? { autoCaptureEnabled: false, ...saved } : saved;
         return { ...(validExamSettings(migrated) ? migrated : DEFAULT_WRITTEN_EXAM) };
@@ -109,6 +122,7 @@ export class SettingsManager {
 
     public saveWrittenExamSettings(value: unknown): WrittenExamSettings {
         if (!validExamSettings(value)) throw new Error('Invalid written exam settings. Use a whole number from 5 to 300 seconds.');
+        if (this.practiceExam) { this.practiceExam = { ...value }; return { ...value }; }
         const writtenExam = { ...value };
         const candidate = { ...this.settings, writtenExam };
         const temp = this.settingsPath + `.exam.${randomUUID()}.tmp`;

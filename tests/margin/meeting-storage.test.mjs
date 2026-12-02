@@ -232,7 +232,7 @@ test('a meeting is saved without any request, survives a restart, and stays dele
       db.close();
     }
   }, { file: dbPath, repo: REPO });
-  assert.equal(schema.version, 17);
+  assert.equal(schema.version, 18, 'v18 adds meetings.practice (practice mode)');
   assert.ok(schema.tables.includes('meetings'), `tables: ${schema.tables}`);
   for (const t of ['modes', 'mode_reference_files', 'mode_note_sections', 'mode_reference_index_state',
     'chunks', 'chunk_summaries', 'embedding_queue']) {
@@ -242,6 +242,7 @@ test('a meeting is saved without any request, survives a restart, and stays dele
   // The retired calendar fields are not created on a fresh database (calendar was retired
   // in AG-10/AG-16; the columns were removed later as residue).
   assert.ok(schema.meetingColumns.includes('is_processed'), `meetings columns: ${schema.meetingColumns}`);
+  assert.ok(schema.meetingColumns.includes('practice'), `meetings columns: ${schema.meetingColumns}`);
   for (const c of ['calendar_event_id', 'source']) {
     assert.equal(schema.meetingColumns.includes(c), false, `meetings.${c} should not exist`);
   }
