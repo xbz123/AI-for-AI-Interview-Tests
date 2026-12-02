@@ -1,0 +1,10 @@
+﻿✔ B-01 packaged build resets the current identity appId (30.8026ms)
+✔ B-01 dev build resets com.github.Electron (2.7835ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1151.4581

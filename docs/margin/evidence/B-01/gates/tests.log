@@ -1,0 +1,387 @@
+===== electron\llm\__tests__\answerReasoning.test.mjs
+[isolation] 93 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\47.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\llm\__tests__\generationInterfaces.test.mjs
+[isolation] 5 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\51.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\llm\__tests__\multiProtocolGeneration.test.mjs
+[isolation] 27 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\52.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\margin\__tests__\credentialTransactions.test.mjs
+[isolation] 70 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\55.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\margin\__tests__\devOverrides.test.mjs
+[isolation] 1 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\56.jsonl
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\IntelligenceEngineRetryQuestion.test.mjs
+[isolation] 1 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\78.jsonl
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\LocalContext.test.mjs
+[isolation] 48 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\83.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\ProviderGatewayPolicy.test.mjs
+[isolation] 22 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\102.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\ResetConversation.test.mjs
+[isolation] 1 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\105.jsonl
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\RetryHistoryPersistence.test.mjs
+[isolation] 1 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\108.jsonl
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\ScopeLocalFallback.test.mjs
+[isolation] 38 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\110.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\ScreenshotOnlyTranscript.test.mjs
+[isolation] 32 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\112.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\SensitiveLogRedaction.test.mjs
+[isolation] 8 blocked attempt(s); log: <HOME>\AppData\Local\Temp\margin-gates-isolation-PjRRPe\113.jsonl
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+[isolation]   socket github.com:443
+
+===== electron\services\__tests__\SpeechActions.test.mjs (killed after 180000 ms)
