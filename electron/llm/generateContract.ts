@@ -11,6 +11,12 @@ export interface GenerateRequest {
   purpose: 'answer' | 'structured' | 'summary' | 'compression' | 'compatibility';
   model: string;
   contents: GenerateContents;
+  /**
+   * The first N turns of `contents` are stable reference material (Local Context) that
+   * repeats unchanged across requests. Set only by `attachLocalContext`; adapters that
+   * support prompt caching may mark the end of this prefix. Never serialized itself.
+   */
+  stablePrefixTurns?: number;
   systemInstruction?: string;
   cacheReference?: string;
   maxOutputTokens: number;
@@ -26,6 +32,10 @@ export interface GenerateRequest {
       outputTokenField?: 'max_tokens' | 'max_completion_tokens'; prompt_cache_key?: string;
       top_p?: number; stop?: string | string[] | null;
       systemBlocks?: Array<{ type: 'text'; text: string; cache_control?: { type: 'ephemeral' } }>;
+      /** Messages only: put a cache breakpoint on the last block of `stablePrefixTurns`. */
+      cacheStablePrefix?: boolean;
+      /** Chat-completions streaming only: ask the provider for a final usage chunk. */
+      stream_options?: { include_usage: true };
     };
 }
 

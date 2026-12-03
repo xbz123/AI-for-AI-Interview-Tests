@@ -8,20 +8,24 @@ export class LocalContextError extends Error {
     constructor(message: string) { super(message); this.name = 'LocalContextError'; }
 }
 
-const FILE_LIMIT = 32 * 1024;
-const TOTAL_LIMIT = 64 * 1024;
+const FILE_LIMIT = 64 * 1024;
+const TOTAL_LIMIT = 128 * 1024;
+// Worst case JSON escaping doubles the text (\n, \", \\ become two bytes; non-ASCII stays raw):
+// 2 * TOTAL_LIMIT plus 8 entries of id/name metadata stays well under this bound.
 const STORE_LIMIT = 512 * 1024;
+const FILE_TOO_LARGE = `Local Context file exceeds its size limit (${FILE_LIMIT / 1024} KiB per imported file).`;
+const TOTAL_TOO_LARGE = `Local Context exceeds ${TOTAL_LIMIT / 1024} KiB in total. Remove or shorten a file.`;
 
 function readLimited(file: string, limit: number): Buffer {
     const { fd: descriptor, size } = openRegularFile(file, () => new LocalContextError('Select a regular text file, not a directory or link.'));
     try {
-        if (size > limit) throw new LocalContextError('Local Context file exceeds its size limit (32 KiB per imported file).');
+        if (size > limit) throw new LocalContextError(FILE_TOO_LARGE);
         const data = Buffer.alloc(limit + 1);
         let length = 0;
         for (;;) {
             const count = fs.readSync(descriptor, data, length, data.length - length, null);
             length += count;
-            if (length > limit) throw new LocalContextError('Local Context file exceeds its size limit (32 KiB per imported file).');
+            if (length > limit) throw new LocalContextError(FILE_TOO_LARGE);
             if (count === 0) return data.subarray(0, length);
         }
     } finally { fs.closeSync(descriptor); }
@@ -40,10 +44,10 @@ function validateEntries(value: unknown): asserts value is LocalContextEntry[] {
             throw new LocalContextError('Local Context requires valid UTF-8 text, not binary content.');
         }
         const size = Buffer.byteLength(entry.content);
-        if (size > FILE_LIMIT) throw new LocalContextError('Local Context file exceeds its size limit (32 KiB per imported file).');
+        if (size > FILE_LIMIT) throw new LocalContextError(FILE_TOO_LARGE);
         bytes += size;
     }
-    if (bytes > TOTAL_LIMIT) throw new LocalContextError('Local Context exceeds 64 KiB in total. Remove or shorten a file.');
+    if (bytes > TOTAL_LIMIT) throw new LocalContextError(TOTAL_TOO_LARGE);
 }
 
 // Store imported text snapshots, never paths that could later point at different data.

@@ -8,5 +8,5 @@ export function attachLocalContext(request: GenerateRequest, entries: readonly L
         + JSON.stringify(entries.map(entry => ({ name: entry.name, content: entry.content }))) }] }, ...turns] : turns;
     // Sent whole: no local capacity estimate refuses or trims it. The provider decides,
     // and its context-overflow error takes the normal terminal failure path.
-    return entries.length ? { ...request, contents } : request;
+    return entries.length ? { ...request, contents, stablePrefixTurns: 1 } : request;
 }

@@ -37,11 +37,13 @@ async function* generateGemini(request: GenerateRequest, access: GenerateAccess)
   const signal = request.signal ? AbortSignal.any([request.signal, controller.signal]) : controller.signal;
   try {
     if (request.signal?.aborted) { yield { type: 'finish', status: 'cancelled' }; return; }
+    // Other protocols' cache hints never reach a Gemini config.
+    const { cacheStablePrefix: _prefix, stream_options: _streamOptions, ...providerOptions } = request.providerOptions ?? {};
     const args = {
       model: request.model,
       contents: request.contents as any,
       config: {
-        ...request.providerOptions,
+        ...providerOptions,
         maxOutputTokens: request.maxOutputTokens,
         ...(request.temperature === undefined ? {} : { temperature: request.temperature }),
         ...(request.reasoning?.effort ? { thinkingConfig: { thinkingLevel: request.reasoning.effort.toUpperCase() as any } } : {}),
@@ -87,6 +89,11 @@ async function* generateGemini(request: GenerateRequest, access: GenerateAccess)
   }
 }
 
+/** A message_delta may report a counter as null; it must not erase the value from message_start. */
+function definedFields(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([, field]) => field != null)) : {};
+}
+
 function turns(request: GenerateRequest): Array<{ role: 'user' | 'assistant'; parts: any[] }> {
   const contents = typeof request.contents === 'string' ? [{ text: request.contents }] : request.contents;
   if (contents.some(part => 'role' in part)) return contents.map((turn: any) => ({ role: turn.role === 'model' ? 'assistant' : 'user', parts: turn.parts }));
@@ -115,6 +122,7 @@ export async function* generateOnce(request: GenerateRequest, access: GenerateAc
           ? { type: 'text', text: part.text }
           : { type: 'image_url', image_url: { url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}` } }) })),
       ], stream: request.stream, [options.outputTokenField ?? 'max_completion_tokens']: request.maxOutputTokens,
+        ...(request.stream && options.stream_options ? { stream_options: options.stream_options } : {}),
         ...(request.temperature === undefined ? {} : { temperature: request.temperature }),
         ...(options.prompt_cache_key ? { prompt_cache_key: options.prompt_cache_key } : {}),
         ...(reasoning?.effort ? { reasoning_effort: reasoning.effort } : {}),
@@ -133,9 +141,17 @@ export async function* generateOnce(request: GenerateRequest, access: GenerateAc
     } else {
       args = { model: request.model, max_tokens: request.maxOutputTokens, stream: true,
         ...(options.systemBlocks ? { system: options.systemBlocks } : request.systemInstruction ? { system: request.systemInstruction } : {}),
-        messages: rows.map(row => ({ role: row.role, content: row.parts.map(part => 'text' in part
-          ? { type: 'text', text: part.text }
-          : { type: 'image', source: { type: 'base64', media_type: part.inlineData.mimeType, data: part.inlineData.data } }) })),
+        messages: rows.map((row, index) => {
+          const content = row.parts.map(part => 'text' in part
+            ? { type: 'text', text: part.text } as any
+            : { type: 'image', source: { type: 'base64', media_type: part.inlineData.mimeType, data: part.inlineData.data } });
+          // At most one breakpoint here (plus one on the system body): the end of the stable reference prefix.
+          if (options.cacheStablePrefix && index === (request.stablePrefixTurns ?? 0) - 1) {
+            const last = content.findLastIndex(block => block.type === 'text');
+            if (last >= 0) content[last] = { ...content[last], cache_control: { type: 'ephemeral' } };
+          }
+          return { role: row.role, content };
+        }),
         ...(reasoning?.thinking ? { thinking: { type: reasoning.thinking } } : {}),
         ...(reasoning?.effort ? { output_config: { effort: reasoning.effort } } : {}),
         ...(request.temperature === undefined ? {} : { temperature: request.temperature }) };
@@ -178,7 +194,7 @@ export async function* generateOnce(request: GenerateRequest, access: GenerateAc
       } else {
         if (chunk.type === 'message_start') usage = chunk.message?.usage;
         if (chunk.type === 'content_block_delta' && chunk.delta?.type === 'text_delta') delta = chunk.delta.text;
-        if (chunk.type === 'message_delta') { reason = chunk.delta?.stop_reason ?? reason; usage = { ...(usage as any), ...chunk.usage }; }
+        if (chunk.type === 'message_delta') { reason = chunk.delta?.stop_reason ?? reason; usage = { ...(usage as any), ...definedFields(chunk.usage) }; }
         if (chunk.type === 'message_stop') terminal = true;
         refused ||= reason === 'refusal';
         if (chunk.type === 'error') { terminal = true; failure = new Error(chunk.error?.message ?? 'Messages stream failed'); reason = 'failed'; }
