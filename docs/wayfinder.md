@@ -12,6 +12,7 @@
 
 ## Waiting
 
+- **本地上下文上限与缓存** — 分支 `claude/local-context-limits` 已推送到 origin，待合回 `main`。按 2026-12-02 用户决定：本地上下文上限改为最多 8 个文件、单个 64 KiB、合计 128 KiB（`477627cbc`）。本地上下文前缀做了提示缓存（`eaf0a2022`）：Claude 打缓存断点，OpenAI 用 `prompt_cache_key`，OpenAI 和 DeepSeek 流式请求带 `stream_options`；每次回答记录一行缓存用量日志。Windows 本机单测和构建通过。CI、macOS、Electron 端到端，以及真实服务上的缓存命中和 DeepSeek 是否接受 `stream_options` 都没验证。Gemini 显式缓存因隐私考虑暂不做；resume：[LC-LIMITS](margin/evidence/LC-LIMITS/)、[LC-CACHE](margin/evidence/LC-CACHE/)（证据在该分支上）；next：用户决定合并，合并后跑公开 CI。
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
