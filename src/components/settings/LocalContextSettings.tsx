@@ -34,7 +34,7 @@ export function LocalContextSettings() {
     return <SettingsCard>
         <div className="space-y-3">
             <SettingsHeading title={t('Local Context')} description={t('Contents are sent with requests to the selected model provider. Delete them to stop sending.')} />
-            <p className="text-xs text-text-secondary">{t('UTF-8 .md, .markdown or .txt only. Up to 8 files, 32 KiB each and 64 KiB total. Imported copies stay unchanged until removed.')}</p>
+            <p className="text-xs text-text-secondary">{t('UTF-8 .md, .markdown or .txt only. Up to 8 files, 64 KiB each and 128 KiB total. Imported copies stay unchanged until removed.')}</p>
             <button type="button" className={button} disabled={busy || needsRecovery} onClick={() => void run(() => window.electronAPI.addLocalContext())}>{t('Add text files')}</button>
             {error && <p role="alert" className="text-xs text-red-400">{t(error)}</p>}
             {needsRecovery && (confirmClear ? <div className="space-y-2">
