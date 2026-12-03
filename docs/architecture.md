@@ -40,7 +40,7 @@ flowchart LR
 | 双路转写、片段修订与收尾截止 | `MeetingSttSession` | 五家适配器（`SonioxStreamingSTT`、`OpenAIStreamingSTT`、`RestSTT`、`AliyunStreamingSTT`、`DoubaoStreamingSTT`）只上报事件与 `seal` 能力，不各自实现等待策略 |
 | 语音动作、口述界标与冻结快照 | `SpeechActions`、`PreparedInputs` | 快捷动作与口述保留各自语义；冻结后迟到片段与已撤回附件或上下文不混入或重放旧请求 |
 | 笔试定时截图与去重调度 | `WrittenExamSession`、`ScreenshotHelper` | 主进程定时器防重叠并按 SHA-256 指纹去重；仅持有单个待确认帧，通过 `gemini-chat-stream` 的 `examGeneration` 消费 |
-| 生成预算、取消、重试与终态 | `LLMHelper`、`GenerationTask`、`generateOnce`、`ProviderRouter` | 语音快捷动作、口述、文字、手动截图、定时截图与重试共用预算、数据范围与取消规则；`registerGenerationHandler` 与流式入口均受主进程任务约束 |
+| 生成预算、取消、重试与终态 | `LLMHelper`、`GenerationTask`、`generateOnce`、`ProviderRouter` | 语音快捷动作、口述、文字、手动截图、定时截图与重试共用预算、数据范围与取消规则；`registerGenerationHandler` 与流式入口均受主进程任务约束；Local Context 作为第一条 user turn 发送（`stablePrefixTurns`），官方 Claude 只在 system 静态正文和这条 turn 上各放一个缓存断点，官方 OpenAI 的 `prompt_cache_key` 由 system 与 Local Context 条目共同哈希，每次发送结束由 `LLMHelper` 按 `cacheUsage` 归一后记一行缓存用量（只含服务商、模型和数字） |
 | 持久配置与运行时应用 | `CredentialsManager`、`SettingsManager`、`ProcessingHelper`、`LocalContextStore`、`PromptSettingsStore`、`SkillsManager` | 持久化成功与运行时应用分离；`ProcessingHelper` 将回答配置应用到 `LLMHelper`，代理与笔试配置分别由 `configureNetworkProxy` 和 `WrittenExamSession` 应用 |
 | 出站校验与网络代理路由 | `outboundFetch`、`outboundAxios`、`resolveProxyFor`、`openTunnel`、`streamingStttWsOptions` | 所有出站 `fetch`、`axios` 与 `WebSocket` 统一校验地址、禁止重定向并按同一规则直连或经隧道代理；代理失败不回退直连 |
 | 运行中会话记录与会后落盘 | `IntelligenceManager`、`SessionTracker`、`MeetingPersistence`、`DatabaseManager` | `SessionTracker` 收集转写与用量；`MeetingPersistence` 协调清空并区分跳过、成功与失败（失败时保留单份内存待重试或放弃），`DatabaseManager` 使用 SQLite 事务写入 |
