@@ -30,6 +30,8 @@ import { LocalContextStore } from './services/LocalContextStore';
 import { PromptSettingsStore } from './services/PromptSettingsStore';
 import { scenarioPrompt, appendPromptGuidance, writtenOutputFormat, writtenOutputPrompt } from './llm/scenarioPrompts';
 import { attachLocalContext } from './llm/localContextRequest';
+import { formatCacheUsage, normalizeCacheUsage } from './llm/cacheUsage';
+import type { LocalContextEntry } from '../src/types/localContext';
 import { GenerationResultError, type GenerateEvent, type GenerateRequest } from './llm/generateContract';
 import { assertProviderDataScopes, getDeniedDataScopes, ProviderScopeError, type ProviderDataScope, type ProviderDataScopePolicy } from "./llm/ProviderRouter"
 import { createProviderRateLimiters } from './services/RateLimiter';
@@ -258,12 +260,15 @@ export class LLMHelper {
           cacheReference = (await awaitGeneration(task, self.geminiPromptCache.getOrCreate(client, target.model, systemInstruction,
             () => { checkInput(); assertProviderDataScopes(apiTarget.provider, dataScopes, self.getProviderScopePolicy()); }, signal))) ?? undefined;
         }
-        yield* generateOnce({ ...request, cacheReference, ...(apiTarget.reasoning ? { reasoning: apiTarget.reasoning } : {}),
+        const sends = generateOnce({ ...request, cacheReference, ...(apiTarget.reasoning ? { reasoning: apiTarget.reasoning } : {}),
           ...(target.protocol === 'gemini' || target.provider === 'groq' ? { temperature: purpose === 'summary' ? 0.3 : 0.4 } : {}),
           providerOptions: {
             outputTokenField: ['groq', 'deepseek', 'claude'].includes(target.provider) ? 'max_tokens' : 'max_completion_tokens',
-            ...(target.provider === 'openai' && !custom && systemInstruction ? { prompt_cache_key: self.getOpenAiPromptCacheKey(systemInstruction) } : {}),
+            ...(target.provider === 'openai' && !custom && (systemInstruction || localContext.length)
+              ? { prompt_cache_key: self.getOpenAiPromptCacheKey(systemInstruction, localContext) } : {}),
             ...(target.provider === 'claude' && !custom && systemInstruction ? { systemBlocks: self.buildClaudeSystemBlocks(systemInstruction, target.model) } : {}),
+            ...(target.provider === 'claude' && !custom ? { cacheStablePrefix: true } : {}),
+            ...(['openai', 'deepseek'].includes(target.provider) && !custom && stream ? { stream_options: { include_usage: true as const } } : {}),
           },
         }, { client, beforeSend: () => {
           checkInput();
@@ -275,6 +280,14 @@ export class LLMHelper {
           task.imageCount = contents.reduce((count, part) => count + (part.inlineData ? 1 : 0)
             + (part.parts?.filter((item: any) => item.inlineData).length ?? 0), 0);
         } });
+        for await (const event of sends) {
+          // The one place every physical send ends: counters only, never content, Local Context or keys.
+          if (event.type === 'finish' && !inProcess) {
+            const cacheUsage = normalizeCacheUsage(event.usage);
+            if (cacheUsage) console.log(formatCacheUsage(apiTarget.provider, target.model, cacheUsage));
+          }
+          yield event;
+        }
       })(), options)) {
         if (event.type === 'delta') yield event.text;
         else { if (event.status === 'cancelled') task.check(); self.generationFinish(event, task.hasText); }
@@ -714,19 +727,22 @@ export class LLMHelper {
 
   /**
    * Stable cache key for OpenAI's prompt-prefix caching. Hashing the system
-   * prompt ties the key to the actual cached prefix bytes: mode/language/
-   * custom-notes changes flip the key automatically, identical prefixes route
-   * to the same cache bucket regardless of which call site fired the request.
-   * Returns undefined when there is no system prompt — `prompt_cache_key` is
-   * a server-side bucket hint and serves no purpose for empty-system requests.
+   * prompt and the Local Context entries ties the key to the actual cached
+   * prefix: mode/language/custom-notes or Local Context changes flip the key
+   * automatically, identical prefixes route to the same cache bucket regardless
+   * of which call site fired the request. Returns undefined when there is
+   * neither — `prompt_cache_key` is a server-side bucket hint and serves no
+   * purpose for an empty prefix.
    *
    * Param doc: https://platform.openai.com/docs/guides/prompt-caching
    * (replaces the deprecated `user` field per `openai` SDK — see
    * node_modules/openai/resources/chat/completions/completions.d.ts:1337).
    */
-  private getOpenAiPromptCacheKey(systemPrompt?: string): string | undefined {
-    if (!systemPrompt) return undefined;
-    return createHash('sha256').update(systemPrompt).digest('hex').slice(0, 32);
+  private getOpenAiPromptCacheKey(systemPrompt?: string, localContext: readonly LocalContextEntry[] = []): string | undefined {
+    if (!systemPrompt && !localContext.length) return undefined;
+    // Stable serialization of exactly what the cached prefix holds: the system text and each entry's name and content.
+    const prefix = JSON.stringify([systemPrompt ?? '', localContext.map(entry => [entry.name, entry.content])]);
+    return createHash('sha256').update(prefix).digest('hex').slice(0, 32);
   }
 
   public setAiResponseLanguage(language: string) {

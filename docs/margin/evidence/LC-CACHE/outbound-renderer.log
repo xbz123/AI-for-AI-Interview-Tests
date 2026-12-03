@@ -1,0 +1,12 @@
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (37430.8489ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (43900.0948ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (35857.9797ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (17154.0728ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (23213.5138ms)
+(node:42900) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (53884.4405ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (43765.9041ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (25797.6547ms)
