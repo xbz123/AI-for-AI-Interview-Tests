@@ -31,7 +31,7 @@ test('AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversi
   const s = store('reject.json');
   for (const [name, bytes, error] of [
     ['bad.pdf', 'text', /Only/], ['bad.docx', 'text', /Only/], ['binary.txt', Buffer.from([0, 1, 2]), /UTF-8/],
-    ['encoding.md', Buffer.from([0xff, 0xfe]), /UTF-8/], ['large.txt', 'a'.repeat(32769), /32 KiB/],
+    ['encoding.md', Buffer.from([0xff, 0xfe]), /UTF-8/], ['large.txt', 'a'.repeat(65537), /64 KiB per imported file/],
   ]) assert.throws(() => s.addFiles([fixture('good.txt', 'good'), fixture(name, bytes)]), error);
   const link = path.join(root, 'link.txt'); fs.symlinkSync(path.join(root, 'good.txt'), link);
   assert.throws(() => s.addFiles([link]));
@@ -40,9 +40,10 @@ test('AG50 rejects unsupported files, binary, invalid UTF-8, symlinks and oversi
 
 test('AG50 enforces inclusive byte and count boundaries', () => {
   const s = store('limits.json');
-  const files = [fixture('one.md', 'a'.repeat(32768)), fixture('two.txt', 'b'.repeat(32768))];
+  const files = [fixture('one.md', 'a'.repeat(65536)), fixture('two.txt', '\n"\\'.repeat(65536 / 4) + 'b'.repeat(65536 / 4))];
   assert.equal(s.addFiles(files).length, 2);
-  assert.throws(() => s.addFiles([fixture('extra.md', 'x')]), /64 KiB/);
+  assert.deepEqual(store('limits.json').list().map(entry => Buffer.byteLength(entry.content)), [65536, 65536]);
+  assert.throws(() => s.addFiles([fixture('extra.md', 'x')]), /128 KiB in total/);
   const many = store('many.json');
   assert.equal(many.addFiles(Array.from({ length: 8 }, (_, i) => fixture(`${i}.txt`, 'x'))).length, 8);
   assert.throws(() => many.addFiles([fixture('ninth.md', 'x')]), /8 files/);
