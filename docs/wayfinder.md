@@ -4,7 +4,7 @@
 
 **Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付；正式发布、正式 Margin 身份和签名仍未决定。
 
-**Current focus:** 最新测试包 test.28（`efa18f29d`，2026-12-02），公开 CI gates 和 Windows 单元测试都通过，包含 B-01–B-04、WIN-UNIT、练习模式和 REF-10，还没实测。test.25（`7bbf55493`，2026-11-28）包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
+**Current focus:** 最新测试包 test.28（`efa18f29d`，2026-12-02），公开 CI gates 和 Windows 单元测试都通过，包含 B-01–B-04、WIN-UNIT、练习模式和 REF-10。2026-12-02 在 Windows 本机自动复测了清单里不需要操作鼠标键盘的项，大多通过，发现两个问题（[记录](margin/evidence/windows-retest/test28/README.md)）；Mac 上还没测。test.25（`7bbf55493`，2026-11-28）包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
 
 ## In progress
 
@@ -13,7 +13,7 @@
 ## Waiting
 
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
-- **Mac 实测** — Mac 上还没有实测统一分支的测试包，包括 Answer / Stop 口述（test.9 起）和代理；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
+- **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。

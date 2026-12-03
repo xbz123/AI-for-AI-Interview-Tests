@@ -105,12 +105,14 @@
   - 详情：[network-proxy 记录](evidence/network-proxy/README.md#未验证)。
 - **STAGE6 · Mac 实测与阶段 6 用户签收**（合并了原 MAC-TEST）
   - 已完成：技术验收（`f35f7b3f`，CI `38492031013`）。
-  - 还没做：Mac 上没有实测过统一分支的任何测试包，包括 test.9 起的口述和代理。
-  - 下一步：在 Mac 上装最新 `temp` 测试包，按 [STAGE6-CHECKLIST](STAGE6-CHECKLIST.md) 测两个核心场景（R21），再由用户签收（R23）。
+  - 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（R21）没有问题。
+  - 还没做：Mac 上 test.9 起的口述、代理，以及 test.28 的 B-01 修复权限和练习模式彩排；用户正式签收（R23）。
+  - 详情清单：[STAGE6-CHECKLIST](STAGE6-CHECKLIST.md)。
   - 详情：[归档的阶段 6 记录](archive/PLAN-2026-10.md#阶段-6-验收标准与当前结果)、[口述记录](evidence/answer-dictation/README.md)。
 - **WIN-DEVICE · Windows 实机验收**
   - 已完成：软件、双平台 CI 和 `temp` 安装包；真机测过口述（test.8）和代理（test.24）。
-  - 还没做：[WINDOWS-TEST-CHECKLIST](WINDOWS-TEST-CHECKLIST.md) 大部分条目未勾选。共享软件组合、Win10 最低 build、音频“通信”角色还没定。
+  - 2026-12-02 用户授权后由 Claude 在本机自动复测 test.28：安装、卸载重装、冷启动、转写和回答、Answer/Stop、取消、全屏和笔试截图、会议中退出、重启后数据都通过；发现麦克风一路转写失败后会议中不能自己恢复、取消后多出错误卡片两个问题（[记录](evidence/windows-retest/test28/README.md)）。
+  - 还没做：区域截图、快捷键实际按下、鼠标穿透、中文输入法（要操作鼠标键盘）、真人说话时两路分得对不对、共享接收端。共享软件组合、Win10 最低 build、音频“通信”角色还没定。
   - 详情：[Windows 开发计划](WINDOWS-DEVELOPMENT.md#恢复点与待确认)。
 - **S42-06 · 图标与共享保护交付**
   - 已完成：伪装、穿透等软件部分（[AG-61](evidence/AG-61/README.md)）。

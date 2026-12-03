@@ -1,0 +1,19 @@
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        char_map = {}
+        max_length = 0
+        start = 0
+        
+        for end in range(len(s)):
+            if s[end] in char_map and char_map[s[end]] >= start:
+                start = char_map[s[end]] + 1
+            
+            char_map[s[end]] = end
+            max_length = max(max_length, end - start + 1)
+            
+        return max_length
+
+该问题使用滑动窗口算法解决。通过一个哈希表记录字符最后一次出现的索引位置，当遇到重复字符时，将窗口的起始位置移动到该重复字符上一次出现位置的下一个位置，从而保证窗口内始终没有重复字符。
+
+时间复杂度：$O(n)$，其中 $n$ 是字符串的长度，每个字符最多被访问两次。
+空间复杂度：$O(min(m, n))$，其中 $m$ 是字符集的大小。
