@@ -12,7 +12,6 @@
 
 ## Waiting
 
-- **本地上下文上限与缓存** — 分支 `claude/local-context-limits` 已推送到 origin，待合回 `main`。按 2026-12-02 用户决定：本地上下文上限改为最多 8 个文件、单个 64 KiB、合计 128 KiB（`477627cbc`）。本地上下文前缀做了提示缓存（`eaf0a2022`）：Claude 打缓存断点，OpenAI 用 `prompt_cache_key`，OpenAI 和 DeepSeek 流式请求带 `stream_options`；每次回答记录一行缓存用量日志。Windows 本机单测和构建通过。CI、macOS、Electron 端到端，以及真实服务上的缓存命中和 DeepSeek 是否接受 `stream_options` 都没验证。Gemini 显式缓存因隐私考虑暂不做；resume：[LC-LIMITS](margin/evidence/LC-LIMITS/)、[LC-CACHE](margin/evidence/LC-CACHE/)（证据在该分支上）；next：用户决定合并，合并后跑公开 CI。
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
@@ -29,6 +28,7 @@
 
 ## Done (rolling)
 
+- 本地上下文上限与缓存（2026-12-03 合入 `main` 的 `26b1b2e16`）：按 2026-12-02 用户决定，上限改为最多 8 个文件、单个 64 KiB、合计 128 KiB；本地上下文前缀做了提示缓存（Claude 缓存断点、OpenAI `prompt_cache_key`、OpenAI 和 DeepSeek 流式请求带 `stream_options`），每次回答记录一行缓存用量日志。公开 CI 在 `26b1b2e16` 上 macOS 门禁（`47171008020`）和 Windows 编译与单测（`47171014518`）都通过。真实服务上的缓存命中和 DeepSeek 是否接受 `stream_options` 没验证，Gemini 显式缓存因隐私考虑暂不做；记录：[LC-LIMITS](margin/evidence/LC-LIMITS/summary.json)、[LC-CACHE](margin/evidence/LC-CACHE/summary.json)。
 - 删除死代码路径（REF-10，2026-12-02 合入 `main`）：按架构审计分三批删除屏幕上下文链路、追问细化与冷却、无人调用的通道、事件和桥接成员、自定义笔记等，数据库结构保留；发往模型的提示词删前删后逐字节一致，并入练习模式后重新核对仍无人使用。公开 CI 在 `6d931c3ca` 上 Windows 和完整 macOS 门禁（含 regression、storage、practice-demo）都通过；[记录](margin/evidence/REF-10/acceptance.md)。
 - macOS“修复权限”按钮的应用标识（B-01，2026-12-02 合入 `main`）：打包版改为重置当前应用身份的 `appId`，不再是旧上游标识；公开 CI 在 `902753f2c` 上 Windows 和 macOS 门禁都通过。Mac 实机点击“修复权限”未测；[记录](margin/evidence/B-01/acceptance.md)。
 - 导航与导入加固、Windows CI 全量单测（2026-12-01 至 12-02，合入 `main` 的 `9bd1b2270`）：B-02 导航检查抛异常时也拒绝导航；B-03 设置、模型选择、裁剪窗口在打包版一律加载包内页面；B-04 Windows 上导入本地资料和 SKILL.md 拒绝 symlink（原来依赖 Windows 没有的 `O_NOFOLLOW`）；WIN-UNIT Windows CI 改跑全部普通单测和守卫自检。公开 CI 在 `0510c4787` 上 Windows（151 个单测文件全过）和 macOS 门禁都通过，`main` 上 macOS 门禁再次通过。打包版实机未测，Windows 端到端用例还没接入 Windows CI；记录：[B-02](margin/evidence/B-02/acceptance.md)、[B-03](margin/evidence/B-03/acceptance.md)、[B-04](margin/evidence/B-04/verification.md)、[WIN-UNIT](margin/evidence/WIN-UNIT/acceptance.md)；其余导航加固见 [NAV-HARDEN](margin/PLAN.md#未完成的-ticket)。
