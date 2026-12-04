@@ -2,7 +2,7 @@
 
 **Project outcome:** 在 AGPL 基线 `a786910e` 上交付符合 [产品 Spec](product.md) 的 Margin（macOS arm64 与 Windows x64），不引入后期上游内容。执行规则与门禁见 [PLAN](margin/PLAN.md)。
 
-**Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付；正式发布、正式 Margin 身份和签名仍未决定。
+**Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付。2026-12-04 正式 Margin 身份已启用、首发定为不签名；正式发布的仓库和工作流仍未决定。
 
 **Current focus:** 最新测试包 test.28（`efa18f29d`，2026-12-02），公开 CI gates 和 Windows 单元测试都通过，包含 B-01–B-04、WIN-UNIT、练习模式和 REF-10。2026-12-02 在 Windows 本机自动复测了清单里不需要操作鼠标键盘的项，大多通过，发现两个问题（[记录](margin/evidence/windows-retest/test28/README.md)）；Mac 上还没测。test.25（`7bbf55493`，2026-11-28）包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
 
@@ -28,6 +28,7 @@
 
 ## Done (rolling)
 
+- 启用正式 Margin 身份（AG-62，2026-12-04 合入 `main` 的 `9ffec4b13`）：删除正式包只能在 GitHub Actions 里运行的守卫，构建仍只在 CI；同时按用户决定写明首发不签名（README 说明打开方法）、现有图标即最终图标、Windows 只在一台 Win11 上测过。公开 CI 在 `9ffec4b13` 上 macOS 门禁（`47345761189`）和 Windows 编译与单测（`47345768120`）都通过；开启打包的重跑（`47347605005`、`47347610827`）在两个平台都打出正式包并在临时目录启动成功。CI 里的启动带 CI 环境变量，“CI 外能启动”由单元测试覆盖；正式包在真实 Mac 和 Windows 上安装启动没测；[记录](margin/evidence/AG-62-RUNTIME/summary.json)。
 - 本地上下文上限与缓存（2026-12-03 合入 `main` 的 `26b1b2e16`）：按 2026-12-02 用户决定，上限改为最多 8 个文件、单个 64 KiB、合计 128 KiB；本地上下文前缀做了提示缓存（Claude 缓存断点、OpenAI `prompt_cache_key`、OpenAI 和 DeepSeek 流式请求带 `stream_options`），每次回答记录一行缓存用量日志。公开 CI 在 `26b1b2e16` 上 macOS 门禁（`47171008020`）和 Windows 编译与单测（`47171014518`）都通过。真实服务上的缓存命中和 DeepSeek 是否接受 `stream_options` 没验证，Gemini 显式缓存因隐私考虑暂不做；记录：[LC-LIMITS](margin/evidence/LC-LIMITS/summary.json)、[LC-CACHE](margin/evidence/LC-CACHE/summary.json)。
 - 删除死代码路径（REF-10，2026-12-02 合入 `main`）：按架构审计分三批删除屏幕上下文链路、追问细化与冷却、无人调用的通道、事件和桥接成员、自定义笔记等，数据库结构保留；发往模型的提示词删前删后逐字节一致，并入练习模式后重新核对仍无人使用。公开 CI 在 `6d931c3ca` 上 Windows 和完整 macOS 门禁（含 regression、storage、practice-demo）都通过；[记录](margin/evidence/REF-10/acceptance.md)。
 - macOS“修复权限”按钮的应用标识（B-01，2026-12-02 合入 `main`）：打包版改为重置当前应用身份的 `appId`，不再是旧上游标识；公开 CI 在 `902753f2c` 上 Windows 和 macOS 门禁都通过。Mac 实机点击“修复权限”未测；[记录](margin/evidence/B-01/acceptance.md)。
