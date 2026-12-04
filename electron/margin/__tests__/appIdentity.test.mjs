@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
@@ -95,6 +96,32 @@ test('build selection defaults to temp and rejects release outside CI', () => {
   assert.equal(build.mac.extendInfo.CFBundleName, identity.name);
   assert.equal(build.mac.extendInfo.CFBundleDisplayName, identity.name);
   assert.equal(require('../../../package.json').main, 'dist-electron/electron/bootstrap.js');
+});
+
+test('a release-identity package initializes outside CI (only building it is CI-only)', () => {
+  // Synthetic: the release identity record is injected into the source module; the
+  // build-time guard above still refuses to build it here. The guard protects the
+  // sandbox home's Margin directory, so appData is a throwaway directory under TMPDIR.
+  const release = { variant: 'release', name: 'Margin', appId: 'io.github.xbz123.margin' };
+  const electron = fakeElectron();
+  const appData = fs.mkdtempSync(path.join(os.tmpdir(), 'margin-release-appdata-'));
+  electron.paths.appData = appData;
+  const exports = {};
+  const module = { exports };
+  const file = path.join(REPO, 'electron/margin/appIdentity.ts');
+  const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
+  vm.runInNewContext(code, {
+    exports, module, __MARGIN_APP_IDENTITY__: release,
+    process: { env: {}, platform: process.platform },
+    require: (id) => (id === 'electron' ? electron : require(id)),
+  }, { filename: file });
+  module.exports.initializeAppIdentity();
+  const userData = path.join(appData, 'Margin');
+  assert.equal(electron.app.getName(), 'Margin');
+  assert.equal(electron.app.appId, 'io.github.xbz123.margin');
+  assert.equal(electron.paths.userData, userData);
+  assert.equal(electron.paths.sessionData, userData);
+  assert.equal(electron.paths.logs, userData);
 });
 
 test('local packaging reuses native modules without allowing formal identity locally', () => {
