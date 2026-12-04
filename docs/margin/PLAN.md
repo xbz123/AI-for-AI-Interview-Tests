@@ -17,7 +17,7 @@
 - **R7 · 真实服务和实机逐项授权（D2）**：调用真实 API、用真实设备、做共享测试，每次都要用户明确授权，并写清服务、模型、次数和费用。D2 的整体测试组合还没定，见下面的 D2 ticket。
 - **R8 · 实测时的凭据和系统权限**：实测只用用户在应用里保存的 Key，不输出、不复制密钥。不重置系统权限，不改 TCC、证书和钥匙串。
 - **R9 · 需要用户同意的动作**：提交、推送（包括推送公开仓库）、打标签和出测试包、安装或替换本机应用、正式发布、建 PR、建远程 issue、联系上游。用户可以按任务一次授权，例如“自动提交并出测试包”，范围只到这个任务。修改文档本身不算授权。
-- **R10 · 正式 Margin 身份只在 CI**：`Margin` / `io.github.xbz123.margin` 只在 GitHub Actions 里构建和运行，`scripts/margin/app-identity.cjs` 和 `electron/margin/appIdentity.ts` 会拒绝在 CI 外使用。本机不启动正式包，也不伪造 CI 环境绕过打包守卫。发现读写真实 Margin 数据就立即停下。何时放开见 AG-62。
+- **R10 · 正式 Margin 身份只在 CI 构建**：`Margin` / `io.github.xbz123.margin` 只在 GitHub Actions 里构建，`scripts/margin/app-identity.cjs` 会拒绝在 CI 外构建。构建出的包可以在用户电脑上运行（2026-12-04 用户决定，运行时不再限制）。代理和测试仍不在开发机上启动正式包，也不伪造 CI 环境绕过构建守卫；发现读写真实 Margin 数据就立即停下。
 - **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`，门禁和公开 CI 通过后用合并提交合回主线并删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#branches)。私有仓库只保留 `main` 一个分支。旧 ai-assistant 线与 Margin 没有共同历史，只以标签只读保留：`archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`（原 `windows-support`）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
 - **R21 · 精简测试**：人工和实机测试只覆盖两个核心场景：笔试截图提问、面试双路语音。不核对安装包、源码包或原生产物的 SHA256。归档里的哈希核对要求都不再执行。
 - **R22 · 测试增删**：源码字符串测试，要等新代码有同类行为测试后才能删，删除时写明替代测试。优先看端到端行为，验证层次见 [U13](../product.md#u13)。
@@ -84,7 +84,7 @@
   - `<n>` 每次加 1，目前最新是 test.28（`efa18f29d`）。
   - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
   - `temp` 测试包不代替正式身份，也不算发布。
-- **R12 · 签名（D6）**：不做 Developer ID 签名和 Apple 公证，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。未签名的包要如实说明 Gatekeeper / SmartScreen 警告。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
+- **R12 · 签名（D6）**：2026-12-04 用户接受首发不签名：不做 Developer ID 签名、Apple 公证和 Windows 代码签名，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。README 的 Unsigned packages 一节说明 Gatekeeper / SmartScreen 警告和打开方法，不得冒充已签名。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
 - **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。发布放在哪个仓库还要请用户确认：S30 定的是公开 `xbz123/margin`，而测试包现在发在私有仓库。目前还没有正式发布工作流（AG-74）。
 - **R4 · 来源检查在发布前手动跑**：发布前运行 `node scripts/margin/provenance-check.mjs`。它的结果取决于运行时拉取的上游 refs，不只取决于本分支，所以已移出门禁（`31ba5a3ea`）。每个命中都要解释，或在 [PROVENANCE](PROVENANCE.md) 登记后才能发布。
 
@@ -112,24 +112,22 @@
 - **WIN-DEVICE · Windows 实机验收**
   - 已完成：软件、双平台 CI 和 `temp` 安装包；真机测过口述（test.8）和代理（test.24）。
   - 2026-12-02 用户授权后由 Claude 在本机自动复测 test.28：安装、卸载重装、冷启动、转写和回答、Answer/Stop、取消、全屏和笔试截图、会议中退出、重启后数据都通过；发现麦克风一路转写失败后会议中不能自己恢复、取消后多出错误卡片两个问题（[记录](evidence/windows-retest/test28/README.md)）。
-  - 还没做：区域截图、快捷键实际按下、鼠标穿透、中文输入法（要操作鼠标键盘）、真人说话时两路分得对不对、共享接收端。共享软件组合、Win10 最低 build、音频“通信”角色还没定。
+  - 还没做：区域截图、快捷键实际按下、鼠标穿透、中文输入法（要操作鼠标键盘）、真人说话时两路分得对不对、共享接收端。共享软件组合、音频“通信”角色还没定。
+  - Windows 范围已定（2026-12-04）：只在一台 Win11 上测过，Win10 未测，不承诺最低 build，README 如实说明。
   - 详情：[Windows 开发计划](WINDOWS-DEVELOPMENT.md#恢复点与待确认)。
 - **S42-06 · 图标与共享保护交付**
   - 已完成：伪装、穿透等软件部分（[AG-61](evidence/AG-61/README.md)）。
-  - 还没做：图标的具体图形未定；Zoom / 腾讯会议共享接收端没有实测（STAGE6-CHECKLIST 的 B5）。
+  - 图标：现有图标即最终图标（2026-12-04 用户决定）。
+  - 还没做：Zoom / 腾讯会议共享接收端没有实测（STAGE6-CHECKLIST 的 B5）。
   - 详情：[归档的 S42 增量票](archive/PLAN-2026-10.md#tickets-20261013)。
 - **D2 · 真实服务验收**
   - 测试组合、样本数、费用和 P50/P95 达标线都没定，等用户决定。
   - 目前只有按任务单独授权的零散真机测试（R7）。
   - 详情：[Spec 未决项](../product.md#open-questions)、[归档的待定决策](archive/PLAN-2026-10.md#3-待定决策)。
-- **AG-62 · 正式 Margin 身份**
-  - 已完成：引导和文档（`bae89f6c`）。
-  - 还没做：放开“release 身份只在 CI 运行”的保护（R10），以及决定本机何时改用正式身份。等用户决定。
-  - 详情：[归档票表](archive/PLAN-2026-10.md#stage3-6-tickets)、[引导记录](archive/PLAN-2026-10.md#ag62-guidance)。
-- **AG-74 · 正式发布与签名**（合并了 AG-75 / D6）
+- **AG-74 · 正式发布**（合并了 AG-75 / D6）
   - 还没有正式发布工作流。先要请用户定发布仓库（R13），发布前手动跑来源检查（R4）。
-  - 签名和公证服务没有购买，方案和时间未定（R12）。
-  - 依赖 AG-62 和 PRACTICE（首发包含练习模式）。
+  - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
+  - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。
 - **SETTINGS-SLIM · 设置简化范围**
   - 用户提出“减少永久需要输入的内容”，具体字段还没给。

@@ -16,7 +16,7 @@
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
-- **正式身份、图标与发布** — AG-62 正式 Margin 身份、S42-06 图标与平台交付、AG-74 发布都待用户决定；见 [PLAN](margin/PLAN.md)。
+- **正式发布** — 2026-12-04 已定：正式 Margin 身份可在用户电脑上运行（AG-62 关闭）、首发不签名、现有图标即最终图标、Windows 只说明 Win11 实测。还剩：用户定发布仓库，AG-74 发布工作流，发布前来源检查；resume：[PLAN AG-74](margin/PLAN.md#未完成的-ticket)。
 - **架构审计与重构票** — 2026-11-30 完成只读架构审计，2026-12-02 合入 `main`。登记 REF-01–REF-11；REF-10 已完成，审计提出的缺陷候选 B-01、B-02 已修复。REF-01–REF-09、REF-11 状态都是待确认，没有开始，待用户决定首发前做哪些；resume：[审计记录](margin/evidence/refactor-audit/audit.md)、[PLAN](margin/PLAN.md#未完成的-ticket)。
 
 ## Watching
