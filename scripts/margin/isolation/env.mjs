@@ -72,7 +72,8 @@ export function isolatedEnv(sandbox, extra = {}) {
     ELECTRON_NO_ATTACH_CONSOLE: '1',
   }, extra);
   if (process.env.MARGIN_APP_VARIANT === 'local') env.MARGIN_APP_VARIANT = 'local';
-  // Release runtime checks run only on CI; do not inherit arbitrary caller variables.
+  // The release identity is built and checked only on CI (selectIdentity); do not
+  // inherit arbitrary caller variables.
   if (process.env.CI === 'true' && process.env.GITHUB_ACTIONS === 'true') {
     env.CI = 'true';
     env.GITHUB_ACTIONS = 'true';

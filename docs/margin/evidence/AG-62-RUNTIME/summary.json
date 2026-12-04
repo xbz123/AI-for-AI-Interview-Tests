@@ -1,0 +1,233 @@
+{
+  "startedAt": "2026-12-04T13:21:38.484Z",
+  "head": "9c8f3ee5d9f467e2258b48788811ee25e7e36471",
+  "uncommittedPaths": 10,
+  "uncommittedPathList": [
+    "M AGENTS.md",
+    " M README.md",
+    " M docs/architecture.md",
+    " M docs/margin/PLAN.md",
+    " M docs/overview.md",
+    " M docs/product.md",
+    " M docs/wayfinder.md",
+    " M electron/margin/__tests__/appIdentity.test.mjs",
+    " M electron/margin/appIdentity.ts",
+    " M scripts/margin/isolation/env.mjs"
+  ],
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 252,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 5840,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\build-electron.log",
+      "passed": true
+    },
+    {
+      "id": "vite-build",
+      "command": "node_modules\\.bin\\vite build",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\vite-build.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-renderer",
+      "command": "node_modules\\.bin\\tsc --noEmit -p .",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\tsc-renderer.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-electron",
+      "command": "node_modules\\.bin\\tsc -p electron/tsconfig.json --noEmit",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\tsc-electron.log",
+      "passed": false
+    },
+    {
+      "id": "retired",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 6528,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 182,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 515,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "guard-selftest",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-blocked --test scripts/margin/isolation/__tests__/guard.node.test.mjs scripts/margin/isolation/__tests__/native-exports.node.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 1478,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\guard-selftest.log",
+      "passed": false
+    },
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 107725,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\tests.log",
+      "tap": "docs\\margin\\evidence\\AG-62-RUNTIME\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\AG-62-RUNTIME\\tests.files.json",
+      "files": 160,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1393,
+        "pass": 1379,
+        "fail": 12,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 12
+      },
+      "noTests": false,
+      "passed": false
+    },
+    {
+      "id": "regression",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 39342,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 9998,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "practice-demo",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 36173,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\practice-demo.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "startup",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 40086,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": true,
+      "durationMs": 300093,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\outbound-renderer.log",
+      "counts": null,
+      "passed": false
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff HEAD --check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 341,
+      "log": "docs\\margin\\evidence\\AG-62-RUNTIME\\diff-check.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-04T13:30:47.059Z",
+  "allPassed": false
+}

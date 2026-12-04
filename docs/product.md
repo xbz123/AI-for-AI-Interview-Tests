@@ -384,12 +384,13 @@ flowchart TD
 - 在 Chrome、Zoom、腾讯会议、飞书中整屏共享时，接收方看不到主入口和会话辅助窗，本机仍然可以正常使用。助手窗口及其黑框替代物都不能出现在远端画面里。
 - 鼠标穿透是独立的开关，由用户自选，开启时不产生意外弹窗。
 - 不强制隐藏进程，保留既有的伪装方式。
-- Mac 和 Windows 的图标分别设计，参考旧 Margin，尽量简洁；具体图形未定。不引入未经来源审查的资产。
+- Mac 和 Windows 的图标分别设计，参考旧 Margin，尽量简洁；现有图标即最终图标，不再修改（2026-12-04 用户决定）。不引入未经来源审查的资产。
 - README 只写已实测的系统/软件版本、共享方式和结果。不新增运行时环境检测或禁用机制，也不保证未测环境。
 
 ### 身份、许可与交付
 
-- 正式产品名为 `Margin`，标识为 `io.github.xbz123.margin`，使用独立的 Margin 数据目录；不读取旧 Natively 或 ai assistant 的数据。
+- 正式产品名为 `Margin`，标识为 `io.github.xbz123.margin`，使用独立的 Margin 数据目录；不读取旧 Natively 或 ai assistant 的数据。正式身份已启用（2026-12-04 用户决定）：只在 GitHub Actions 中构建，构建出的包可以在用户电脑上运行；每次发布仍需用户单独授权。
+- **签名**：首发不签名、不公证（无 Apple Developer ID、无公证、无 Windows 代码签名；2026-12-04 用户决定），不得冒充已签名。README 向下载者说明会看到的 Gatekeeper / SmartScreen 警告及打开方法。
 - 测试包使用 `temp` 身份（`io.github.xbz123.temp`），不代替正式身份或发布批准。
 - 作品许可为 `AGPL-3.0-only`。各平台发布包附带对应的源码包和许可声明。
 - 基线范围以及禁止引入的后期上游内容，见 [BASELINE](margin/BASELINE.md) 和 [PROVENANCE](margin/PROVENANCE.md)。
@@ -402,7 +403,7 @@ flowchart TD
 - **首发范围**：首发包含[练习模式](#practice)的演示和彩排（2026-11-28 用户决定）。
 - 共享业务逻辑不写死在单一平台 API 上；不为未知平台造新框架；不撤销 S30 的来源边界。
 - **发布架构**：Apple M 系列芯片的 Mac（macOS arm64）和 Windows x64。Intel Mac 和 Windows on ARM 不在支持范围；如需扩展，另行确定构建与验收范围。架构已确认，不代表对应设备或安装包已经验收。
-- **Windows 系统范围**：Windows 10 和 Windows 11 x64。具体构建号、Windows 10 最低受支持版本及其运行证据待补。Win11 或 Windows Server CI 成功不代替 Win10 实测，不擅自改成只支持 Win11。
+- **Windows 系统范围**：Windows x64。只在一台 Windows 11 电脑上测试过；Windows 10 没有测试，不验证也不承诺任何最低版本或 build。实测版本和这一说明写在 [README](../README.md#platform-and-sharing-status)（2026-12-04 用户决定）。Win11 或 Windows Server CI 成功不代替 Win10 实测。
 
 ### S50 · 完整笔试设置与定时截图解答
 
@@ -492,11 +493,9 @@ flowchart TD
 只列尚未决定的问题及其阻塞范围，不把建议当作批准。
 
 - **D2 / 真实验收**：真实服务与实机测试的组合、执行人、样本数、费用和 P50/P95 达标线待定。阻塞：真实质量、延迟、设备和共享保护结论；不阻塞模拟契约实现。曾经提出的 36 次方案未获批准；模拟耗时不代表真实质量或服务延迟。已有的 [S44 真实参数测试和本机测试授权](margin/archive/PLAN-2026-10.md#s44-settings)仍然有效，但不扩展到其他服务或数据。
-- **D6 / 签名**：尚未购买签名/公证服务，方案和时间未定。阻塞：签名版发布；不阻塞按既有规则允许的未签名首次发布，也不自动授权发布。未签名版本的下载者会看到 Gatekeeper / SmartScreen 警告，不能冒充已签名。
-- **U11 / 图标图形**：方向已定，具体图形未定。阻塞：最终图标资产。
 - **设置简化范围**：用户提出“减少永久需要输入的内容”，具体字段尚不明确。在此之前不据此删除配置项、跳过凭据重输或安全校验。
-- **AG-62 / 正式身份与发布**：正式 Margin 身份何时启用、每次发布的授权，仍由用户决定；`temp` 测试包不代替。阻塞：正式身份运行与发布。
-- **Windows 兼容与实机组合**：Windows 10 最低 build、Win10 验证来源（实机或 VM）、Win11 实测 build 与共享软件组合待定；AG-71 的 Win10 下限建议未获批准前不作为承诺。见 [Windows 开发计划](margin/WINDOWS-DEVELOPMENT.md#恢复点与待确认)、[AG-71 证据](margin/evidence/AG-71/README.md)。
+- **正式发布**：发布到哪个仓库未定；正式发布流程（AG-74）与来源检查未完成；每次发布仍需用户授权，`temp` 测试包不代替。阻塞：正式发布。
+- **Windows 共享软件组合**：Win11 上要实测的共享软件与接收端组合待定。阻塞：Windows 共享保护结论。
 
 ## Decision sources
 
@@ -506,4 +505,5 @@ flowchart TD
 - 2026-11-28：用户确认保留会后回顾（使用记录、PDF 导出、删除）和“不保存会议”开关。
 - 2026-11-28 用户决定：首发包含练习模式；随后授权实现，剧本内容、记录去留和彩排声音交由开发方决定。
 - 2026-11-28 用户决定：删除 Codex 登录回答来源；Reset/Cancel 只取消正在生成的回答；设置文件读不出时不做特殊处理；DeepSeek 始终直连。
+- 2026-12-04 用户决定：启动正式 Margin 身份；首发不签名，在 README 说明处理方式；图标不再修改；Windows 范围如实说明自己没有测试（Windows 10 未测）。
 - 之后的用户决定记录见 [answer-dictation](margin/evidence/answer-dictation/README.md)、[network-proxy](margin/evidence/network-proxy/README.md)、[S49 覆盖表](margin/evidence/S49/catalogue.md)。新的明确决定直接在本文件原位更新。

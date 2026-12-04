@@ -112,14 +112,21 @@ speech continues the same sentence.
 This is a development branch, not a signed-off distributable release. macOS is
 the first delivery target; Windows implementation, acceptance and release follow,
 before deciding final branch integration. The default build identity is `temp`.
-The formal `Margin` identity currently refuses to build/run outside GitHub
-Actions; changing that guard and releasing packages are separate decisions.
+The formal `Margin` identity (`io.github.xbz123.margin`) is built only in
+GitHub Actions; a package built there runs on users' machines with its own
+`Margin` data directory. No formal release has been published yet, and each
+release still needs its own approval.
 The separately approved `local` test identity uses `Natively Local` /
 `local.natively.desktop` and a fresh `Natively Local` data directory, not the
 legacy `natively-local` or `Margin` directory. On macOS arm64,
 `MARGIN_APP_VARIANT=local node scripts/build-local.cjs` packages committed source
 using existing verified native binaries without rebuilding them. It does not
 install, migrate data or publish the package automatically.
+
+**Windows versions.** Windows support is x64 only. The project has been tested
+on a single Windows 11 machine (Windows 11 Enterprise x64, build 26200).
+Windows 10 has not been tested, and no minimum Windows version or build is
+verified or promised.
 
 **No real screen-sharing application/OS-version combination has been verified
 for this branch.** In particular, whole-screen sharing through Chrome, Zoom,
@@ -157,6 +164,27 @@ paid activation, telemetry or automatic updater. Scope settings remain enforced
 at the covered outbound boundary; remote Markdown images are not loaded.
 Cancellation cannot retract data already received by a provider. See
 [PRIVACY](PRIVACY.md) and [OUTBOUND](docs/margin/OUTBOUND.md) for precise boundaries.
+
+#### Unsigned packages
+
+Margin packages are **unsigned and not notarized**: there is no Apple Developer
+ID signature, no Apple notarization and no Windows code signature. Do not
+present them as signed. Your system will warn you the first time you open one.
+Only bypass the warning for a package you downloaded from this project's own
+release page.
+
+- **macOS (Apple Silicon).** Gatekeeper refuses to open the app on the first
+  attempt and says that Apple cannot verify it; the exact wording depends on the
+  macOS version. Close that dialog, open **System Settings → Privacy &
+  Security**, scroll to the security section, click **Open Anyway** next to the
+  message about Margin, and confirm (macOS may ask for your login password).
+  Recent macOS versions no longer let Control-click → **Open** bypass this
+  check. Advanced alternative, after moving the app to Applications: run
+  `xattr -dr com.apple.quarantine /Applications/Margin.app` in Terminal, which
+  removes the download quarantine flag so Gatekeeper no longer checks the app.
+- **Windows x64.** Microsoft Defender SmartScreen shows "Windows protected your
+  PC" when you run the installer. Click **More info**, check the file name, then
+  click **Run anyway**.
 
 ## Development and checks
 
