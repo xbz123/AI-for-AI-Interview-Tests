@@ -52,8 +52,8 @@ const steps = [
   { id: 'tsc-renderer', cmd: BIN('tsc'), args: ['--noEmit', '-p', '.'] },
   { id: 'tsc-electron', cmd: BIN('tsc'), args: ['-p', 'electron/tsconfig.json', '--noEmit'] },
   // The provenance check (scripts/margin/provenance-check.mjs) is not a gate step: its result
-  // depends on the upstream refs fetched at run time, not only on this branch. Run it by hand
-  // before a release.
+  // depends on the upstream refs fetched at run time, not only on this branch. It is
+  // paused since 2026-12-05 (PLAN R4).
   { id: 'retired', cmd: NODE, args: ['scripts/margin/retired-check.mjs'] },
   { id: 'preload-contract', cmd: NODE, args: ['scripts/margin/preload-contract-check.mjs'] },
   { id: 'ipc-channels', cmd: NODE, args: ['scripts/margin/ipc-channel-check.mjs'] },
