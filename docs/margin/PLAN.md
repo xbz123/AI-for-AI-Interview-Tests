@@ -12,13 +12,13 @@
 ## 执行规则
 
 - **R1 · PLAN 管执行，Spec 管产品**：产品行为只写在 Spec。用户的新决定先改 Spec，再改这里的规则或 ticket。归档里的历史决定和验收记录不改写。
-- **R3 · 来源边界**：不引入 2026-06-01（IST）及以后公开的上游代码、测试、提示词或资源。旧 ai-assistant 线（见 R16 的标签）不合并、不 cherry-pick。旧 Margin 代码要按 [PROVENANCE](PROVENANCE.md) 逐文件审查并登记后才能用。基线证据见 [BASELINE](BASELINE.md)。
+- **R3 · 来源边界**：不引入 2026-06-01（IST）及以后公开的上游代码、测试、提示词或资源。旧 ai-assistant 线（见 R16，只在私有存档仓库里）不合并、不 cherry-pick。旧 Margin 代码要按 [PROVENANCE](PROVENANCE.md) 逐文件审查并登记后才能用。基线证据见 [BASELINE](BASELINE.md)。
 - **R5 · 引用其他项目**：只要确认是开源协议，并记下项目名和协议，不做逐项许可分析。许可清单要和锁文件一致（`scripts/margin/collect-licenses.mjs`）。
 - **R7 · 真实服务和实机逐项授权（D2）**：调用真实 API、用真实设备、做共享测试，每次都要用户明确授权，并写清服务、模型、次数和费用。D2 的整体测试组合还没定，见下面的 D2 ticket。
 - **R8 · 实测时的凭据和系统权限**：实测只用用户在应用里保存的 Key，不输出、不复制密钥。不重置系统权限，不改 TCC、证书和钥匙串。
-- **R9 · 需要用户同意的动作**：提交、推送（包括推送公开仓库）、打标签和出测试包、安装或替换本机应用、正式发布、建 PR、建远程 issue、联系上游。用户可以按任务一次授权，例如“自动提交并出测试包”，范围只到这个任务。修改文档本身不算授权。
+- **R9 · 需要用户同意的动作**：提交、推送、打标签和出测试包、安装或替换本机应用、正式发布、建 PR、建远程 issue、联系上游。用户可以按任务一次授权，例如“自动提交并出测试包”，范围只到这个任务。修改文档本身不算授权。
 - **R10 · 正式 Margin 身份只在 CI 构建**：`Margin` / `io.github.xbz123.margin` 只在 GitHub Actions 里构建，`scripts/margin/app-identity.cjs` 会拒绝在 CI 外构建。构建出的包可以在用户电脑上运行（2026-12-04 用户决定，运行时不再限制）。代理和测试仍不在开发机上启动正式包，也不伪造 CI 环境绕过构建守卫；发现读写真实 Margin 数据就立即停下。
-- **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`，门禁和公开 CI 通过后用合并提交合回主线并删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#branches)。私有仓库只保留 `main` 一个分支。旧 ai-assistant 线与 Margin 没有共同历史，只以标签只读保留：`archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`（原 `windows-support`）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
+- **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`，门禁和公开 CI 通过后用合并提交合回主线并删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#branches)。`origin` 上长期只有 `main` 一个分支，工作分支合回后即删除。旧 ai-assistant 线与 Margin 没有共同历史，已不在 `origin` 里，只在私有存档仓库 `xbz123/ai-assistant-archive` 中只读保留（原标签 `archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`，后者原名 `windows-support`），不得推送到 `origin`（R15）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
 - **R21 · 精简测试**：人工和实机测试只覆盖两个核心场景：笔试截图提问、面试双路语音。不核对安装包、源码包或原生产物的 SHA256。归档里的哈希核对要求都不再执行。
 - **R22 · 测试增删**：源码字符串测试，要等新代码有同类行为测试后才能删，删除时写明替代测试。优先看端到端行为，验证层次见 [U13](../product.md#u13)。
 - **R23 · 技术验收不代替用户签收**：CI、门禁或子代理验收通过，都不能代替用户签收。
@@ -60,11 +60,11 @@
   - `regression`、`storage`、`practice-demo`、`startup`、`outbound-renderer` 的最少用例数登记在 `scripts/margin/gate-evidence.mjs` 的 `PINNED_NODE_TEST_STEPS`（`minTests`）。
   - 来源检查不是门禁，改为发布前手动跑（R4）。
   - 删改依赖时同步更新 `package-lock.json`，CI 里的 `npm ci` 要能成功。
-- **R18 · 每票公开 CI**：每票本地验收、提交并推送后，在公开仓库手动触发 gates：
+- **R18 · 每票公开 CI**：每票本地验收、提交并推送到 `origin` 后，在本仓库手动触发 gates（公开 CI）：
 
   ```
-  gh workflow run margin-gates.yml -R xbz123/margin --ref main
-  gh run list -R xbz123/margin -w margin-gates.yml -L 3 --json databaseId,headSha,event,status,conclusion
+  gh workflow run margin-gates.yml -R xbz123/AI-for-AI-Interview-Tests --ref main
+  gh run list -R xbz123/AI-for-AI-Interview-Tests -w margin-gates.yml -L 3 --json databaseId,headSha,event,status,conclusion
   ```
 
   - 推送本身不会跑 gates：只有提交信息含 `[gates]` 才会，平时都靠手动触发。
@@ -73,19 +73,23 @@
   - 纯文档提交不重跑 CI。
   - 已知偶发失败：`outbound-renderer` 的 AG34 “native launcher ... cancel delayed file reads”、`startup` 的 “macOS native termination exits after asynchronous cleanup”。遇到先重跑一次，再排查。
   - 工作流的 `no_cache`、`package_apps` 输入不属于每票流程。测试包走下一节的标签流程。
-- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在公开仓库运行，不算每票门禁。除了类型检查、构建和 MSVC 原生模块，它还在隔离守卫下跑守卫自检和原生模块加载（同 `guard-selftest`，`--allow-blocked`）、`windows-isolation.node.test.mjs`，以及和 macOS 门禁相同的全部普通单测（`run-gates.mjs --only tests`，即 `TEST_GLOBS`），结果目录 `gates/` 随 `margin-windows-compile-<sha>` artifact 上传。只能在 macOS 上运行的子用例（如 `iconutil`）在 Windows 上显示为 skip 并写明原因。
+- **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在本仓库 `xbz123/AI-for-AI-Interview-Tests` 的公开 CI 中运行（工作流按仓库名限定），不算每票门禁。除了类型检查、构建和 MSVC 原生模块，它还在隔离守卫下跑守卫自检和原生模块加载（同 `guard-selftest`，`--allow-blocked`）、`windows-isolation.node.test.mjs`，以及和 macOS 门禁相同的全部普通单测（`run-gates.mjs --only tests`，即 `TEST_GLOBS`），结果目录 `gates/` 随 `margin-windows-compile-<sha>` artifact 上传。只能在 macOS 上运行的子用例（如 `iconutil`）在 Windows 上显示为 skip 并写明原因。
 
 ## 测试包与发布
 
-- **R15 · 公开与私有仓库**：私有仓库 `xbz123/AI-for-AI-Interview-Tests`（远端 `origin`）是唯一真源。公开仓库 `xbz123/margin` 只跑 CI：不建 Release，不上传正式身份的包；只有手动开启 `package_apps` 时，才把 `temp` 包 zip 作为保留 14 天的 workflow artifact 上传。本机没有配置公开仓库的远端，推送时用 `git push git@github.com:xbz123/margin.git main`，推送与私有仓库相同的提交。推送公开仓库要用户同意（R9）。
-- **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v2.7.0-test.<n>-windows` 和 `margin-v2.7.0-test.<n>-macos`，由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布：
+- **R15 · 唯一仓库**：`xbz123/AI-for-AI-Interview-Tests`（远端 `origin`）是唯一仓库，公开可见：`main`、工作分支、CI、测试预发布和正式 Release 都在这里（2026-12-04/05 用户决定，推翻 S25）。推送到 `origin` 的一切都是公开的。
+  - 旧 ai-assistant 线只在私有存档仓库 `xbz123/ai-assistant-archive` 里，永远不推送到 `origin`（R3、R16）。
+  - 原公开仓库 `xbz123/margin`（S25 起只跑 CI）已归档为只读历史：旧 CI 运行和文件链接仍然有效，不再向它推送任何内容。
+  - 公开仓库的 workflow artifact 谁都能下载，所以正式身份的应用从不作为 workflow artifact 上传，只上传它的报告、启动结果和 BUILD-INFO。只有手动开启 `package_apps` 时，才把 `temp` 包 zip 作为保留 14 天的 workflow artifact 上传；对应源码包作为 workflow artifact 保留 30 天。
+  - 推送要用户同意（R9）。
+- **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v2.7.0-test.<n>-windows` 和 `margin-v2.7.0-test.<n>-macos`，由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布。预发布公开可见，任何人都能下载，仍是未签名的 `temp` 身份：
   - Windows：x64 NSIS 安装包。
   - macOS：arm64 的 zip 和 dmg。
   - `<n>` 每次加 1，目前最新是 test.28（`efa18f29d`）。
   - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
   - `temp` 测试包不代替正式身份，也不算发布。
 - **R12 · 签名（D6）**：2026-12-04 用户接受首发不签名：不做 Developer ID 签名、Apple 公证和 Windows 代码签名，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。README 的 Unsigned packages 一节说明 Gatekeeper / SmartScreen 警告和打开方法，不得冒充已签名。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
-- **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。发布放在哪个仓库还要请用户确认：S30 定的是公开 `xbz123/margin`，而测试包现在发在私有仓库。目前还没有正式发布工作流（AG-74）。
+- **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（R15，2026-12-04/05 用户决定）。目前还没有正式发布工作流（AG-74）。
 - **R4 · 来源检查在发布前手动跑**：发布前运行 `node scripts/margin/provenance-check.mjs`。它的结果取决于运行时拉取的上游 refs，不只取决于本分支，所以已移出门禁（`31ba5a3ea`）。每个命中都要解释，或在 [PROVENANCE](PROVENANCE.md) 登记后才能发布。
 
 ## 未完成的 ticket
@@ -125,7 +129,7 @@
   - 目前只有按任务单独授权的零散真机测试（R7）。
   - 详情：[Spec 未决项](../product.md#open-questions)、[归档的待定决策](archive/PLAN-2026-10.md#3-待定决策)。
 - **AG-74 · 正式发布**（合并了 AG-75 / D6）
-  - 还没有正式发布工作流。先要请用户定发布仓库（R13），发布前手动跑来源检查（R4）。
+  - 还没有正式发布工作流。发布仓库已定为本仓库（R13）；发布前手动跑来源检查（R4）。
   - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
   - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。

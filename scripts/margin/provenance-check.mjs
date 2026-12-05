@@ -106,7 +106,8 @@ const restrictedRefs = [
 ];
 
 // Individually reviewed files from other commits (PROVENANCE.md). Such a commit may be
-// missing from a clone: the public repository holds only this branch (PLAN S25). So
+// missing from a clone: the repository holds `main`, work branches and test tags, and
+// no old-line history (that is only in xbz123/ai-assistant-archive, PLAN R15, R16). So
 // each entry names a checked-in copy and its git blob id. The copy must hash to that
 // id, and so must the file at the commit whenever the commit is present.
 function approvedFileText({ ref, path: p, blob, copy }) {

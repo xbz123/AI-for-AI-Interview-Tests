@@ -2053,8 +2053,10 @@ was copied from the earlier branch, and the commit as a whole is not approved.
 | `scripts/icons/glyph.svg` | `85ca117c975155b7df33f9f91154bc5a3b86f3a9` | Margin-authored rule and two bars; whitespace-only blank line normalized |
 | `scripts/icons/generate.mjs` | `098beb1d465ffb28bd2804f32e2d954f5ca1e545` | Adapted on this branch: URL decoding with `fileURLToPath`, output-directory creation, precise temporary-directory cleanup on failure, removal of unused output copies, lossless WebP and a SHA-256 manifest |
 
-The public repository `xbz123/margin` holds only this branch (PLAN S25), so the
-earlier commit is not there. The four original files are checked in unchanged
+The earlier commit is on the old ai-assistant line, which lives only in the private
+archive repository `xbz123/ai-assistant-archive` (PLAN R15, R16); `origin` holds
+`main`, work branches and test tags with no old-line history, so a clone does not
+have it. The four original files are checked in unchanged
 under `docs/margin/approved-sources/cbb92b8a/` (outside the scanned paths), and
 `provenance-config.json` records each one's blob id. `provenance-check.mjs` reads
 the approved lines from these copies after checking that each copy hashes to its
