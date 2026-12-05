@@ -32,6 +32,20 @@ only where the interview's rules permit it.
 编程和调试。英文系统提示词不限制回答语言；不附加销售、谈判或通用会议规则。
 笔试练习仍是独立模式，请仅在面试规则允许使用辅助工具时使用。
 
+For coding questions in interview mode (typed, spoken or in a screenshot,
+including simple warm-up questions), the default answer is complete, runnable
+**Python 3** code first, not pseudocode. To prefer another language or form
+(for example Java, or only the approach), open **Settings → Context & Skills**,
+and under **Prompt Skills and additional instructions** set **Scenario** to
+**Interview**, write the preference in **Additional instructions**, then
+**Save**. Additional instructions are appended to the default instructions;
+they do not replace them.
+
+面试模式中的编程题（打字、语音或截图里的，包括简单的热身题）默认先给完整、可运行的
+**Python 3** 代码，而不是伪代码。想要别的语言或形式（例如 Java、只要思路），打开
+**设置 → 上下文与技能**，在 **提示词 Skills 与附加指令** 中把 **场景** 选为 **面试**，
+在 **附加指令** 里写明偏好后 **保存**。附加指令追加在默认提示词之后，不会替换默认提示词。
+
 ### Features
 
 - Written-question practice and manual real-time meeting assistance, using text,
