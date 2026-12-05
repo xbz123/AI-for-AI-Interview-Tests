@@ -2,7 +2,7 @@
 
 **Project outcome:** 在 AGPL 基线 `a786910e` 上交付符合 [产品 Spec](product.md) 的 Margin（macOS arm64 与 Windows x64），不引入后期上游内容。执行规则与门禁见 [PLAN](margin/PLAN.md)。
 
-**Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付。2026-12-04 正式 Margin 身份已启用、首发定为不签名；2026-12-04/05 定为只用一个公开仓库 `xbz123/AI-for-AI-Interview-Tests`，正式 Release 也发在这里；正式发布工作流还没有。
+**Current answer:** Mac 线与 Windows 线已于 2026-11-10 合并到 `codex/margin-unified`，两条旧分支已从远端删除，回退点见 [PLAN R16](margin/PLAN.md#执行规则)。2026-11-28 主线改名为 `main`。之后的改动都在主线上，用测试包交付。2026-12-04 正式 Margin 身份已启用、首发定为不签名；2026-12-04/05 定为只用一个公开仓库 `xbz123/AI-for-AI-Interview-Tests`，正式 Release 也发在这里；正式发布工作流已写在分支 `claude/release-workflow` 上，转公开后合并，还没跑过。
 
 **Current focus:** 最新测试包 test.28（`efa18f29d`，2026-12-02），公开 CI gates 和 Windows 单元测试都通过，包含 B-01–B-04、WIN-UNIT、练习模式和 REF-10。2026-12-02 在 Windows 本机自动复测了清单里不需要操作鼠标键盘的项，大多通过，发现两个问题（[记录](margin/evidence/windows-retest/test28/README.md)）；Mac 上还没测。test.25（`7bbf55493`，2026-11-28）包含 2026-11-28 决定的代码改动。test.10–test.24 主要是清理退役代码、修复历史/重试/PDF 导出/转写收尾、破折号处理、模型列表更新，以及新增网络代理。代理功能在 Windows 安装版上实测通过，见[记录](margin/evidence/network-proxy/README.md)。下一步是用户的朋友在国内实际使用代理。
 
@@ -16,8 +16,8 @@
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
-- **正式发布** — 2026-12-04 已定：正式 Margin 身份可在用户电脑上运行（AG-62 关闭）、首发不签名、现有图标即最终图标、Windows 只说明 Win11 实测。2026-12-04/05 定发布仓库为本仓库 `xbz123/AI-for-AI-Interview-Tests`（[PLAN R13、R15](margin/PLAN.md#测试包与发布)）。还剩：AG-74 发布工作流，发布前来源检查；resume：[PLAN AG-74](margin/PLAN.md#未完成的-ticket)。
-- **私有仓库转公开** — 2026-12-04/05 用户决定：`xbz123/AI-for-AI-Interview-Tests` 转公开并作为唯一仓库。已完成：旧 ai-assistant 线（标签和旧 Release）备份到私有存档仓库 `xbz123/ai-assistant-archive` 并从本仓库删除；历史已扫描，没有发现我们泄露的密钥；测试预发布只留 test.25–test.28。在等：GitHub Support 删除旧线 PR #1 并清除旧提交。之后依次：把分支 `claude/single-public-repo` 合入 `main`（规则文档改为单一公开仓库）、归档 `xbz123/margin`、切换可见性为公开；resume：分支 `claude/single-public-repo`。
+- **正式发布** — 2026-12-04 已定：正式 Margin 身份可在用户电脑上运行（AG-62 关闭）、首发不签名、现有图标即最终图标、Windows 只说明 Win11 实测。2026-12-04/05 定发布仓库为本仓库 `xbz123/AI-for-AI-Interview-Tests`（[PLAN R13、R15](margin/PLAN.md#测试包与发布)）。2026-12-05 AG-74 发布工作流 `margin-release.yml` 写好（`f93e0296`），在分支 `claude/release-workflow` 上，基于 `claude/single-public-repo`，转公开后在它之后合入 `main`。还剩：第一次真正运行工作流，发布前手动跑来源检查；resume：分支 `claude/release-workflow` 上的 PLAN R13、AG-74。
+- **私有仓库转公开** — 2026-12-04/05 用户决定：`xbz123/AI-for-AI-Interview-Tests` 转公开并作为唯一仓库。已完成：旧 ai-assistant 线（标签和旧 Release）备份到私有存档仓库 `xbz123/ai-assistant-archive` 并从本仓库删除；历史已扫描，没有发现我们泄露的密钥；测试预发布只留 test.25–test.28。在等：GitHub Support 删除旧线 PR #1 并清除旧提交。之后依次：把分支 `claude/single-public-repo` 合入 `main`（规则文档改为单一公开仓库），再合入 `claude/release-workflow`（正式发布工作流）、归档 `xbz123/margin`、切换可见性为公开；resume：分支 `claude/single-public-repo`。
 - **架构审计与重构票** — 2026-11-30 完成只读架构审计，2026-12-02 合入 `main`。登记 REF-01–REF-11；REF-10 已完成，审计提出的缺陷候选 B-01、B-02 已修复。REF-01–REF-09、REF-11 状态都是待确认，没有开始，待用户决定首发前做哪些；resume：[审计记录](margin/evidence/refactor-audit/audit.md)、[PLAN](margin/PLAN.md#未完成的-ticket)。
 
 ## Watching
