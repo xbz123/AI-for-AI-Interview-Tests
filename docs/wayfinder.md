@@ -12,6 +12,7 @@
 
 ## Waiting
 
+- **面试代码题默认 Python + 暗色文字修复** — 分支 `claude/interview-python-dark-text`（从 `main` `266b74ab1` 开出），还没提交、没推送。两项改动：面试提示词的编程题规则改为直接给完整可运行代码、默认 Python 3、不用伪代码代替（[U8](product.md#u8)，README 说明在附加指令里改语言或形式）；暗色主题下没写文字颜色的元素继承默认黑色，改为 body 跟随 `--text-primary` 并按主题设 `color-scheme`。修复前后 DOM 检查（暗色近黑文字 8 → 0）见[证据](margin/evidence/INTERVIEW-PY-DARK/README.md)。已跑（AGY `gemini-4-neon` 执行，主线程复核）：构建、类型检查、改到的提示词单测、新 CSS 契约单测、新 e2e 测试 `tests/margin/dark-text.test.mjs`（1/1）、修复前后 DOM 检查，以及完整本地门禁（[gates](margin/evidence/INTERVIEW-PY-DARK/gates/summary.json)：7 步通过，9 步失败都属本机已知基线：vite/tsc ENOENT、guard-selftest、12 个符号链接 EPERM、regression/storage/practice-demo/outbound-renderer）。新 e2e 测试不在门禁步骤里，要不要加一步待用户决定；没做真实模型实测（需用户按 R7 授权）；next：用户决定提交、推送和公开 CI。
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
