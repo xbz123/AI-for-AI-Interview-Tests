@@ -46,13 +46,16 @@ matching spec entry is not finished.
   (`git merge --no-ff`) as described in Merging into the mainline. Do not squash or rebase
   commits that evidence files already cite by SHA. Then delete the branch on
   `origin` and locally, and remove its worktree.
-- **Never** force-push the mainline, rewrite pushed history, or push any branch
-  other than the mainline to the public repository `xbz123/margin` (PLAN R15).
+- **Never** force-push the mainline or rewrite pushed history.
+- **`origin` is public, so every pushed branch is public.** Never push the old
+  ai-assistant line, its tags, or any upstream content published on or after
+  2026-06-01 (PLAN R3, R15).
 - **The old ai-assistant line is read-only history.** It has no common history
-  with Margin and lives only in tags: `archive/old`, `archive/ai-assistant-main`,
-  `archive/ai-assistant-refactor`, `v1.0.0-macos` and `v1.0.0-windows`. Do not merge or cherry-pick from them (PLAN R3); if
-  something there is still wanted, write it into the spec and implement it
-  again.
+  with Margin and lives only in the private archive repository
+  `xbz123/ai-assistant-archive` (tags `archive/old`, `archive/ai-assistant-main`,
+  `archive/ai-assistant-refactor`, `v1.0.0-macos` and `v1.0.0-windows`). Do not
+  merge or cherry-pick from it (PLAN R3); if something there is still wanted,
+  write it into the spec and implement it again.
 
 ## Commits
 
@@ -69,10 +72,9 @@ matching spec entry is not finished.
    (PLAN R17): `node scripts/margin/run-gates.mjs --out docs/margin/evidence/<ticket>`
 2. Update the spec, overview, architecture, PLAN ticket and wayfinder entry
    that the change touches.
-3. Merge into the mainline, push it to `origin` and to the public repository,
-   then run public CI on that exact commit and wait for success (PLAN R15,
-   R18). The public repository only mirrors the mainline, so this is the first
-   CI run the change gets. If it fails, fixing it comes before any other merge.
+3. Merge into the mainline, push it to `origin`, then run public CI in that
+   repository on that exact commit and wait for success (PLAN R15, R18). If it
+   fails, fixing it comes before any other merge.
    A docs-only commit skips CI.
 4. Test-package tags (`margin-v2.7.0-test.<n>-windows` / `-macos`) go only on
    mainline commits whose public CI passed (PLAN R14).

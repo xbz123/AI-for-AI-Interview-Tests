@@ -1,15 +1,16 @@
 # Test release (user request 2026-11-03): pushing a test tag builds the unsigned temp
 # identity app on GitHub Actions and attaches it, with its BUILD-INFO, to that tag's
-# prerelease in the private xbz123/AI-for-AI-Interview-Tests, for download onto the user's
-# own test devices.
+# prerelease in xbz123/AI-for-AI-Interview-Tests, for download onto the user's own test
+# devices. The repository is public (PLAN R15), so these prereleases are public too.
 #   margin-v*-windows  tag a Windows-line commit: x64 NSIS installer
 #   margin-v*-macos    tag a Mac-line commit: Apple Silicon zip and dmg (dmg added at the
 #                      user's request 2026-11-09; both hold the same checked app)
 # The temp identity has its own name, app id and data directory, so it never reads the
 # release identity's or old Natively data. Nothing is signed or notarized. The gates are
-# not rerun here; they run in the public xbz123/margin CI. Only the private repository
-# runs this workflow, so the public one never publishes an app (S25). The tagged commit
-# is the corresponding source and stays in the private repository.
+# not rerun here; they run in this repository's public CI (PLAN R18), which must pass on
+# the tagged commit first. Only this repository runs this workflow (a fork skips it).
+# It publishes only the temp identity, unsigned, never the release identity. The tagged
+# commit, public in this repository, is the corresponding source.
 name: Margin test release
 
 on:
