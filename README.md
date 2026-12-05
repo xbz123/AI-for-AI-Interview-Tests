@@ -170,8 +170,10 @@ Cancellation cannot retract data already received by a provider. See
 Margin packages are **unsigned and not notarized**: there is no Apple Developer
 ID signature, no Apple notarization and no Windows code signature. Do not
 present them as signed. Your system will warn you the first time you open one.
-Only bypass the warning for a package you downloaded from this project's own
-release page.
+Releases are published on this repository's
+[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases),
+together with their corresponding source and license notices. Only bypass the
+warning for a package you downloaded from there.
 
 - **macOS (Apple Silicon).** Gatekeeper refuses to open the app on the first
   attempt and says that Apple cannot verify it; the exact wording depends on the

@@ -2,9 +2,11 @@
 # identity app on GitHub Actions and attaches it, with its BUILD-INFO, to that tag's
 # prerelease in xbz123/AI-for-AI-Interview-Tests, for download onto the user's own test
 # devices. The repository is public (PLAN R15), so these prereleases are public too.
-#   margin-v*-windows  tag a Windows-line commit: x64 NSIS installer
-#   margin-v*-macos    tag a Mac-line commit: Apple Silicon zip and dmg (dmg added at the
-#                      user's request 2026-11-09; both hold the same checked app)
+#   margin-v*-test.*-windows  tag a Windows-line commit: x64 NSIS installer
+#   margin-v*-test.*-macos    tag a Mac-line commit: Apple Silicon zip and dmg (dmg added at
+#                             the user's request 2026-11-09; both hold the same checked app)
+# Only test tags (margin-v<ver>-test.<n>-<platform>, PLAN R14) reach this workflow; release
+# tags without the test suffix go to margin-release.yml (AG-74).
 # The temp identity has its own name, app id and data directory, so it never reads the
 # release identity's or old Natively data. Nothing is signed or notarized. The gates are
 # not rerun here; they run in this repository's public CI (PLAN R18), which must pass on
@@ -15,14 +17,14 @@ name: Margin test release
 
 on:
   push:
-    tags: ['margin-v*-windows', 'margin-v*-macos']
+    tags: ['margin-v*-test.*-windows', 'margin-v*-test.*-macos']
 
 permissions:
   contents: write
 
 jobs:
   windows:
-    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && endsWith(github.ref_name, '-windows')
+    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && contains(github.ref_name, '-test.') && endsWith(github.ref_name, '-windows')
     runs-on: windows-2025
     timeout-minutes: 120
     defaults:
@@ -68,7 +70,7 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe" "$RUNNER_TEMP/BUILD-INFO-windows.txt" --clobber
 
   macos:
-    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && endsWith(github.ref_name, '-macos')
+    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && contains(github.ref_name, '-test.') && endsWith(github.ref_name, '-macos')
     runs-on: macos-15
     timeout-minutes: 75
     steps:
