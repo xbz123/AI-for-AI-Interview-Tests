@@ -1,0 +1,18 @@
+```python
+def find_second_largest(nums):
+    first = None
+    second = None
+
+    for num in nums:
+        if first is None or num > first:
+            second = first
+            first = num
+        elif num < first and (second is None or num > second):
+            second = num
+
+    return second
+```
+
+这里默认“第二大的数”指严格小于最大值的次大值（即去重后的第二大值）。算法使用两个变量分别记录当前的最大值和次大值，初始均设为空值。遍历列表时，如果当前元素大于最大值，就先把原最大值降级为次大值，再更新最大值；如果当前元素严格小于最大值且大于当前的次大值，则更新次大值。
+
+边界情况方面，当列表为空、只有一个元素，或者所有元素都相等时，不存在第二大的数，函数会返回空值；使用空值作为初始状态也可以正确处理负数列表。如果需要允许重复的最大值算作第二大（例如 `[5, 5, 3]` 返回 `5`），只需将条件中的严格小于改为小于等于即可。该解法只需遍历一次列表，时间复杂度为 $O(n)$，只使用了常数个额外变量，空间复杂度为 $O(1)$。
