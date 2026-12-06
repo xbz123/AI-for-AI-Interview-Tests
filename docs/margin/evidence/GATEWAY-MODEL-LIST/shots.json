@@ -1,0 +1,48 @@
+{
+  "shots": [
+    "gateway-model-list-dark.png",
+    "gateway-model-list-light.png"
+  ],
+  "checks": [
+    {
+      "theme": "dark",
+      "value": "vertex-flash",
+      "options": 20,
+      "selected": [
+        "vertex-flash"
+      ],
+      "rect": {
+        "top": 294,
+        "bottom": 534,
+        "height": 240
+      },
+      "viewport": 804,
+      "onTopCentre": true,
+      "onTopBottom": true
+    },
+    {
+      "theme": "light",
+      "value": "vertex-flash",
+      "options": 20,
+      "selected": [
+        "vertex-flash"
+      ],
+      "rect": {
+        "top": 294,
+        "bottom": 534,
+        "height": 240
+      },
+      "viewport": 804,
+      "onTopCentre": true,
+      "onTopBottom": true
+    }
+  ],
+  "panels": [
+    "",
+    "vertex-flash"
+  ],
+  "requests": [
+    "GET /v1/models"
+  ],
+  "blocked": []
+}

@@ -767,6 +767,8 @@ export const chinese: Readonly<Record<string, string>> = {
     'Gateway protocol': '网关协议',
     'Model': '模型',
     'Gateway model': '网关模型',
+    'Show fetched models': '显示已获取的模型',
+    'Fetched models': '已获取的模型',
     'Gateway thinking': '网关思考模式',
     'Gateway reasoning effort': '网关推理强度',
     'Gateway context window': '网关上下文窗口',
