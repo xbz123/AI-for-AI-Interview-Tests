@@ -46,3 +46,25 @@ node scripts/margin/isolation/run-node.mjs --allow-exec Electron tests/margin/da
 
 - 只检查默认打开时的状态。展开的下拉菜单、出错提示、会议进行中的浮窗内容、裁剪窗口和启动引导页（固定浅色背景，自带颜色）都没扫。
 - 只在 Windows 上跑过，macOS 没跑。
+
+## 真实模型实测（2026-12-06）
+
+在本机安装的 test.29（`a1b45adfa`，包含新提示词）上，用 Margin 里保存的 CPA 网关（OpenAI Chat Completions）的 `vertex-hydrogen` 跑 5 个用例，应用处于面试模式。用户授权（R7）最多 10 次真实调用，实际用了 5 次。原始结果在 [real-model/](real-model/)。
+
+- 网关模型：AGY 在设置页“兼容网关”里点“获取模型”，把模型从 `vertex-flash` 改成 `vertex-hydrogen`，确认图片支持后点“保存”。地址、协议和默认模型没变。会话模型切到 `llm-gateway:<网关id>:chat-completions:vertex-hydrogen`。
+- 用例 2、4、5 由 AGY 跑；用例 1、3 由主线程补跑。AGY 当时截图得到 0 字节文件，误以为 Windows 锁屏（常驻的 `LockApp.exe` 其实是挂起状态），停下来提问。主线程重试时截图正常。为了不让屏幕上的对话内容进入截图，题目用铺满每块屏幕的置顶窗口显示（[case1.shot.png](real-model/case1.shot.png)、[case3.shot.png](real-model/case3.shot.png)）。
+- 截图用例的调用方式和界面一致：`streamGeminiChat('Solve the question in this screenshot directly', [截图], …, { generationKind: 'interview', screenshotOnly: true })`。
+- 每个回答结束时，事件里的提供方和模型都是 `gateway` / `vertex-hydrogen`，状态 `completed`。
+- 测完后会话模型切回 `gemini-3.1-flash-lite`；网关保存的模型保留为 `vertex-hydrogen`。
+
+| 用例 | 输入 | 期望 | 回答开头 | 结果 |
+| --- | --- | --- | --- | --- |
+| 1 | 截图：回文判断，没写语言 | Python | 直接给 ```` ```python ```` 双指针代码，再讲思路 | 通过；[case1.py](real-model/case1.py) 4 条断言通过 |
+| 2 | 打字：“写一个函数，返回列表里第二大的数” | Python | ```` ```python ```` 代码块 | 通过；[case2.py](real-model/case2.py) 3 条断言通过 |
+| 3 | 截图：两数之和 + Java `class Solution` 模板 | Java | ```` ```java ```` 补全模板里的 `twoSum` | 通过（没编译） |
+| 4 | 打字：“不要写代码，只用伪代码说一下二分查找的思路” | 伪代码 | 一段说明加中文伪代码，没有 Python | 通过 |
+| 5 | 语音（TTS）：“请你写一个函数，把一个整数列表里的零都移到末尾，保持其他元素顺序”，再点“该怎么回答？” | Python | ```` ```python ```` 双指针代码 | 通过；[case5.py](real-model/case5.py) 3 条断言通过 |
+
+断言脚本用 `python -I` 加 10 秒超时运行，代码是模型原样输出加上断言。耗时（从发出到结束）：用例 1 约 20 秒，2 约 12 秒，3 约 8 秒，4 约 9 秒，5 约 16 秒。
+
+没覆盖的：每个用例只跑了 1 次，没测回答是否稳定；只测了 `vertex-hydrogen` 一个模型和 Windows；用例 5 的 TTS 声音同时被麦克风那一路收到，转写里多了一条“用户”文字，没有影响回答。
