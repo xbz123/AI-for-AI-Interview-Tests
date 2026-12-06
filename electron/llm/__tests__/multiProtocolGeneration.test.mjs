@@ -116,7 +116,8 @@ test('real SDK text/image serialization, saved opaque target, test and model lis
     else { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ choices: [{ message: { content: 'ANSWER' }, finish_reason: 'stop' }] })); }
   }, async base => {
     for (const [id, protocol] of [['gw-chat', 'chat-completions'], ['gw-responses', 'responses'], ['gw-messages', 'messages'], ['gw-second', 'chat-completions']]) {
-      const config = gatewayOf(id, protocol, `${base}/v1/`, { imageSupportConfirmedFor: JSON.stringify(['gateway', id, protocol, `${base}/v1`, 'opaque-model']) });
+      // Nothing is marked: a gateway sends images by default.
+      const config = gatewayOf(id, protocol, `${base}/v1/`);
       const helper = new LLMHelper();
       helper.getProviderScopePolicy = () => ({});
       // The same wire model on an official provider keeps its own key and address.
