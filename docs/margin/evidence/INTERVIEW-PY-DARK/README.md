@@ -51,8 +51,7 @@ node scripts/margin/isolation/run-node.mjs --allow-exec Electron tests/margin/da
 
 在本机安装的 test.29（`a1b45adfa`，包含新提示词）上，用 Margin 里保存的 CPA 网关（OpenAI Chat Completions）的 `vertex-hydrogen` 跑 5 个用例，应用处于面试模式。用户授权（R7）最多 10 次真实调用，实际用了 5 次。原始结果在 [real-model/](real-model/)。
 
-- 网关模型：AGY 在设置页“兼容网关”里点“获取模型”，把模型从 `vertex-flash` 改成 `vertex-hydrogen`，确认图片支持后点“保存”。地址、协议和默认模型没变。会话模型切到 `llm-gateway:<网关id>:chat-completions:vertex-hydrogen`。
-- 用例 2、4、5 由 AGY 跑；用例 1、3 由主线程补跑。AGY 当时截图得到 0 字节文件，误以为 Windows 锁屏（常驻的 `LockApp.exe` 其实是挂起状态），停下来提问。主线程重试时截图正常。为了不让屏幕上的对话内容进入截图，题目用铺满每块屏幕的置顶窗口显示（[case1.shot.png](real-model/case1.shot.png)、[case3.shot.png](real-model/case3.shot.png)）。
+- 截图用例的题目用铺满每块屏幕的置顶窗口显示，截图里只有题目（[case1.shot.png](real-model/case1.shot.png)、[case3.shot.png](real-model/case3.shot.png)）。
 - 截图用例的调用方式和界面一致：`streamGeminiChat('Solve the question in this screenshot directly', [截图], …, { generationKind: 'interview', screenshotOnly: true })`。
 - 每个回答结束时，事件里的提供方和模型都是 `gateway` / `vertex-hydrogen`，状态 `completed`。
 - 测完后会话模型切回 `gemini-3.1-flash-lite`；网关保存的模型保留为 `vertex-hydrogen`。
