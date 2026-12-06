@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Loader2, RefreshCw, Server, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, Loader2, RefreshCw, Server, Trash2 } from 'lucide-react';
 import { LLM_PROTOCOLS, gatewayTarget, type GatewayConfiguration, type GatewaySummary, type LlmProtocol } from '../../types/llmTarget';
 import { imageSupportTarget } from '../../types/modelImageSupport';
 import { reasoningOptions, validateReasoning } from '../../types/modelReasoning';
@@ -28,7 +28,6 @@ interface GatewayPanelProps {
 /** One compatible gateway with its own address, protocol, model and key. It never uses an official provider's settings. */
 export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, onRemoved }) => {
     const { t } = useI18n();
-    const listId = useId();
     const saved = draftOf(gateway);
     const [draft, setDraft] = useState<Draft>(saved);
     const [key, setKey] = useState('');
@@ -165,11 +164,8 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, on
                         {LLM_PROTOCOLS.map(protocol => <option key={protocol} value={protocol}>{PROTOCOL_NAMES[protocol]}</option>)}
                     </select>
                 </label>
-                <label className="block text-xs text-text-secondary">{t('Model')}
-                    <input aria-label={t('Gateway model')} list={listId} value={draft.model} placeholder={t('Model ID')} className={field}
-                        onChange={e => { const model = e.target.value; edit(prev => ({ ...prev, model, reasoning: undefined, imageSupportConfirmedFor: undefined })); }} />
-                    <datalist id={listId}>{models.map(model => <option key={model.id} value={model.id}>{model.label}</option>)}</datalist>
-                </label>
+                <ModelField value={draft.model} models={models}
+                    onChange={model => edit(prev => ({ ...prev, model, reasoning: undefined, imageSupportConfirmedFor: undefined }))} />
             </div>
             {reasoning && (reasoning.thinking.length > 0 || reasoning.effort.length > 0) && <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {reasoning.thinking.length > 0 && <label className="block text-xs text-text-secondary">{t('Thinking')}
@@ -219,6 +215,83 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, on
         </section>
     );
 };
+
+/**
+ * The gateway's model ID: free text, plus the fetched models as a list that always shows every
+ * fetched model (a native datalist hides the ones that do not match the typed text). Without a
+ * fetched list it is a plain text field.
+ */
+function ModelField({ value, models, onChange }: { value: string; models: { id: string; label: string }[]; onChange: (model: string) => void }) {
+    const { t } = useI18n();
+    const id = useId();
+    const inputId = `${id}-input`, listId = `${id}-list`;
+    const box = useRef<HTMLDivElement>(null);
+    const input = useRef<HTMLInputElement>(null);
+    const list = useRef<HTMLUListElement>(null);
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState(-1);
+    const hasList = models.length > 0;
+    const expanded = open && hasList;
+
+    const show = () => { setActive(Math.max(0, models.findIndex(model => model.id === value))); setOpen(true); };
+    const choose = (model: string) => { onChange(model); setOpen(false); input.current?.focus(); };
+
+    useEffect(() => {
+        if (!expanded) return;
+        const outside = (event: MouseEvent) => { if (!box.current?.contains(event.target as Node)) setOpen(false); };
+        document.addEventListener('mousedown', outside);
+        return () => document.removeEventListener('mousedown', outside);
+    }, [expanded]);
+    useEffect(() => {
+        if (expanded && active >= 0) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
+    }, [expanded, active]);
+
+    const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+        if (!hasList) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (!expanded) { show(); return; }
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            setActive(index => (index + step + models.length) % models.length);
+        } else if (event.key === 'Enter' && expanded && active >= 0 && active < models.length) {
+            event.preventDefault(); choose(models[active].id);
+        } else if (event.key === 'Escape' && expanded) {
+            event.preventDefault(); event.stopPropagation(); setOpen(false);
+        } else if (event.key === 'Tab') setOpen(false);
+    };
+
+    return (
+        <div className="block text-xs text-text-secondary">
+            <label htmlFor={inputId}>{t('Model')}</label>
+            <div ref={box} className="relative">
+                <input id={inputId} ref={input} aria-label={t('Gateway model')} value={value} placeholder={t('Model ID')} autoComplete="off"
+                    className={hasList ? `${field} pr-8` : field}
+                    {...(hasList ? { role: 'combobox', 'aria-expanded': expanded, 'aria-controls': listId, 'aria-autocomplete': 'none' as const,
+                        'aria-activedescendant': expanded && active >= 0 ? `${id}-option-${active}` : undefined } : {})}
+                    onClick={() => { if (hasList) { if (expanded) setOpen(false); else show(); } }}
+                    onKeyDown={onKeyDown} onChange={e => onChange(e.target.value)} />
+                {hasList && <button type="button" tabIndex={-1} aria-label={t('Show fetched models')} aria-expanded={expanded} aria-controls={listId}
+                    className="absolute right-1 bottom-0 top-1 flex items-center px-1.5 text-text-secondary hover:text-text-primary"
+                    onMouseDown={e => e.preventDefault()} onClick={() => { input.current?.focus(); if (expanded) setOpen(false); else show(); }}>
+                    <ChevronDown size={14} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                </button>}
+                {expanded && <ul id={listId} ref={list} role="listbox" aria-label={t('Fetched models')}
+                    className="absolute left-0 right-0 top-full mt-1 z-50 max-h-60 overflow-y-auto custom-scrollbar p-1 bg-bg-elevated border border-border-muted rounded-lg shadow-xl">
+                    {models.map((model, index) => {
+                        const selected = model.id === value;
+                        return <li key={model.id} id={`${id}-option-${index}`} role="option" aria-selected={selected}
+                            className={`flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer text-xs ${index === active ? 'bg-bg-item-surface' : ''} ${selected ? 'text-accent-primary font-medium' : 'text-text-primary'}`}
+                            onMouseDown={e => e.preventDefault()} onMouseEnter={() => setActive(index)} onClick={() => choose(model.id)}>
+                            <Check size={12} className={`shrink-0 ${selected ? '' : 'invisible'}`} aria-hidden="true" />
+                            <span className="truncate">{model.id}</span>
+                            {model.label && model.label !== model.id && <span className={`truncate font-normal ${index === active ? '' : 'text-text-secondary'}`}>{model.label}</span>}
+                        </li>;
+                    })}
+                </ul>}
+            </div>
+        </div>
+    );
+}
 
 function withReasoning(prev: Draft, key: 'effort' | 'thinking', value: string): Draft {
     const next = { ...prev.reasoning, [key]: value || undefined };
