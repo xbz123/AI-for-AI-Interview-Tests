@@ -615,19 +615,20 @@ test('manual send clears the draft before completion and preserves the next iden
 });
 
 // old line 658
-test('AG33 unknown image capability preserves the real renderer input and attachment; explicit confirmation enables retry', async () => {
+test('AG33 gateway image support turned off preserves the real renderer input and attachment; turning it back on enables retry', async () => {
   const original = (await overlay.evaluate(() => window.electronAPI.getStoredCredentials())).gateways.find(item => item.id === answerGateway);
-  const unconfirmed = { ...original }; delete unconfirmed.imageSupportConfirmedFor;
+  assert.equal(original.imageSupportDisabledFor, undefined, 'a new gateway sends images by default');
+  const turnedOff = { ...original, imageSupportDisabledFor: JSON.stringify(['gateway', original.id, original.protocol, original.baseUrl, original.model]) };
   const input = overlayInput();
   const before = mock.chatRequests().length;
   try {
-    assert.equal((await overlay.evaluate(config => window.electronAPI.setGatewayConfiguration(config), unconfirmed)).ok, true);
+    assert.equal((await overlay.evaluate(config => window.electronAPI.setGatewayConfiguration(config), turnedOff)).ok, true);
     const removeAll = overlay.getByRole('button', { name: 'Remove all' });
     if (await removeAll.count()) await removeAll.click();
     await pressScreenshotShortcut();
     await waitPage(overlay, () => document.querySelector('img[alt="Screenshot 1"]')?.src.startsWith('data:image'));
     await typeAndEnter('AG33 image confirmation question');
-    await waitText('Image support is unconfirmed', { timeoutMs: 15_000 });
+    await waitText('Image support is turned off for this gateway model', { timeoutMs: 15_000 });
     assert.equal(await input.inputValue(), 'AG33 image confirmation question');
     assert.equal(await overlay.locator('img[alt="Screenshot 1"]').count(), 1);
     assert.equal(mock.chatRequests().length, before);

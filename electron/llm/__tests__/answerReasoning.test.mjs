@@ -60,11 +60,23 @@ test('S48 image guard: listed allows, documented false refuses, unknown refuses,
     legacy({ ...GPT54, baseUrl: 'http://127.0.0.1:9999/v1' })]) {
     assert.throws(() => images.assertModelImageSupport(unknown), /not been verified yet.*attachments were kept/);
   }
-  // A gateway keeps its own confirmation rule.
+  // An official target has no manual switch: a stored "off" neither refuses a listed model nor unlocks an unknown one.
+  images.assertModelImageSupport({ ...LITE, imageSupportDisabledFor: images.imageSupportTarget(LITE) });
+  assert.throws(() => images.assertModelImageSupport({ ...V4_PRO, imageSupportDisabledFor: images.imageSupportTarget(V4_PRO) }), /does not support images/);
+});
+
+test('gateway image support is on by default and refused only when turned off for the exact current binding', () => {
   const gateway = { provider: 'gateway', gatewayId: 'gw-1', protocol: 'responses', baseUrl: 'https://api.openai.com/v1', model: 'gpt-5.4' };
-  assert.throws(() => images.assertModelImageSupport(gateway), /unconfirmed/);
-  images.assertModelImageSupport(legacy(gateway));
-  assert.throws(() => images.assertModelImageSupport({ ...legacy(gateway), gatewayId: 'gw-2' }), /unconfirmed/, 'another gateway cannot reuse it');
+  const off = target => ({ ...target, imageSupportDisabledFor: images.imageSupportTarget(target) });
+  images.assertModelImageSupport(gateway);
+  // A retired confirmation changes nothing.
+  images.assertModelImageSupport({ ...gateway, imageSupportConfirmedFor: images.imageSupportTarget(gateway) });
+  assert.throws(() => images.assertModelImageSupport(off(gateway)),
+    error => error.message === images.GATEWAY_IMAGES_OFF && /turned off for this gateway model.*attachments were kept/.test(error.message));
+  // A changed model, protocol, address or gateway is a new binding and sends images again.
+  for (const changed of [{ model: 'gpt-5.5' }, { protocol: 'chat-completions' }, { baseUrl: 'https://other.example/v1' }, { gatewayId: 'gw-2' }]) {
+    images.assertModelImageSupport({ ...off(gateway), ...changed });
+  }
 });
 
 test('S48 each model offers its own native levels: default first, off only where documented, no normalising', () => {

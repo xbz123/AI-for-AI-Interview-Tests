@@ -14,8 +14,8 @@ const action = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-border-
 const base = (url: string) => url.trim().replace(/\/+$/, '');
 const draftOf = (gateway?: GatewaySummary): Draft => gateway ? { protocol: gateway.protocol, baseUrl: gateway.baseUrl, model: gateway.model,
     ...(gateway.reasoning ? { reasoning: gateway.reasoning } : {}), ...(gateway.contextWindowTokens !== undefined ? { contextWindowTokens: gateway.contextWindowTokens } : {}),
-    ...(gateway.imageSupportConfirmedFor ? { imageSupportConfirmedFor: gateway.imageSupportConfirmedFor } : {}) } : EMPTY;
-const fingerprint = (draft: Draft) => JSON.stringify([draft.protocol, base(draft.baseUrl), draft.model.trim(), draft.reasoning ?? null, draft.contextWindowTokens ?? null, draft.imageSupportConfirmedFor ?? null]);
+    ...(gateway.imageSupportDisabledFor ? { imageSupportDisabledFor: gateway.imageSupportDisabledFor } : {}) } : EMPTY;
+const fingerprint = (draft: Draft) => JSON.stringify([draft.protocol, base(draft.baseUrl), draft.model.trim(), draft.reasoning ?? null, draft.contextWindowTokens ?? null, draft.imageSupportDisabledFor ?? null]);
 const origin = (url: string) => { try { return new URL(url.trim()).origin; } catch { return undefined; } };
 
 interface GatewayPanelProps {
@@ -152,7 +152,7 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, on
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <label className="block text-xs text-text-secondary">{t('Gateway URL')}
                     <input aria-label={t('Gateway URL')} value={draft.baseUrl} placeholder="https://gateway.example/v1" className={field}
-                        onChange={e => { const value = e.target.value; edit(prev => ({ ...prev, baseUrl: value, imageSupportConfirmedFor: undefined })); }} />
+                        onChange={e => { const value = e.target.value; edit(prev => ({ ...prev, baseUrl: value, imageSupportDisabledFor: undefined })); }} />
                 </label>
                 <label className="block text-xs text-text-secondary">{t('Gateway API key')}
                     <input type="password" aria-label={t('Gateway API key')} value={key} placeholder={gateway?.hasKey ? '••••••••••••' : 'sk-...'} className={field}
@@ -160,12 +160,12 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, on
                 </label>
                 <label className="block text-xs text-text-secondary">{t('Protocol')}
                     <select aria-label={t('Gateway protocol')} value={draft.protocol} className={field}
-                        onChange={e => { const protocol = e.target.value as LlmProtocol; setModels([]); edit(prev => ({ ...prev, protocol, reasoning: undefined, imageSupportConfirmedFor: undefined })); }}>
+                        onChange={e => { const protocol = e.target.value as LlmProtocol; setModels([]); edit(prev => ({ ...prev, protocol, reasoning: undefined, imageSupportDisabledFor: undefined })); }}>
                         {LLM_PROTOCOLS.map(protocol => <option key={protocol} value={protocol}>{PROTOCOL_NAMES[protocol]}</option>)}
                     </select>
                 </label>
                 <ModelField value={draft.model} models={models}
-                    onChange={model => edit(prev => ({ ...prev, model, reasoning: undefined, imageSupportConfirmedFor: undefined }))} />
+                    onChange={model => edit(prev => ({ ...prev, model, reasoning: undefined, imageSupportDisabledFor: undefined }))} />
             </div>
             {reasoning && (reasoning.thinking.length > 0 || reasoning.effort.length > 0) && <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {reasoning.thinking.length > 0 && <label className="block text-xs text-text-secondary">{t('Thinking')}
@@ -191,10 +191,10 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway, onSaved, on
                     <span className="block text-[10px] mt-1">{t('Informational only. Requests are never refused or shortened because of it.')}</span>
                 </label>
                 {imageBinding ? <label className="block text-xs text-text-secondary self-center"><input type="checkbox" aria-label={t('Gateway model supports images')}
-                    checked={draft.imageSupportConfirmedFor === imageBinding}
-                    onChange={e => { const checked = e.target.checked; edit(prev => ({ ...prev, imageSupportConfirmedFor: checked ? imageBinding : undefined })); }} /> {t('This model supports images')}
-                    <span className="block text-[10px] mt-1">{t('Image support is unknown for gateways until you confirm it for this exact gateway, protocol and model.')}</span>
-                </label> : <p className="text-[10px] text-text-secondary self-center">{t('Image support is unknown for gateways until you confirm it for this exact gateway, protocol and model.')}</p>}
+                    checked={draft.imageSupportDisabledFor !== imageBinding}
+                    onChange={e => { const checked = e.target.checked; edit(prev => ({ ...prev, imageSupportDisabledFor: checked ? undefined : imageBinding })); }} /> {t('This model supports images')}
+                    <span className="block text-[10px] mt-1">{t('Images are sent to gateway models by default. Turning this off applies to this exact gateway, protocol and model.')}</span>
+                </label> : <p className="text-[10px] text-text-secondary self-center">{t('Images are sent to gateway models by default. Turning this off applies to this exact gateway, protocol and model.')}</p>}
             </div>
             <div className="flex flex-wrap items-center gap-2">
                 <button type="button" className={action} disabled={busy !== null} onClick={() => { void save(); }}>

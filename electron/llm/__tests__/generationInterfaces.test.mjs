@@ -535,18 +535,42 @@ test('S48 an unlisted official model sends no images, an older confirmation cann
   assert.equal(self.getTaskMetadata(task).attempts, 1);
 });
 
-test('AG33 custom endpoint with a vendor model ID remains unknown; known text-only model cannot be overridden', async () => {
-  for (const config of [
-    // A gateway with a vendor model ID is still a gateway: image support stays unknown until confirmed.
-    { provider: 'gateway', gatewayId: 'gw-vendor-id', protocol: 'gemini', model: 'gemini-3.1-pro-preview', baseUrl: 'https://compatible.example' },
-    { provider: 'gemini', protocol: 'gemini', model: 'toString' },
-    { provider: 'groq', protocol: 'chat-completions', model: 'llama-3.3-70b-versatile', imageSupportConfirmedFor: JSON.stringify(['groq', 'chat-completions', 'https://api.groq.com/openai/v1', 'llama-3.3-70b-versatile']) },
+test('AG33 a gateway with a vendor model ID sends images unless turned off; an official unknown or text-only model cannot be overridden', async () => {
+  // A gateway with a vendor model ID is still a gateway: images are on by default, not taken from the vendor record.
+  const gateway = { provider: 'gateway', gatewayId: 'gw-vendor-id', protocol: 'gemini', model: 'gemini-3.1-pro-preview', baseUrl: 'https://compatible.example' };
+  const binding = JSON.stringify(['gateway', 'gw-vendor-id', 'gemini', 'https://compatible.example', 'gemini-3.1-pro-preview']);
+  for (const [config, refused] of [
+    [gateway, undefined],
+    [{ ...gateway, imageSupportDisabledFor: binding }, /Image support is turned off for this gateway model\. .*attachments were kept\.$/],
+    [{ provider: 'gemini', protocol: 'gemini', model: 'toString', imageSupportDisabledFor: 'anything' }, /not been verified yet/],
+    [{ provider: 'groq', protocol: 'chat-completions', model: 'llama-3.3-70b-versatile', imageSupportConfirmedFor: JSON.stringify(['groq', 'chat-completions', 'https://api.groq.com/openai/v1', 'llama-3.3-70b-versatile']) }, /does not support/],
   ]) {
     const { self, requests } = helper(); self.selectedTarget = config; self.currentModelId = config.model;
     self.gatewayClients = new Map([['gw-vendor-id', self.client]]);
     self.groqClient = { chat: { completions: { create: () => { throw Error('must not send'); } } } };
-    await assert.rejects(() => collect(self.streamChat('QUESTION', ['image'])), config.provider === 'gateway' ? /unconfirmed/ : config.provider === 'groq' ? /does not support/ : /not been verified yet/);
+    if (!refused) { await collect(self.streamChat('QUESTION', ['image'])); assert.equal(requests.length, 1); continue; }
+    await assert.rejects(() => collect(self.streamChat('QUESTION', ['image'])), refused);
     assert.equal(requests.length, 0);
+  }
+});
+
+test('a backup gateway sends images by default and is refused before sending once they are turned off for it', async () => {
+  const gateway = { id: 'gw-backup', protocol: 'gemini', baseUrl: 'https://compatible.example', model: 'gw-model' };
+  const binding = JSON.stringify(['gateway', 'gw-backup', 'gemini', 'https://compatible.example', 'gw-model']);
+  for (const disabled of [undefined, binding]) {
+    const { self, requests } = helper((_, n) => { if (n === 1) throw Object.assign(Error('unavailable'), { status: 503 }); return packet('backup'); });
+    self.gateways = { [gateway.id]: gateway }; self.gatewayClients = new Map([[gateway.id, self.client]]);
+    self.setGenerationPolicy({ ...policy('llm-gateway:gw-backup:gemini:gw-model'), ...(disabled ? { backupImageSupportDisabledFor: disabled } : {}) });
+    const task = self.beginGenerationTask();
+    const run = collect(self.runGenerationStream(() => self.streamChat('QUESTION', ['image']), 'interview', undefined, task));
+    if (!disabled) {
+      assert.equal(await run, 'backup');
+      assert.deepEqual(requests.map(r => r.model), ['gemini-3.1-flash-lite', 'gw-model']);
+      assert.ok(requests[1].contents.some(part => part.inlineData), 'the backup received the image');
+    } else {
+      await assert.rejects(run, /Image support is turned off for this gateway model\..*attachments were kept/);
+      assert.equal(requests.length, 1, 'the turned-off backup was never sent');
+    }
   }
 });
 
