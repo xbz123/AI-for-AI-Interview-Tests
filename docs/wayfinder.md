@@ -12,7 +12,6 @@
 
 ## Waiting
 
-- **面试代码题默认 Python + 暗色文字修复** — 分支 `claude/interview-python-dark-text`（从 `main` `266b74ab1` 开出），还没提交、没推送。两项改动：面试提示词的编程题规则改为直接给完整可运行代码、默认 Python 3、不用伪代码代替（[U8](product.md#u8)，README 说明在附加指令里改语言或形式）；暗色主题下没写文字颜色的元素继承默认黑色，改为 body 跟随 `--text-primary` 并按主题设 `color-scheme`。修复前后 DOM 检查（暗色近黑文字 8 → 0）见[证据](margin/evidence/INTERVIEW-PY-DARK/README.md)。已跑（AGY `gemini-4-neon` 执行，主线程复核）：构建、类型检查、改到的提示词单测、新 CSS 契约单测、新 e2e 测试 `tests/margin/dark-text.test.mjs`（1/1）、修复前后 DOM 检查，以及完整本地门禁（[gates](margin/evidence/INTERVIEW-PY-DARK/gates/summary.json)：7 步通过，9 步失败都属本机已知基线：vite/tsc ENOENT、guard-selftest、12 个符号链接 EPERM、regression/storage/practice-demo/outbound-renderer）。新 e2e 测试不在门禁步骤里，要不要加一步待用户决定；没做真实模型实测（需用户按 R7 授权）；next：用户决定提交、推送和公开 CI。
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
 - **Mac 实测** — 2026-12-02 用户报告：Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。Answer / Stop 口述（test.9 起）、代理，以及 test.28 的 B-01 修复权限和练习模式彩排还没在 Mac 上测；阶段 6 签收还没正式确认；resume：[口述记录](margin/evidence/answer-dictation/README.md)。
 - **阶段 6 用户签收** — 实际采集、Zoom/腾讯会议共享接收端和真实服务质量仍待实测；只测核心场景，不做 SHA256 核对；resume：[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
@@ -30,6 +29,7 @@
 
 ## Done (rolling)
 
+- 面试代码题默认 Python 与暗色文字修复（2026-12-06 合入 `main` 的 `9acea9e0f`）：面试提示词的编程题（含简单题）直接给完整可运行代码、默认 Python 3、不用伪代码代替（[U8](product.md#u8)，README 说明在附加指令里改语言或形式）；暗色主题下没写文字颜色的元素改为跟随 `--text-primary`，并按主题设 `color-scheme`，DOM 检查暗色近黑文字 8 → 0（[证据](margin/evidence/INTERVIEW-PY-DARK/README.md)）。本地门禁 9 步失败都属本机已知基线；公开 CI 在 `9acea9e0f` 上 Margin gates 通过（`47608413595`）。新 e2e 测试 `tests/margin/dark-text.test.mjs` 不在门禁步骤里；新提示词没用真实模型实测。
 - 启用正式 Margin 身份（AG-62，2026-12-04 合入 `main` 的 `9ffec4b13`）：删除正式包只能在 GitHub Actions 里运行的守卫，构建仍只在 CI；同时按用户决定写明首发不签名（README 说明打开方法）、现有图标即最终图标、Windows 只在一台 Win11 上测过。公开 CI 在 `9ffec4b13` 上 macOS 门禁（`47345761189`）和 Windows 编译与单测（`47345768120`）都通过；开启打包的重跑（`47347605005`、`47347610827`）在两个平台都打出正式包并在临时目录启动成功。CI 里的启动带 CI 环境变量，“CI 外能启动”由单元测试覆盖；正式包在真实 Mac 和 Windows 上安装启动没测；[记录](margin/evidence/AG-62-RUNTIME/summary.json)。
 - 本地上下文上限与缓存（2026-12-03 合入 `main` 的 `26b1b2e16`）：按 2026-12-02 用户决定，上限改为最多 8 个文件、单个 64 KiB、合计 128 KiB；本地上下文前缀做了提示缓存（Claude 缓存断点、OpenAI `prompt_cache_key`、OpenAI 和 DeepSeek 流式请求带 `stream_options`），每次回答记录一行缓存用量日志。公开 CI 在 `26b1b2e16` 上 macOS 门禁（`47171008020`）和 Windows 编译与单测（`47171014518`）都通过。真实服务上的缓存命中和 DeepSeek 是否接受 `stream_options` 没验证，Gemini 显式缓存因隐私考虑暂不做；记录：[LC-LIMITS](margin/evidence/LC-LIMITS/summary.json)、[LC-CACHE](margin/evidence/LC-CACHE/summary.json)。
 - 删除死代码路径（REF-10，2026-12-02 合入 `main`）：按架构审计分三批删除屏幕上下文链路、追问细化与冷却、无人调用的通道、事件和桥接成员、自定义笔记等，数据库结构保留；发往模型的提示词删前删后逐字节一致，并入练习模式后重新核对仍无人使用。公开 CI 在 `6d931c3ca` 上 Windows 和完整 macOS 门禁（含 regression、storage、practice-demo）都通过；[记录](margin/evidence/REF-10/acceptance.md)。
