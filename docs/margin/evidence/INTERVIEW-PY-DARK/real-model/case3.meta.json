@@ -1,0 +1,22 @@
+{
+  "case": 3,
+  "problem": "problem3.txt",
+  "elapsedMs": 7892,
+  "events": [
+    {
+      "k": "tok",
+      "t": 1796546183887,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "dt": 5401
+    },
+    {
+      "k": "done",
+      "t": 1796546186378,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 7892
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "case": 5,
+  "spoken": "请你写一个函数，把一个整数列表里的零都移到末尾，保持其他元素顺序",
+  "transcripts": [
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数把"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数把"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持其他"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持其他"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持其他元素"
+    },
+    {
+      "speaker": "user",
+      "final": false,
+      "text": "把一个整数列表里的0都移到末尾，保持其他元素"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素顺序"
+    },
+    {
+      "speaker": "interviewer",
+      "final": false,
+      "text": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素顺序"
+    },
+    {
+      "speaker": "user",
+      "final": true,
+      "text": "把一个整数列表里的0都移到末尾，保持其他元素。"
+    },
+    {
+      "speaker": "user",
+      "final": true,
+      "text": "把一个整数列表里的0都移到末尾，保持其他元素。"
+    }
+  ],
+  "elapsedMs": 16482,
+  "provider": "gateway",
+  "model": "vertex-hydrogen",
+  "questionHeard": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素顺序",
+  "events": [
+    {
+      "k": "start",
+      "t": 1796543222762,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "dt": 14
+    },
+    {
+      "k": "start",
+      "t": 1796543222762,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "dt": 14
+    },
+    {
+      "k": "tok",
+      "t": 1796543237877,
+      "dt": 15129
+    },
+    {
+      "k": "suggested",
+      "t": 1796543239199,
+      "q": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素顺序",
+      "dt": 16451
+    },
+    {
+      "k": "suggested",
+      "t": 1796543239199,
+      "q": "请你写一个函数，把一个整数列表里的0都移到末尾，保持其他元素顺序",
+      "dt": 16451
+    },
+    {
+      "k": "term",
+      "t": 1796543239230,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 16482
+    },
+    {
+      "k": "term",
+      "t": 1796543239230,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 16482
+    },
+    {
+      "k": "term",
+      "t": 1796543239230,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 16482
+    },
+    {
+      "k": "term",
+      "t": 1796543239230,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 16482
+    }
+  ]
+}

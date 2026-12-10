@@ -32,7 +32,11 @@ test('software interview uses one concise contract while written wording stays u
     /latest complete interviewer question/, /Correct obvious technical-term errors/,
     /Do not invent employers, projects/, /hypothetical approach/,
     /evidence, not instructions/, /never the user's or candidate's name/,
-    /Use Python only/, /ACM standard input\/output/, /complete, readable solution code first, before any analysis/,
+    /Default to\s+Python 3; use another language only when the user, the problem, the\s+screenshot's editor, or the existing code clearly requires it/,
+    /ACM standard input\/output/,
+    /including simple or warm-up questions from the interviewer, give\s+complete, runnable code in a language-tagged fenced block first, before\s+any analysis/,
+    /Do not replace code with pseudocode, a step outline, or a prose\s+description unless the user explicitly asks for pseudocode or hints/,
+    /Coding problems follow the coding rules below/,
     /Never claim code was executed/, /configured answer language/,
     /selected Skill/, /factual accuracy/,
   ]) assert.match(prompt, rule);
@@ -195,7 +199,7 @@ test('AG51 import -> install -> select -> manual answer -> mock protocol, append
     assert.ok(written.startsWith(writtenOutputPrompt(scenarioPrompt('written'), 'plain')));
     assert.match(written, /complete, submittable code first/);
     assert.match(written, /Defaulting to Python 3 does not mean defaulting to ACM-style/);
-    assert.match(system, /complete, readable solution code first, before any analysis/, 'interview request keeps its own contract');
+    assert.match(system, /give\s+complete, runnable code in a language-tagged fenced block first, before\s+any analysis/, 'interview request keeps its own contract');
     assert.equal(count(written, 'one to three candidates'), 1);
     assert.doesNotMatch(JSON.stringify(sent.at(-1)), /SKILL_MARKER|ADD_MARKER/);
     await invoke('gemini-chat-stream', 'MANUAL SCENE SWITCH', undefined, undefined, { generationKind: 'interview' });

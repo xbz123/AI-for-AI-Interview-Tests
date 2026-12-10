@@ -1578,7 +1578,19 @@ body,
 
 body {
   margin: 0;
+  /* Text with no colour class follows the theme instead of the browser's default black,
+     which is unreadable on the dark surfaces (INTERVIEW-PY-DARK). */
+  color: var(--text-primary);
   /* cursor: default; -> Removed to let app dictate cursor */
+}
+
+/* Native controls (select menus, scrollbars, field defaults) follow the app theme. */
+:root {
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
 }
 
 /* Scrollbar Styling - Minimal macOS Hidden style */

@@ -1,7 +1,7 @@
 import type { ModelTarget } from './llmTarget';
 import { OFFICIAL_ENDPOINTS, officialCapability } from './modelCapabilities';
 
-type ImageTarget = Pick<ModelTarget, 'provider' | 'protocol' | 'baseUrl' | 'model' | 'gatewayId' | 'imageSupportConfirmedFor'>;
+type ImageTarget = Pick<ModelTarget, 'provider' | 'protocol' | 'baseUrl' | 'model' | 'gatewayId' | 'imageSupportDisabledFor'>;
 
 export const PROVIDER_IMAGE_ENDPOINTS = OFFICIAL_ENDPOINTS;
 
@@ -21,16 +21,17 @@ export function knownModelImageSupport(config: ImageTarget): boolean | undefined
 
 export const IMAGE_UNVERIFIED = 'Image input for this model has not been verified yet, so images are not sent. Select another model; your attachments were kept.';
 
+export const GATEWAY_IMAGES_OFF = 'Image support is turned off for this gateway model. Turn it on in Settings or select another model; your attachments were kept.';
+
 /**
  * Official targets follow the capability record only: supported is allowed, unsupported or unknown is
- * refused, and no stored confirmation overrides it. A gateway needs its own exact confirmation.
+ * refused, and no stored setting overrides it. A gateway accepts images unless the user turned them
+ * off for its exact current binding.
  */
 export function assertModelImageSupport(config: ImageTarget): void {
   const known = knownModelImageSupport(config);
   if (known === true) return;
   if (known === false) throw new Error('This model does not support images. Select another model; your attachments were kept.');
   if (config.provider !== 'gateway') throw new Error(IMAGE_UNVERIFIED);
-  if (config.imageSupportConfirmedFor !== imageSupportTarget(config)) {
-    throw new Error('Image support is unconfirmed for this model and endpoint. Check the provider model documentation and confirm image support in Settings.');
-  }
+  if (config.imageSupportDisabledFor === imageSupportTarget(config)) throw new Error(GATEWAY_IMAGES_OFF);
 }

@@ -71,8 +71,8 @@ export const AIProvidersSettings: React.FC = () => {
         savedPolicy.current = policy;
         // Follow the saved target without overwriting unsaved backup or timeout edits.
         setGenerationPolicy(draft => draft.backupModel === previous.backupModel
-            && draft.backupImageSupportConfirmedFor === previous.backupImageSupportConfirmedFor
-            ? { ...draft, backupModel: policy.backupModel, backupImageSupportConfirmedFor: policy.backupImageSupportConfirmedFor } : draft);
+            && draft.backupImageSupportDisabledFor === previous.backupImageSupportDisabledFor
+            ? { ...draft, backupModel: policy.backupModel, backupImageSupportDisabledFor: policy.backupImageSupportDisabledFor } : draft);
     };
 
     useEffect(() => {
@@ -194,7 +194,7 @@ export const AIProvidersSettings: React.FC = () => {
         if (!backup) return undefined;
         const parsed = parseModelSelection(backup);
         try {
-            // Official backups follow the capability record; there is no manual confirmation for them.
+            // Official backups follow the capability record; there is no manual image choice for them.
             if (parsed?.kind === 'official') return undefined;
             const gateway = parsed && gateways.find(item => item.id === parsed.gatewayId);
             return gateway ? { binding: imageSupportTarget(gatewayTarget(gateway, parsed!.model)) } : undefined;
@@ -252,15 +252,15 @@ export const AIProvidersSettings: React.FC = () => {
                     {!cloudModelOptions.length && <p className="text-[11px] text-text-tertiary">{t('Save an official provider key or a gateway below to choose an answer model.')}</p>}
                     <label className="block text-xs text-text-secondary">{t('Backup model')}
                         <select aria-label={t('Backup model')} className={selectClass} value={generationPolicy.backupModel ?? ''}
-                            onChange={event => setGenerationPolicy({ ...generationPolicy, backupModel: event.target.value || undefined, backupImageSupportConfirmedFor: undefined })}>
+                            onChange={event => setGenerationPolicy({ ...generationPolicy, backupModel: event.target.value || undefined, backupImageSupportDisabledFor: undefined })}>
                             <option value="">{t('None — retry the same model only for a transient failure')}</option>
                             {withSaved(generationPolicy.backupModel, cloudModelOptions).filter(option => option.id !== defaultModel).map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
                         </select>
                     </label>
                     {backupBinding && <label className="block text-xs text-text-secondary"><input type="checkbox" aria-label={t('Backup model supports images')}
-                        checked={generationPolicy.backupImageSupportConfirmedFor === backupBinding.binding}
-                        onChange={event => setGenerationPolicy({ ...generationPolicy, backupImageSupportConfirmedFor: event.target.checked ? backupBinding.binding : undefined })} /> {t('Backup model supports images')}
-                        <span className="block text-[10px]">{t("Check this backup model's provider documentation yourself. This confirmation is independent of the primary model and resets for a changed target.")}</span>
+                        checked={generationPolicy.backupImageSupportDisabledFor !== backupBinding.binding}
+                        onChange={event => setGenerationPolicy({ ...generationPolicy, backupImageSupportDisabledFor: event.target.checked ? undefined : backupBinding.binding })} /> {t('Backup model supports images')}
+                        <span className="block text-[10px]">{t('Images are sent to this backup by default. Turning this off is independent of the primary model and resets for a changed target.')}</span>
                     </label>}
                     {(() => {
                         const parsed = generationPolicy.backupModel ? parseModelSelection(generationPolicy.backupModel) : undefined;
