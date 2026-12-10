@@ -36,7 +36,8 @@ export interface GatewayConfiguration {
   protocol: LlmProtocol;
   baseUrl: string;
   model: string;
-  imageSupportConfirmedFor?: string;
+  /** Images are sent by default; set to the exact image binding when the user turned them off for it. */
+  imageSupportDisabledFor?: string;
   reasoning?: ReasoningSetting;
   contextWindowTokens?: number;
 }
@@ -44,6 +45,8 @@ export interface GatewayConfiguration {
 export interface ModelTarget extends Omit<ProviderConfiguration, 'provider'> {
   provider: LlmProvider | 'gateway';
   gatewayId?: string;
+  /** Gateways only; see GatewayConfiguration. */
+  imageSupportDisabledFor?: string;
 }
 export interface ProviderConfigurationSave extends ProviderConfiguration { apiKey?: string }
 /** Without an id a new gateway is created. */

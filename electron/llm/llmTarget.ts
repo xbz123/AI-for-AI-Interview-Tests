@@ -73,11 +73,13 @@ export function validateGatewayConfiguration(value: GatewayConfiguration): Gatew
   if (!LLM_PROTOCOLS.includes(value.protocol)) throw new Error('Unsupported gateway protocol');
   if (typeof value.baseUrl !== 'string' || !value.baseUrl.trim()) throw new Error('Enter the gateway URL.');
   const config = { id: value.id, protocol: value.protocol, baseUrl: normalizedBase(value.baseUrl, value.protocol), model: validModel(value.model) };
-  if (value.imageSupportConfirmedFor !== undefined && typeof value.imageSupportConfirmedFor !== 'string') throw new Error('Invalid image support confirmation');
+  if (value.imageSupportDisabledFor !== undefined && typeof value.imageSupportDisabledFor !== 'string') throw new Error('Invalid image support setting');
   const target = gatewayTarget(config);
   const reasoning = validateReasoning(target, value.reasoning);
   const contextWindow = validContextWindow(value.contextWindowTokens);
-  return { ...config, ...(value.imageSupportConfirmedFor === imageSupportTarget(target) ? { imageSupportConfirmedFor: value.imageSupportConfirmedFor } : {}),
+  // Only a choice for the current binding survives, so a new address, protocol or model sends images again.
+  // The retired imageSupportConfirmedFor is never copied: an older gateway therefore sends images.
+  return { ...config, ...(value.imageSupportDisabledFor === imageSupportTarget(target) ? { imageSupportDisabledFor: value.imageSupportDisabledFor } : {}),
     ...(reasoning ? { reasoning } : {}), ...(contextWindow !== undefined ? { contextWindowTokens: contextWindow } : {}) };
 }
 

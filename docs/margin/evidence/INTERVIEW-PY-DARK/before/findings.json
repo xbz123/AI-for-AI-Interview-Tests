@@ -1,0 +1,335 @@
+{
+  "results": [
+    {
+      "window": "launcher",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 20,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings popup",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 10,
+      "findings": [
+        {
+          "text": "Automatic capture · 20s",
+          "selector": "div.w-[180px].backdrop-blur-md.border.rounded-[14px] > div.relative.z-[1].flex.flex-col > div.flex.items-center.justify-between.px-2.5 > span",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#181819"
+        },
+        {
+          "text": "Interview mode",
+          "selector": "div.w-[180px].backdrop-blur-md.border.rounded-[14px] > div.relative.z-[1].flex.flex-col > div.flex.items-center.justify-between.px-2.5 > span",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#181819"
+        }
+      ],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / General",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 48,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / AI Providers",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 50,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Speech & Audio",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 35,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Network & Proxy",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 36,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Written exam mode",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 38,
+      "findings": [
+        {
+          "text": "seconds",
+          "selector": "div.px-4.py-3.5 > div.flex.gap-3.5.items-center > div.shrink-0.flex.items-center.gap-2 > span",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#242429"
+        }
+      ],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Context & Skills",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 34,
+      "findings": [
+        {
+          "text": "Scenario",
+          "selector": "div.space-y-5 > div.bg-bg-card.rounded-xl.border.border-border-subtle > div.space-y-3 > label.block.text-sm",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#242429"
+        },
+        {
+          "text": "Interview",
+          "selector": "div.bg-bg-card.rounded-xl.border.border-border-subtle > div.space-y-3 > label.block.text-sm > select.bg-bg-input.rounded.border.p-2",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#1a1a1a"
+        },
+        {
+          "text": "Selected prompt Skill",
+          "selector": "div.space-y-5 > div.bg-bg-card.rounded-xl.border.border-border-subtle > div.space-y-3 > label.block.text-sm",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#242429"
+        },
+        {
+          "text": "None",
+          "selector": "div.bg-bg-card.rounded-xl.border.border-border-subtle > div.space-y-3 > label.block.text-sm > select.bg-bg-input.rounded.border.p-2",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#1a1a1a"
+        },
+        {
+          "text": "Additional instructions (up to 4000 characters)",
+          "selector": "div.space-y-5 > div.bg-bg-card.rounded-xl.border.border-border-subtle > div.space-y-3 > label.block.text-sm",
+          "color": "rgb(0, 0, 0)",
+          "colorHex": "#000000",
+          "background": "#242429"
+        }
+      ],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Meeting records",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 26,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Window & privacy",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 38,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Keybinds",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 100,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Setup & Help",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 50,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / About",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 43,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "overlay",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 20,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "model-selector",
+      "theme": "dark",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 1,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "launcher",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 43,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings popup",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 10,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / General",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 48,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / AI Providers",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 50,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Speech & Audio",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 35,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Network & Proxy",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 36,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Written exam mode",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 38,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Context & Skills",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 34,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Meeting records",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 26,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Window & privacy",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 38,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Keybinds",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 100,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / Setup & Help",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 50,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "settings / About",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 43,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "overlay",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 20,
+      "findings": [],
+      "lightOnLight": []
+    },
+    {
+      "window": "model-selector",
+      "theme": "light",
+      "bodyColor": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "checked": 1,
+      "findings": [],
+      "lightOnLight": []
+    }
+  ],
+  "unavailable": [],
+  "blocked": []
+}

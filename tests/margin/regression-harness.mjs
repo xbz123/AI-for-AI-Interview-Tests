@@ -519,10 +519,8 @@ export async function startSuite() {
   const created = await launcher.evaluate((config) => window.electronAPI.setGatewayConfiguration(config),
     { protocol: 'chat-completions', baseUrl: state.mock.baseURL, model: MODEL, apiKey: FAKE_KEY });
   assert.equal(created.ok, true);
+  // A new gateway sends images by default; nothing has to be confirmed.
   state.answerGateway = created.gatewayId;
-  const imageTarget = { id: state.answerGateway, protocol: 'chat-completions', baseUrl: state.mock.baseURL, model: MODEL,
-    imageSupportConfirmedFor: JSON.stringify(['gateway', state.answerGateway, 'chat-completions', state.mock.baseURL.replace(/\/+$/, ''), MODEL]) };
-  assert.equal((await launcher.evaluate((config) => window.electronAPI.setGatewayConfiguration(config), imageTarget)).ok, true);
 
   const overlay = await windowWithQuery(state.app, 'window=overlay');
   state.overlay = overlay;

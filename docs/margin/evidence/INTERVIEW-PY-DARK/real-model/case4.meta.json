@@ -1,0 +1,24 @@
+{
+  "case": 4,
+  "prompt": "不要写代码，只用伪代码说一下二分查找的思路",
+  "elapsedMs": 8561,
+  "provider": "gateway",
+  "model": "vertex-hydrogen",
+  "events": [
+    {
+      "k": "ctok",
+      "t": 1796542967468,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "dt": 6910
+    },
+    {
+      "k": "chatdone",
+      "t": 1796542969119,
+      "provider": "gateway",
+      "model": "vertex-hydrogen",
+      "status": "completed",
+      "dt": 8561
+    }
+  ]
+}

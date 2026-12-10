@@ -1,0 +1,29 @@
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (map.containsKey(complement)) {
+                return new int[] { map.get(complement), i };
+            }
+            map.put(nums[i], i);
+        }
+        return new int[0];
+    }
+}
+```
+
+解题思路采用哈希表进行一次遍历，以空间换时间，避免双重循环带来的平方级时间开销：
+
+1. 创建一个哈希表，用于记录已经遍历过的元素数值及其对应的数组下标。
+2. 遍历数组中的每个元素，计算目标值与当前元素的差值（即需要寻找的另一个加数）。
+3. 检查该差值是否已经存在于哈希表中：若存在，说明之前已经遇到过匹配的数值，直接返回哈希表中记录的下标与当前下标组成的数组；若不存在，则将当前元素及其下标存入哈希表，继续向后遍历。
+4. 若遍历结束仍未找到满足条件的两个数，返回空数组。
+
+边界情况方面，当数组中存在重复元素且恰好构成目标值（例如两个相同的数相加等于目标值）时，由于先判断差值是否存在、再将当前元素放入哈希表，不会出现自己与自己配对的错误，能够正确返回两个不同的下标；负数和零同样适用。
+
+时间复杂度为 O(n)，其中 n 为数组长度，只需遍历数组一次，哈希表的查找和插入操作平均时间复杂度均为常数级；空间复杂度为 O(n)，最坏情况下需要将数组中几乎所有元素存入哈希表。

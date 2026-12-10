@@ -1,0 +1,51 @@
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (41592.2661ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (35611.3573ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (28363.2069ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (7326.017ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (11045.2583ms)
+[main-output] ===== main-process output of failed case: AG60 mounted help, meeting history and a visible error fallback switch language while preserving content =====
+--- app 1 of 1: last 40 lines ---
+console.log [{"type":"string","length":57}]
+console.log [{"type":"string","length":54}]
+console.log [{"type":"string","length":52}]
+console.log [{"type":"string","length":30}]
+console.log [{"type":"string","length":54}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:57926/e76f3df1-15e6-405e-9df5-8f4d7bbf7734
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+(node:39256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (34241.0735ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (33964.024ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (8869.8214ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (44427.6522ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (15946.6335ms)
+✔ S42-01 mounted domestic STT settings save, reload and test the chosen workspace and resource without returning keys (31947.8848ms)
