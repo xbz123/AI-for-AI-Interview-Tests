@@ -811,6 +811,132 @@ test('S49 mounted provider discards a late list after an external protocol updat
   assert.deepEqual(readBlocked(sandbox).filter(record => !['permission', 'device', 'local-exec'].includes(record.kind)), []);
 });
 
+test('GATEWAY-MODEL-LIST fetched gateway models always list in full, stay selectable and readable in both themes', async () => {
+  const bundle = await build({ stdin: { resolveDir: REPO, loader: 'tsx', contents: `
+    import React from 'react'; import { createRoot } from 'react-dom/client';
+    import { GatewayPanel } from './src/components/settings/GatewayPanel'; import { setUiLanguage } from './src/i18n';
+    window.events = []; window.saved = [];
+    window.models = [{ id: 'vertex-flash', label: 'vertex-flash' }, { id: 'vertex-pro', label: 'Vertex Pro' }, { id: 'gpt-5.4', label: 'gpt-5.4' },
+      ...Array.from({ length: 27 }, (_, i) => ({ id: 'synthetic-' + i, label: 'synthetic-' + i }))];
+    window.electronAPI = {
+      fetchGatewayModels: async () => { window.events.push('gateway-fetch'); return { success: true, models: window.models }; },
+      setGatewayConfiguration: async value => { window.events.push('gateway-save'); window.saved.push(value); return { ok: true, gatewayId: 'gw-synthetic' }; },
+    };
+    const gateway = { id: 'gw-synthetic', protocol: 'chat-completions', baseUrl: 'https://gateway.invalid/v1', model: 'vertex-flash', hasKey: true };
+    createRoot(document.getElementById('root')).render(React.createElement('div', { style: { padding: 16, width: 720 } },
+      React.createElement('button', { type: 'button' }, 'Outside'),
+      React.createElement(GatewayPanel, { gateway, onSaved: async () => {}, onRemoved: async () => {} })));
+    window.language = setUiLanguage;
+  ` }, bundle: true, write: false, plugins: [esbuildBase64Assets()], platform: 'browser', format: 'iife', loader: { '.svg': 'dataurl', '.png': 'dataurl', '.css': 'empty' }, define: { 'process.env.NODE_ENV': '"production"', __MARGIN_APP_NAME__: '"temp"' } });
+  const sandbox = makeSandbox('gateway-model-list'); let app;
+  try {
+    ({ app } = await launchApp(sandbox, { NODE_ENV: 'production' })); await findWindow(app, 'window=launcher', 30_000);
+    const page = await openTestWindow(app, '<div id="root"></div>', { width: 900, height: 700 });
+    const assets = path.join(REPO, 'dist/assets');
+    for (const css of fs.readdirSync(assets).filter(name => name.endsWith('.css'))) await page.addStyleTag({ path: path.join(assets, css) });
+    await page.addScriptTag({ content: bundle.outputFiles[0].text });
+    const model = page.getByLabel('Gateway model', { exact: true });
+    await model.waitFor();
+    const options = page.getByRole('listbox', { name: 'Fetched models', exact: true }).getByRole('option');
+    const toggle = page.getByRole('button', { name: 'Show fetched models', exact: true });
+
+    // Before any fetch the field is a plain text box: no combobox, no list, no toggle.
+    assert.equal(await page.getByRole('combobox', { name: 'Gateway model', exact: true }).count(), 0);
+    assert.equal(await page.getByRole('textbox', { name: 'Gateway model', exact: true }).count(), 1);
+    await model.click(); await model.press('ArrowDown');
+    assert.equal(await page.getByRole('listbox').count(), 0, 'no empty list before a fetch');
+    assert.equal(await toggle.count(), 0);
+    assert.equal(await page.locator('datalist').count(), 0, 'no native datalist that filters by the typed text');
+
+    await page.getByRole('button', { name: 'Fetch Models', exact: true }).click();
+    await page.waitForFunction(() => window.events.includes('gateway-fetch'));
+    const combo = page.getByRole('combobox', { name: 'Gateway model', exact: true });
+    await combo.waitFor();
+    assert.equal(await combo.inputValue(), 'vertex-flash', 'fetching selects nothing');
+    assert.equal(await combo.getAttribute('aria-expanded'), 'false');
+
+    // The field still holds a model name, yet the list shows every fetched model.
+    await combo.click();
+    assert.equal(await combo.getAttribute('aria-expanded'), 'true');
+    assert.equal(await options.count(), 30);
+    const ids = () => options.evaluateAll(items => items.map(item => item.querySelector('span').textContent));
+    const marked = () => options.evaluateAll(items => items.filter(item => item.getAttribute('aria-selected') === 'true').map(item => item.querySelector('span').textContent));
+    assert.deepEqual(await ids(), await page.evaluate(() => window.models.map(item => item.id)));
+    assert.deepEqual(await marked(), ['vertex-flash'], 'the current model is marked');
+    assert.equal(await combo.getAttribute('aria-activedescendant'), await options.first().getAttribute('id'), 'the current model is the active option');
+    // Typed text does not filter either.
+    await combo.fill('vertex-p');
+    assert.deepEqual(await ids(), await page.evaluate(() => window.models.map(item => item.id)), 'typing keeps every fetched model listed');
+
+    // Mouse selection updates the model and closes the list; the saved payload carries it.
+    await options.filter({ hasText: 'gpt-5.4' }).click();
+    assert.equal(await combo.inputValue(), 'gpt-5.4');
+    assert.equal(await page.getByRole('listbox').count(), 0, 'choosing closes the list');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForFunction(() => window.saved.length === 1);
+    assert.equal(await page.evaluate(() => window.saved[0].model), 'gpt-5.4');
+    assert.equal(await page.evaluate(() => 'models' in window.saved[0]), false, 'still one saved model, no list');
+
+    // The arrow button toggles; Escape and an outside click close.
+    await toggle.click(); assert.equal(await options.count(), 30);
+    assert.deepEqual(await marked(), ['gpt-5.4']);
+    await toggle.click(); assert.equal(await page.getByRole('listbox').count(), 0);
+    await toggle.click(); await combo.press('Escape'); assert.equal(await page.getByRole('listbox').count(), 0);
+    await combo.click(); await page.getByRole('button', { name: 'Outside', exact: true }).click();
+    assert.equal(await page.getByRole('listbox').count(), 0, 'an outside click closes the list');
+
+    // Keyboard: ArrowDown opens on the current model, ArrowUp wraps to the last one (scrolled into view), Enter chooses.
+    await combo.focus(); await combo.press('ArrowDown');
+    assert.equal(await combo.getAttribute('aria-activedescendant'), await options.nth(2).getAttribute('id'));
+    await combo.press('ArrowDown'); await combo.press('Enter');
+    assert.equal(await combo.inputValue(), 'synthetic-0');
+    await combo.fill('vertex-flash'); await combo.press('ArrowDown'); await combo.press('ArrowUp');
+    const last = options.last();
+    assert.equal(await combo.getAttribute('aria-activedescendant'), await last.getAttribute('id'));
+    const scroll = await page.getByRole('listbox').evaluate(list => {
+      const item = list.lastElementChild.getBoundingClientRect(), box = list.getBoundingClientRect();
+      return { scrolls: list.scrollHeight > list.clientHeight, overflow: getComputedStyle(list).overflowY, visible: item.top >= box.top - 1 && item.bottom <= box.bottom + 1 };
+    });
+    assert.deepEqual(scroll, { scrolls: true, overflow: 'auto', visible: true }, 'a long list scrolls and keeps the active option in view');
+    await combo.press('Enter');
+    assert.equal(await combo.inputValue(), 'synthetic-26');
+
+    // Any typed ID is still accepted.
+    await combo.fill('custom-gateway-only-model');
+    assert.equal(await combo.inputValue(), 'custom-gateway-only-model');
+
+    // Readable in both themes: option text against what is painted behind it.
+    for (const theme of ['dark', 'light']) {
+      await page.evaluate(value => { document.documentElement.dataset.theme = value; document.documentElement.style.colorScheme = value; }, theme);
+      await combo.fill('vertex-flash'); await combo.click(); await combo.press('ArrowDown');
+      const contrast = await page.getByRole('listbox').evaluate(list => {
+        const rgb = value => (/rgba?\(([^)]+)\)/.exec(value) || [, '0,0,0,0'])[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+        const lum = ([r, g, b]) => { const c = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b); };
+        const listBg = rgb(getComputedStyle(list).backgroundColor);
+        return [...list.querySelectorAll('[role=option] span')].slice(0, 3).map(span => {
+          const option = span.closest('[role=option]'), own = rgb(getComputedStyle(option).backgroundColor);
+          const bg = own[3] === 0 ? listBg : own.slice(0, 3).map((v, i) => v * (own[3] ?? 1) + listBg[i] * (1 - (own[3] ?? 1)));
+          const a = lum(rgb(getComputedStyle(span).color)), b = lum(bg);
+          return { text: span.textContent, listAlpha: listBg[3] ?? 1, ratio: Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 10) / 10 };
+        });
+      });
+      for (const item of contrast) {
+        assert.equal(item.listAlpha, 1, `${theme}: the list has an opaque background`);
+        assert.ok(item.ratio >= 4.5, `${theme}: "${item.text}" contrast ${item.ratio}`);
+      }
+      await combo.press('Escape');
+    }
+
+    await page.evaluate(() => window.language('zh-CN'));
+    await page.getByRole('combobox', { name: '网关模型', exact: true }).click();
+    await page.getByRole('listbox', { name: '已获取的模型', exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: '显示已获取的模型', exact: true }).count(), 1);
+    await page.evaluate(() => window.language('en'));
+    await page.close();
+  } finally { await app?.close().catch(() => {}); }
+  assert.deepEqual(readBlocked(sandbox).filter(record => !['permission', 'device', 'local-exec'].includes(record.kind)), []);
+});
+
 test('S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper', async () => {
   const require = createRequire(import.meta.url), compile = source => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
   const load = file => { const module = { exports: {} }; vm.runInNewContext(compile(fs.readFileSync(`${REPO}/${file}`, 'utf8')), { module, exports: module.exports, URL }); return module.exports; };

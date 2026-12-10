@@ -252,29 +252,60 @@ test('R3-1 real save handler refuses origin changes and failed atomic saves befo
   assert.equal(disk.boot().getProviderApiKey('openai'), 'synthetic-new');
 });
 
-test('AG33 gateway primary and backup image confirmations survive restart independently and reset on address/model changes', () => {
+test('AG33 gateway primary and backup images turned off survive restart independently and turn back on after address/model changes', () => {
   const disk = storage(), manager = disk.boot();
   const { gatewayId: id } = newGateway(manager, { baseUrl: 'https://custom.example/v1' });
   const binding = (model, base = 'https://custom.example/v1') => JSON.stringify(['gateway', id, 'chat-completions', base, model]);
   const config = { id, protocol: 'chat-completions', baseUrl: 'https://custom.example/v1', model: 'primary' };
-  assert.equal(manager.setGatewayConfiguration({ ...config, imageSupportConfirmedFor: binding('primary') }).ok, true);
+  // Nothing is stored for a new gateway: images are on.
+  assert.equal(manager.getGateways()[id].imageSupportDisabledFor, undefined);
+  assert.equal(manager.setGatewayConfiguration({ ...config, imageSupportDisabledFor: binding('primary') }).ok, true);
   assert.equal(manager.setDefaultModel(`llm-gateway:${id}:chat-completions:primary`).ok, true);
-  assert.equal(manager.setGenerationPolicy({ ...manager.getGenerationPolicy(), backupModel: `llm-gateway:${id}:chat-completions:backup`, backupImageSupportConfirmedFor: binding('backup') }).ok, true);
+  assert.equal(manager.setGenerationPolicy({ ...manager.getGenerationPolicy(), backupModel: `llm-gateway:${id}:chat-completions:backup`, backupImageSupportDisabledFor: binding('backup') }).ok, true);
   const restarted = disk.boot();
-  assert.equal(restarted.getGateways()[id].imageSupportConfirmedFor, binding('primary'));
-  assert.equal(restarted.getGenerationPolicy().backupImageSupportConfirmedFor, binding('backup'));
-  // An official-looking binding for the same address is not a gateway confirmation.
-  assert.equal(restarted.setGatewayConfiguration({ ...config, imageSupportConfirmedFor: JSON.stringify(['openai', 'chat-completions', config.baseUrl, 'primary']) }).ok, true);
-  assert.equal(restarted.getGateways()[id].imageSupportConfirmedFor, undefined);
-  assert.equal(restarted.setGatewayConfiguration({ ...config, imageSupportConfirmedFor: binding('primary') }).ok, true);
-  assert.equal(restarted.setGatewayConfiguration({ ...config, baseUrl: 'https://changed.example/v1', apiKey: 'synthetic-new', imageSupportConfirmedFor: binding('primary') }).ok, true);
-  assert.equal(restarted.getGateways()[id].imageSupportConfirmedFor, undefined);
-  assert.equal(restarted.getGenerationPolicy().backupImageSupportConfirmedFor, undefined);
-  assert.equal(disk.boot().getGenerationPolicy().backupImageSupportConfirmedFor, undefined);
+  assert.equal(restarted.getGateways()[id].imageSupportDisabledFor, binding('primary'));
+  assert.equal(restarted.resolveSelection(restarted.getDefaultModel()).imageSupportDisabledFor, binding('primary'), 'the turned-off choice reaches the resolved target');
+  assert.equal(restarted.getGenerationPolicy().backupImageSupportDisabledFor, binding('backup'));
+  // An official-looking binding for the same address is not this gateway's choice: images stay on.
+  assert.equal(restarted.setGatewayConfiguration({ ...config, imageSupportDisabledFor: JSON.stringify(['openai', 'chat-completions', config.baseUrl, 'primary']) }).ok, true);
+  assert.equal(restarted.getGateways()[id].imageSupportDisabledFor, undefined);
+  assert.equal(restarted.setGatewayConfiguration({ ...config, imageSupportDisabledFor: binding('primary') }).ok, true);
+  // A changed address is a new binding: both the primary and the backup are on again.
+  assert.equal(restarted.setGatewayConfiguration({ ...config, baseUrl: 'https://changed.example/v1', apiKey: 'synthetic-new', imageSupportDisabledFor: binding('primary') }).ok, true);
+  assert.equal(restarted.getGateways()[id].imageSupportDisabledFor, undefined);
+  assert.equal(restarted.getGenerationPolicy().backupImageSupportDisabledFor, undefined);
+  assert.equal(disk.boot().getGenerationPolicy().backupImageSupportDisabledFor, undefined);
   const changed = { ...config, baseUrl: 'https://changed.example/v1' };
-  assert.equal(restarted.setGatewayConfiguration({ ...changed, model: 'different', imageSupportConfirmedFor: binding('primary', changed.baseUrl) }).ok, true);
-  assert.equal(restarted.getGateways()[id].imageSupportConfirmedFor, undefined);
+  assert.equal(restarted.setGatewayConfiguration({ ...changed, imageSupportDisabledFor: binding('primary', changed.baseUrl) }).ok, true);
+  assert.equal(restarted.getGateways()[id].imageSupportDisabledFor, binding('primary', changed.baseUrl));
+  // A changed model is a new binding too.
+  assert.equal(restarted.setGatewayConfiguration({ ...changed, model: 'different', imageSupportDisabledFor: binding('primary', changed.baseUrl) }).ok, true);
+  assert.equal(restarted.getGateways()[id].imageSupportDisabledFor, undefined);
   assert.equal(restarted.getDefaultModel(), `llm-gateway:${id}:chat-completions:different`, 'an explicit save of the selected configured model keeps the selection on it');
+});
+
+test('a saved gateway and backup with the retired image confirmations load with images on and the old fields are never written again', () => {
+  const disk = storage();
+  const id = 'gw-legacy', base = 'https://legacy.example/v1';
+  const binding = model => JSON.stringify(['gateway', id, 'chat-completions', base, model]);
+  const gateway = { id, protocol: 'chat-completions', baseUrl: base, model: 'primary', reasoning: { effort: 'high' }, contextWindowTokens: 64000, imageSupportConfirmedFor: binding('primary') };
+  const generationPolicy = { backupModel: `llm-gateway:${id}:chat-completions:backup`, backupImageSupportConfirmedFor: binding('backup'),
+    interviewFirstTokenSeconds: 12, interviewTotalSeconds: 70, writtenTotalSeconds: 200 };
+  disk.files.set(disk.filename, Buffer.from('cipher:' + JSON.stringify({ gateways: { [id]: gateway }, gatewayKeys: { [id]: 'synthetic-legacy' },
+    defaultModel: `llm-gateway:${id}:chat-completions:primary`, generationPolicy })));
+  const manager = disk.boot();
+  const { imageSupportConfirmedFor: _gateway, ...kept } = gateway;
+  assert.deepEqual(plain(manager.getGateways()[id]), kept, 'every other gateway setting is kept');
+  const { backupImageSupportConfirmedFor: _backup, ...keptPolicy } = generationPolicy;
+  assert.deepEqual(plain(manager.getGenerationPolicy()), keptPolicy, 'every other policy setting is kept');
+  assert.equal(manager.resolveSelection(manager.getDefaultModel()).imageSupportDisabledFor, undefined, 'the gateway sends images');
+  assert.equal(manager.getGatewayApiKey(id), 'synthetic-legacy');
+  // The next saves write neither retired field.
+  assert.equal(manager.setGatewayConfiguration({ ...gateway }).ok, true);
+  assert.equal(manager.setGenerationPolicy(manager.getGenerationPolicy()).ok, true);
+  const stored = disk.files.get(disk.filename).toString();
+  assert.doesNotMatch(stored, /ImageSupportConfirmedFor|imageSupportConfirmedFor/);
+  assert.equal(disk.boot().getGateways()[id].imageSupportDisabledFor, undefined);
 });
 
 for (const fault of ['unavailable', 'encrypt', 'write', 'rename', 'decrypt', 'parse', 'read', 'load-unavailable']) {

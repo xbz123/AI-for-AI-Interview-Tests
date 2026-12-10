@@ -275,7 +275,7 @@ export async function* generateTask<T>(task: GenerationTask<T>, open: (target: T
         const category = classifyGenerationFailure(failure);
         const terminalFailure = () => {
             task.terminalStatus = 'failed';
-            if (isImageRejection(failure)) failure = new Error('This model may not support images. Check the provider model documentation or cancel the image-support confirmation. Your input and attachments were kept.');
+            if (isImageRejection(failure)) failure = new Error('This model may not support images. Check the provider model documentation; for a gateway model, turn off image support in Settings. Your input and attachments were kept.');
             if (failure && typeof failure === 'object' && Object.isExtensible(failure)) Object.defineProperty(failure, 'generationTaskTerminal', { value: true, configurable: true });
             return failure;
         };

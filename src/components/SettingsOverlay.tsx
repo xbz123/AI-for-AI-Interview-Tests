@@ -281,7 +281,7 @@ const ProviderSelect: React.FC<ProviderSelectProps> = ({ value, options, onChang
             case 'cyan': return 'bg-cyan-500/10 text-cyan-600';
             case 'indigo': return 'bg-indigo-500/10 text-indigo-600';
             case 'green': return 'bg-green-500/10 text-green-600';
-            default: return 'bg-gray-500/10 text-gray-600';
+            default: return 'bg-gray-500/10 text-text-secondary';
         }
     };
 

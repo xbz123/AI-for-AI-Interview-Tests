@@ -1,0 +1,252 @@
+[harness] timeout dump {"what":"two consecutive seconds of >= 30 overlay frames","caseCount":0,"mock":{"count":0,"openStreamCount":0,"requests":[]},"rows":[],"inputValue":"","writtenExam":{"enabled":false,"running":false}}
+[harness] startSuite: overlay frames per second until steady (30289 ms): [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+✖ a typed question streams the mock answer into the overlay (33378.9074ms)
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (2.4086ms)
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.8181ms)
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.1704ms)
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.1591ms)
+✖ closing the attached screenshot while its answer streams keeps that answer (0.1082ms)
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.1849ms)
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.1556ms)
+✖ a screenshot question sends the fixture image to the model (0.2491ms)
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.1975ms)
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.2567ms)
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.276ms)
+✖ a provider error is shown and the next question still works (0.3773ms)
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.2098ms)
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.1384ms)
+✖ a complete compatible target saved through preload drives a real typed UI question (0.4889ms)
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.1475ms)
+✖ AG33 unknown image capability preserves the real renderer input and attachment; explicit confirmation enables retry (0.3139ms)
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.0897ms)
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0608ms)
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.1925ms)
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0856ms)
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.064ms)
+✖ on mount the overlay makes the saved default model the runtime model (0.0489ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 0
+ℹ fail 24
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35105.2246
+
+✖ failing tests:
+
+test at tests\margin\answer-regression.test.mjs:59:1
+✖ a typed question streams the mock answer into the overlay (33378.9074ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:96:1
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (2.4086ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:129:1
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.8181ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:148:1
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.1704ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:179:1
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.1591ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:201:1
+✖ closing the attached screenshot while its answer streams keeps that answer (0.1082ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:222:1
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.1849ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:317:1
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.1556ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:347:1
+✖ a screenshot question sends the fixture image to the model (0.2491ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:367:1
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.1975ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:384:1
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.2567ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:411:1
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.276ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:434:1
+✖ a provider error is shown and the next question still works (0.3773ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:453:1
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.2098ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:497:1
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.1384ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:515:1
+✖ a complete compatible target saved through preload drives a real typed UI question (0.4889ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:557:1
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.1475ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:618:1
+✖ AG33 unknown image capability preserves the real renderer input and attachment; explicit confirmation enables retry (0.3139ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:646:1
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.0897ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:660:1
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0608ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:708:1
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.1925ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:735:1
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0856ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:767:1
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.064ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
+
+test at tests\margin\answer-regression.test.mjs:827:1
+✖ on mount the overlay makes the saved default model the runtime model (0.0489ms)
+  Error: timed out after 30000 ms waiting for two consecutive seconds of >= 30 overlay frames (last: false)
+      at until (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:169:19)
+      at async waitOverlayMounted (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:572:5)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/regression-harness.mjs:529:3)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/interview-python-dark-text/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1332:7)
