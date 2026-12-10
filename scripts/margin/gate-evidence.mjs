@@ -44,7 +44,7 @@ export const PINNED_NODE_TEST_STEPS = [
   { id: 'storage', file: 'tests/margin/meeting-storage.test.mjs', minTests: 4 },
   { id: 'practice-demo', file: 'tests/margin/practice-demo.test.mjs', minTests: 4 },
   { id: 'startup', file: 'tests/margin/startup-smoke.test.mjs', minTests: 2 },
-  { id: 'outbound-renderer', file: 'tests/margin/outbound-renderer.test.mjs', minTests: 15 },
+  { id: 'outbound-renderer', file: 'tests/margin/outbound-renderer.test.mjs', minTests: 16 },
 ];
 export const OUTBOUND_RENDERER_MIN_TESTS = PINNED_NODE_TEST_STEPS.find((s) => s.id === 'outbound-renderer').minTests;
 

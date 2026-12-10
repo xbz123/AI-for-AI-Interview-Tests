@@ -191,7 +191,7 @@ export class LLMHelper {
       : primary ? snapshot(primary) : snapshot(this.selectedTarget ?? this.resolve(this.currentModelId ?? GEMINI_FLASH_MODEL), true);
     const policy = this.getGenerationPolicy();
     const backup = !scripted && kind !== 'compatibility' && policy.backupModel
-      ? snapshot({ ...this.resolve(policy.backupModel), imageSupportConfirmedFor: policy.backupImageSupportConfirmedFor }) : undefined;
+      ? snapshot({ ...this.resolve(policy.backupModel), imageSupportDisabledFor: policy.backupImageSupportDisabledFor }) : undefined;
     if (backup && backup.kind === selected.kind && backup.target.provider === selected.target.provider && (backup.target as ModelTarget).gatewayId === (selected.target as ModelTarget).gatewayId
       && backup.target.model === selected.target.model) throw new Error('Primary and backup model must differ.');
     const task = new GenerationTask(selected, backup, policy, kind, signal, startedAt);

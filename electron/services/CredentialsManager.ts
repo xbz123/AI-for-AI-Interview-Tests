@@ -274,20 +274,20 @@ export class CredentialsManager {
         return resolveModelTarget(selection, configs, gateways);
     }
 
-    private backupConfirmationValid(policy: GenerationPolicy, configs = this.getProviderConfigurations(), gateways = this.getGateways()): boolean {
+    private backupImageChoiceValid(policy: GenerationPolicy, configs = this.getProviderConfigurations(), gateways = this.getGateways()): boolean {
         try {
             const backup = this.resolveSelection(policy.backupModel!, configs, gateways);
-            const confirmed = { ...backup, imageSupportConfirmedFor: policy.backupImageSupportConfirmedFor };
-            // Official backups follow the capability record; only a gateway keeps a manual confirmation.
-            return backup.provider === 'gateway' && !!validateGatewayConfiguration({ ...confirmed, id: backup.gatewayId!, baseUrl: backup.baseUrl! }).imageSupportConfirmedFor;
+            const choice = { ...backup, imageSupportDisabledFor: policy.backupImageSupportDisabledFor };
+            // Official backups follow the capability record; only a gateway keeps a manual image choice.
+            return backup.provider === 'gateway' && !!validateGatewayConfiguration({ ...choice, id: backup.gatewayId!, baseUrl: backup.baseUrl! }).imageSupportDisabledFor;
         } catch { return false; }
     }
 
     public getGenerationPolicy(): GenerationPolicy {
         const policy = validateGenerationPolicy(this.credentials.generationPolicy ?? DEFAULT_GENERATION_POLICY);
-        if (policy.backupImageSupportConfirmedFor) {
+        if (policy.backupImageSupportDisabledFor) {
             // An unavailable backup (retired Groq, removed gateway) stays visible as saved; it is refused when used.
-            if (!policy.backupModel || !this.backupConfirmationValid(policy)) delete policy.backupImageSupportConfirmedFor;
+            if (!policy.backupModel || !this.backupImageChoiceValid(policy)) delete policy.backupImageSupportDisabledFor;
         }
         return policy;
     }
@@ -349,8 +349,8 @@ export class CredentialsManager {
         const defaultModel = followed !== this.getDefaultModel() ? followed : this.credentials.defaultModel;
         const generationPolicy = this.getGenerationPolicy();
         generationPolicy.backupModel = this.followSavedTarget(generationPolicy.backupModel, previous, config);
-        if (generationPolicy.backupImageSupportConfirmedFor && generationPolicy.backupModel
-            && !this.backupConfirmationValid(generationPolicy, nextConfigurations, gateways)) delete generationPolicy.backupImageSupportConfirmedFor;
+        if (generationPolicy.backupImageSupportDisabledFor && generationPolicy.backupModel
+            && !this.backupImageChoiceValid(generationPolicy, nextConfigurations, gateways)) delete generationPolicy.backupImageSupportDisabledFor;
         this.assertDistinctSelections(defaultModel ?? this.getDefaultModel(), generationPolicy.backupModel, nextConfigurations, gateways);
         return this.saveCredentials({
             defaultModel,
@@ -386,8 +386,8 @@ export class CredentialsManager {
             if (followed !== this.getDefaultModel()) defaultModel = followed;
             generationPolicy.backupModel = this.followSavedTarget(generationPolicy.backupModel, before, after);
         }
-        if (generationPolicy.backupImageSupportConfirmedFor && generationPolicy.backupModel
-            && !this.backupConfirmationValid(generationPolicy, configs, nextGateways)) delete generationPolicy.backupImageSupportConfirmedFor;
+        if (generationPolicy.backupImageSupportDisabledFor && generationPolicy.backupModel
+            && !this.backupImageChoiceValid(generationPolicy, configs, nextGateways)) delete generationPolicy.backupImageSupportDisabledFor;
         this.assertDistinctSelections(defaultModel ?? this.getDefaultModel(), generationPolicy.backupModel, configs, nextGateways);
         const result = this.saveCredentials({
             gateways: { ...this.credentials.gateways, [id]: config },
