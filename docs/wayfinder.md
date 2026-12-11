@@ -18,7 +18,7 @@
 - **2026-11-28 决定的代码改动** — 删除 Codex 登录来源；Reset 只在生成中取消回答；去掉设置文件损坏的特殊处理；DeepSeek 始终直连；另删除快速回答模式。已出测试包 test.25（`7bbf55493`，两个平台构建成功），还没实测。
 - **正式发布** — 2026-12-04 已定：正式 Margin 身份可在用户电脑上运行（AG-62 关闭）、首发不签名、现有图标即最终图标、Windows 只说明 Win11 实测。2026-12-04/05 定发布仓库为本仓库 `xbz123/AI-for-AI-Interview-Tests`（[PLAN R13、R15](margin/PLAN.md#测试包与发布)）。2026-12-05 AG-74 发布工作流 `margin-release.yml` 写好（`f93e0296`），在分支 `claude/release-workflow` 上，基于 `claude/single-public-repo`，转公开后在它之后合入 `main`。来源检查 2026-12-05 已做完（224 处命中都已登记，复跑 0 命中），之后暂停，不再抓取上游。还剩：第一次真正运行工作流；resume：分支 `claude/release-workflow` 上的 PLAN R13、AG-74。
 - **私有仓库转公开** — 2026-12-04/05 用户决定：`xbz123/AI-for-AI-Interview-Tests` 转公开并作为唯一仓库。已完成：旧 ai-assistant 线（标签和旧 Release）备份到私有存档仓库 `xbz123/ai-assistant-archive` 并从本仓库删除；历史已扫描，没有发现我们泄露的密钥；测试预发布只留 test.25–test.28。在等：GitHub Support 删除旧线 PR #1 并清除旧提交。之后依次：把分支 `claude/single-public-repo` 合入 `main`（规则文档改为单一公开仓库），再合入 `claude/release-workflow`（正式发布工作流）、归档 `xbz123/margin`、切换可见性为公开；resume：分支 `claude/single-public-repo`。
-- **架构审计与重构票** — 2026-11-30 完成只读架构审计，2026-12-02 合入 `main`。登记 REF-01–REF-11；REF-10 已完成，审计提出的缺陷候选 B-01、B-02 已修复。REF-01–REF-09、REF-11 状态都是待确认，没有开始，待用户决定首发前做哪些；resume：[审计记录](margin/evidence/refactor-audit/audit.md)、[PLAN](margin/PLAN.md#未完成的-ticket)。
+- **架构审计与重构票** — 2026-11-30 完成只读架构审计，2026-12-02 合入 `main`。登记 REF-01–REF-11；REF-10 已完成，审计提出的缺陷候选 B-01、B-02 已修复。2026-12-10 Codex 与 gemini-4-neon 评审执行方案后定为：首发前只做 REF-09 第 1 批（主进程 `strict`），已在分支 `claude/ref-09a-strict` 完成，待合并和公开 CI；REF-09 其余两批和 REF-01–REF-08、REF-11 推到首发后，每票一个分支，顺序 REF-09 其余 → REF-08 → REF-11 → REF-05 → REF-01 → REF-07 → REF-03 → REF-02 → REF-04 → REF-06；resume：[审计记录](margin/evidence/refactor-audit/audit.md)、[PLAN](margin/PLAN.md#未完成的-ticket)。
 
 ## Watching
 
