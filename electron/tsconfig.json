@@ -5,6 +5,8 @@
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
+    "strict": true,
+    "alwaysStrict": false,
     "noImplicitAny": true,
     "sourceMap": true,
     "jsx": "react-jsx",
