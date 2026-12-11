@@ -78,14 +78,15 @@
 ## 测试包与发布
 
 - **R15 · 唯一仓库**：`xbz123/AI-for-AI-Interview-Tests`（远端 `origin`）是唯一仓库，公开可见：`main`、工作分支、CI、测试预发布和正式 Release 都在这里（2026-12-04/05 用户决定，推翻 S25）。推送到 `origin` 的一切都是公开的。
-  - 旧 ai-assistant 线只在私有存档仓库 `xbz123/ai-assistant-archive` 里，永远不推送到 `origin`（R3、R16）。
-  - 原公开仓库 `xbz123/margin`（S25 起只跑 CI）已归档为只读历史：旧 CI 运行和文件链接仍然有效，不再向它推送任何内容。
+  - 本仓库就是原公开仓库 `xbz123/margin`（S25 起跑公开 CI），2026-12-11 改名而来（用户决定）：GitHub Support 拒绝删除原私有仓库已关闭的 PR 1，它的 `refs/pull/1/head` 会一直指向旧线提交，所以原私有仓库不能转公开。改名后旧的 `xbz123/margin` 链接和 CI 运行会自动跳转到这里；不要再新建名为 `margin` 的仓库，否则跳转失效。
+  - 原私有仓库改名为 `xbz123/AI-for-AI-Interview-Tests-private`（本机远端 `private`），保持私有，作为只读备份：保留 S25 之前的 CI 运行、测试标签 test.1–test.31、预发布 test.25–test.31 和 PR 1、PR 2。不再向它推送；它的标签不推送到 `origin`（推标签会触发测试发布）。
+  - 旧 ai-assistant 线只在私有存档仓库 `xbz123/ai-assistant-archive` 和上面的私有备份里，永远不推送到 `origin`（R3、R16）。
   - 公开仓库的 workflow artifact 谁都能下载，所以正式身份的应用从不作为 workflow artifact 上传，只上传它的报告、启动结果和 BUILD-INFO。只有手动开启 `package_apps` 时，才把 `temp` 包 zip 作为保留 14 天的 workflow artifact 上传；对应源码包作为 workflow artifact 保留 30 天。
   - 推送要用户同意（R9）。
 - **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v2.7.0-test.<n>-windows` 和 `margin-v2.7.0-test.<n>-macos`，由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布。预发布公开可见，任何人都能下载，仍是未签名的 `temp` 身份：
   - Windows：x64 NSIS 安装包。
   - macOS：arm64 的 zip 和 dmg。
-  - `<n>` 每次加 1，目前最新是 test.28（`efa18f29d`）。
+  - `<n>` 每次加 1，接着私有备份里的编号往下排：那里最新是 test.31（`976cc28ca`），本仓库的第一个测试包是 test.32。
   - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
   - `temp` 测试包不代替正式身份，也不算发布。
 - **R12 · 签名（D6）**：2026-12-04 用户接受首发不签名：不做 Developer ID 签名、Apple 公证和 Windows 代码签名，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。README 的 Unsigned packages 一节说明 Gatekeeper / SmartScreen 警告和打开方法，不得冒充已签名。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
