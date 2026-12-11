@@ -1,0 +1,292 @@
+# Formal release (AG-74, PLAN R13). Pushing a release tag builds the release identity
+# Margin (io.github.xbz123.margin) on GitHub Actions and attaches it, with its
+# corresponding source and license notices, to a DRAFT GitHub Release of that tag in
+# xbz123/AI-for-AI-Interview-Tests. Publishing the draft is a manual step by the user;
+# every release needs its own authorization (PLAN R9, R13).
+#   margin-v<MAJOR>.<MINOR>.<PATCH>-macos    Apple Silicon zip and dmg
+#   margin-v<MAJOR>.<MINOR>.<PATCH>-windows  x64 NSIS installer
+# Mac first, then Windows (U12): a Windows tag needs the published macOS release of the
+# same version. Test tags (margin-v<ver>-test.<n>-<platform>, PLAN R14) belong to
+# margin-test-release.yml and are ignored here.
+# The preflight job fails before anything is built unless scripts/margin/release-preflight.mjs
+# accepts the tag: exact release pattern, version equal to package.json, tagged commit
+# on main, successful public CI on exactly that commit (Margin gates; for Windows also
+# Windows compile) and no published release for the tag (a leftover draft is emptied
+# and reused).
+# The gates are not rerun here. Nothing is signed or notarized (PLAN R12); the build
+# guard refuses signing variables. The release app is never uploaded as a workflow
+# artifact (PLAN R15); only its reports are. Only this repository runs the workflow.
+name: Margin release
+
+on:
+  push:
+    tags:
+      - 'margin-v[0-9]*.[0-9]*.[0-9]*-macos'
+      - 'margin-v[0-9]*.[0-9]*.[0-9]*-windows'
+      - '!margin-v*-test.*'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: margin-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && !contains(github.ref_name, '-test.')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.facts.outputs.sha }}
+      version: ${{ steps.check.outputs.version }}
+      platform: ${{ steps.check.outputs.platform }}
+      existing_draft: ${{ steps.check.outputs.existing_draft }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.0.0
+
+      # Facts for the preflight, read with this run's token: whether the tagged commit
+      # is on main, the Margin gates and Windows compile runs on that commit, and every
+      # release of the repository (drafts included).
+      - name: Gather release facts
+        id: facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")
+          if git merge-base --is-ancestor "$sha" origin/main; then on_main=yes; else on_main=no; fi
+          echo "commit $sha, on main: $on_main"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/margin-gates.yml/runs?head_sha=$sha&per_page=100" > "$RUNNER_TEMP/gates-runs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/windows-compile.yml/runs?head_sha=$sha&per_page=100" > "$RUNNER_TEMP/windows-runs.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "on_main=$on_main" >> "$GITHUB_OUTPUT"
+
+      - name: Release preflight
+        id: check
+        run: |
+          node scripts/margin/release-preflight.mjs check --tag "$GITHUB_REF_NAME" \
+            --sha "${{ steps.facts.outputs.sha }}" --on-main "${{ steps.facts.outputs.on_main }}" \
+            --package package.json --gates-runs "$RUNNER_TEMP/gates-runs.json" \
+            --windows-runs "$RUNNER_TEMP/windows-runs.json" --releases "$RUNNER_TEMP/releases.json"
+
+  macos:
+    needs: preflight
+    if: needs.preflight.outputs.platform == 'macos'
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      SHA: ${{ needs.preflight.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the checkout is the preflighted commit
+        run: test "$(git rev-parse HEAD)" = "$SHA"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.0.0
+
+      - name: Toolchain versions
+        run: |
+          node -v; npm -v; xcodebuild -version
+          cd native-module && rustup toolchain install && rustc -V && cargo -V
+
+      - run: npm ci
+
+      - name: Native setup
+        run: npm run setup:native
+
+      - name: Package the release app
+        run: MARGIN_APP_VARIANT=release node scripts/build-local.cjs
+
+      - name: Launch the packaged release app in a throwaway home
+        run: node scripts/margin/packaged-launch.mjs "$RUNNER_TEMP/margin-package/release/builder/mac-arm64/Margin.app" Margin io.github.xbz123.margin "$RUNNER_TEMP/margin-package/release/launch.json"
+
+      # The dmg opens to the checked app beside an Applications link for drag-to-install.
+      # ditto keeps the ad hoc signature; the image is verified before upload.
+      - name: Make the dmg from the checked app
+        run: |
+          stage="$RUNNER_TEMP/dmg-stage"
+          mkdir -p "$RUNNER_TEMP/release-assets" "$stage"
+          ditto "$RUNNER_TEMP/margin-package/release/builder/mac-arm64/Margin.app" "$stage/Margin.app"
+          ln -s /Applications "$stage/Applications"
+          hdiutil create -volname "Margin" -srcfolder "$stage" -fs HFS+ -format UDZO "$RUNNER_TEMP/release-assets/Margin-$VERSION-macos-arm64.dmg"
+          hdiutil verify "$RUNNER_TEMP/release-assets/Margin-$VERSION-macos-arm64.dmg"
+
+      - name: Corresponding source bundle (macOS arm64 crates)
+        run: node scripts/margin/source-bundle.mjs "$RUNNER_TEMP/margin-source"
+
+      # LICENSE and NOTICE are the repository files the package hook checked byte for
+      # byte; the licenses archive is the packaged notice inventory and texts, with the
+      # Electron/Chromium notices of this target.
+      - name: Collect the release assets
+        env:
+          COPYFILE_DISABLE: '1'
+        run: |
+          pkg="$RUNNER_TEMP/margin-package/release"
+          assets="$RUNNER_TEMP/release-assets"
+          cp "$pkg/Margin-release-arm64.zip" "$assets/Margin-$VERSION-macos-arm64.zip"
+          cp LICENSE NOTICE "$assets/"
+          mkdir "$RUNNER_TEMP/license-stage"
+          cp -R "$pkg/builder/mac-arm64/Margin.app/Contents/Resources/licenses" "$RUNNER_TEMP/license-stage/licenses"
+          cd "$RUNNER_TEMP"
+          tar -czf "release-assets/Margin-$VERSION-macos-source.tar.gz" margin-source
+          tar -czf "release-assets/Margin-$VERSION-macos-licenses.tar.gz" -C license-stage licenses
+          {
+            cat "$pkg/BUILD-INFO.txt"
+            echo "tag: $GITHUB_REF_NAME"
+            echo "source bundle: $(tail -n 1 margin-source/BUILD-INFO.txt)"
+            echo "release assets:"
+            (cd release-assets && shasum -a 256 Margin-* LICENSE NOTICE)
+          } > release-assets/BUILD-INFO-macos.txt
+          cat release-assets/BUILD-INFO-macos.txt
+          ls -l release-assets
+
+      - name: Attach to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXISTING_DRAFT: ${{ needs.preflight.outputs.existing_draft }}
+          TITLE: Margin ${{ needs.preflight.outputs.version }} (macOS)
+        run: |
+          node scripts/margin/release-preflight.mjs notes --tag "$GITHUB_REF_NAME" --sha "$SHA" --out "$RUNNER_TEMP/release-notes.md"
+          if [ "$EXISTING_DRAFT" = true ]; then
+            gh release edit "$GITHUB_REF_NAME" --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          # Never touch a published release: confirm it is a draft before deleting or uploading.
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
+          # A reused draft is emptied first, so it holds only this run's assets.
+          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | while IFS= read -r name; do
+            echo "deleting old draft asset: $name"
+            gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes
+          done
+          cd "$RUNNER_TEMP/release-assets"
+          gh release upload "$GITHUB_REF_NAME" * --clobber
+
+      # Reports only: the release app itself is never a workflow artifact (PLAN R15).
+      - name: Upload the release reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: margin-release-reports-${{ github.ref_name }}
+          path: |
+            ${{ runner.temp }}/margin-package/release/*.json
+            ${{ runner.temp }}/margin-package/release/*.log
+            ${{ runner.temp }}/margin-package/release/BUILD-INFO.txt
+            ${{ runner.temp }}/release-assets/BUILD-INFO-macos.txt
+            ${{ runner.temp }}/margin-source/MANIFEST.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  windows:
+    needs: preflight
+    if: needs.preflight.outputs.platform == 'windows'
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.preflight.outputs.version }}
+      SHA: ${{ needs.preflight.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the checkout is the preflighted commit
+        run: test "$(git rev-parse HEAD)" = "$SHA"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.0.0
+
+      - name: Toolchain versions
+        run: |
+          node -v; npm -v
+          cd native-module && rustup toolchain install && rustc -V && cargo -V
+
+      - run: npm ci
+
+      # Same order as Windows compile: the native module with MSVC, then the Electron
+      # binary and the Electron rebuilds of better-sqlite3 and keytar.
+      - name: Build the native module and set up native dependencies
+        run: |
+          node scripts/build-native.js
+          npm run setup:native
+
+      - name: Package the release app
+        run: MARGIN_APP_VARIANT=release node scripts/build-local.cjs
+
+      - name: Launch the packaged release app in a throwaway profile
+        run: node scripts/margin/packaged-launch.mjs "$RUNNER_TEMP/margin-package/release/builder/win-unpacked" Margin io.github.xbz123.margin "$RUNNER_TEMP/margin-package/release/launch.json"
+
+      - name: Corresponding source bundle (Windows x64 crates)
+        run: node scripts/margin/source-bundle.mjs "$RUNNER_TEMP/margin-source"
+
+      # As on macOS. tar runs on relative paths so no drive letter reaches it.
+      - name: Collect the release assets
+        run: |
+          pkg="$RUNNER_TEMP/margin-package/release"
+          assets="$RUNNER_TEMP/release-assets"
+          mkdir -p "$assets" "$RUNNER_TEMP/license-stage"
+          cp "$pkg/builder/Margin-Setup-$VERSION.exe" "$assets/Margin-$VERSION-windows-x64-setup.exe"
+          cp LICENSE NOTICE "$assets/"
+          cp -R "$pkg/builder/win-unpacked/resources/licenses" "$RUNNER_TEMP/license-stage/licenses"
+          cd "$RUNNER_TEMP"
+          tar -czf "release-assets/Margin-$VERSION-windows-source.tar.gz" margin-source
+          tar -czf "release-assets/Margin-$VERSION-windows-licenses.tar.gz" -C license-stage licenses
+          {
+            cat "$pkg/BUILD-INFO.txt"
+            echo "tag: $GITHUB_REF_NAME"
+            echo "source bundle: $(tail -n 1 margin-source/BUILD-INFO.txt)"
+            echo "release assets:"
+            (cd release-assets && sha256sum Margin-* LICENSE NOTICE)
+          } > release-assets/BUILD-INFO-windows.txt
+          cat release-assets/BUILD-INFO-windows.txt
+          ls -l release-assets
+
+      - name: Attach to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXISTING_DRAFT: ${{ needs.preflight.outputs.existing_draft }}
+          TITLE: Margin ${{ needs.preflight.outputs.version }} (Windows)
+        run: |
+          node scripts/margin/release-preflight.mjs notes --tag "$GITHUB_REF_NAME" --sha "$SHA" --out "$RUNNER_TEMP/release-notes.md"
+          if [ "$EXISTING_DRAFT" = true ]; then
+            gh release edit "$GITHUB_REF_NAME" --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          # Never touch a published release: confirm it is a draft before deleting or uploading.
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
+          # A reused draft is emptied first, so it holds only this run's assets.
+          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | while IFS= read -r name; do
+            echo "deleting old draft asset: $name"
+            gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes
+          done
+          cd "$RUNNER_TEMP/release-assets"
+          gh release upload "$GITHUB_REF_NAME" * --clobber
+
+      # Reports only: the release app itself is never a workflow artifact (PLAN R15).
+      - name: Upload the release reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: margin-release-reports-${{ github.ref_name }}
+          path: |
+            ${{ runner.temp }}/margin-package/release/*.json
+            ${{ runner.temp }}/margin-package/release/*.log
+            ${{ runner.temp }}/margin-package/release/BUILD-INFO.txt
+            ${{ runner.temp }}/release-assets/BUILD-INFO-windows.txt
+            ${{ runner.temp }}/margin-source/MANIFEST.json
+          retention-days: 30
+          if-no-files-found: warn

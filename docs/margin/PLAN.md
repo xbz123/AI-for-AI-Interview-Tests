@@ -58,7 +58,7 @@
   - 每步只看自己的结果，不和以前的运行比较（`--ref` 已删除）。
   - `tests` 在守卫拦下任何调用、找不到测试文件或退出码无法由失败用例解释时也算失败。
   - `regression`、`storage`、`practice-demo`、`startup`、`outbound-renderer` 的最少用例数登记在 `scripts/margin/gate-evidence.mjs` 的 `PINNED_NODE_TEST_STEPS`（`minTests`）。
-  - 来源检查不是门禁，改为发布前手动跑（R4）。
+  - 来源检查不是门禁，已暂停（R4）。
   - 删改依赖时同步更新 `package-lock.json`，CI 里的 `npm ci` 要能成功。
 - **R18 · 每票公开 CI**：每票本地验收、提交并推送到 `origin` 后，在本仓库手动触发 gates（公开 CI）：
 
@@ -83,15 +83,20 @@
   - 旧 ai-assistant 线只在私有存档仓库 `xbz123/ai-assistant-archive` 和上面的私有备份里，永远不推送到 `origin`（R3、R16）。
   - 公开仓库的 workflow artifact 谁都能下载，所以正式身份的应用从不作为 workflow artifact 上传，只上传它的报告、启动结果和 BUILD-INFO。只有手动开启 `package_apps` 时，才把 `temp` 包 zip 作为保留 14 天的 workflow artifact 上传；对应源码包作为 workflow artifact 保留 30 天。
   - 推送要用户同意（R9）。
-- **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v2.7.0-test.<n>-windows` 和 `margin-v2.7.0-test.<n>-macos`，由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布。预发布公开可见，任何人都能下载，仍是未签名的 `temp` 身份：
+- **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v<ver>-test.<n>-windows` 和 `margin-v<ver>-test.<n>-macos`（如 `margin-v2.7.0-test.29-macos`），由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布。预发布公开可见，任何人都能下载，仍是未签名的 `temp` 身份：
   - Windows：x64 NSIS 安装包。
   - macOS：arm64 的 zip 和 dmg。
   - `<n>` 每次加 1，接着私有备份里的编号往下排：那里最新是 test.31（`976cc28ca`），本仓库的第一个测试包是 test.32。
+  - 这个工作流只响应带 `-test.<n>` 的标签；不带它的发布标签归 R13 的正式发布工作流。
   - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
   - `temp` 测试包不代替正式身份，也不算发布。
 - **R12 · 签名（D6）**：2026-12-04 用户接受首发不签名：不做 Developer ID 签名、Apple 公证和 Windows 代码签名，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。README 的 Unsigned packages 一节说明 Gatekeeper / SmartScreen 警告和打开方法，不得冒充已签名。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
-- **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（R15，2026-12-04/05 用户决定）。目前还没有正式发布工作流（AG-74）。
-- **R4 · 来源检查在发布前手动跑**：发布前运行 `node scripts/margin/provenance-check.mjs`。它的结果取决于运行时拉取的上游 refs，不只取决于本分支，所以已移出门禁（`31ba5a3ea`）。每个命中都要解释，或在 [PROVENANCE](PROVENANCE.md) 登记后才能发布。
+- **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（R15，2026-12-04/05 用户决定）。由 `.github/workflows/margin-release.yml`（AG-74）把发布标签做成草稿 Release，发布这一下由用户手动点：
+  1. 确认要发布的 `main` 提交的公开 CI 已通过：Margin gates；发 Windows 还要 Windows compile（不需要 `package_apps`）。
+  2. 推送轻量标签 `margin-v<ver>-macos`（`<ver>` 等于 `package.json` 的 `version`，不带后缀）。工作流先跑 `scripts/margin/release-preflight.mjs`：标签格式和版本、提交在 `main` 上、上面两个 CI 在这个提交上成功、该标签没有已发布的 Release，任何一条不满足就不构建。通过后构建正式身份包并启动检查，生成草稿，附件是 zip 和 dmg（Windows 是 NSIS 安装包）、`BUILD-INFO`、本平台的对应源码包 `Margin-<ver>-<platform>-source.tar.gz`、`LICENSE`、`NOTICE` 和包内许可清单与文本 `Margin-<ver>-<platform>-licenses.tar.gz`。同一标签留下的草稿会被复用：确认是草稿后先删掉它原有的全部附件，再上传本次附件。
+  3. 检查草稿后由用户发布。
+  4. 再对 `margin-v<ver>-windows` 重复 1–3；预检要求同版本的 macOS Release 已发布。
+- **R4 · 来源检查已暂停**：`node scripts/margin/provenance-check.mjs` 的结果取决于运行时拉取的上游 refs，不只取决于本分支，所以早已移出门禁（`31ba5a3ea`）。2026-12-05 抓取上游全部分支后跑了最后一次：224 处命中都是通用写法、从基线改写的行或迁移编号巧合，已逐行登记在 `provenance-config.json` 的 `allowLines`，复跑 0 命中。同日用户决定：之后不再抓取上游、不再运行对比，正式发布前后都不需要；脚本和配置保留。R3 来源边界不变。
 
 ## 未完成的 ticket
 
@@ -130,7 +135,8 @@
   - 目前只有按任务单独授权的零散真机测试（R7）。
   - 详情：[Spec 未决项](../product.md#open-questions)、[归档的待定决策](archive/PLAN-2026-10.md#3-待定决策)。
 - **AG-74 · 正式发布**（合并了 AG-75 / D6）
-  - 还没有正式发布工作流。发布仓库已定为本仓库（R13）；发布前手动跑来源检查（R4）。
+  - 发布工作流已完成（`.github/workflows/margin-release.yml`，预检 `scripts/margin/release-preflight.mjs`，流程见 R13），还没有真正跑过。发布仓库已定为本仓库；来源检查 2026-12-05 已做完并暂停（R4）。
+  - 还没做：第一次真实发布运行（先 macOS），检查草稿和附件，用户签收并发布（R23）。
   - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
   - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。

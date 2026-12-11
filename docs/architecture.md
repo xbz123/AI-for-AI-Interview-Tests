@@ -105,4 +105,4 @@ flowchart LR
 
 仅列会直接影响系统结构或交付形态的未决问题，详见[产品规格的 Open questions](product.md#open-questions)及[执行计划未完成的 ticket](margin/PLAN.md#未完成的-ticket)：
 
-- **AG-74（正式发布工作流）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定），发布工作流尚未完成，阻塞自动化发布流水线。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。
+- **AG-74（正式发布）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定）。发布工作流 `.github/workflows/margin-release.yml` 已写好、还没真正跑过：发布标签 `margin-v<ver>-macos` / `-windows` 先经 `scripts/margin/release-preflight.mjs` 预检，再在 CI 构建正式身份包并附源码包和许可声明，生成草稿 Release，由用户手动发布（[PLAN R13](margin/PLAN.md#测试包与发布)）。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。

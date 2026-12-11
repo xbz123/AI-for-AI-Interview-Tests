@@ -1,0 +1,231 @@
+{
+  "startedAt": "2026-12-05T10:11:11.785Z",
+  "head": "536d24288d2d5e058f03140310a3aa4a8b66d02c",
+  "uncommittedPaths": 8,
+  "uncommittedPathList": [
+    "M .github/workflows/margin-test-release.yml",
+    " M README.md",
+    " M docs/architecture.md",
+    " M docs/margin/PLAN.md",
+    " M docs/product.md",
+    "?? .github/workflows/margin-release.yml",
+    "?? electron/margin/__tests__/releasePreflight.test.mjs",
+    "?? scripts/margin/release-preflight.mjs"
+  ],
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 244,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 5335,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\build-electron.log",
+      "passed": true
+    },
+    {
+      "id": "vite-build",
+      "command": "node_modules\\.bin\\vite build",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\vite-build.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-renderer",
+      "command": "node_modules\\.bin\\tsc --noEmit -p .",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\tsc-renderer.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-electron",
+      "command": "node_modules\\.bin\\tsc -p electron/tsconfig.json --noEmit",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 3,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\tsc-electron.log",
+      "passed": false
+    },
+    {
+      "id": "retired",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 5473,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 142,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 311,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "guard-selftest",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-blocked --test scripts/margin/isolation/__tests__/guard.node.test.mjs scripts/margin/isolation/__tests__/native-exports.node.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 1337,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\guard-selftest.log",
+      "passed": false
+    },
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 125248,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\tests.log",
+      "tap": "docs\\margin\\evidence\\AG-74-WORKFLOW\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\AG-74-WORKFLOW\\tests.files.json",
+      "files": 161,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1405,
+        "pass": 1390,
+        "fail": 13,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 13
+      },
+      "noTests": false,
+      "passed": false
+    },
+    {
+      "id": "regression",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 24498,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 10781,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "practice-demo",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 43286,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\practice-demo.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "startup",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 40467,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": true,
+      "durationMs": 300087,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\outbound-renderer.log",
+      "counts": null,
+      "passed": false
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff HEAD --check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 686,
+      "log": "docs\\margin\\evidence\\AG-74-WORKFLOW\\diff-check.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-05T10:20:29.701Z",
+  "allPassed": false
+}
