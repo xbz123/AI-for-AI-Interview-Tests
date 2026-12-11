@@ -126,7 +126,7 @@ export class LLMHelper {
   // Set only while a practice demo runs: its generations are answered in process and no model, key or network is involved.
   private practiceAnswers: ScriptedAnswerSource | null = null;
   public setPracticeAnswers(source: ScriptedAnswerSource | null): void { this.practiceAnswers = source; }
-  private activeGenerationTasks = new Set<GenerationTask>();
+  private activeGenerationTasks = new Set<GenerationTask<GenerationTargetSnapshot>>();
   private generationClosed = false;
 
   public setGenerationPolicy(policy: GenerationPolicy): void {
