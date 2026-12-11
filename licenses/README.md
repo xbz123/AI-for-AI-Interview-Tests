@@ -65,7 +65,7 @@ Mantle, which every Electron macOS app ships but `LICENSES.chromium.html` does n
 list, are included at the commits Electron 43.1.0 pins.
 
 Corresponding source for one CI build is kept as the workflow artifact
-`margin-source-<commit>` in the public repository (S25): the commit's archive,
+`margin-source-<commit>` in the public repository (PLAN R15): the commit's archive,
 every npm tarball and crate checked against the lockfiles, and Electron's ffmpeg at
 the pinned revision with its patch. Workflow
 artifacts expire; making source available alongside a release is decided before

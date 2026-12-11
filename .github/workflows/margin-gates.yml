@@ -181,7 +181,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      # The repository is public (S25), so the release identity's zip is not uploaded:
+      # The repository is public (PLAN R15), so the release identity's zip is not uploaded:
       # only its reports, launch result and BUILD-INFO (which still records the zip's sha256).
       - name: Upload the release app reports
         if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.package_apps }}

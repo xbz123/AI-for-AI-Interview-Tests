@@ -1,0 +1,238 @@
+{
+  "startedAt": "2026-12-05T09:18:58.102Z",
+  "head": "f82a72f98546f32384b7e89a905944e5b62e6de0",
+  "uncommittedPaths": 15,
+  "uncommittedPathList": [
+    "M .github/workflows/margin-gates.yml",
+    " M .github/workflows/margin-test-release.yml",
+    " M .github/workflows/windows-compile.yml",
+    " M AGENTS.md",
+    " M CONTRIBUTING.md",
+    " M docs/architecture.md",
+    " M docs/margin/PLAN.md",
+    " M docs/margin/PROVENANCE.md",
+    " M docs/overview.md",
+    " M docs/product.md",
+    " M docs/wayfinder.md",
+    " M licenses/README.md",
+    " M scripts/margin/download-ci-artifact.mjs",
+    " M scripts/margin/provenance-check.mjs",
+    " M scripts/margin/source-bundle.mjs"
+  ],
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 267,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 5895,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\build-electron.log",
+      "passed": true
+    },
+    {
+      "id": "vite-build",
+      "command": "node_modules\\.bin\\vite build",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 5,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\vite-build.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-renderer",
+      "command": "node_modules\\.bin\\tsc --noEmit -p .",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\tsc-renderer.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-electron",
+      "command": "node_modules\\.bin\\tsc -p electron/tsconfig.json --noEmit",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 3,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\tsc-electron.log",
+      "passed": false
+    },
+    {
+      "id": "retired",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 6395,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 164,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 501,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "guard-selftest",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-blocked --test scripts/margin/isolation/__tests__/guard.node.test.mjs scripts/margin/isolation/__tests__/native-exports.node.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 1512,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\guard-selftest.log",
+      "passed": false
+    },
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 141417,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\tests.log",
+      "tap": "docs\\margin\\evidence\\REPO-PUBLIC\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\REPO-PUBLIC\\tests.files.json",
+      "files": 160,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1393,
+        "pass": 1379,
+        "fail": 12,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 12
+      },
+      "noTests": false,
+      "passed": false
+    },
+    {
+      "id": "regression",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 37474,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 10230,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "practice-demo",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 36552,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\practice-demo.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "startup",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 40888,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\nodejs\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": true,
+      "durationMs": 300108,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\outbound-renderer.log",
+      "counts": null,
+      "passed": false
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff HEAD --check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 296,
+      "log": "docs\\margin\\evidence\\REPO-PUBLIC\\diff-check.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-05T09:28:39.822Z",
+  "allPassed": false
+}
