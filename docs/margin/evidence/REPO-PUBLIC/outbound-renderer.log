@@ -1,0 +1,28 @@
+✔ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (40562.154ms)
+✔ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (36356.8753ms)
+✔ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (27805.6949ms)
+✔ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (9069.087ms)
+✔ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (11822.9753ms)
+(node:39152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (44828.9079ms)
+[LLMHelper] Switched to Model: gpt-5.4
+✔ S45 mounted settings preserve drafts, order save/test and pass gateway reasoning to the real protocol; S48 no official per-model reasoning (31966.2294ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S49 mounted provider discards a late list after an external protocol update and can fetch again (15630.0046ms)
+[LLMHelper] Switched to Model: shared-model
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S47 mounted settings and session selector share saved candidates through the real manager, IPC callbacks and LLMHelper (44133.8014ms)
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: gpt-5.4
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gemini-3.1-flash-lite
+[LLMHelper] Switched to Model: gemini-3.1-pro-preview
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: claude-opus-5-5
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+[LLMHelper] Switched to Model: gw-model
+[LLMHelper] Switched to Model: claude-sonnet-4-6
+✔ S48 mounted settings and overlay show each model's own levels from the main process; default, session override and A→B→A stay honest (17188.2571ms)

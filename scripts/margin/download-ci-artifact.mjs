@@ -5,8 +5,10 @@
 // one (PLAN S11 item 5: local development stops using the X3 cargo cache build).
 //   node scripts/margin/download-ci-artifact.mjs --run <id> --name <artifact> --out <dir>
 //     [--commit <sha>] [--install-native] [--repo <owner/name>]
-// CI runs in the public xbz123/margin since S25; runs before it are in the private
-// xbz123/AI-for-AI-Interview-Tests, formerly Assessment-Assistant (--repo).
+// CI runs in the public xbz123/AI-for-AI-Interview-Tests, named xbz123/margin from S25
+// (2026-10-10) until 2026-12-11 (PLAN R15), so its runs since S25 are all here. Runs
+// before S25 and the test-release runs up to test.31 are in the private backup
+// xbz123/AI-for-AI-Interview-Tests-private (formerly Assessment-Assistant): use --repo.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -14,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const REPO = 'xbz123/margin';
+const REPO = 'xbz123/AI-for-AI-Interview-Tests';
 
 export function readBuildInfo(text) {
   const fields = {};

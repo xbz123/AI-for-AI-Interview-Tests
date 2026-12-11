@@ -10,7 +10,8 @@
 //   electron/                ffmpeg (LGPL) at the revision Chromium pins for this
 //                            Electron, plus Electron's ffmpeg patch
 //   MANIFEST.json            every file with sha256
-// A CI workflow artifact only (in the public repository since S25, kept 30 days); how
+// A CI workflow artifact only (public CI in xbz123/AI-for-AI-Interview-Tests, PLAN
+// R15, named xbz123/margin from S25 until 2026-12-11; kept 30 days); how
 // the source is offered for distribution is a separate decision (S19 item 3).
 //   node scripts/margin/source-bundle.mjs <out>
 import fs from 'node:fs';

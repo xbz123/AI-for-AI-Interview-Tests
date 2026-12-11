@@ -495,7 +495,7 @@ flowchart TD
 
 - **D2 / 真实验收**：真实服务与实机测试的组合、执行人、样本数、费用和 P50/P95 达标线待定。阻塞：真实质量、延迟、设备和共享保护结论；不阻塞模拟契约实现。曾经提出的 36 次方案未获批准；模拟耗时不代表真实质量或服务延迟。已有的 [S44 真实参数测试和本机测试授权](margin/archive/PLAN-2026-10.md#s44-settings)仍然有效，但不扩展到其他服务或数据。
 - **设置简化范围**：用户提出“减少永久需要输入的内容”，具体字段尚不明确。在此之前不据此删除配置项、跳过凭据重输或安全校验。
-- **正式发布**：发布到哪个仓库未定；正式发布流程（AG-74）与来源检查未完成；每次发布仍需用户授权，`temp` 测试包不代替。阻塞：正式发布。
+- **正式发布**：正式发布流程（AG-74）与发布前来源检查未完成；每次发布仍需用户授权，`temp` 测试包不代替。阻塞：正式发布。
 - **Windows 共享软件组合**：Win11 上要实测的共享软件与接收端组合待定。阻塞：Windows 共享保护结论。
 
 ## Decision sources
@@ -507,5 +507,7 @@ flowchart TD
 - 2026-11-28 用户决定：首发包含练习模式；随后授权实现，剧本内容、记录去留和彩排声音交由开发方决定。
 - 2026-11-28 用户决定：删除 Codex 登录回答来源；Reset/Cancel 只取消正在生成的回答；设置文件读不出时不做特殊处理；DeepSeek 始终直连。
 - 2026-12-04 用户决定：启动正式 Margin 身份；首发不签名，在 README 说明处理方式；图标不再修改；Windows 范围如实说明自己没有测试（Windows 10 未测）。
+- 2026-12-04/05 用户决定：私有仓库 `xbz123/AI-for-AI-Interview-Tests` 转为公开并保留原名，作为唯一仓库；推翻 S25；`xbz123/margin` 在转公开前归档；旧 ai-assistant 线移到私有存档仓库 `xbz123/ai-assistant-archive`；正式 Release 也发在该仓库；清理时删掉 test.1–test.24，测试预发布从 test.25 起保留。其中“私有仓库转公开、归档 `xbz123/margin`”已被 2026-12-11 的决定取代。
+- 2026-12-11 用户决定：GitHub Support 拒绝删除私有仓库已关闭的 PR 1，私有仓库不转公开；改为把公开仓库 `xbz123/margin` 改名为 `xbz123/AI-for-AI-Interview-Tests` 作为唯一仓库，原私有仓库改名为 `xbz123/AI-for-AI-Interview-Tests-private`，保持私有作为备份；旧测试标签和预发布留在备份里；打开 Issues。
 - 2026-12-06 用户决定：网关模型的“支持图片”选项默认开启（新建、更换地址/协议/模型后、以前保存的网关都开启），用户仍可手动关闭；备用网关同理；官方模型规则不变。
 - 之后的用户决定记录见 [answer-dictation](margin/evidence/answer-dictation/README.md)、[network-proxy](margin/evidence/network-proxy/README.md)、[S49 覆盖表](margin/evidence/S49/catalogue.md)。新的明确决定直接在本文件原位更新。
