@@ -1,0 +1,40 @@
+diff -r -x '*.map' dist-base/electron/CropperWindowHelper.js dist-new/electron/CropperWindowHelper.js
+129356c129356
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/ModelSelectorWindowHelper.js dist-new/electron/ModelSelectorWindowHelper.js
+129610c129610
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/SettingsWindowHelper.js dist-new/electron/SettingsWindowHelper.js
+129577c129577
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/WindowHelper.js dist-new/electron/WindowHelper.js
+128857c128857
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/bootstrap.js dist-new/electron/bootstrap.js
+130250c130250
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/main.js dist-new/electron/main.js
+130083c130083
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/services/KeybindManager.js dist-new/electron/services/KeybindManager.js
+129564c129564
+<           let captureArea;
+---
+>           let captureArea = void 0;
+diff -r -x '*.map' dist-base/electron/services/StealthKeyboardManager.js dist-new/electron/services/StealthKeyboardManager.js
+129850c129850
+<           let captureArea;
+---
+>           let captureArea = void 0;

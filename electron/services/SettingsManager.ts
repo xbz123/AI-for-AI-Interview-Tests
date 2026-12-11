@@ -115,7 +115,8 @@ export class SettingsManager {
     public getWrittenExamSettings(): WrittenExamSettings {
         if (this.practiceExam) return { ...this.practiceExam };
         const saved = this.settings.writtenExam;
-        const migrated = saved && typeof saved === 'object' ? { autoCaptureEnabled: false, ...saved } : saved;
+        // Old settings files may lack autoCaptureEnabled: the default only backfills it, and a saved value still wins.
+        const migrated = saved && typeof saved === 'object' ? { autoCaptureEnabled: false, ...(saved as Partial<WrittenExamSettings>) } : saved;
         return { ...(validExamSettings(migrated) ? migrated : DEFAULT_WRITTEN_EXAM) };
     }
 
