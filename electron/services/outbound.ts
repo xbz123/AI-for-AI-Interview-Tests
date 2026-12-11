@@ -17,7 +17,7 @@ const guardedFetch = Symbol.for('margin.outbound.fetch');
 
 export function createOutboundFetch(transport: typeof fetch): typeof fetch {
   if ((transport as any)[guardedFetch]) return transport;
-  const wrapped: typeof fetch = function (input, init) {
+  const wrapped: typeof fetch = function (this: unknown, input, init) {
     const href = validateHttpEndpoint(input instanceof Request ? input.url : String(input));
     const receiver = this ?? globalThis;
     // The proxy decision comes after the endpoint check; a direct decision passes no dispatcher.

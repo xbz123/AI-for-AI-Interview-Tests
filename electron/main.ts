@@ -485,7 +485,8 @@ export class AppState {
           // win.focus() can cause macOS to re-activate the app. Re-hide the dock
           // if we are in undetectable mode.
           if (process.platform === 'darwin' && this.isUndetectable) {
-            app.dock.hide();
+            // `!`: darwin-only branch; Electron defines app.dock on macOS, and a missing dock still throws as before.
+            app.dock!.hide();
           }
           const mainWindow = this.getMainWindow();
           if (mainWindow?.webContents === owner && !owner.isDestroyed()) {
@@ -2042,7 +2043,7 @@ export class AppState {
 
   public async takeSelectiveScreenshot(restoreFocus: boolean = true): Promise<string> {
     return this.withScreenshotCaptureSession('selective', restoreFocus, async () => {
-      let captureArea: Electron.Rectangle | undefined;
+      let captureArea: Electron.Rectangle | null | undefined = undefined;
 
       // A demo hands over its built-in problem picture, so there is no screen area to choose.
       if (!this.practice?.scripted && (process.platform === 'win32' || process.platform === 'darwin')) {
@@ -2264,12 +2265,13 @@ export class AppState {
           this.settingsWindowHelper.setIgnoreBlur(true);
         }
         try {
+          // `!`: darwin-only branch; Electron defines app.dock on macOS, and a missing dock still throws as before.
           if (state) {
-            app.dock.hide(); this.hideTray();
+            app.dock!.hide(); this.hideTray();
             if (wasFocused && target && !target.isDestroyed()) target.focus();
           } else {
             this._applyDisguise(this.disguiseMode);
-            await app.dock.show();
+            await app.dock!.show();
             if (revision === this._windowPreferenceRevision.protection) this.showTray();
           }
         } catch { failed = true; }
@@ -2434,7 +2436,8 @@ export class AppState {
         if (image.isEmpty?.()) throw new Error('Window identity icon is unavailable.');
         if (isMac) {
           // Skip dock icon update when dock is hidden to avoid potential flicker
-          if (!this.isUndetectable) app.dock.setIcon(image);
+          // `!`: darwin-only branch; Electron defines app.dock on macOS, and a missing dock still throws as before.
+          if (!this.isUndetectable) app.dock!.setIcon(image);
         } else {
           // Windows/Linux: Update all window icons.
           for (const win of this.preferenceWindows()) if (win && !win.isDestroyed()) {
@@ -2539,7 +2542,8 @@ async function initializeApp() {
     // SettingsManager is already statically imported — no require() needed.
     const isUndetectableOnStartup = SettingsManager.getInstance().get('isUndetectable') ?? false;
     if (isUndetectableOnStartup) {
-      app.dock.hide();
+      // `!`: darwin-only branch; Electron defines app.dock on macOS, and a missing dock still throws as before.
+      app.dock!.hide();
     }
   }
 
@@ -2723,7 +2727,8 @@ async function initializeApp() {
       // Do NOT call dock.show() while a meeting is running — the dock icon
       // appearing mid-meeting is a critical stealth failure.
       if (!appState.getUndetectable() && !appState.getIsMeetingActive()) {
-        app.dock.show();
+        // `!`: darwin-only branch; Electron defines app.dock on macOS, and a missing dock still throws as before.
+        app.dock!.show();
       }
     }
 
