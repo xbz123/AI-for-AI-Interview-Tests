@@ -96,7 +96,8 @@ export class PreparedInputs {
 
     visible(owner: PresentationOwner, requestId: unknown): void {
         const entry = this.held.get(owner.id);
-        if (entry?.owner === owner && entry.task?.requestId === requestId) entry.task.acknowledgeVisible();
+        // `!`: with no task this matches only an undefined requestId, which has always thrown here; keep that.
+        if (entry?.owner === owner && entry.task?.requestId === requestId) entry.task!.acknowledgeVisible();
     }
 
     revoke(predicate: (input: InputDependencies) => boolean): void {

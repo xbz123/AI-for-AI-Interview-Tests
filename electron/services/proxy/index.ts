@@ -312,16 +312,18 @@ function route(options: any, secure: boolean, direct: () => net.Socket, callback
 
 /** http.Agent whose connections follow the proxy decision for their target (axios http, ws). */
 class RoutingHttpAgent extends http.Agent {
-  createConnection(options: any, callback?: Callback): any {
-    route(options, false, () => super.createConnection(options) as net.Socket, callback!);
+  createConnection(options: any, callback?: (error: Error | null, socket: net.Socket) => void): any {
+    // Type only: Node's callback type requires a socket, but route has always called it with just the error on failure.
+    route(options, false, () => super.createConnection(options) as net.Socket, callback as Callback);
     return undefined;
   }
 }
 
 /** https.Agent whose connections follow the proxy decision for their target (axios https, wss). */
 class RoutingHttpsAgent extends https.Agent {
-  createConnection(options: any, callback?: Callback): any {
-    route(options, true, () => super.createConnection(options) as net.Socket, callback!);
+  createConnection(options: any, callback?: (error: Error | null, socket: net.Socket) => void): any {
+    // Type only: Node's callback type requires a socket, but route has always called it with just the error on failure.
+    route(options, true, () => super.createConnection(options) as net.Socket, callback as Callback);
     return undefined;
   }
 }
