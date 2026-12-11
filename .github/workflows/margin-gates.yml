@@ -1,8 +1,8 @@
 # Margin ticket gates on a clean macOS runner (PLAN.md §8, "CI 门禁").
 # Runs only when a push to main says "[gates]" in its head commit
 # message, or by hand. It uses no secrets and keeps the raw gate output as a run
-# artifact. The provenance check is not part of the gates; run
-# scripts/margin/provenance-check.mjs by hand before a release. A green run is a reference for a
+# artifact. The provenance check is not part of the gates and is paused
+# (PLAN R4). A green run is a reference for a
 # clean install. With no_cache (manual runs only) it skips the Electron and cargo
 # caches, so the native module is compiled from scratch; that run is the evidence for
 # phase 1 exit item 1 under D5 (PLAN.md section 3). Every run also keeps the native
