@@ -174,8 +174,10 @@
 - **REF-08 · IPC 契约单一来源**（状态：待确认）
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
-- **REF-09 · 重构护栏**（状态：待确认）
+- **REF-09 · 重构护栏**（状态：第 1 批已完成，第 2–3 批首发后）
   - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
+  - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
+  - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）
   - 在数据库边界统一使用记录的编解码，详情页和 PDF 共用读出类型，兼容三种旧 `metadata_json` 形状，不改表。分数 24，2 批。来自独立审计交叉核对。
