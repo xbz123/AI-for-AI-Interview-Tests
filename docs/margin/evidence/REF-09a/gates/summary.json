@@ -1,0 +1,232 @@
+{
+  "startedAt": "2026-12-10T19:12:48.996Z",
+  "head": "c923742ab07cf7cd8e908f76eedf8743bdb3ac33",
+  "uncommittedPaths": 8,
+  "uncommittedPathList": [
+    "M docs/margin/PLAN.md",
+    " M electron/LLMHelper.ts",
+    " M electron/llm/preparedInput.ts",
+    " M electron/main.ts",
+    " M electron/services/SettingsManager.ts",
+    " M electron/services/outbound.ts",
+    " M electron/services/proxy/index.ts",
+    " M electron/tsconfig.json"
+  ],
+  "note": "REF-09a strict on (alwaysStrict false), Windows 11 local, portable Node 26; dist/ from a manual 'node node_modules/vite/bin/vite.js build' because the runner's vite step hits ENOENT",
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 389,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 9667,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\build-electron.log",
+      "passed": true
+    },
+    {
+      "id": "vite-build",
+      "command": "node_modules\\.bin\\vite build",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 4,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\vite-build.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-renderer",
+      "command": "node_modules\\.bin\\tsc --noEmit -p .",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 37,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\tsc-renderer.log",
+      "passed": false
+    },
+    {
+      "id": "tsc-electron",
+      "command": "node_modules\\.bin\\tsc -p electron/tsconfig.json --noEmit",
+      "exitCode": null,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 9,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\tsc-electron.log",
+      "passed": false
+    },
+    {
+      "id": "retired",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/retired-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 6814,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\retired.log",
+      "passed": true
+    },
+    {
+      "id": "preload-contract",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/preload-contract-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 235,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\preload-contract.log",
+      "passed": true
+    },
+    {
+      "id": "ipc-channels",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/ipc-channel-check.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 425,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\ipc-channels.log",
+      "passed": true
+    },
+    {
+      "id": "guard-selftest",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-blocked --test scripts/margin/isolation/__tests__/guard.node.test.mjs scripts/margin/isolation/__tests__/native-exports.node.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 2225,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\guard-selftest.log",
+      "passed": false
+    },
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 175637,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\tests.log",
+      "tap": "docs\\margin\\evidence\\REF-09a\\gates\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\REF-09a\\gates\\tests.files.json",
+      "files": 161,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1397,
+        "pass": 1383,
+        "fail": 12,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 12
+      },
+      "noTests": false,
+      "passed": false
+    },
+    {
+      "id": "regression",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=180000 tests/margin/answer-regression.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 41008,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\regression.log",
+      "counts": {
+        "tests": 24,
+        "pass": 0,
+        "fail": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "storage",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 13635,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\storage.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "practice-demo",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 40064,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\practice-demo.log",
+      "counts": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passed": false
+    },
+    {
+      "id": "startup",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 44313,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\startup.log",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "outbound-renderer",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 tests/margin/outbound-renderer.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": true,
+      "durationMs": 300054,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\outbound-renderer.log",
+      "counts": null,
+      "passed": false
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff HEAD --check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 331,
+      "log": "docs\\margin\\evidence\\REF-09a\\gates\\diff-check.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-10T19:23:23.860Z",
+  "allPassed": false
+}
