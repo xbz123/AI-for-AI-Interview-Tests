@@ -273,8 +273,6 @@ interface ElectronAPI {
   // Settings Window
   toggleSettingsWindow: (coords?: { x: number; y: number }) => Promise<void>;
 
-  // Groq Fast Text Mode
-
   // Audio Test
   startAudioTest: (deviceId?: string) => Promise<{ success: boolean }>;
   stopAudioTest: () => Promise<{ success: boolean }>;
@@ -991,8 +989,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // Settings Window
   toggleSettingsWindow: (coords?: { x: number; y: number }) =>
     ipcRenderer.invoke('toggle-settings-window', coords),
-
-  // Groq Fast Text Mode
 
   // Audio Test
   startAudioTest: (deviceId?: string) => ipcRenderer.invoke('start-audio-test', deviceId),

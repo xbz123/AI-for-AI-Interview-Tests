@@ -1,0 +1,12 @@
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 --test-name-pattern=app windows refuse foreign navigation tests/margin/outbound-renderer.test.mjs
+# 2026-12-12T08:13:12+01:00, same dist as outbound-renderer.log
+✔ app windows refuse foreign navigation and child windows; only https links the user clicks go to the browser (18441.2919ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24316.0493
+# exit 0

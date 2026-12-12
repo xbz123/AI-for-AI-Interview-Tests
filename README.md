@@ -208,11 +208,6 @@ The source includes Node/Electron, React/TypeScript and a Rust native module.
 Use the exact versions in `package-lock.json` and `native-module/Cargo.lock`.
 Install dependencies without package lifecycle scripts. Clean installation and
 native builds are separate checks, not consequences of a successful JS build.
-The recorded `react-query` alias is malformed; the actual `@tanstack/react-query`
-dependency is separately installed. This development checkout does not prove
-every clean-install path works. Fresh CI installation has separate archived
-evidence; it does not turn this known alias anomaly into a repaired dependency
-or establish every platform's installation path.
 
 ```sh
 npm ci --ignore-scripts
