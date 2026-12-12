@@ -48,7 +48,6 @@ interface LauncherProps {
     onStartMeeting: () => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
     onStartPractice?: (kind: PracticeKind) => void | Promise<{ success: boolean; error?: string; code?: string } | void>;
     onOpenSettings: (tab?: string) => void;
-    onPageChange?: (isMain: boolean) => void;
     settingsOpen?: boolean;
     onReviewPermissions?: () => void;
 }
@@ -79,7 +78,7 @@ const formatTime = (dateStr: string, language: UiLanguage, t: (english: string) 
     return date.toLocaleTimeString(localeFor(language), { hour: 'numeric', minute: '2-digit', hour12: language !== 'zh-CN' }).toLowerCase();
 };
 
-const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, onOpenSettings, onPageChange, settingsOpen = false, onReviewPermissions }) => {
+const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, onOpenSettings, settingsOpen = false, onReviewPermissions }) => {
     const { t, language } = useI18n();
     const [meetings, setMeetings] = useState<Meeting[]>([]);
     const { isUndetectable, setProtection, preferenceErrors } = useWindowPreferences();
@@ -222,13 +221,6 @@ const Launcher: React.FC<LauncherProps> = ({ onStartMeeting, onStartPractice, on
         window.addEventListener('click', handleClickOutside);
         return () => window.removeEventListener('click', handleClickOutside);
     }, []);
-
-    // Notify parent if we are on the main launcher list view
-    useEffect(() => {
-        if (onPageChange) {
-            onPageChange(!selectedMeeting && !isGlobalChatOpen);
-        }
-    }, [selectedMeeting, isGlobalChatOpen, onPageChange]);
 
     const handleOpenMeeting = async (meeting: Meeting) => {
         setForwardMeeting(null); // Clear forward history on new navigation

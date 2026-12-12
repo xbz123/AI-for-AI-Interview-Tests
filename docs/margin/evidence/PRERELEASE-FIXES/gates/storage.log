@@ -1,0 +1,5 @@
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 9880 /T /F
+✖ a meeting is saved without any request, survives a restart, and stays deleted (60110.0023ms)
+✖ a meeting opened from the history list shows its usage and rolls back a failed title edit (0.8241ms)
+✖ a failed save is kept, blocks start without side effects, and is saved on retry or discarded on confirmation (0.1125ms)
+✖ AG33 existing SQLite meeting storage round-trips exact generation status/target/partial/timeout and legacy items (0.1077ms)

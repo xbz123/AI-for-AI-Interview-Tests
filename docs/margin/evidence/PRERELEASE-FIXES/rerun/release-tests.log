@@ -1,0 +1,26 @@
+$ node scripts/margin/isolation/run-node.mjs --test electron/margin/__tests__/releaseWorkflow.test.mjs electron/margin/__tests__/releasePreflight.test.mjs
+# 2026-12-12T08:06:03+01:00
+✔ release tags are exactly margin-v<MAJOR>.<MINOR>.<PATCH>-macos or -windows (36.0548ms)
+✔ a macOS tag on main with passing gates and no release passes (0.6366ms)
+✔ a test tag fails before any other rule (0.2196ms)
+✔ the tag version must equal package.json (0.3674ms)
+✔ the tagged commit must be on main and a full sha (0.2097ms)
+✔ CI runs count only when completed, successful, on the tagged sha and from the right workflow (0.3755ms)
+✔ a missing gates run fails both platforms; Windows also needs Windows compile (0.308ms)
+✔ Windows needs the published macOS release of the same version (0.284ms)
+✔ a published release for the tag is never overwritten; one leftover draft is reused (9.3805ms)
+✔ release lists are read from one page, slurped pages or JSON lines (0.6421ms)
+✔ every violated rule is reported, not only the first (0.3226ms)
+✔ release notes say unsigned, link the README section and name the attached source (0.485ms)
+✔ each platform job attaches release assets with GH_REPO set to this repository (4.8684ms)
+✔ the check fails when GH_REPO is missing or points elsewhere (5.0947ms)
+✔ the reader handles a commented steps: key and rejects shapes it cannot read (1.5911ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.636
+# exit 0
