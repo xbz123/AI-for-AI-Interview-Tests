@@ -160,32 +160,46 @@
 - **REF-01 · 回答与笔试编排移出 IPC 层**（状态：待确认）
   - 聊天流与笔试接线从 `ipcHandlers.ts` 提出，IPC 层只做校验、归属和调用。分数 125，4 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-01-回答与笔试编排移出-ipc-层)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，练习已合入，按演示与真实入口一起验证抢占和笔试帧消费。
 - **REF-02 · 浮窗回答会话状态收拢**（状态：待确认）
   - 把浮窗的流式回答状态和六个动作处理器收成可单测的会话状态。分数 100，4 批；`isProcessing` 部分受架构现行约定限制。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-02-浮窗回答会话状态收拢)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，修改回答入口时再收拢 isProcessing，录音、朗读和笔试调度分开。
 - **REF-03 · 拆分 `AppState`**（状态：待确认）
   - 语音工厂、采集健康监测、窗口偏好、截图会话从 `main.ts` 提出，去掉对 `main` 的回指。分数 100，4 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-03-拆分-appstate)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，辅助窗口的打包判断已修，优先去掉两处运行时回指，保留双路采集差异。
 - **REF-04 · 回答目标、上下文与数据范围归位**（状态：待确认）
   - 模型默认值与官方地址单一定义，回答上下文改为结构化输入并显式声明数据范围。分数 60，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-04-回答目标上下文与数据范围归位)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，复用已有默认值，纳入 12 月第 08 项的 Groq 回答清理，保留语音及旧配置兼容。
 - **REF-05 · 快捷动作执行器与模式封装收拢**（状态：待确认）
   - 快捷动作共用一个生成执行器，六个浅模式类收成提示词表。分数 60，2 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-05-快捷动作执行器与模式封装收拢)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，先锁定六种动作的终态与记录差异，再收拢共用流程，单查非流式后备和回顾截断。
 - **REF-06 · 配置项与偏好单一定义**（状态：待确认）
   - 语音服务商、界面偏好和设置原子写各只定义一次，不迁移已存数据。分数 48，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-06-配置项与偏好单一定义)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，统一写入机制时保留各自的失败语义和练习期间的内存覆盖，不迁移凭据。
 - **REF-07 · REST 语音分段上传合一**（状态：待确认）
   - Groq 与 OpenAI 的 REST 分段上传和尾段规则合为一处，保留两家差异。分数 24，2 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-07-rest-语音分段上传合一)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，先共享编码再收拢尾段记账，保留 WebSocket 降级、术语及地址差异。
 - **REF-08 · IPC 契约单一来源**（状态：待确认）
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，按既定决定并入 12 月第 11 项的启动种类与队列契约，补动态通道与载荷验证。
 - **REF-09 · 重构护栏**（状态：第 1 批已完成，第 2–3 批首发后）
   - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
   - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
   - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，仅余第 2、3 批，Windows 普通单测已能清理进程树，余下门禁适配与 12 月第 12C 项一并核对。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）
   - 在数据库边界统一使用记录的编解码，详情页和 PDF 共用读出类型，兼容三种旧 `metadata_json` 形状，不改表。分数 24，2 批。来自独立审计交叉核对。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-11-会议使用记录的类型与旧格式解码)。
+  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，练习标记已落表，使用记录仍须兼容三种旧形状，展示规则保持共用。
+- **REF-12 · 会中模型选择只显示主进程确认的结果**（状态：待确认）
+  - 切换被拒或调用失败时，保留已确认模型的勾选和缓存，使用主进程结果同步两窗。1 批。见[复审详情](evidence/refactor-reaudit/audit.md#ref-12)。
+- **REF-13 · 把彩排朗读回执绑定到具体会话**（状态：待确认）
+  - 使前一场彩排的迟到回执无法推进新一场的同一句，保留场内重播校验。1 批。见[复审详情](evidence/refactor-reaudit/audit.md#ref-13)。

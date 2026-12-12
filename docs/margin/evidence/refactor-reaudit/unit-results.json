@@ -1,0 +1,56 @@
+{
+  "gates": {
+    "head": "dacf3762273e008f6311dccf930ce06c80d54bbe",
+    "command": "node scripts/margin/run-gates.mjs --only tests --out .reaudit-tmp/gates",
+    "exit": 1,
+    "startedAt": "2026-12-12T13:19:47.309Z",
+    "testsExit": 1,
+    "files": 163,
+    "counts": {
+      "tests": 1412,
+      "pass": 1398,
+      "fail": 12,
+      "skipped": 2,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "filesNotFinished": [],
+    "filesEndedAfterFooter": [],
+    "isolationBlocked": [],
+    "unexplainedExits": [],
+    "failedFiles": [
+      ["electron/margin/__tests__/appIdentity.test.mjs", 1, 8, 6, 2, []],
+      ["electron/margin/__tests__/licenseInventory.test.mjs", 1, 36, 33, 3, []],
+      ["electron/services/__tests__/ImagePathValidation.test.mjs", 1, 8, 3, 5, []],
+      ["electron/services/__tests__/LocalContext.test.mjs", 1, 9, 7, 1, []],
+      ["electron/services/__tests__/PromptSkillConsumerChain.test.mjs", 1, 6, 5, 1, []]
+    ]
+  },
+  "full": {
+    "head": "dacf3762273e008f6311dccf930ce06c80d54bbe",
+    "command": "node scripts/margin/run-gates.mjs --out .reaudit-tmp/full",
+    "exit": 1,
+    "startedAt": "2026-12-12T13:21:23.035Z",
+    "testsExit": 1,
+    "files": 163,
+    "counts": {
+      "tests": 1412,
+      "pass": 1398,
+      "fail": 12,
+      "skipped": 2,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "filesNotFinished": [],
+    "filesEndedAfterFooter": [],
+    "isolationBlocked": [],
+    "unexplainedExits": [],
+    "failedFiles": [
+      ["electron/margin/__tests__/appIdentity.test.mjs", 1, 8, 6, 2, []],
+      ["electron/margin/__tests__/licenseInventory.test.mjs", 1, 36, 33, 3, []],
+      ["electron/services/__tests__/ImagePathValidation.test.mjs", 1, 8, 3, 5, []],
+      ["electron/services/__tests__/LocalContext.test.mjs", 1, 9, 7, 1, []],
+      ["electron/services/__tests__/PromptSkillConsumerChain.test.mjs", 1, 6, 5, 1, []]
+    ]
+  }
+}
