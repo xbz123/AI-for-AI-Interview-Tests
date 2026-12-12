@@ -1,0 +1,20 @@
+﹣ macOS native termination exits after asynchronous cleanup (0.9372ms) # SKIP
+✖ the app starts, opens the launcher and settings, stays up, and quits cleanly (33022.9032ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 33610.8935
+
+✖ failing tests:
+
+test at tests\margin\startup-smoke.test.mjs:81:1
+✖ the app starts, opens the launcher and settings, stays up, and quits cleanly (33022.9032ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/startup-smoke.test.mjs:89:22)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

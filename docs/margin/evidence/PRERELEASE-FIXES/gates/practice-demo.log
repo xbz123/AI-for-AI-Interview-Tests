@@ -1,0 +1,5 @@
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 11812 /T /F
+✖ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (60021.6532ms)
+✖ a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service (1.2327ms)
+✖ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (0.2321ms)
+✖ with "do not save meetings" on, a practice is not saved either (0.1519ms)

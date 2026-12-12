@@ -1,0 +1,112 @@
+[isolation] blocked socket: example.com:443
+[isolation] blocked socket: example.com:443
+[isolation] blocked socket: 93.184.215.14:443
+[isolation] blocked dns: example.com
+[isolation] blocked dns: example.com
+[isolation] blocked socket: example.com:443
+[isolation] blocked exec: spawnSync curl
+[isolation] blocked exec: execSync curl
+[isolation] blocked exec: execSync (shell syntax) echo hi && curl https://example.com
+[isolation] blocked exec: spawnSync with shell:true echo
+[isolation] blocked exec: spawnSync C:\Windows\system32\cmd.exe
+[isolation] blocked exec: execFileSync reg
+[isolation] blocked exec: spawnSync with shell:true "C:\Users\16288\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1"
+[isolation] blocked exec: spawnSync with shell:true "C:\Users\16288\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1" & whoami
+[isolation] blocked exec: spawnSync C:\Windows\System32\curl.exe
+[isolation] blocked keychain: keytar.setPassword
+✔ guard is active and the environment is clean (2.7086ms)
+✔ fetch to a public host is blocked (36.0173ms)
+✔ https.get to a public host is blocked (9.952ms)
+✔ raw TCP to a public IP is blocked (4.1985ms)
+✔ DNS lookups for public names are blocked (9.342ms)
+✔ WebSocket (ws package) to a public host is blocked (62.8807ms)
+✔ child processes are blocked unless allowed (132.7224ms)
+✔ Windows names allowed programs without .exe and in any case; other platforms match exactly (2.2169ms)
+✔ a shell line is accepted only as fully double-quoted Windows arguments (0.5247ms)
+✔ Windows: a quoted shell line runs only an allowed program with no separate arguments (226.8258ms)
+✔ node may run and missing commands fail on their own (142.837ms)
+﹣ POSIX: simple utilities and sandbox-local test doubles may run (0.267ms) # POSIX shell, /bin/echo and executable .sh scripts; Windows runs the quoted shell-line test instead
+✔ keytar is replaced by an in-memory stub (2.4808ms)
+[isolation] blocked watched-port: 127.0.0.1:11434
+[isolation] blocked watched-port: localhost:11434
+[isolation] blocked watched-port: 127.0.0.1:11434
+✔ loopback traffic still works (50.7332ms)
+✔ watched loopback ports (the retired Ollama port) are blocked and recorded (11.0444ms)
+[isolation] blocked device: native audio module wrapped (index.js)
+✖ native module exports audio and window helpers but no license functions (16.8512ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 934.1838
+
+✖ failing tests:
+
+test at scripts\margin\isolation\__tests__\native-exports.node.test.mjs:11:1
+✖ native module exports audio and window helpers but no license functions (16.8512ms)
+  Error: Cannot find native binding. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+      at Object.<anonymous> (C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\native-module\index.js:563:11)
+      at Module._compile (node:internal/modules/cjs/loader:1829:14)
+      at Object..js (node:internal/modules/cjs/loader:1969:10)
+      at Module.load (node:internal/modules/cjs/loader:1552:32)
+      at Module.<anonymous> (node:internal/modules/cjs/loader:1354:12)
+      at Module.guardedLoad [as _load] (C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\scripts\margin\isolation\guard.cjs:270:36)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1575:12)
+      at require (node:internal/modules/helpers:191:16)
+      at TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/scripts/margin/isolation/__tests__/native-exports.node.test.mjs:12:18) {
+    [cause]: Error: Cannot find module 'natively-audio-win32-x64-msvc'
+    Require stack:
+    - C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\native-module\index.js
+    - C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\scripts\margin\isolation\__tests__\native-exports.node.test.mjs
+        at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+        ... 7 lines matching cause stack trace ...
+        at require (node:internal/modules/helpers:191:16)
+        at requireNative (C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\native-module\index.js:131:25) {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: [ 'C:\\Users\\16288\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude\\prerelease-fixes\\native-module\\index.js', 'C:\\Users\\16288\\Documents\\Claude-History-2026-10-29\\workspaces\\04-code-Natively\\margin-mac\\.worktrees\\claude\\prerelease-fixes\\scripts\\margin\\isolation\\__tests__\\native-exports.node.test.mjs' ],
+      cause: Error: Cannot find module './index.win32-x64-msvc.node'
+      Require stack:
+      - C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\native-module\index.js
+      - C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\scripts\margin\isolation\__tests__\native-exports.node.test.mjs
+          at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+          at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+          at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+          at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+          at Module.<anonymous> (node:internal/modules/cjs/loader:1261:25)
+          at Module.guardedLoad [as _load] (C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\scripts\margin\isolation\guard.cjs:273:24)
+          at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+          at Module.require (node:internal/modules/cjs/loader:1575:12)
+          at require (node:internal/modules/helpers:191:16)
+          at requireNative (C:\Users\16288\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\prerelease-fixes\native-module\index.js:126:16) {
+        code: 'MODULE_NOT_FOUND',
+        requireStack: [Array]
+      }
+    }
+  }
+
+--- stderr ---
+[isolation] 20 blocked attempt(s); log: C:\Users\16288\AppData\Local\Temp\margin-isolation-node-zj7xEa\isolation.jsonl
+[isolation]   device native audio module wrapped (index.js)
+[isolation]   socket example.com:443
+[isolation]   socket example.com:443
+[isolation]   socket 93.184.215.14:443
+[isolation]   dns example.com
+[isolation]   dns example.com
+[isolation]   socket example.com:443
+[isolation]   exec spawnSync curl
+[isolation]   exec execSync curl
+[isolation]   exec execSync (shell syntax) echo hi && curl https://example.com
+[isolation]   exec spawnSync with shell:true echo
+[isolation]   exec spawnSync C:\Windows\system32\cmd.exe
+[isolation]   exec execFileSync reg
+[isolation]   exec spawnSync with shell:true "C:\Users\16288\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1"
+[isolation]   exec spawnSync with shell:true "C:\Users\16288\AppData\Local\margin-tools\node-v26.0.0-win-x64\node.exe" "-e" "1" & whoami
+[isolation]   exec spawnSync C:\Windows\System32\curl.exe
+[isolation]   keychain keytar.setPassword
+[isolation]   watched-port 127.0.0.1:11434
+[isolation]   watched-port localhost:11434
+[isolation]   watched-port 127.0.0.1:11434

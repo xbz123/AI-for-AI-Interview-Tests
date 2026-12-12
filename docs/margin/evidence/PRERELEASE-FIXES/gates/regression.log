@@ -1,0 +1,226 @@
+✖ a typed question streams the mock answer into the overlay (22849.962ms)
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (1.0839ms)
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.1061ms)
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.1125ms)
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.087ms)
+✖ closing the attached screenshot while its answer streams keeps that answer (0.0612ms)
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.0598ms)
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.071ms)
+✖ a screenshot question sends the fixture image to the model (0.0754ms)
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.0829ms)
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.0474ms)
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.0528ms)
+✖ a provider error is shown and the next question still works (0.0508ms)
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.0387ms)
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.0402ms)
+✖ a complete compatible target saved through preload drives a real typed UI question (0.0444ms)
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.0421ms)
+✖ AG33 gateway image support turned off preserves the real renderer input and attachment; turning it back on enables retry (0.0356ms)
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.0356ms)
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0394ms)
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.0371ms)
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0385ms)
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.0339ms)
+✖ on mount the overlay makes the saved default model the runtime model (0.0303ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 0
+ℹ fail 24
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25026.1794
+
+✖ failing tests:
+
+test at tests\margin\answer-regression.test.mjs:59:1
+✖ a typed question streams the mock answer into the overlay (22849.962ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:96:1
+✖ S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer becomes visible (1.0839ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:129:1
+✖ S42-04 actual Retry preserves the partial row and original wire input while creating a separately linked answer (0.1061ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:148:1
+✖ F1 actual Retry then Answer then Remove all cannot resend the withdrawn screenshot (0.1125ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:179:1
+✖ S42-04 removing the attached screenshot through the actual UI revokes its failed request (0.087ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:201:1
+✖ closing the attached screenshot while its answer streams keeps that answer (0.0612ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:222:1
+✖ after cancel, and after a new stream has started, events of the old stream are not shown (0.0598ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:317:1
+✖ while an answer streams, a typed question is held back and a new stream request supersedes it (0.071ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:347:1
+✖ a screenshot question sends the fixture image to the model (0.0754ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:367:1
+✖ generateWhatToSay uses the actual preload/IPC and sends one answer request with the original screenshot (0.0829ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:384:1
+✖ a WhatToSay scope refusal through the real renderer action displays one error and sends nothing (0.0474ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:411:1
+✖ What to answer from the transcript alone sends one answer request with the transcript and no image, shown once (0.0528ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:434:1
+✖ a provider error is shown and the next question still works (0.0508ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:453:1
+✖ after a chat request fails before streaming, the next answer is shown once and kept (0.0387ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:497:1
+✖ R3-1 real preload refuses a changed origin without key reentry and keeps runtime, stored selections and key availability (0.0402ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:515:1
+✖ a complete compatible target saved through preload drives a real typed UI question (0.0444ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:557:1
+✖ manual send clears the draft before completion and preserves the next identical draft; a failure restores only an empty draft without overwriting new input (0.0421ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:618:1
+✖ AG33 gateway image support turned off preserves the real renderer input and attachment; turning it back on enables retry (0.0356ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:647:1
+✖ AG33 one webContents delivers chat events only to the owning UI subscription (0.0356ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:661:1
+✖ AG33 real Written typed and captured-image questions survive interview TTFT, preserve cancellation and retry as separate records (0.0394ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:709:1
+✖ AG33 real Written: a new captured question while an answer streams cancels that answer and is answered (0.0371ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:736:1
+✖ AG51 saved written/interview mode selects prompts without a second question-mode control (0.0385ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:768:1
+✖ AG33 real Natively renderer ignores automatic intelligence while manual chat owns its placeholder; a late action invoke cannot change the newer manual answer or erase prior UI records (0.0339ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)
+
+test at tests\margin\answer-regression.test.mjs:828:1
+✖ on mount the overlay makes the saved default model the runtime model (0.0303ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/launch-app.mjs:25:9)
+      at async startSuite (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/regression-harness.mjs:514:20)
+      at async TestContext.<anonymous> (file:///C:/Users/16288/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/prerelease-fixes/tests/margin/answer-regression.test.mjs:39:3)
+      at async TestHook.run (node:internal/test_runner/test:1208:7)

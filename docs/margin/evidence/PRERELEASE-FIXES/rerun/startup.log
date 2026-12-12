@@ -1,0 +1,15 @@
+$ node scripts/margin/isolation/run-node.mjs --allow-exec Electron:osascript --test --test-timeout=180000 tests/margin/startup-smoke.test.mjs
+# head 4331086989f8014562242a546d04df06c10ed983 + working-tree changes, 2026-12-12T08:23:25+01:00, dist from rerun/vite-build.log
+﹣ macOS native termination exits after asynchronous cleanup (1.3119ms) # SKIP
+[startup-smoke] launcher ready 3904 ms; settings ready 3948 ms; observed 15000 ms; exit code 0; windows [{"url":"?window=model-selector","visible":false},{"url":"?window=settings","visible":true},{"url":"?window=overlay","visible":false},{"url":"?window=launcher","visible":true},{"url":"?window=cropper","visible":false}]
+✔ the app starts, opens the launcher and settings, stays up, and quits cleanly (26283.1368ms)
+ℹ launcher ready 3904 ms, settings ready 3948 ms, observed 15000 ms, exit code 0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 41552.5272
+# exit 0
