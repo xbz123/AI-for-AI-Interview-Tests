@@ -1,0 +1,65 @@
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 18792 /T /F
+[main-output] ===== main-process output of failed case: AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+✖ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (72167.78ms)
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 41572 /T /F
+[main-output] ===== main-process output of failed case: AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+✖ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (61756.0022ms)
+[outbound] timeout dump {"label":"window window=launcher","windows":["chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/"]}
+[main-output] ===== main-process output of failed case: AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:50910/75b09895-ce92-46c0-9571-95b6432df118
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+✖ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (34213.7651ms)
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 8228 /T /F
+[main-output] ===== main-process output of failed case: AG60a mounted Skills settings switch language without resetting controls or calling extra IPC =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+✖ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (60219.2483ms)
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 18768 /T /F
+[main-output] ===== main-process output of failed case: AG60 real launcher, overlay and menu share a saved interface language without losing drafts =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+✖ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (60146.1364ms)

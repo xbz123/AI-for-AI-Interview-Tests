@@ -65,9 +65,6 @@ const App: React.FC = () => {
 
   const [meetingInterfaceTheme, setMeetingInterfaceThemeState] = useState<MeetingInterfaceTheme>(getMeetingInterfaceTheme);
 
-  const [, setIsLauncherMainView] = useState(true);
-
-
   // ── Onboarding toasters ───────────────────────────────────
   const [showPermissionsToaster, setShowPermissionsToaster] = useState(false);
   // The first-run card ends by suggesting a demo once; reviewing permissions later does not.
@@ -161,7 +158,6 @@ const App: React.FC = () => {
         return await window.electronAPI.startMeeting({ practice, doNotPersist: retention === 'never' });
       }
       // A rehearsal starts like a real meeting: same devices, same checks; main marks it as a practice.
-      if (!practice) localStorage.setItem('natively_last_meeting_start', Date.now().toString());
       const inputDeviceId = localStorage.getItem('preferredInputDeviceId');
       let outputDeviceId = localStorage.getItem('preferredOutputDeviceId');
       // SCK is a macOS-only backend (ScreenCaptureKit + CoreAudio Process Tap
@@ -206,9 +202,6 @@ const App: React.FC = () => {
 
   const handleEndMeeting = () => {
     console.log("[App.tsx] handleEndMeeting triggered");
-
-    // Local bookkeeping that does not depend on the main process.
-    localStorage.removeItem('natively_last_meeting_start');
 
     // Fire-and-forget: main's endMeeting() handler now performs the
     // launcher swap synchronously at the top, BEFORE any blocking audio
@@ -325,7 +318,6 @@ const App: React.FC = () => {
                     onStartMeeting={() => handleStartMeeting()}
                     onStartPractice={kind => handleStartMeeting(kind)}
                     onOpenSettings={(tab = 'general') => openSettingsExclusive(tab)}
-                    onPageChange={setIsLauncherMainView}
                     settingsOpen={isSettingsOpen}
                     onReviewPermissions={() => setShowPermissionsToaster(true)}
                   />
