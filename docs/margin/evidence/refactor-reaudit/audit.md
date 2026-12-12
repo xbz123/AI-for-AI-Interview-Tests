@@ -1,10 +1,10 @@
 # Margin 架构复审 · 2026-12-12
 
-基线 `codex/refactor-reaudit`，HEAD 与准备时的 `origin/main` 均为 `396e73dba846cf121636be0c4a52df86af46fde3`。对照 [11 月审计](../refactor-audit/audit.md) 的 `b3303bbf0593c675811b8b9981bdef963d54a54b` 和 [12 月审查](../PRERELEASE-FIXES/architecture-review-2026-12-12.md) 的正文编号。路径相对仓库根，行号均指本次 HEAD。
+复审分支 `codex/refactor-reaudit`，审计时的 HEAD 与当时的 `origin/main` 均为 `396e73dba846cf121636be0c4a52df86af46fde3`。对照 [11 月审计](../refactor-audit/audit.md) 的 `b3303bbf0593c675811b8b9981bdef963d54a54b` 和 [12 月审查](../PRERELEASE-FIXES/architecture-review-2026-12-12.md) 的正文编号。路径相对仓库根，行号均指审计基线。
 
 **建议首发后先完成 REF-09 剩余护栏，再固定 REF-08 边界。** 10 张未完票中 5 张仍成立、5 张需调范围，无整票失效。12 月审查第 04–12 项中，第 11 项归 REF-08，其他 8 项继续沿用原编号。只新增两票，均待确认。REF-12 有明确的选择失败路径，REF-13 证明回执会碰撞，真实迟到概率未知。首发范围、原票状态和用户已定顺序均未擅改。
 
-本机两套类型检查通过，**普通单测没有取得可信的全绿基线**。HEAD 的公开门禁被跳过。见[验证基线](#验证基线)。本报告记录候选与排期建议，不授权实施。
+Windows 本机两套类型检查和标准构建均通过。**普通单测 1,398 通过、12 失败、2 跳过**，失败均与创建符号链接时的 `EPERM` 有关。完整本地门禁未通过。见[验证基线](#验证基线)。本报告记录候选与排期建议，不授权实施。
 
 ## 架构地图变化
 
@@ -85,7 +85,7 @@ REF-10 已完成（`2dc312b6b`，合入 `6d931c3ca`），不重开。旧屏幕�
 | 07 只写状态 | 仍成立 | `src/components/ui/ChannelCard.tsx:38,45–46` 丢弃读值仍设定时器；`src/components/settings/AIProvidersSettings.tsx:32,113,125` 同样丢弃。先改 `electron/margin/__tests__/credentialTransactions.test.mjs:1388,1420,1432,1508` 注视 setter 的断言，验证输入保留、成功清空、错误及凭据，再删状态，保留剪贴板写入。 |
 | 08 Groq 回答 | 部分成立需调整范围 | `src/types/llmTarget.ts:4,57–63` 区分候选与旧预设，`electron/llm/llmTarget.ts:130,144` 和 `electron/ipcHandlers.ts:1471` 已拒绝回答，1492 仍读旧 Key。`electron/LLMHelper.ts:183,318,420,558`、`electron/services/RateLimiter.ts:119`、`electron/llm/generateOnce.ts:4,13` 尚有客户端、计时及类型。运行期清理随 REF-04 的目标整理，另验旧配置读回与拒绝提示，保留 `ipcHandlers.ts:1241–1276,1428–1434` 的真实 Groq 转写。 |
 | 09 提示词元数据 | 仍成立 | `electron/services/context/TrustLevels.ts:37–54,73–87` 的检测器未见外部调用，`PromptAssembler.ts:173–182` 填写 evidenceRefs，92–140 的裁剪依赖整体预算，`electron/llm/WhatToAnswerLLM.ts:119` 实际消费 userMessage。只删无读者字段和检测器，保留信任顺序、预算、授权；对比模拟请求逐字节一致。 |
-| 10 Electron 构建入口 | 部分成立需调整范围 | `scripts/build-electron.js:16–49` 枚举 110 个非声明 TS 入口，各自 bundle 并产 map。`package.json:4,29–37` 从 bootstrap 启动并纳入 dist-electron，`electron/WindowHelper.ts:222,329` 另取 preload，`scripts/margin/collect-licenses.mjs:128` 扫产物。先量干净构建的包内容、映射和许可，再分离测试与发行入口。旧 106 个 JS / 193.6 MiB 与本次逐文件转译均不可当作当前发行体积。 |
+| 10 Electron 构建入口 | 部分成立需调整范围 | `scripts/build-electron.js:16–49` 枚举 110 个非声明 TS 入口，各自 bundle 并产 map。`package.json:4,29–37` 从 bootstrap 启动并纳入 dist-electron，`electron/WindowHelper.ts:222,329` 另取 preload，`scripts/margin/collect-licenses.mjs:128` 扫产物。先量干净构建的包内容、映射和许可，再分离测试与发行入口。旧 106 个 JS / 193.6 MiB 与本次本地构建产物均不可当作当前发行体积。 |
 | 11 会议种类 | 应与 REF-08 合并 | `src/App.tsx:158,182` 发启动意图，`electron/preload.ts:225,818`、`src/types/electron.d.ts:162`、`electron/ipcHandlers.ts:1675` 仍接受 any。`electron/main.ts:1519–1525,1550–1551` 认字符串，`electron/SessionTracker.ts:126` 透传，`electron/MeetingPersistence.ts:76,91` 认 true。队列 `electron/audio/meetingLifecycleQueue.ts:20–23` 只看 active。用区分真实、演示、彩排的启动类型，记录标志仅内部派生。同种幂等，异种并发明确拒绝或串行，需确认策略。正常 UI 未见传 true。 |
 | 12 依赖与门禁 | 部分成立需调整范围 | 12A、B、C 触及不同交付环节，分开验收，见下。12C 与 REF-09 共用门禁变更，12A 先于 06，12B 先于构建裁剪。 |
 
@@ -121,7 +121,7 @@ REF-10 已完成（`2dc312b6b`，合入 `6d931c3ca`），不重开。旧屏幕�
 
 | 顺位 | 工作 | 依赖与退出条件 |
 | --- | --- | --- |
-| 1 | REF-09 第 2、3 批，随第 3 批处理 12C | 先补 Rust 执行证据、Windows 进程与用例登记。区分缺运行依赖和代码断言失败，不能沿用本次补测产物。 |
+| 1 | REF-09 第 2、3 批，随第 3 批处理 12C | 先补 Rust 执行证据、Windows 进程与用例登记。区分缺运行依赖和代码断言失败。 |
 | 2 | REF-08（含 11）→ REF-12 → REF-13 | 先定启动、调用返回及事件契约，再修两处可观察状态。12 可用现有接口独立做，13 应复用统一后的声明。 |
 | 3 | REF-11 → 07 → 09 → REF-05 | 先锁住历史、PDF 和失败显示，再移除无读者状态与元数据。用模式矩阵守住执行器的历史写入、取消及终态。 |
 | 4 | REF-01 → REF-07 → REF-03 | 先确定 IPC 调用边界，再收拢 REST 尾段，最后改主进程工厂、采集及窗口接线，避免同时重写链路两端。 |
@@ -132,26 +132,41 @@ REF-10 已完成（`2dc312b6b`，合入 `6d931c3ca`），不重开。旧屏幕�
 
 ## 验证基线
 
-**公开 CI。** 只查已有记录。执行 `gh run list -R xbz123/AI-for-AI-Interview-Tests -w margin-gates.yml --commit <完整 SHA> -L 1 --json number,databaseId,headSha,status,conclusion,url`，退出 0。HEAD 最近为 [#306 · 48949647644](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48949647644)，completed / skipped，不能记为通过。父提交 `6ab9e8ca766158d566ae8269a88ca527941e6091`（同命令 -L 3，退出 0）有 [#305 · 48947720087](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48947720087) success。`git diff --stat HEAD^ HEAD` 仅旧审查和 Wayfinder 两份文档，父提交结果仅作代码参照。
+**复审文档已由主线程提交为 `dacf37622`。** 本次在该提交补跑，上一轮受沙箱限制的本地构建和补测结果作废。复审基线 `396e73dba` 的 [#306](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48949647644) 为 skipped。其父提交 `6ab9e8ca7` 的 [#305 · 48947720087](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48947720087) 在 macOS 15 上通过，含原生准备、完整门禁和必跑项检查。两次 `gh run view` 均退出 0。`git diff --name-only 6ab9e8ca7 dacf37622` 仅列出 5 份文档和证据文件。该 CI 可对照同一份代码，不能替代 Windows 本机验证。
 
-**本地。** Windows x64，当前进程把 `%LOCALAPPDATA%\margin-tools\node-v26.0.0-win-x64` 放在 PATH 首位，Node 26.0.0，npm 11.12.1，TypeScript 5.9.3。TEMP/TMP 设为本工作树下新建的 `.reaudit-tmp` 绝对路径，构建与测试使用 `MARGIN_APP_VARIANT=local`。未启用修复、快照更新、CI 模拟或正式身份。未改全局配置。
+**本地环境。** Windows x64，仅在当前进程把 `%LOCALAPPDATA%\margin-tools\node-v26.0.0-win-x64` 放在 PATH 首位。Node 26.0.0，TypeScript 5.9.3，Vite 5.4.21，`MARGIN_APP_VARIANT=local`。两份 `package-lock.json` 的 SHA-256 相同，工作树通过 `node_modules` 目录联接复用主检出依赖和已有 Electron。未安装、重建或下载依赖。测试走 R6 隔离守卫，未模拟 CI、构建正式身份、更新快照、自动修复或调用付费服务。
 
-| 实际命令或检查 | 退出 | 读法 |
+| 命令 | 退出码 | 结果 |
 | --- | ---: | --- |
-| `npm.cmd ci --ignore-scripts --no-audit --no-fund --cache .reaudit-tmp/npm` | 0 | 根锁安装 789 个包，npm 生命周期脚本禁用。后续测试触发的自动下载另见下文。 |
-| `node scripts/margin/isolation/run-node.mjs node_modules/typescript/bin/tsc --noEmit -p .` | 0 | 渲染层无诊断。 |
-| `node scripts/margin/isolation/run-node.mjs node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit` | 0 | 主进程 strict 无诊断。 |
-| `node scripts/build-electron.js` | 1 | esbuild 报上级目录 Access is denied 和 110 个入口无法解析，共 111 条。标准产物未建成。 |
-| `node scripts/margin/run-gates.mjs --only tests --out .reaudit-tmp/gates` | 1 | 163 文件，TAP 887 项，587 过、299 失败、1 跳过。75 文件有失败或异常。大量 dist-electron 缺失，appIdentity 有身份文件缺失或不一致拦截；还见合成目录 symlink EPERM。 |
-| `node -`（下述仅转译补测）后执行 `node scripts/margin/run-gates.mjs --only tests --out .reaudit-tmp/gates2` | 0 / 1 | 163 文件，TAP 1299 项，1018 过、279 失败、2 跳过。46 文件有失败或异常，含 15 文件的网络拦截。不能将两轮差值解释成修复。 |
-| `node scripts/margin/isolation/run-node.mjs --test electron/audio/__tests__/RehearsalPacer.test.mjs` | 0 | 补测产物，18/18。只覆盖已有节奏用例。 |
-| 两次 `node scripts/margin/isolation/run-node.mjs -`，标准输入为新票所述内存探针 | 0 / 0 | 断言现存的异常行为成立，未启动应用。 |
-| `node scripts/margin/ipc-channel-check.mjs`、`node scripts/margin/preload-contract-check.mjs` | 0 / 0 | 只读静态扫描，数字见上。此前尝试经 run-node --allow-exec git 运行 IPC 扫描时，临时 HOME 下 git ls-files 报 dubious ownership（git 128，脚本 1），未修改 Git 配置。 |
+| `node scripts/margin/isolation/run-node.mjs node_modules/typescript/bin/tsc --noEmit -p .` | 0 | 渲染层无诊断 |
+| `node scripts/margin/isolation/run-node.mjs node_modules/typescript/bin/tsc -p electron/tsconfig.json --noEmit` | 0 | 主进程无诊断 |
+| `node scripts/build-electron.js` | 0 | 从无旧产物的工作树构建，生成 110 个 JS，身份文件为 `local` |
+| `node node_modules/vite/bin/vite.js build` | 0 | 生成 `dist/index.html`，供后续 Electron 测试使用 |
+| `node scripts/margin/run-gates.mjs --only tests --out .reaudit-tmp/gates` | 1 | 163 文件，1,412 项，1,398 通过、12 失败、2 跳过 |
+| `node scripts/margin/run-gates.mjs --out .reaudit-tmp/full` | 1 | 108 秒，16 步中 6 通过、10 失败。普通单测结果与上行完全一致 |
+| `node scripts/margin/run-gates.mjs --only regression,storage,practice-demo,startup,outbound-renderer --out .reaudit-tmp/short` | 1 | 只缩短 TEMP/TMP 的路径写法，分步结果见下表 |
 
-[逐文件失败摘要](unit-results.json) 来自两轮 summary.json 和 tests.files.json。failedFiles 每行为路径、退出码、测试数、通过数、失败数、守卫拦截。TAP 父子用例与文件加载失败的计数口径不同。两个门禁命令均按 `scripts/margin/run-gates.mjs:36–44,115–117` 的六组普通测试逐文件运行 `node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file>`。未把 npm test 的简写覆盖当完整门禁。
+**普通单测。** 两轮均有 158 个文件通过，5 个文件失败，无未完成文件、守卫拦截或未解释退出。[逐文件结果](unit-results.json) 的 `gates` 和 `full` 分别取自两轮的 `summary.json`、`tests.files.json`，只统计各自的 `tests` 步，不累加。`failedFiles` 依次列出路径、退出码、总数、通过数、失败数、守卫拦截。
 
-**补测限制和授权偏差。** 标准构建失败后，内存脚本用已锁定的 esbuild.transform 将 electron、src 的非测试非声明 TS/TSX/JS 按相对路径转到 dist-electron，mjs 原样保留。使用 node20、CommonJS、自动 JSX 和仓库 selectIdentity() 的 local 值，生成本地身份文件，未打包依赖。部分夹具依赖完整 bundle，出现 `OpenAITranscriptTurnCoalescer is not a constructor`、`checkAnswerForCodeBugs is not a function`，不能据此认定产品缺陷。
+12 个失败名称与[此前的 Windows 记录](../PRERELEASE-FIXES/gates/test-failures.txt)逐项相同。11 项创建合成符号链接时报 `EPERM`，另 1 项是 `licenseInventory` 第 15 项随子测试失败。按文件计，`appIdentity` 2 项、`licenseInventory` 3 项、`ImagePathValidation` 5 项、`LocalContext` 和 `PromptSkillConsumerChain` 各 1 项。跳过的是 macOS 的 `iconutil` 和 POSIX 的 `chmod` 用例。`RehearsalPacer` 现有 18 项全过，未覆盖 REF-13 的跨场迟到回执。
 
-安装阶段遵守 ignore-scripts，但补测前未识别 Electron 的运行时安装行为。部分测试 require('electron') 时，因没有二进制，`node_modules/electron/index.js:7–12,32–46` 自动启动了 `install.js`，超出本次“不运行安装脚本”的要求。守卫阻止了到 github.com:443 的请求。发现后停止仍在重复触发的 SpeechActions 测试子进程，其结果含人为中断；核对 electron/dist 和 path.txt 均不存在，未安装 Electron。没有放行下载或从其他工作区复制二进制。Windows CI 在 `.github/workflows/windows-compile.yml:90–98` 有独立准备步骤，本次无此授权。补测中 promptCacheUsage、devOverrides 有无失败用例但非零退出，两个跳过分别为 macOS iconutil 和 POSIX chmod。首轮仅跳过 iconutil。旧审计的 43 项失败不可沿抄为本次结果。
+**完整门禁。** `clean-dist`、`build-electron`、`retired`、`preload-contract`、`ipc-channels`、`diff-check` 均退出 0。Windows 直接启动 `.bin/vite` 和 `.bin/tsc` 报 `spawn ENOENT`，`vite-build`、`tsc-renderer`、`tsc-electron` 的退出码均为 `null`。上表直接调用 Node 的三项已通过，门禁内仍按启动失败计。`guard-selftest` 退出 1，14 通过、1 失败、1 跳过，缺少 `index.win32-x64-msvc.node` 及备用包 `natively-audio-win32-x64-msvc`。
 
-**规则与范围。** [CONTRIBUTING](../../../../CONTRIBUTING.md) 的通常交接为已推送分支，R16 当天推送适用于已提交工作。本次 R9 未授权提交或推送，任务指定由主线程接手，故保留未提交文档。R17 是提交前完整门禁，本次仅按要求取类型及单测基线，未跑完整门禁、原生构建、安装包、端到端、真实设备或服务。R24/R25 按本次只读例外由单一写入者记录，未实施重构。R4 继续暂停，旧证据不修改。
+**Electron 分步复核。** 首轮 TEMP/TMP 为工作树内 `.reaudit-tmp` 的绝对路径，启动冒烟的隔离 `userData` 路径已有 255 个字符。下列五步均退出 1，共 49 项失败、1 项跳过。失败日志均有 Chromium 的 `Lock file can not be created! Error code: 3`，清理时守卫还拦截了 Playwright 的 `taskkill`。改用同一临时目录的 Windows 8.3 短路径后，启动冒烟通过，支持路径过长导致首轮启动失败的判断。以下重跑结果单列，不抵消原门禁失败。
+
+| 步骤 | 退出码 | 通过 / 失败 / 跳过 | 归类及证据 |
+| --- | ---: | --- | --- |
+| `regression` | 1 | 0 / 24 / 0 | 已知 Windows 帧率问题。共用启动检查连续 30 秒每秒只测得 1 帧，未达到连续两秒每秒至少 30 帧，未进入回答断言 |
+| `storage` | 1 | 0 / 4 / 0 | 环境缺失。4 项均找不到 `better-sqlite3` 的 `better_sqlite3.node` |
+| `practice-demo` | 1 | 0 / 4 / 0 | 3 项缺同一绑定。演示在结束会议前失败，随后彩排收到“会议仍在进行”。该彩排单独运行 1/1 通过，符合前项失败留下会话的表现 |
+| `startup` | 0 | 1 / 0 / 1 | 启动、打开设置和退出通过，跳过 macOS 专用项 |
+| `outbound-renderer` | 1 | 未生成完整统计 | 300 秒步骤上限触发，`timedOut=true`，日志已报 12 项通过，余下 4 项另跑全过。整套仍计超时 |
+
+**隔离复跑。** 继续使用短路径，以下两条命令均退出 0。分次覆盖不能算作整套在时限内通过。
+
+```powershell
+node scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 '--test-name-pattern=^a.rehearsal' tests/margin/practice-demo.test.mjs
+node scripts/margin/isolation/run-node.mjs --allow-exec Electron:esbuild --test --test-timeout=180000 '--test-name-pattern=^(AG33|all.seven|app.windows|mounted.Launcher)' tests/margin/outbound-renderer.test.mjs
+```
+
+结合[此前的 Windows 基线](../PRERELEASE-FIXES/README.md)和同代码的 macOS CI，本次没有确认新的产品缺陷。依赖缺失或前置检查失败的用例仍未验证相应行为。复审各票及 REF-12、REF-13 的结论不变，本次未重跑两张新票原有的内存探针。
