@@ -10,6 +10,17 @@
 //          also writes version, platform and existing_draft to $GITHUB_OUTPUT.
 //   notes  --tag <tag> --sha <commit> --out <file>
 //          Writes the draft release notes.
+// Test releases (PLAN R14, .github/workflows/margin-test-release.yml) use two more. The
+// test release preflight runs main's copy of this file, so it imports node built-ins only:
+//   check-test  --tag <test tag> --sha <commit> --package <package.json> --on-main yes|no
+//               --gates-runs <json>
+//               Fails unless the tag version equals package.json, the commit is on main
+//               and a Margin gates run on main succeeded on exactly that commit. On
+//               success it writes sha, platform and version to $GITHUB_OUTPUT.
+//   remote-tag  --tag <test tag> --sha <commit>
+//               Asks origin for the tag with git ls-remote and fails unless it is one
+//               lightweight tag on exactly that commit (an annotated tag is refused).
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +31,11 @@ export const WINDOWS_COMPILE_WORKFLOW = '.github/workflows/windows-compile.yml';
 export const UNSIGNED_URL = `https://github.com/${REPOSITORY}#unsigned-packages`;
 // Exactly margin-v<MAJOR>.<MINOR>.<PATCH>-<platform>: no prerelease suffix (test tags
 // are margin-v<ver>-test.<n>-<platform>, PLAN R14), no leading zeros.
-const RELEASE_TAG = /^margin-v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))-(macos|windows)$/;
+const VERSION = String.raw`(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)`;
+const RELEASE_TAG = new RegExp(`^margin-v(${VERSION})-(macos|windows)$`);
+// Exactly margin-v<MAJOR>.<MINOR>.<PATCH>-test.<n>-<platform> with n a positive integer.
+const TEST_TAG = new RegExp(`^margin-v(${VERSION})-test\\.([1-9]\\d*)-(macos|windows)$`);
+const COMMIT_SHA = /^[0-9a-f]{40}$/;
 
 export function parseReleaseTag(tag) {
   const match = RELEASE_TAG.exec(String(tag ?? ''));
@@ -30,11 +45,18 @@ export function parseReleaseTag(tag) {
 
 export const releaseTag = (version, platform) => `margin-v${version}-${platform}`;
 
+export function parseTestTag(tag) {
+  const match = TEST_TAG.exec(String(tag ?? ''));
+  if (!match) throw new Error(`not a test tag: ${tag} (expected margin-v<MAJOR>.<MINOR>.<PATCH>-test.<n>-macos or -windows)`);
+  return { version: match[1], number: Number(match[2]), platform: match[3] };
+}
+
 // A run of `workflow` that finished successfully on exactly `sha`. Accepts the GitHub
 // API body ({ workflow_runs }) or a bare run list.
+export const workflowRuns = (runs) => (Array.isArray(runs) ? runs : runs?.workflow_runs ?? []);
+
 export function successfulRun(runs, { workflow, sha }) {
-  const list = Array.isArray(runs) ? runs : runs?.workflow_runs ?? [];
-  return list.find((run) => run.head_sha === sha && run.status === 'completed' && run.conclusion === 'success'
+  return workflowRuns(runs).find((run) => run.head_sha === sha && run.status === 'completed' && run.conclusion === 'success'
     && (run.path === workflow || String(run.path ?? '').startsWith(`${workflow}@`))) ?? null;
 }
 
@@ -73,6 +95,47 @@ export function preflight({ tag, packageVersion, sha, onMain, gatesRuns, windows
   return { errors, version, platform, existingDraft: existing.length === 1 && existing[0].draft === true };
 }
 
+// Test release preflight (PLAN R14). Only runs on main count: the runs are filtered by
+// head_branch first, so a success on a work branch (or a run without branch
+// information) never stands in for main. Windows compile and the formal release's
+// Mac-first and draft rules do not apply to test packages.
+export function testPreflight({ tag, sha, packageVersion, onMain, gatesRuns }) {
+  const errors = [];
+  let parsed;
+  try { parsed = parseTestTag(tag); } catch (error) { return { errors: [error.message] }; }
+  const { version, platform } = parsed;
+  if (version !== packageVersion) errors.push(`tag version ${version} differs from package.json version ${packageVersion}`);
+  if (!COMMIT_SHA.test(String(sha ?? ''))) errors.push(`not a commit sha: ${sha}`);
+  if (onMain !== true) errors.push(`tagged commit ${sha} is not on main`);
+  const mainRuns = workflowRuns(gatesRuns).filter((run) => run.head_branch === 'main');
+  const gatesRun = successfulRun(mainRuns, { workflow: GATES_WORKFLOW, sha });
+  if (!gatesRun) errors.push(`no successful Margin gates run (${GATES_WORKFLOW}) on main for ${sha}`);
+  return { errors, sha, version, platform, gatesRunId: gatesRun?.id ?? null };
+}
+
+// Checks `git ls-remote --tags origin refs/tags/<tag> refs/tags/<tag>^{}` output (PLAN
+// R14 allows lightweight tags only): exactly one line, named exactly refs/tags/<tag>,
+// on `sha`. A ^{} line means an annotated tag and is refused even when it peels to
+// `sha`. Returns every problem found; empty means the tag is good.
+export function remoteTagErrors(output, { tag, sha }) {
+  try { parseTestTag(tag); } catch (error) { return [error.message]; }
+  if (!COMMIT_SHA.test(String(sha ?? ''))) return [`not a commit sha: ${sha}`];
+  const ref = `refs/tags/${tag}`;
+  const lines = String(output ?? '').split(/\r?\n/).filter((line) => line.trim() !== '');
+  if (!lines.length) return [`remote tag ${ref} is missing`];
+  const errors = [];
+  const entries = lines.map((line) => /^([0-9a-f]{40})\t(\S+)$/.exec(line));
+  if (entries.some((entry) => !entry)) errors.push(`unreadable git ls-remote output: ${JSON.stringify(lines)}`);
+  if (entries.some((entry) => entry?.[2] === `${ref}^{}`)) errors.push(`remote tag ${ref} is an annotated tag; test tags must be lightweight (PLAN R14)`);
+  if (lines.length !== 1) errors.push(`expected exactly one remote line for ${ref}, got ${lines.length}`);
+  const [entry] = entries;
+  if (lines.length === 1 && entry) {
+    if (entry[2] !== ref) errors.push(`remote ref ${entry[2]} is not ${ref}`);
+    else if (entry[1] !== sha) errors.push(`remote tag ${ref} points at ${entry[1]}, expected ${sha} (the tag moved)`);
+  }
+  return errors;
+}
+
 export function releaseNotes({ tag, sha }) {
   const { version, platform } = parseReleaseTag(tag);
   const lines = platform === 'macos'
@@ -105,13 +168,63 @@ function options(argv) {
 
 const readJson = (file) => (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined);
 
+function required(opts, names) {
+  for (const name of names) if (!opts[name]) throw new Error(`--${name} is required`);
+}
+
+// Prints every reason and returns a failing exit code; errors reading the inputs count.
+function testCommand(name, run) {
+  try {
+    const errors = run();
+    for (const error of errors) console.error(`${name}: ${error}`);
+    return errors.length ? 1 : 0;
+  } catch (error) {
+    console.error(`${name}: ${error.message}`);
+    return 1;
+  }
+}
+
+function checkTest(opts) {
+  required(opts, ['tag', 'sha', 'on-main', 'package', 'gates-runs']);
+  if (!['yes', 'no'].includes(opts['on-main'])) throw new Error('--on-main must be yes or no');
+  const result = testPreflight({
+    tag: opts.tag, sha: opts.sha, onMain: opts['on-main'] === 'yes',
+    packageVersion: readJson(opts.package)?.version, gatesRuns: readJson(opts['gates-runs']),
+  });
+  console.log(JSON.stringify(result, null, 2));
+  if (result.errors.length) return result.errors;
+  console.log(`test preflight: ${opts.tag} on ${result.sha} uses Margin gates run ${result.gatesRunId} (main, success)`);
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `sha=${result.sha}\nplatform=${result.platform}\nversion=${result.version}\n`);
+  }
+  return [];
+}
+
+function remoteTag(opts) {
+  required(opts, ['tag', 'sha']);
+  // Validate the name before it reaches git.
+  parseTestTag(opts.tag);
+  const ref = `refs/tags/${opts.tag}`;
+  let output;
+  try {
+    output = execFileSync('git', ['ls-remote', '--exit-code', '--tags', 'origin', ref, `${ref}^{}`], { encoding: 'utf8' });
+  } catch (error) {
+    return [error.status === 2 ? `remote tag ${ref} is missing` : `git ls-remote failed (exit ${error.status ?? 'unknown'})`];
+  }
+  const errors = remoteTagErrors(output, { tag: opts.tag, sha: opts.sha });
+  if (!errors.length) console.log(`remote tag ${ref} is a lightweight tag on ${opts.sha}`);
+  return errors;
+}
+
 function main([command, ...rest]) {
+  if (command === 'check-test') return testCommand('test preflight', () => checkTest(options(rest)));
+  if (command === 'remote-tag') return testCommand('remote tag', () => remoteTag(options(rest)));
   const opts = options(rest);
   if (command === 'notes') {
     fs.writeFileSync(opts.out, releaseNotes({ tag: opts.tag, sha: opts.sha }));
     return 0;
   }
-  if (command !== 'check') throw new Error('usage: release-preflight.mjs check|notes --tag <tag> ...');
+  if (command !== 'check') throw new Error('usage: release-preflight.mjs check|notes|check-test|remote-tag --tag <tag> ...');
   if (!['yes', 'no'].includes(opts['on-main'])) throw new Error('--on-main must be yes or no');
   const result = preflight({
     tag: opts.tag, sha: opts.sha, onMain: opts['on-main'] === 'yes',

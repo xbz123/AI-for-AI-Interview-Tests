@@ -72,12 +72,23 @@ matching spec entry is not finished.
    (PLAN R17): `node scripts/margin/run-gates.mjs --out docs/margin/evidence/<ticket>`
 2. Update the spec, overview, architecture, PLAN ticket and wayfinder entry
    that the change touches.
-3. Merge into the mainline, push it to `origin`, then run public CI in that
-   repository on that exact commit and wait for success (PLAN R15, R18). If it
+3. With the human's authorization (PLAN R9), merge into the mainline with a
+   merge commit, push it to `origin`, then run public CI in that repository on
+   that exact merge commit and wait for success (PLAN R15, R16, R18). If it
    fails, fixing it comes before any other merge.
    A docs-only commit skips CI.
-4. Test-package tags (`margin-v2.7.0-test.<n>-windows` / `-macos`) go only on
-   mainline commits whose public CI passed (PLAN R14).
+4. Test-package tags (`margin-v2.7.0-test.<n>-windows` / `-macos`) are
+   lightweight tags that go only on mainline commits whose own public CI
+   passed (PLAN R14). The test release workflow enforces this before it builds:
+   a Margin gates success on `main` for exactly the tagged commit, the tag
+   version equal to `package.json`, and the tag name resolving on `origin` to
+   exactly one lightweight ref on that commit (the `-windows` and `-macos`
+   tags may share a commit). A docs-only commit needs its own mainline run before it is tagged;
+   a success on its parent or on the same file tree does not count.
+
+Workflow, native-module or toolchain changes may, with authorization, run
+public CI on the work branch before the merge. A branch run never replaces the
+run on the merge commit and never feeds a test package or release.
 
 ## Working with coding agents
 

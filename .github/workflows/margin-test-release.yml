@@ -9,29 +9,107 @@
 # tags without the test suffix go to margin-release.yml (AG-74).
 # The temp identity has its own name, app id and data directory, so it never reads the
 # release identity's or old Natively data. Nothing is signed or notarized. The gates are
-# not rerun here; they run in this repository's public CI (PLAN R18), which must pass on
-# the tagged commit first. Only this repository runs this workflow (a fork skips it).
-# It publishes only the temp identity, unsigned, never the release identity. The tagged
-# commit, public in this repository, is the corresponding source.
+# not rerun here; they run in this repository's public CI (PLAN R18).
+# The read-only preflight job builds nothing. It passes only when the tag is one
+# lightweight tag on the pushed commit, its version equals package.json, the commit is
+# on main and a Margin gates run on main succeeded on exactly that commit (the query
+# asks only for successful main runs on the commit; the script still checks each
+# run's branch, commit, status and workflow path). It decides
+# with main's copy of scripts/margin/release-preflight.mjs (check-test and remote-tag),
+# not the tagged commit's. Only then does the matching platform job start; it checks
+# out the preflighted commit, confirms it before installing anything, rechecks the
+# remote tag before creating the prerelease and before uploading, and uploads only to
+# a published (non-draft) prerelease. Only the platform jobs may write.
+# Boundary: this YAML itself still comes from the tagged commit, so the preflight stops
+# a test tag put on the wrong commit by mistake, not a commit that deliberately edits
+# this workflow; that needs repository rules on who may create test tags (not done
+# here). Only this
+# repository runs this workflow (a fork skips it). It publishes only the temp identity,
+# unsigned, never the release identity. The tagged commit, public in this repository,
+# is the corresponding source.
 name: Margin test release
 
 on:
   push:
     tags: ['margin-v*-test.*-windows', 'margin-v*-test.*-macos']
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
+  preflight:
+    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && contains(github.ref_name, '-test.')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.check.outputs.sha }}
+      platform: ${{ steps.check.outputs.platform }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.0.0
+
+      # The decision uses main's script (node built-ins only), not the tagged commit's;
+      # an older main without the test-release commands fails here.
+      - name: Take the preflight script from main
+        run: |
+          git show refs/remotes/origin/main:scripts/margin/release-preflight.mjs > "$RUNNER_TEMP/release-preflight.mjs"
+          grep -q "'check-test'" "$RUNNER_TEMP/release-preflight.mjs"
+          grep -q "'remote-tag'" "$RUNNER_TEMP/release-preflight.mjs"
+
+      # The tag name is validated before git sees it; origin must hold exactly one
+      # lightweight tag of that name on the pushed commit, and the checkout must be it.
+      - name: Check the remote tag and the checkout
+        run: |
+          node "$RUNNER_TEMP/release-preflight.mjs" remote-tag --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      # Facts for the preflight: whether the commit is on main and the Margin gates
+      # runs on that commit (any query failure stops the job).
+      - name: Gather test release facts
+        id: facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then on_main=yes; else on_main=no; fi
+          echo "commit $GITHUB_SHA, on main: $on_main"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/margin-gates.yml/runs?head_sha=$GITHUB_SHA&branch=main&status=success&per_page=100" > "$RUNNER_TEMP/gates-runs.json"
+          echo "on_main=$on_main" >> "$GITHUB_OUTPUT"
+
+      - name: Test release preflight
+        id: check
+        env:
+          ON_MAIN: ${{ steps.facts.outputs.on_main }}
+        run: |
+          node "$RUNNER_TEMP/release-preflight.mjs" check-test --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA" \
+            --on-main "$ON_MAIN" --package package.json --gates-runs "$RUNNER_TEMP/gates-runs.json"
+
   windows:
-    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && contains(github.ref_name, '-test.') && endsWith(github.ref_name, '-windows')
+    needs: preflight
+    if: needs.preflight.outputs.platform == 'windows'
     runs-on: windows-2025
     timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      SHA: ${{ needs.preflight.outputs.sha }}
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.preflight.outputs.sha }}
+
+      - name: Check the checkout is the preflighted commit
+        run: test "$(git rev-parse HEAD)" = "$SHA"
 
       - uses: actions/setup-node@v7
         with:
@@ -57,6 +135,9 @@ jobs:
       - name: Launch the packaged temp app in a throwaway profile
         run: node scripts/margin/packaged-launch.mjs "$RUNNER_TEMP/margin-package/temp/builder/win-unpacked" temp io.github.xbz123.temp "$RUNNER_TEMP/margin-package/temp/launch.json"
 
+      # The remote tag is rechecked against the preflighted commit right before the
+      # prerelease is created and right before the upload, and the release must be a
+      # published prerelease (not a draft) before anything is uploaded.
       - name: Publish to the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,17 +145,31 @@ jobs:
           pkg="$RUNNER_TEMP/margin-package/temp"
           cp "$pkg/builder/temp-Setup-$(node -p "require('./package.json').version").exe" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe"
           cp "$pkg/BUILD-INFO.txt" "$RUNNER_TEMP/BUILD-INFO-windows.txt"
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
-              --notes "Unsigned temp-identity test build of $GITHUB_SHA for Windows x64. Windows SmartScreen will warn before the first launch."
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
+            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
+              --notes "Unsigned temp-identity test build of $SHA for Windows x64. Windows SmartScreen will warn before the first launch."
+          fi
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')" = 'false true'
+          node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
           gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe" "$RUNNER_TEMP/BUILD-INFO-windows.txt" --clobber
 
   macos:
-    if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && contains(github.ref_name, '-test.') && endsWith(github.ref_name, '-macos')
+    needs: preflight
+    if: needs.preflight.outputs.platform == 'macos'
     runs-on: macos-15
     timeout-minutes: 75
+    permissions:
+      contents: write
+    env:
+      SHA: ${{ needs.preflight.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.preflight.outputs.sha }}
+
+      - name: Check the checkout is the preflighted commit
+        run: test "$(git rev-parse HEAD)" = "$SHA"
 
       - uses: actions/setup-node@v7
         with:
@@ -107,6 +202,9 @@ jobs:
           hdiutil create -volname "Margin temp" -srcfolder "$stage" -fs HFS+ -format UDZO "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
           hdiutil verify "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
 
+      # The remote tag is rechecked against the preflighted commit right before the
+      # prerelease is created and right before the upload, and the release must be a
+      # published prerelease (not a draft) before anything is uploaded.
       - name: Publish to the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -114,7 +212,11 @@ jobs:
           pkg="$RUNNER_TEMP/margin-package/temp"
           cp "$pkg/temp-temp-arm64.zip" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.zip"
           cp "$pkg/BUILD-INFO.txt" "$RUNNER_TEMP/BUILD-INFO-macos.txt"
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
-              --notes "Unsigned, ad hoc signed temp-identity test build of $GITHUB_SHA for Apple Silicon Macs. Open it with right-click > Open the first time."
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
+            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
+              --notes "Unsigned, ad hoc signed temp-identity test build of $SHA for Apple Silicon Macs. Open it with right-click > Open the first time."
+          fi
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')" = 'false true'
+          node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
           gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.zip" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg" "$RUNNER_TEMP/BUILD-INFO-macos.txt" --clobber

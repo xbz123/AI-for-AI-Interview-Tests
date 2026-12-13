@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   GATES_WORKFLOW, WINDOWS_COMPILE_WORKFLOW, UNSIGNED_URL,
   parseReleaseTag, successfulRun, releaseList, preflight, releaseNotes,
+  parseTestTag, testPreflight, remoteTagErrors,
 } from '../../../scripts/margin/release-preflight.mjs';
 
 // AG-74 release preflight. The workflow feeds these functions the GitHub API
@@ -117,4 +118,63 @@ test('release notes say unsigned, link the README section and name the attached 
   assert.doesNotMatch(win, /notari[sz]/i, 'notarization is Apple-only');
   assert.ok(win.includes(UNSIGNED_URL));
   assert.throws(() => releaseNotes({ tag: 'margin-v2.7.0-test.1-windows', sha: SHA }));
+});
+
+// Test releases (PLAN R14): margin-test-release.yml feeds check-test and remote-tag.
+const mainRun = (extra = {}) => run(GATES_WORKFLOW, { id: 7, head_branch: 'main', ...extra });
+const branchRun = (extra = {}) => run(GATES_WORKFLOW, { id: 6, head_branch: 'claude/topic', ...extra });
+const testBase = { sha: SHA, packageVersion: '2.7.0', onMain: true, gatesRuns: { workflow_runs: [branchRun(), mainRun()] } };
+
+test('test tags are exactly margin-v<MAJOR>.<MINOR>.<PATCH>-test.<n>-macos or -windows', () => {
+  assert.deepEqual(parseTestTag('margin-v2.7.0-test.33-windows'), { version: '2.7.0', number: 33, platform: 'windows' });
+  assert.deepEqual(parseTestTag('margin-v2.7.0-test.33-macos'), { version: '2.7.0', number: 33, platform: 'macos' });
+  for (const tag of ['margin-v2.7.0-test.0-macos', 'margin-v2.7.0-test.033-macos', 'margin-v2.7.0-test.x-macos', 'margin-v2.7.0-test.-macos',
+    'margin-v2.7.0-test.33-linux', 'margin-v2.7.0-test.33', 'margin-v2.7.0-test.33-macos-extra', 'margin-v2.7.0-test.33-windows.1',
+    'margin-v2.7.0-test.33-macos ', 'refs/tags/margin-v2.7.0-test.33-macos', 'margin-v02.7.0-test.33-macos', 'margin-v2.7-test.33-macos',
+    'margin-v2.7.0-macos', 'margin-v2.7.0-windows', '', undefined]) {
+    assert.throws(() => parseTestTag(tag), /not a test tag/, String(tag));
+  }
+});
+
+test('a test tag passes with its package version, on main, with a successful main gates run; Windows needs no Windows compile', () => {
+  for (const platform of ['windows', 'macos']) {
+    const result = testPreflight({ ...testBase, tag: `margin-v2.7.0-test.33-${platform}` });
+    assert.deepEqual(result, { errors: [], sha: SHA, version: '2.7.0', platform, gatesRunId: 7 }, platform);
+  }
+  // A work-branch success listed first does not hide the main success, and is not the one used.
+  assert.equal(testPreflight({ ...testBase, tag: 'margin-v2.7.0-test.33-macos', gatesRuns: [branchRun(), mainRun({ id: 9 })] }).gatesRunId, 9);
+});
+
+test('a test tag is refused for a wrong version, off main, a bad sha, or without a successful gates run on main', () => {
+  const tag = 'margin-v2.7.0-test.33-windows';
+  const errors = (extra) => testPreflight({ ...testBase, tag, ...extra }).errors.join('\n');
+  assert.match(errors({ packageVersion: '2.7.1' }), /tag version 2\.7\.0 differs from package\.json version 2\.7\.1/);
+  assert.match(errors({ onMain: false }), /not on main/);
+  assert.match(errors({ sha: 'abc' }), /not a commit sha/);
+  const noMainRun = /no successful Margin gates run .* on main/;
+  assert.match(errors({ gatesRuns: { workflow_runs: [branchRun()] } }), noMainRun, 'only a work-branch success');
+  assert.match(errors({ gatesRuns: [run(GATES_WORKFLOW)] }), noMainRun, 'a run without head_branch');
+  // Filtered by branch before successfulRun: a branch success cannot pair with a failed main run.
+  assert.match(errors({ gatesRuns: [branchRun(), mainRun({ conclusion: 'failure' })] }), noMainRun, 'main run failed');
+  assert.match(errors({ gatesRuns: [mainRun({ head_sha: OTHER })] }), noMainRun, 'main success on another commit');
+  assert.match(errors({ gatesRuns: undefined }), noMainRun);
+  assert.match(testPreflight({ ...testBase, tag: 'margin-v2.7.0-windows' }).errors.join('\n'), /not a test tag/, 'the release tag belongs to check');
+});
+
+test('the remote test tag must be exactly one lightweight tag on the expected commit', () => {
+  const tag = 'margin-v2.7.0-test.33-macos';
+  const ref = `refs/tags/${tag}`;
+  const check = (output, sha = SHA) => remoteTagErrors(output, { tag, sha }).join('\n');
+  assert.equal(check(`${SHA}\t${ref}\n`), '');
+  assert.equal(check(`${SHA}\t${ref}\r\n`), '', 'CRLF output');
+  // Annotated: the tag object line plus the ^{} line, refused even when it peels to the commit.
+  assert.match(check(`${OTHER}\t${ref}\n${SHA}\t${ref}^{}\n`), /annotated tag/);
+  assert.match(check(`${SHA}\t${ref}^{}\n`), /annotated tag/);
+  assert.match(check(`${OTHER}\t${ref}\n`), /points at b{40}, expected a{40}/, 'the tag moved');
+  assert.match(check(''), /is missing/);
+  assert.match(check(`${SHA}\t${ref}\n${SHA}\t${ref}\n`), /exactly one remote line/);
+  assert.match(check(`${SHA}\trefs/tags/${tag}-old\n`), /is not refs\/tags/);
+  assert.match(check(`${SHA} ${ref}\n`), /unreadable/);
+  assert.match(check(`${SHA}\t${ref}\n`, 'abc'), /not a commit sha/);
+  assert.match(remoteTagErrors(`${SHA}\trefs/tags/margin-v2.7.0-macos\n`, { tag: 'margin-v2.7.0-macos', sha: SHA }).join('\n'), /not a test tag/);
 });

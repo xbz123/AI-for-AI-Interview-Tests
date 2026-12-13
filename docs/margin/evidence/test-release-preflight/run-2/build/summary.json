@@ -1,0 +1,39 @@
+{
+  "startedAt": "2026-12-13T06:51:46.672Z",
+  "head": "fa1677d0630423109ca49903f45efe377481ff7a",
+  "uncommittedPaths": 8,
+  "uncommittedPathList": [
+    "M .github/workflows/margin-test-release.yml",
+    " M CONTRIBUTING.md",
+    " M docs/margin/PLAN.md",
+    " M docs/wayfinder.md",
+    " M electron/margin/__tests__/releasePreflight.test.mjs",
+    " M electron/margin/__tests__/releaseWorkflow.test.mjs",
+    " M scripts/margin/release-preflight.mjs",
+    "?? docs/margin/evidence/test-release-preflight/"
+  ],
+  "steps": [
+    {
+      "id": "clean-dist",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe -e require('fs').rmSync('dist-electron', { recursive: true, force: true })",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 465,
+      "log": "docs\\margin\\evidence\\test-release-preflight\\run-2\\build\\clean-dist.log",
+      "passed": true
+    },
+    {
+      "id": "build-electron",
+      "command": "..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/build-electron.js",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 20120,
+      "log": "docs\\margin\\evidence\\test-release-preflight\\run-2\\build\\build-electron.log",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-13T06:52:07.258Z",
+  "allPassed": true
+}
