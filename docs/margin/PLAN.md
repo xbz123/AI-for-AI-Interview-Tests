@@ -18,7 +18,7 @@
 - **R8 · 实测时的凭据和系统权限**：实测只用用户在应用里保存的 Key，不输出、不复制密钥。不重置系统权限，不改 TCC、证书和钥匙串。
 - **R9 · 需要用户同意的动作**：提交、推送、打标签和出测试包、安装或替换本机应用、正式发布、建 PR、建远程 issue、联系上游。用户可以按任务一次授权，例如“自动提交并出测试包”，范围只到这个任务。修改文档本身不算授权。
 - **R10 · 正式 Margin 身份只在 CI 构建**：`Margin` / `io.github.xbz123.margin` 只在 GitHub Actions 里构建，`scripts/margin/app-identity.cjs` 会拒绝在 CI 外构建。构建出的包可以在用户电脑上运行（2026-12-04 用户决定，运行时不再限制）。代理和测试仍不在开发机上启动正式包，也不伪造 CI 环境绕过构建守卫；发现读写真实 Margin 数据就立即停下。
-- **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`，门禁和公开 CI 通过后用合并提交合回主线并删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#branches)。`origin` 上长期只有 `main` 一个分支，工作分支合回后即删除。旧 ai-assistant 线与 Margin 没有共同历史，已不在 `origin` 里，只在私有存档仓库 `xbz123/ai-assistant-archive` 中只读保留（原标签 `archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`，后者原名 `windows-support`），不得推送到 `origin`（R15）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
+- **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`。先在工作分支上完成本地验收（R17），再经用户授权（R9）用合并提交合回主线并推送，随后对确切的合并提交跑公开 CI（R18），取得 success 后才继续下一票；合回后删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#merging-into-the-mainline)。工作流、原生模块或工具链改动可在获授权后先在工作分支上试跑公开 CI 做预验证；分支试跑不代替合并提交的主线 CI，也不能用来打测试标签或发布（R14）。`origin` 上长期只有 `main` 一个分支，工作分支合回后即删除。旧 ai-assistant 线与 Margin 没有共同历史，已不在 `origin` 里，只在私有存档仓库 `xbz123/ai-assistant-archive` 中只读保留（原标签 `archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`，后者原名 `windows-support`），不得推送到 `origin`（R15）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
 - **R21 · 精简测试**：人工和实机测试只覆盖两个核心场景：笔试截图提问、面试双路语音。不核对安装包、源码包或原生产物的 SHA256。归档里的哈希核对要求都不再执行。
 - **R22 · 测试增删**：源码字符串测试，要等新代码有同类行为测试后才能删，删除时写明替代测试。优先看端到端行为，验证层次见 [U13](../product.md#u13)。
 - **R23 · 技术验收不代替用户签收**：CI、门禁或子代理验收通过，都不能代替用户签收。
@@ -70,7 +70,7 @@
   - 推送本身不会跑 gates：只有提交信息含 `[gates]` 才会，平时都靠手动触发。
   - 运行的 `headSha` 必须等于刚推送的提交，取得 success 终态后再做下一票。CI 失败先修这一票，不用下一票掩盖。
   - CI 在门禁后还会检查 S42 必需证据（`gate-evidence.mjs required`）和身份契约。
-  - 纯文档提交不重跑 CI。
+  - 纯文档提交不重跑 CI。但要给它打测试标签时，先在它上面跑出它自己的主线成功记录：父提交或相同文件树的成功记录不算（R14）。
   - 已知偶发失败：`outbound-renderer` 的 AG34 “native launcher ... cancel delayed file reads”、`startup` 的 “macOS native termination exits after asynchronous cleanup”。遇到先重跑一次，再排查。
   - 工作流的 `no_cache`、`package_apps` 输入不属于每票流程。测试包走下一节的标签流程。
 - **R19 · Windows 编译检查只手动**：`windows-compile.yml` 只有手动触发，只在本仓库 `xbz123/AI-for-AI-Interview-Tests` 的公开 CI 中运行（工作流按仓库名限定），不算每票门禁。除了类型检查、构建和 MSVC 原生模块，它还在隔离守卫下跑守卫自检和原生模块加载（同 `guard-selftest`，`--allow-blocked`）、`windows-isolation.node.test.mjs`，以及和 macOS 门禁相同的全部普通单测（`run-gates.mjs --only tests`，即 `TEST_GLOBS`），结果目录 `gates/` 随 `margin-windows-compile-<sha>` artifact 上传。只能在 macOS 上运行的子用例（如 `iconutil`）在 Windows 上显示为 skip 并写明原因。
@@ -88,7 +88,7 @@
   - macOS：arm64 的 zip 和 dmg。
   - `<n>` 每次加 1，接着私有备份里的编号往下排：那里最新是 test.31（`976cc28ca`），本仓库的第一个测试包是 test.32。
   - 这个工作流只响应带 `-test.<n>` 的标签；不带它的发布标签归 R13 的正式发布工作流。
-  - 这个工作流不重跑门禁。打标签前，这个提交的公开 CI 要已经通过（R18）。
+  - 这个工作流不重跑门禁。测试标签只打在 `main` 上、公开 CI 已通过的提交上（R18），由工作流执行：只读的 `preflight` 任务（`contents: read`、`actions: read`，不装依赖、不构建）用从 `refs/remotes/origin/main` 取出的那份 `scripts/margin/release-preflight.mjs`（不是被打标签提交里的；`main` 上还没有测试包命令时直接失败）核对标签格式、标签版本等于该提交的 `package.json` 版本、提交在 `main` 上，且有一次 `head_branch` 为 `main` 的 Margin gates 运行在这个提交上 `completed / success`（查询本身已限定 `branch=main`、`status=success`，本地仍逐条核对分支、提交、状态和工作流路径）（工作分支的成功、缺分支信息的记录都不算；不要求 Windows compile）。远端对这个标签名只能返回一条记录，且必须是指向该提交的轻量标签（同一提交上可以同时有 `-windows`、`-macos` 两个标签），附注标签（`git ls-remote` 出现 `^{}` 行）、标签缺失或移动一律拒绝。通过后只启动对应平台的任务，它按预检输出的提交检出、构建前核对 `git rev-parse HEAD`，在创建预发布和上传附件前再次核对远端标签，上传前还要确认该 Release 是已发布（非草稿）的预发布；只有这两个任务有 `contents: write`。只有带这版工作流的提交才有这些检查，历史标签不补发包。边界：工作流 YAML 本身仍来自被打标签的提交，所以预检防的是把测试标签误打在不合格的提交上，防不了故意修改工作流的提交；彻底防护要靠仓库限制谁能创建测试标签，不在本批范围。
   - `temp` 测试包不代替正式身份，也不算发布。
 - **R12 · 签名（D6）**：2026-12-04 用户接受首发不签名：不做 Developer ID 签名、Apple 公证和 Windows 代码签名，允许 ad hoc。`scripts/build-local.cjs` 会拒绝 `CSC_`、`APPLE_` 等签名变量。README 的 Unsigned packages 一节说明 Gatekeeper / SmartScreen 警告和打开方法，不得冒充已签名。以后的签名凭据只放 GitHub Secrets，只在打发布标签时使用。
 - **R13 · 正式发布**：先 Mac 后 Windows（[U12](../product.md#u12)），每次发布都要当次授权。发布要附对应的源码包和许可声明，版本与标签不一致就不发。正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（R15，2026-12-04/05 用户决定）。由 `.github/workflows/margin-release.yml`（AG-74）把发布标签做成草稿 Release，发布这一下由用户手动点：
@@ -140,6 +140,10 @@
   - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
   - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。
+- **TEST-PREFLIGHT · 测试包预检**（CI 与门禁优化第一批，状态：本地实现完成，待合入和主线 CI）
+  - 测试标签只有在版本、平台、主线归属、同一提交的主线 Margin gates 成功都满足时，才进入对应平台的构建；构建前和发布前都核对目标提交和远端轻量标签（规则见 R14、R16、R18）。实现：`.github/workflows/margin-test-release.yml`、`scripts/margin/release-preflight.mjs`（`check-test`、`remote-tag`），测试在 `electron/margin/__tests__/releasePreflight.test.mjs`、`releaseWorkflow.test.mjs`。正式发布 `check` 的行为不变。
+  - 验收口径：用户已接受临时验收，只适用于本批和 REF-09b：本地只要求两份发布相关测试通过、`git diff HEAD --check` 通过，普通单测与 REF-09b `gates-rerun-3` 逐项比对没有新增失败（Windows 本机完整 16 步不是前提），最终以合入后确切合并提交在 `main` 上的 macOS Margin gates `completed / success` 为准。R17 的通用要求不变，例外不延续到 REF-09c、12C 或应用行为改动。
+  - 还没做：主线程审查、授权合入并推送 `main`、合并提交的公开 CI；真实测试标签的发布流程要等下一次单独授权出包时才验证。证据见 [evidence/test-release-preflight](evidence/test-release-preflight/)。
 - **SETTINGS-SLIM · 设置简化范围**
   - 用户提出“减少永久需要输入的内容”，具体字段还没给。
   - 在此之前不据此删配置项。
@@ -189,11 +193,11 @@
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，按既定决定并入 12 月第 11 项的启动种类与队列契约，补动态通道与载荷验证。
-- **REF-09 · 重构护栏**（状态：第 1 批已完成，第 2 批已合入待公开 CI，第 3 批首发后）
+- **REF-09 · 重构护栏**（状态：第 1、2 批已完成，第 3 批首发后）
   - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
   - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
   - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
-  - 第 2 批原定首发后做；2026-12-12 用户决定提前实现，2026-12-13 用户接受 Windows 本机门禁例外验收（普通单测无新增失败，加合入后同一提交的 macOS 公开 CI 全绿）后合入 `main`。第 2 批（Margin gates 在收集并上传原生模块之后、`Run gates` 之前，于 `native-module` 先 `cargo fetch --locked`，再经 `scripts/margin/isolation/run-native-tests.mjs` 隔离运行 `cargo test --frozen --lib`，日志进 `ci-evidence`，`scripts/margin/rust-test-log.mjs` 按 macOS 25 个及逐模块下限核对执行数，并核对已收集的原生产物未被测试链接改动）已在 `claude/ref-09b` 实现，待合入 `main` 后由公开 CI 实跑确认（R18）；第 3 批（REF-09c，Windows 门禁脚本）仍在首发后；证据见 [evidence/REF-09b](evidence/REF-09b/README.md)。
+  - 第 2 批原定首发后做；2026-12-12 用户决定提前实现，2026-12-13 用户接受 Windows 本机门禁例外验收（普通单测无新增失败，加合入后同一提交的 macOS 公开 CI 全绿）后合入 `main`。第 2 批（Margin gates 在收集并上传原生模块之后、`Run gates` 之前，于 `native-module` 先 `cargo fetch --locked`，再经 `scripts/margin/isolation/run-native-tests.mjs` 隔离运行 `cargo test --frozen --lib`，日志进 `ci-evidence`，`scripts/margin/rust-test-log.mjs` 按 macOS 25 个及逐模块下限核对执行数，并核对已收集的原生产物未被测试链接改动）在 `claude/ref-09b` 实现（`4d1828845`），由 `fa1677d06` 合入 `main`，公开 CI Margin gates #308 在该提交上成功（`49062862069`，Rust 25/25、16 步门禁、S42 和两种身份契约都通过）；第 3 批（REF-09c，Windows 门禁脚本）仍在首发后；证据见 [evidence/REF-09b](evidence/REF-09b/README.md)。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，仅余第 2、3 批，Windows 普通单测已能清理进程树，余下门禁适配与 12 月第 12C 项一并核对。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）

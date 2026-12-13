@@ -1,0 +1,62 @@
+== remote-tag
+$ node <worktree>/scripts/margin/release-preflight.mjs remote-tag --tag margin-v2.7.0-test.33-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e
+remote tag refs/tags/margin-v2.7.0-test.33-macos is a lightweight tag on 40252c901c26979fbd824103c6ed1753f6675e0e
+exit=0
+
+$ node <worktree>/scripts/margin/release-preflight.mjs remote-tag --tag margin-v2.7.0-test.33-macos --sha e2863803c8ba525fbd1ce5d06e302a91b57132ec
+remote tag: remote tag refs/tags/margin-v2.7.0-test.33-macos points at 40252c901c26979fbd824103c6ed1753f6675e0e, expected e2863803c8ba525fbd1ce5d06e302a91b57132ec (the tag moved)
+exit=1
+
+$ node <worktree>/scripts/margin/release-preflight.mjs remote-tag --tag margin-v2.7.0-test.34-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e
+remote tag: remote tag refs/tags/margin-v2.7.0-test.34-macos is an annotated tag; test tags must be lightweight (PLAN R14)
+remote tag: expected exactly one remote line for refs/tags/margin-v2.7.0-test.34-macos, got 2
+exit=1
+
+$ node <worktree>/scripts/margin/release-preflight.mjs remote-tag --tag margin-v2.7.0-test.35-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e
+remote tag: remote tag refs/tags/margin-v2.7.0-test.35-macos is missing
+exit=1
+
+$ node <worktree>/scripts/margin/release-preflight.mjs remote-tag --tag margin-v2.7.0-test.33-macos;echo --sha 40252c901c26979fbd824103c6ed1753f6675e0e
+remote tag: not a test tag: margin-v2.7.0-test.33-macos;echo (expected margin-v<MAJOR>.<MINOR>.<PATCH>-test.<n>-macos or -windows)
+exit=1
+
+== check-test
+$ node <worktree>/scripts/margin/release-preflight.mjs check-test --tag margin-v2.7.0-test.33-windows --sha 40252c901c26979fbd824103c6ed1753f6675e0e --on-main yes --package package.json --gates-runs ../runs-ok.json
+{
+  "errors": [],
+  "sha": "40252c901c26979fbd824103c6ed1753f6675e0e",
+  "version": "2.7.0",
+  "platform": "windows",
+  "gatesRunId": 7
+}
+test preflight: margin-v2.7.0-test.33-windows on 40252c901c26979fbd824103c6ed1753f6675e0e uses Margin gates run 7 (main, success)
+exit=0
+
+GITHUB_OUTPUT:
+sha=40252c901c26979fbd824103c6ed1753f6675e0e
+platform=windows
+version=2.7.0
+
+$ node <worktree>/scripts/margin/release-preflight.mjs check-test --tag margin-v2.7.0-test.33-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e --on-main yes --package package.json --gates-runs ../runs-branch.json
+{
+  "errors": [
+    "no successful Margin gates run (.github/workflows/margin-gates.yml) on main for 40252c901c26979fbd824103c6ed1753f6675e0e"
+  ],
+  "sha": "40252c901c26979fbd824103c6ed1753f6675e0e",
+  "version": "2.7.0",
+  "platform": "macos",
+  "gatesRunId": null
+}
+test preflight: no successful Margin gates run (.github/workflows/margin-gates.yml) on main for 40252c901c26979fbd824103c6ed1753f6675e0e
+exit=1
+
+$ node <worktree>/scripts/margin/release-preflight.mjs check-test --tag margin-v2.7.0-test.33-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e --on-main no --package package.json --gates-runs ../missing.json
+test preflight: ENOENT: no such file or directory, open '<scratch>\missing.json'
+exit=1
+
+$ node <worktree>/scripts/margin/release-preflight.mjs check-test --tag margin-v2.7.0-test.33-macos --sha 40252c901c26979fbd824103c6ed1753f6675e0e --on-main yes --package package.json
+test preflight: --gates-runs is required
+exit=1
+
+GITHUB_OUTPUT after failures (expect empty):
+<end>

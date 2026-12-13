@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-13T07:47:53.869Z",
+  "head": "fa1677d0630423109ca49903f45efe377481ff7a",
+  "uncommittedPaths": 8,
+  "uncommittedPathList": [
+    "M .github/workflows/margin-test-release.yml",
+    " M CONTRIBUTING.md",
+    " M docs/margin/PLAN.md",
+    " M docs/wayfinder.md",
+    " M electron/margin/__tests__/releasePreflight.test.mjs",
+    " M electron/margin/__tests__/releaseWorkflow.test.mjs",
+    " M scripts/margin/release-preflight.mjs",
+    "?? docs/margin/evidence/test-release-preflight/"
+  ],
+  "steps": [
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 108324,
+      "log": "docs\\margin\\evidence\\test-release-preflight\\run-5\\units\\tests.log",
+      "tap": "docs\\margin\\evidence\\test-release-preflight\\run-5\\units\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\test-release-preflight\\run-5\\units\\tests.files.json",
+      "files": 166,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1433,
+        "pass": 1419,
+        "fail": 12,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 12
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-13T07:49:42.201Z",
+  "allPassed": false
+}
