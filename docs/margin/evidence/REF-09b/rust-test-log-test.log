@@ -1,0 +1,15 @@
+✔ the pins are the literal #[test] counts of native-module/src on macOS (2.8632ms)
+✔ a full passing run is accepted and counted per module (1.4086ms)
+✔ a failing test fails the check and names the case (0.4144ms)
+✔ a build error, a crash before the summary or zero tests is not a success (0.3456ms)
+✔ filtered, ignored or a shrunk set of tests does not prove coverage (0.8001ms)
+✔ summary numbers that disagree with the per-test lines, or several runs, are rejected (0.93ms)
+✔ the command line exits 1 on a bad log, 0 on a good one, and writes the summary (427.5853ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 616.2582

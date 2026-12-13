@@ -1,0 +1,55 @@
+{
+  "log": "cargo-test-windows-isolated.log",
+  "pins": {
+    "total": 25,
+    "modules": {
+      "capture_tail": 2,
+      "microphone": 4,
+      "silence_suppression": 3,
+      "speaker::core_audio": 3,
+      "speaker::sck": 3,
+      "speaker::loopback": 10
+    }
+  },
+  "ok": false,
+  "errors": [
+    "19 tests ran; at least 25 are pinned",
+    "module speaker::core_audio: 0 tests ran; at least 3 are pinned",
+    "module speaker::sck: 0 tests ran; at least 3 are pinned"
+  ],
+  "ran": 19,
+  "passed": 19,
+  "failed": 0,
+  "ignored": 0,
+  "measured": 0,
+  "filteredOut": 0,
+  "failedCases": [],
+  "byModule": {
+    "microphone": 4,
+    "capture_tail": 2,
+    "speaker::loopback": 10,
+    "silence_suppression": 3
+  },
+  "result": "ok",
+  "cases": [
+    "microphone::tests::normalize_trims_and_lowercases",
+    "capture_tail::tests::last_batch_pushed_right_after_an_empty_drain_is_not_lost",
+    "microphone::tests::normalize_strips_wasapi_index_prefix",
+    "microphone::tests::normalize_collapses_unicode_dashes",
+    "microphone::tests::normalize_idempotent_on_clean_name",
+    "speaker::loopback::tests::decodes_little_endian_float_frames",
+    "speaker::loopback::tests::drain_reads_every_queued_packet",
+    "speaker::loopback::tests::fractional_samples_carry_over_without_drift",
+    "silence_suppression::tests::test_speech_immediate",
+    "speaker::loopback::tests::frame_count_never_reads_past_the_buffer",
+    "silence_suppression::tests::test_speech_ended_detection",
+    "silence_suppression::tests::test_silence_keepalive",
+    "speaker::loopback::tests::idle_fill_covers_elapsed_time_once",
+    "speaker::loopback::tests::no_packet_reports_nothing_read",
+    "speaker::loopback::tests::packets_reset_the_idle_clock",
+    "speaker::loopback::tests::long_gaps_are_capped",
+    "speaker::loopback::tests::samples_read_before_a_failed_read_are_kept_for_delivery",
+    "speaker::loopback::tests::silent_packet_is_zeros_whatever_the_buffer_holds",
+    "capture_tail::tests::threaded_producer_failure_never_drops_pushed_samples"
+  ]
+}

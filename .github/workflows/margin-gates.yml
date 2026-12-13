@@ -109,6 +109,40 @@ jobs:
           path: ${{ runner.temp }}/native-artifact/
           retention-days: 30
 
+      # Unit tests of the whole native-module crate (REF-09b), from native-module/ so the
+      # pinned toolchain and .cargo/config.toml apply. They run after the native module is
+      # collected and uploaded: the test link rewrites the linker map under
+      # native-module/target, so the step then checks that the module the gates load and
+      # the collected copies are unchanged. The 25 tests are pure logic plus an OS version
+      # query. The launcher isolates their environment, but the Node guard does not run in
+      # native code, so every Rust test must be reviewed not to open a device, the network,
+      # a key or user data (PLAN R6; docs/margin/evidence/REF-09b). The raw log goes to
+      # ci-evidence, which the last step uploads also on failure. rust-test-log.mjs fails on
+      # a build error, a truncated log, a failed, ignored or filtered test, or fewer tests
+      # than pinned (per module too).
+      - name: Rust unit tests (native-module)
+        working-directory: native-module
+        run: |
+          set -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/ci-evidence"
+          # The log names its commit, run and toolchain, so a downloaded log alone is traceable.
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID (attempt $GITHUB_RUN_ATTEMPT)"
+            rustc -V
+            cargo -V
+          } > "$GITHUB_WORKSPACE/ci-evidence/rust-unit-tests.log"
+          # Dependencies are fetched here, outside the sandbox (setup:native already fetched
+          # them, so this is close to a no-op); the tests then run offline (--frozen) in the
+          # isolated environment of run-native-tests.mjs: temporary HOME, allow-listed
+          # variables, its own CARGO_HOME sharing only the registry cache, and no Cargo
+          # config above native-module (PLAN R6).
+          cargo fetch --locked --target aarch64-apple-darwin 2>&1 | tee -a "$GITHUB_WORKSPACE/ci-evidence/rust-unit-tests.log"
+          node "$GITHUB_WORKSPACE/scripts/margin/isolation/run-native-tests.mjs" test --frozen --lib 2>&1 | tee -a "$GITHUB_WORKSPACE/ci-evidence/rust-unit-tests.log"
+          node "$GITHUB_WORKSPACE/scripts/margin/rust-test-log.mjs" "$GITHUB_WORKSPACE/ci-evidence/rust-unit-tests.log" "$GITHUB_WORKSPACE/ci-evidence/rust-unit-tests.json"
+          cmp index.darwin-arm64.node "$RUNNER_TEMP/native-artifact/index.darwin-arm64.node"
+          cd "$RUNNER_TEMP" && grep -E '^[0-9a-f]{64}  native-artifact/' native-artifact/BUILD-INFO.txt | shasum -a 256 -c -
+
       # Every step passes only on its own result; nothing is compared with earlier evidence.
       - name: Run gates
         run: |

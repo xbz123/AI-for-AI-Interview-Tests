@@ -1,0 +1,192 @@
+[outbound] timeout dump {"label":"window window=launcher","windows":["chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/"]}
+[main-output] ===== main-process output of failed case: AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:61846/23e12d80-80ce-4f8a-a141-d6a51df2b574
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+✖ AG62 mounted Launcher checks local setup, refreshes on return and cleans up stale reads without outbound actions (47792.8609ms)
+[outbound] timeout dump {"label":"window window=launcher","windows":["chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/"]}
+[main-output] ===== main-process output of failed case: AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:61871/82b2d96a-9085-433b-8105-95d2d134e5c8
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+✖ AG62 mounted App cancels permission guidance on meeting start and ignores closed toaster replies (35843.2985ms)
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 24776 /T /F
+[main-output] ===== main-process output of failed case: AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+✖ AG61 mounted production consumers reconcile save/apply failures and ignore stale IPC replies (61539.4105ms)
+[outbound] timeout dump {"label":"window window=launcher","windows":["chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/"]}
+[main-output] ===== main-process output of failed case: AG60a mounted Skills settings switch language without resetting controls or calling extra IPC =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:57165/34f9b3ab-758d-4add-848e-178374ea0184
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+✖ AG60a mounted Skills settings switch language without resetting controls or calling extra IPC (33129.2856ms)
+[outbound] timeout dump {"label":"window window=launcher","windows":["chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/","chrome-error://chromewebdata/"]}
+[main-output] ===== main-process output of failed case: AG60 real launcher, overlay and menu share a saved interface language without losing drafts =====
+--- app 1 of 1: last 40 lines ---
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":119}]
+console.error [{"type":"string","length":118}]
+console.error [{"type":"string","length":104}]
+console.error [{"type":"string","length":115}]
+console.error [{"type":"string","length":102}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":106}]
+console.error [{"type":"string","length":108}]
+console.warn [{"type":"string","length":77}]
+console.log [{"type":"string","length":63}]
+app-quitting []
+Debugger ending on ws://127.0.0.1:56424/f8a02e86-15e0-4a2a-a4e0-7ae50a5bc092
+For help, see: https://nodejs.org/learn/getting-started/debugging
+console.log [{"type":"string","length":63}]
+app-quitting []
+console.log [{"type":"string","length":34}]
+console.log [{"type":"string","length":43}]
+console.log [{"type":"string","length":35}]
+console.log [{"type":"string","length":39}]
+console.log [{"type":"string","length":36}]
+console.log [{"type":"string","length":47}]
+console.log [{"type":"string","length":40}]
+[harness] main process exited code=0 signal=null
+[main-output] ===== end of main-process output =====
+✖ AG60 real launcher, overlay and menu share a saved interface language without losing drafts (33127.8753ms)
+[isolation] blocked exec: spawnSync with shell:true taskkill /pid 20084 /T /F
+[main-output] ===== main-process output of failed case: AG60 mounted help, meeting history and a visible error fallback switch language while preserving content =====
+(no app was launched, or its startup failed and launchApp printed its output)
+[main-output] ===== end of main-process output =====
+(node:15092) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ AG60 mounted help, meeting history and a visible error fallback switch language while preserving content (61395.814ms)

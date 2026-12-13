@@ -1,0 +1,11 @@
+✔ the macOS gates run the native-module Rust unit tests between the native upload and the gates (4.5292ms)
+✔ the check fails when the Rust step is missing, misplaced or loses a safeguard (17.9225ms)
+✔ the reader reads run blocks and rejects run scalars it cannot read (0.6286ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.1026

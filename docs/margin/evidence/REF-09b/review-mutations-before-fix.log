@@ -1,0 +1,3 @@
+continue-on-error: true on the Rust step: checkRustStep passes; last step ifExpr=always() -> slips through
+evidence upload path changed: checkRustStep passes; last step ifExpr=always() -> slips through
+evidence upload replaced by a run step: checkRustStep passes; last step ifExpr=always() -> slips through

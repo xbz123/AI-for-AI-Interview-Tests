@@ -1,0 +1,64 @@
+✖ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (23140.7162ms)
+✖ a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service (20121.6365ms)
+✖ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (25.318ms)
+✖ with "do not save meetings" on, a practice is not saved either (20170.9121ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65338.2539
+
+✖ failing tests:
+
+test at tests\margin\practice-demo.test.mjs:137:1
+✖ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (23140.7162ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/launch-app.mjs:25:9)
+      at async launcherWindow (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:67:13)
+      at async TestContext.<anonymous> (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:138:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests\margin\practice-demo.test.mjs:248:1
+✖ a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service (20121.6365ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/launch-app.mjs:25:9)
+      at async launcherWindow (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:67:13)
+      at async TestContext.<anonymous> (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:249:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests\margin\practice-demo.test.mjs:291:1
+✖ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (25.318ms)
+  electronApplication.evaluate: Error: Could not locate the bindings file. Tried:
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\build\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\build\Debug\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\build\Release\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\out\Debug\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\Debug\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\out\Release\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\Release\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\build\default\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\compiled\24.18.0\win32\x64\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\addon-build\release\install-root\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\addon-build\debug\install-root\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\addon-build\default\install-root\better_sqlite3.node
+   → C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\lib\binding\node-v148-win32-x64\better_sqlite3.node
+      at bindings (C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\bindings\bindings.js:126:9)
+      at new Database (C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\node_modules\better-sqlite3\lib\database.js:48:64)
+      at eval (eval at evaluate (:302:30), <anonymous>:4:16)
+      at UtilityScript.evaluate (<anonymous>:304:16)
+      at UtilityScript.<anonymous> (<anonymous>:1:44)
+      at TestContext.<anonymous> (C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\ref-09b\tests\margin\practice-demo.test.mjs:295:26)
+
+test at tests\margin\practice-demo.test.mjs:343:1
+✖ with "do not save meetings" on, a practice is not saved either (20170.9121ms)
+  Error: window window=launcher did not appear
+      at windowWithQuery (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/launch-app.mjs:25:9)
+      at async launcherWindow (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:67:13)
+      at async TestContext.<anonymous> (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/tests/margin/practice-demo.test.mjs:344:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

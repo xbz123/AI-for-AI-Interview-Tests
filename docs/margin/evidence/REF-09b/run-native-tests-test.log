@@ -1,0 +1,19 @@
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-KAjl9s; CARGO_HOME links only registry from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-6c32Ts\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-6c32Ts\real-rustup
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-28vWMX; CARGO_HOME links only registry from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-rustup
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-Qz18RI; CARGO_HOME links only registry from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-rustup
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-5Lrvl2; CARGO_HOME links only registry from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-rustup
+[native-tests] could not start C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\no-such-cargo: spawnSync C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\no-such-cargo ENOENT
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-ZXoRA2; CARGO_HOME links only nothing from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-qADWdg\real-rustup
+[native-tests] sandbox C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\margin-isolation-native-xesnwn; CARGO_HOME links only registry from C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-KNP4ri\real-cargo; RUSTUP_HOME C:\Users\user\AppData\Local\Temp\margin-isolation-node-UTAqRW\tmp\native-tests-KNP4ri\real-rustup
+✔ cargo sees a sandbox HOME, a sandbox CARGO_HOME with only the registry cache, the real RUSTUP_HOME and no secrets (291.3625ms)
+✔ the exit code of cargo is passed on, cargo failing to start fails, and the link is removed in every case (785.6714ms)
+✔ only "test --frozen --lib" with an optional absolute --target-dir is accepted (0.8655ms)
+✔ a Cargo config in an ancestor directory refuses the run before cargo starts (360.5856ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1583.6604
