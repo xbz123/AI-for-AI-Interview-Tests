@@ -10,8 +10,6 @@
 
 - **练习模式** — running；首发包含。演示和彩排已于 2026-12-02 合回 `main`（`f7496178a`，PR #2），合并前在并入最新 main 的分支上跑公开 CI（Windows 158 个单测文件全过、macOS 门禁）都通过；Windows 上两场真实服务彩排（test.26、test.27）通过；resume：[PLAN PRACTICE](margin/PLAN.md#未完成的-ticket)；next：Mac 上实测彩排能否收到面试官声音。
 
-- **测试包预检（CI 与门禁优化第一批）** — running；测试标签只有在同一提交的主线 Margin gates 成功、版本一致、在 `main` 上、远端是轻量标签时才构建对应平台，构建前和发布前都核对提交（[PLAN TEST-PREFLIGHT](margin/PLAN.md#未完成的-ticket)、R14）。2026-12-13 在工作树 `.worktrees/claude/test-release-preflight`（分支 `claude/test-release-preflight`，基于 `fa1677d06`）实现，本地定向测试和普通单测基线比对按用户接受的临时验收完成（[证据](margin/evidence/test-release-preflight/)），还没提交、推送或合入；主线 CI 还没跑，真实测试标签的发布流程也没验证。只有带新版工作流的提交才有这些检查，历史标签不补发包；next：主线程审查后经授权合入 `main`，在确切合并提交上跑 macOS Margin gates 并等 success。
-
 ## Waiting
 
 - **代理国内实测** — test.24 已装在 Windows 本机并测过手动代理和中文错误提示；待用户的朋友在国内用 Clash 等工具实际使用。带密码的代理、SOCKS5/HTTPS 代理和转写经代理仍未实测；resume：[记录](margin/evidence/network-proxy/README.md)。
@@ -31,6 +29,7 @@
 
 ## Done (rolling)
 
+- 测试包预检（CI 与门禁优化第一批，2026-12-13 由合并提交 `73cf5fb06` 合入 `main`，分支提交 `6d2186a01`）：测试标签只有在远端是指向该提交的轻量标签、提交在 `main` 上、版本与 `package.json` 一致、同一提交的主线 Margin gates 成功时，才构建对应平台；预检用 `main` 上的脚本副本，构建前和发布前都核对提交，上传前确认 Release 是已发布的预发布（[PLAN R14](margin/PLAN.md#测试包与发布)）。按用户接受的临时验收，本地定向 22/22、普通单测与 REF-09b 基线逐项一致（[证据](margin/evidence/test-release-preflight/README.md)），公开 CI Margin gates #310 在 `73cf5fb06` 上成功（`49140852641`）。Codex 审了四轮，第四轮提的测试覆盖缺口按用户决定不修，之后精简门禁时统一给 `releaseWorkflow.test.mjs` 做减法。真实测试标签的出包流程还没跑过，下次经授权出测试包时验证。
 - 网关“支持图片”默认开启（2026-12-06 合入 `main` 的 `2886a9163`）：按用户决定，网关不再记录“已确认支持图片”，改为记录“用户对哪个网关 + 协议 + 模型关闭了图片”；新建网关、更换地址/协议/模型之后、以及以前保存的网关都默认发送图片，用户关闭后发送前拒绝并保留附件；备用网关同理，官方模型仍按能力表（[product.md](product.md#s44)）。旧配置里的确认字段读取时丢弃。公开 CI 在 `2886a9163` 上 Margin gates 通过（`47652984784`，回归 24 个用例全过）；本机回归因浮窗帧率不足无法运行，与 `main` 基线相同。test.31 起包含；AGY 在安装版 test.31 上实测默认勾选、改模型后恢复勾选、关闭后发截图在发送前被拒并保留附件、重新开启，全部通过，没有真实调用（[记录](margin/evidence/GATEWAY-IMAGES-DEFAULT/README.md)）。开启状态下真实发图和备用网关开关没在安装版上测。
 - 网关模型下拉显示全部已拉取的模型（2026-12-06 合入 `main` 的 `15a964fad`）：用户在 test.29 上发现字段里有当前模型名时，原生 datalist 只显示匹配项。改为自己的下拉：拉取后总是列出全部模型、当前模型打勾，仍可手填，网关仍只保存一个模型（[Spec 回答模型配置](product.md#s44)）。新用例进门禁 `outbound-renderer` 步骤（用例数 pin 随之改为 16；第一次合入时漏改，公开 CI `47619954206` 的 tests 步失败，已修），本机该文件 16/16 通过，公开 CI 在 `15a964fad` 上 Margin gates 通过（`47621118374`）；暗色、浅色截图见[证据](margin/evidence/GATEWAY-MODEL-LIST/README.md)。完整本地门禁和 macOS 没跑。
 - 面试代码题默认 Python 与暗色文字修复（2026-12-06 合入 `main` 的 `9acea9e0f`）：面试提示词的编程题（含简单题）直接给完整可运行代码、默认 Python 3、不用伪代码代替（[U8](product.md#u8)，README 说明在附加指令里改语言或形式）；暗色主题下没写文字颜色的元素改为跟随 `--text-primary`，并按主题设 `color-scheme`，DOM 检查暗色近黑文字 8 → 0（[证据](margin/evidence/INTERVIEW-PY-DARK/README.md)）。本地门禁 9 步失败都属本机已知基线；公开 CI 在 `9acea9e0f` 上 Margin gates 通过（`47608413595`）。新 e2e 测试 `tests/margin/dark-text.test.mjs` 不在门禁步骤里。2026-12-06 在 test.29 上用 CPA 网关的 `vertex-hydrogen` 真实模型实测 5 个用例（截图简单题、打字热身题、截图 Java 模板、明确要伪代码、语音面试代码题）全部通过，共 5 次调用，Python 代码断言通过（[实测记录](margin/evidence/INTERVIEW-PY-DARK/README.md#真实模型实测2026-12-06)）；Margin 网关保存的模型已改为 `vertex-hydrogen`。

@@ -140,10 +140,10 @@
   - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
   - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。
-- **TEST-PREFLIGHT · 测试包预检**（CI 与门禁优化第一批，状态：本地实现完成，待合入和主线 CI）
+- **TEST-PREFLIGHT · 测试包预检**（CI 与门禁优化第一批，状态：已合入，主线 CI 通过；只剩真实测试标签出包验证）
   - 测试标签只有在版本、平台、主线归属、同一提交的主线 Margin gates 成功都满足时，才进入对应平台的构建；构建前和发布前都核对目标提交和远端轻量标签（规则见 R14、R16、R18）。实现：`.github/workflows/margin-test-release.yml`、`scripts/margin/release-preflight.mjs`（`check-test`、`remote-tag`），测试在 `electron/margin/__tests__/releasePreflight.test.mjs`、`releaseWorkflow.test.mjs`。正式发布 `check` 的行为不变。
   - 验收口径：用户已接受临时验收，只适用于本批和 REF-09b：本地只要求两份发布相关测试通过、`git diff HEAD --check` 通过，普通单测与 REF-09b `gates-rerun-3` 逐项比对没有新增失败（Windows 本机完整 16 步不是前提），最终以合入后确切合并提交在 `main` 上的 macOS Margin gates `completed / success` 为准。R17 的通用要求不变，例外不延续到 REF-09c、12C 或应用行为改动。
-  - 还没做：主线程审查、授权合入并推送 `main`、合并提交的公开 CI；真实测试标签的发布流程要等下一次单独授权出包时才验证。证据见 [evidence/test-release-preflight](evidence/test-release-preflight/)。
+  - 2026-12-13 由合并提交 `73cf5fb06` 合入 `main`（分支提交 `6d2186a01`），公开 CI Margin gates #310 在该提交上成功（`49140852641`）。Codex 第四轮提的测试覆盖缺口按用户决定不修，也不记为待办，之后精简门禁时统一给 `releaseWorkflow.test.mjs` 做减法。还没做：真实测试标签的出包流程，要等下一次单独授权出包时才验证。证据见 [evidence/test-release-preflight](evidence/test-release-preflight/)。
 - **SETTINGS-SLIM · 设置简化范围**
   - 用户提出“减少永久需要输入的内容”，具体字段还没给。
   - 在此之前不据此删配置项。
