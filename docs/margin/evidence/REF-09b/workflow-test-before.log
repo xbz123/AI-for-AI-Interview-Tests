@@ -1,0 +1,52 @@
+✖ the macOS gates run the native-module Rust unit tests between the native upload and the gates (5.5047ms)
+✖ the check fails when the Rust step is missing, misplaced or loses a safeguard (0.9526ms)
+✔ the reader reads run blocks and rejects run scalars it cannot read (2.5519ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.5805
+
+✖ failing tests:
+
+test at electron\margin\__tests__\nativeGatesWorkflow.test.mjs:100:1
+✖ the macOS gates run the native-module Rust unit tests between the native upload and the gates (5.5047ms)
+  AssertionError [ERR_ASSERTION]: exactly one "Rust unit tests (native-module)" step
+  
+  0 !== 1
+  
+      at index (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/electron/margin/__tests__/nativeGatesWorkflow.test.mjs:65:12)
+      at checkRustStep (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/electron/margin/__tests__/nativeGatesWorkflow.test.mjs:68:16)
+      at TestContext.<anonymous> (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/electron/margin/__tests__/nativeGatesWorkflow.test.mjs:101:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at electron\margin\__tests__\nativeGatesWorkflow.test.mjs:108:1
+✖ the check fails when the Rust step is missing, misplaced or loses a safeguard (0.9526ms)
+  AssertionError [ERR_ASSERTION]: the Rust step block is found in the workflow text
+      at TestContext.<anonymous> (file:///C:/Users/user/Documents/Claude-History-2026-10-29/workspaces/04-code-Natively/margin-mac/.worktrees/claude/ref-09b/electron/margin/__tests__/nativeGatesWorkflow.test.mjs:111:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

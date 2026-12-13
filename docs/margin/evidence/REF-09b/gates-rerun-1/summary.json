@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-12T18:12:14.202Z",
+  "head": "5570919f648c125258e9ec67e9c44ab88cf92ebe",
+  "uncommittedPaths": 7,
+  "uncommittedPathList": [
+    "M .github/workflows/margin-gates.yml",
+    " M docs/margin/PLAN.md",
+    " M docs/wayfinder.md",
+    "?? docs/margin/evidence/REF-09b/",
+    "?? electron/margin/__tests__/nativeGatesWorkflow.test.mjs",
+    "?? electron/margin/__tests__/rustTestLog.test.mjs",
+    "?? scripts/margin/rust-test-log.mjs"
+  ],
+  "steps": [
+    {
+      "id": "tests",
+      "command": "per file: ..\\..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\margin-tools\\node-v26.0.0-win-x64\\node.exe scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file> (limit 180000 ms, 4 at a time); files: electron/services/__tests__/**/*.test.mjs electron/llm/__tests__/**/*.test.mjs electron/audio/__tests__/**/*.test.mjs electron/margin/__tests__/**/*.test.mjs electron/utils/__tests__/**/*.test.mjs src/lib/__tests__/**/*.test.mjs",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 81026,
+      "log": "docs\\margin\\evidence\\REF-09b\\gates-rerun-1\\tests.log",
+      "tap": "docs\\margin\\evidence\\REF-09b\\gates-rerun-1\\tests.tap",
+      "perFile": "docs\\margin\\evidence\\REF-09b\\gates-rerun-1\\tests.files.json",
+      "files": 165,
+      "filesNotFinished": [],
+      "filesEndedAfterFooter": [],
+      "counts": {
+        "tests": 1422,
+        "pass": 1408,
+        "fail": 12,
+        "skipped": 2,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "isolationBlocked": [],
+      "unexplainedExits": [],
+      "failures": {
+        "total": 12
+      },
+      "noTests": false,
+      "passed": false
+    }
+  ],
+  "finishedAt": "2026-12-12T18:13:35.234Z",
+  "allPassed": false
+}

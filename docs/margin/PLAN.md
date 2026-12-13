@@ -27,7 +27,7 @@
 
 ## 门禁与 CI
 
-- **R6 · 隔离**：自动测试和启动冒烟都经 `scripts/margin/isolation/run-node.mjs` 在隔离守卫下运行。不读写真实用户数据和密钥，不调用付费服务。
+- **R6 · 隔离**：Node 自动测试和 Electron 启动冒烟都经 `scripts/margin/isolation/run-node.mjs` 在隔离守卫下运行。不读写真实用户数据和密钥，不调用付费服务。Margin gates 的原生 Rust 单元测试经 `scripts/margin/isolation/run-native-tests.mjs` 运行，复用临时 HOME 和环境变量白名单，使用独立的 Cargo 主目录与共享依赖缓存，依赖预先准备后以 `--frozen` 执行，并拒绝非预期的祖先 Cargo 配置。原生进程不受 Node 守卫的网络、设备和文件访问拦截，新增 Rust 测试须经评审确认不访问真实设备、网络、密钥和用户数据。
 - **R17 · 本地门禁**：每票提交前跑完整 gates：
 
   ```
@@ -189,10 +189,11 @@
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，按既定决定并入 12 月第 11 项的启动种类与队列契约，补动态通道与载荷验证。
-- **REF-09 · 重构护栏**（状态：第 1 批已完成，第 2–3 批首发后）
+- **REF-09 · 重构护栏**（状态：第 1 批已完成，第 2 批已合入待公开 CI，第 3 批首发后）
   - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
   - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
   - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
+  - 第 2 批原定首发后做；2026-12-12 用户决定提前实现，2026-12-13 用户接受 Windows 本机门禁例外验收（普通单测无新增失败，加合入后同一提交的 macOS 公开 CI 全绿）后合入 `main`。第 2 批（Margin gates 在收集并上传原生模块之后、`Run gates` 之前，于 `native-module` 先 `cargo fetch --locked`，再经 `scripts/margin/isolation/run-native-tests.mjs` 隔离运行 `cargo test --frozen --lib`，日志进 `ci-evidence`，`scripts/margin/rust-test-log.mjs` 按 macOS 25 个及逐模块下限核对执行数，并核对已收集的原生产物未被测试链接改动）已在 `claude/ref-09b` 实现，待合入 `main` 后由公开 CI 实跑确认（R18）；第 3 批（REF-09c，Windows 门禁脚本）仍在首发后；证据见 [evidence/REF-09b](evidence/REF-09b/README.md)。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，仅余第 2、3 批，Windows 普通单测已能清理进程树，余下门禁适配与 12 月第 12C 项一并核对。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）

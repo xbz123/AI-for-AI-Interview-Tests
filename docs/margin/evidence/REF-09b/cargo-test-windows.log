@@ -1,0 +1,112 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.44
+   Compiling unicode-ident v1.0.22
+   Compiling autocfg v1.5.0
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling syn v1.0.109
+   Compiling pin-project-lite v0.2.16
+   Compiling windows_x86_64_msvc v0.48.5
+   Compiling num-traits v0.2.19
+   Compiling futures-core v0.3.32
+   Compiling futures-sink v0.3.32
+   Compiling zerocopy v0.8.35
+   Compiling windows-targets v0.52.6
+   Compiling futures-channel v0.3.32
+   Compiling slab v0.4.11
+   Compiling shlex v1.3.0
+   Compiling dtor-proc-macro v0.0.6
+   Compiling find-msvc-tools v0.1.8
+   Compiling strength_reduce v0.2.4
+   Compiling memchr v2.7.6
+   Compiling cfg-if v1.0.4
+   Compiling futures-task v0.3.32
+   Compiling syn v2.0.114
+   Compiling num-integer v0.1.46
+   Compiling futures-io v0.3.32
+   Compiling num-complex v0.4.6
+   Compiling primal-check v0.3.4
+   Compiling transpose v0.2.3
+   Compiling cc v1.2.54
+   Compiling getrandom v0.2.17
+   Compiling dtor v0.1.1
+   Compiling windows-result v0.1.2
+   Compiling unicode-segmentation v1.12.0
+   Compiling windows-link v0.2.1
+   Compiling crossbeam-utils v0.8.21
+   Compiling ctor-proc-macro v0.0.7
+   Compiling napi-build v2.3.1
+   Compiling napi v3.8.3
+   Compiling ctor v0.6.3
+   Compiling convert_case v0.11.0
+   Compiling webrtc-vad v0.4.0
+   Compiling libloading v0.9.0
+   Compiling windows-core v0.54.0
+   Compiling windows-targets v0.48.5
+   Compiling rustfft v6.4.1
+   Compiling rand_core v0.6.4
+   Compiling anyhow v1.0.100
+   Compiling once_cell v1.21.3
+   Compiling windows-implement v0.48.0
+   Compiling windows-interface v0.48.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling cpal v0.15.3
+   Compiling semver v1.0.27
+   Compiling windows v0.48.0
+   Compiling napi-derive-backend v5.0.2
+   Compiling rand_chacha v0.3.1
+   Compiling tracing-core v0.1.36
+   Compiling windows v0.54.0
+   Compiling futures-macro v0.3.32
+   Compiling tracing-attributes v0.1.31
+   Compiling futures-util v0.3.32
+   Compiling realfft v3.5.0
+   Compiling napi-sys v3.2.1
+   Compiling windows-core v0.52.0
+   Compiling rustc-hash v2.1.1
+   Compiling nohash-hasher v0.2.0
+   Compiling log v0.4.29
+   Compiling bitflags v2.10.0
+   Compiling dasp_sample v0.11.0
+   Compiling widestring v1.2.1
+   Compiling windows v0.52.0
+   Compiling futures-executor v0.3.32
+   Compiling ringbuf v0.4.8
+   Compiling futures v0.3.32
+   Compiling napi-derive v3.5.2
+   Compiling rubato v0.16.2
+   Compiling tracing v0.1.44
+   Compiling rand v0.8.5
+   Compiling bytemuck v1.25.0
+   Compiling wasapi v0.13.0
+   Compiling natively-audio v0.1.0 (C:\Users\user\Documents\Claude-History-2026-10-29\workspaces\04-code-Natively\margin-mac\.worktrees\claude\ref-09b\native-module)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 02s
+     Running unittests src\lib.rs (C:/Users/user/AppData/Local/Temp/claude/s/971573701192/scratchpad/ref-09b/cargo-target\debug\deps\natively_audio-83bf31b6ace0d162.exe)
+
+running 19 tests
+test capture_tail::tests::last_batch_pushed_right_after_an_empty_drain_is_not_lost ... ok
+test microphone::tests::normalize_idempotent_on_clean_name ... ok
+test microphone::tests::normalize_strips_wasapi_index_prefix ... ok
+test microphone::tests::normalize_trims_and_lowercases ... ok
+test microphone::tests::normalize_collapses_unicode_dashes ... ok
+test silence_suppression::tests::test_silence_keepalive ... ok
+test silence_suppression::tests::test_speech_ended_detection ... ok
+test silence_suppression::tests::test_speech_immediate ... ok
+test speaker::loopback::tests::decodes_little_endian_float_frames ... ok
+test speaker::loopback::tests::drain_reads_every_queued_packet ... ok
+test speaker::loopback::tests::fractional_samples_carry_over_without_drift ... ok
+test speaker::loopback::tests::frame_count_never_reads_past_the_buffer ... ok
+test speaker::loopback::tests::long_gaps_are_capped ... ok
+test speaker::loopback::tests::no_packet_reports_nothing_read ... ok
+test speaker::loopback::tests::idle_fill_covers_elapsed_time_once ... ok
+test speaker::loopback::tests::packets_reset_the_idle_clock ... ok
+test speaker::loopback::tests::samples_read_before_a_failed_read_are_kept_for_delivery ... ok
+test speaker::loopback::tests::silent_packet_is_zeros_whatever_the_buffer_holds ... ok
+test capture_tail::tests::threaded_producer_failure_never_drops_pushed_samples ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+real	1m3.984s
+user	0m0.000s
+sys	0m0.047s
+exit=0
