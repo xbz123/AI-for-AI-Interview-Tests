@@ -111,7 +111,7 @@
   - 去掉设置文件读不出时的特殊处理，原来的 fail-secure 条款不再保留。
   - DeepSeek（`api.deepseek.com`）和阿里云、豆包语音一样始终直连（[网络与代理](../product.md#network-proxy)）。
   - 另外删除了快速回答模式。
-  - 现状：代码已推送到 `1182c0d76`，[OUTBOUND](OUTBOUND.md) 已同步，公开 CI gates 通过（run 46150067737）。test.25（`7bbf55493`）两个平台已构建并发布为预发布版，还没实测。2026-12-02 已出 test.28（`efa18f29d`，含 B-01–B-04、WIN-UNIT、练习模式、REF-10），两个平台发布为预发布版，还没实测。
+  - 现状：代码已推送到 `1182c0d76`，[OUTBOUND](OUTBOUND.md) 已同步，公开 CI gates 通过（run 46150067737）。test.25（`7bbf55493`）两个平台已构建并发布为预发布版，2026-12-02 用户报告 Mac 上 test.25 两个核心场景没有问题。2026-12-02 已出 test.28（`efa18f29d`，含 B-01–B-04、WIN-UNIT、练习模式、REF-10），两个平台发布为预发布版，Windows 上已自动复测。其余已测与未测项见下面的 STAGE6 与 WIN-DEVICE。
 - **PROXY-CN · 代理国内实测**（等用户的朋友试用）
   - 已完成：test.24 在 Windows 上测过手动 HTTP 代理和中文错误提示。
   - 还没测：在国内用 Clash 等工具实际使用、带密码的代理、SOCKS5 和 HTTPS 代理、转写经代理、英文界面、macOS。
@@ -127,7 +127,7 @@
   - 2026-12-02 用户授权后由 Claude 在本机自动复测 test.28：安装、卸载重装、冷启动、转写和回答、Answer/Stop、取消、全屏和笔试截图、会议中退出、重启后数据都通过；发现麦克风一路转写失败后会议中不能自己恢复、取消后多出错误卡片两个问题（[记录](evidence/windows-retest/test28/README.md)）。
   - 还没做：区域截图、快捷键实际按下、鼠标穿透、中文输入法（要操作鼠标键盘）、真人说话时两路分得对不对、共享接收端。共享软件组合、音频“通信”角色还没定。
   - Windows 范围已定（2026-12-04）：只在一台 Win11 上测过，Win10 未测，不承诺最低 build，README 如实说明。
-  - 详情：[Windows 开发计划](WINDOWS-DEVELOPMENT.md#恢复点与待确认)。
+  - 详情：[Windows 最小清单](WINDOWS-TEST-CHECKLIST.md)、[test.28 复测记录](evidence/windows-retest/test28/README.md)。
 - **S42-06 · 图标与共享保护交付**
   - 已完成：伪装、穿透等软件部分（[AG-61](evidence/AG-61/README.md)）。
   - 图标：现有图标即最终图标（2026-12-04 用户决定）。
@@ -138,15 +138,15 @@
   - 目前只有按任务单独授权的零散真机测试（R7）。
   - 详情：[Spec 未决项](../product.md#open-questions)、[归档的待定决策](archive/PLAN-2026-10.md#3-待定决策)。
 - **AG-74 · 正式发布**（合并了 AG-75 / D6）
-  - 发布工作流已完成（`.github/workflows/margin-release.yml`，预检 `scripts/margin/release-preflight.mjs`，交付 `scripts/margin/release-publish.mjs`，流程见 R13），还没有真正跑过。2026-12-14 的正式发布加固（主线预检脚本、统一主线 CI 筛选、Mac 正式版须非预发布、取消草稿复用、构建前 `assert-target`、一次建草稿并读回核对）在 `claude/release-preflight-hardening` 完成，待合入。发布仓库已定为本仓库；来源检查 2026-12-05 已做完并暂停（R4）。
+  - 发布工作流已完成（`.github/workflows/margin-release.yml`，预检 `scripts/margin/release-preflight.mjs`，交付 `scripts/margin/release-publish.mjs`，流程见 R13），还没有真正跑过。2026-12-14 的正式发布加固（主线预检脚本、统一主线 CI 筛选、Mac 正式版须非预发布、取消草稿复用、构建前 `assert-target`、一次建草稿并读回核对）已于 2026-12-14 由合并提交 `b381dae38` 合入 `main`（分支提交 `2c06525f5`），公开 CI Margin gates #315 在该提交上成功（`49232056663`）；分支与工作树已清理。发布仓库已定为本仓库；来源检查 2026-12-05 已做完并暂停（R4）。
   - 还没做：第一次真实发布运行（先 macOS），检查草稿和附件，用户签收并发布（R23）。
   - 签名不再阻塞：首发不签名（R12）。正式身份已可在用户电脑上运行（AG-62 已于 2026-12-04 关闭，运行时守卫已删除，[证据](evidence/AG-62-RUNTIME/)）。
   - 依赖 PRACTICE（首发包含练习模式）。
   - 详情：[归档的阶段 7](archive/PLAN-2026-10.md#阶段-7windows-与双平台发布概要s30)、[待定决策 D6](archive/PLAN-2026-10.md#3-待定决策)。
 - **TEST-PREFLIGHT · 测试包预检**（CI 与门禁优化第一批，状态：已合入，主线 CI 通过；只剩真实测试标签出包验证）
-  - 测试标签只有在版本、平台、主线归属、同一提交的主线 Margin gates 成功都满足时，才进入对应平台的构建；构建前和发布前都核对目标提交和远端轻量标签（规则见 R14、R16、R18）。实现：`.github/workflows/margin-test-release.yml`、`scripts/margin/release-preflight.mjs`（`check-test`、`remote-tag`），测试在 `electron/margin/__tests__/releasePreflight.test.mjs`、`releaseWorkflow.test.mjs`。正式发布 `check` 的行为不变。
-  - 验收口径：用户已接受临时验收，只适用于本批和 REF-09b：本地只要求两份发布相关测试通过、`git diff HEAD --check` 通过，普通单测与 REF-09b `gates-rerun-3` 逐项比对没有新增失败（Windows 本机完整 16 步不是前提），最终以合入后确切合并提交在 `main` 上的 macOS Margin gates `completed / success` 为准。R17 的通用要求不变，例外不延续到 REF-09c、12C 或应用行为改动。
-  - 2026-12-13 由合并提交 `73cf5fb06` 合入 `main`（分支提交 `6d2186a01`），公开 CI Margin gates #310 在该提交上成功（`49140852641`）。Codex 第四轮提的测试覆盖缺口按用户决定不修，也不记为待办，之后精简门禁时统一给 `releaseWorkflow.test.mjs` 做减法；这次减法（删去 `PINNED_RUNS` 与 57 条文本变异，改为 6 组契约加 3 条反例）随 `claude/release-preflight-hardening` 完成。还没做：真实测试标签的出包流程，要等下一次单独授权出包时才验证。证据见 [evidence/test-release-preflight](evidence/test-release-preflight/)。
+  - 测试标签只有在版本、平台、主线归属、同一提交的主线 Margin gates 成功都满足时，才进入对应平台的构建；构建前和发布前都核对目标提交和远端轻量标签（规则见 R14、R16、R18）。实现：`.github/workflows/margin-test-release.yml`、`scripts/margin/release-preflight.mjs`（`check-test`、`remote-tag`），测试在 `electron/margin/__tests__/releasePreflight.test.mjs`、`releaseWorkflow.test.mjs`。2026-12-13 第一批时正式发布 `check` 的行为不变；之后已随 `b381dae38` 一并加固正式发布 `check`（见 R13、AG-74）。
+  - 验收口径：用户已接受临时验收，只适用于本批和 REF-09b：本地只要求两份发布相关测试通过、`git diff HEAD --check` 通过，普通单测与 REF-09b `gates-rerun-3` 逐项比对没有新增失败（Windows 本机完整 16 步不是前提），最终以合入后确切合并提交在 `main` 上的 macOS Margin gates `completed / success` 为准。R17 的通用要求不变，例外不延续到 REF-09c、12C 或应用行为改动。REF-09c（`7e9658594`）与 A′ 正式发布加固（`b381dae38`）由用户于 2026-12-14 另行授权同口径 Windows 例外（本地前 9 步与全量普通单测全绿，加确切合并提交的 macOS Margin gates 全绿），不自动延续到后续票。
+  - 2026-12-13 由合并提交 `73cf5fb06` 合入 `main`（分支提交 `6d2186a01`），公开 CI Margin gates #310 在该提交上成功（`49140852641`）。Codex 第四轮提的测试覆盖缺口按用户决定不修，也不记为待办，之后精简门禁时统一给 `releaseWorkflow.test.mjs` 做减法；这次减法（删去 `PINNED_RUNS` 与 57 条文本变异，改为 6 组契约加 3 条反例）已随 `b381dae38` 合入 `main`（公开 CI Margin gates #315 `49232056663`）。还没做：真实测试标签的出包流程，要等下一次单独授权出包时才验证。证据见 [evidence/test-release-preflight](evidence/test-release-preflight/)。
 - **SETTINGS-SLIM · 设置简化范围**
   - 用户提出“减少永久需要输入的内容”，具体字段还没给。
   - 在此之前不据此删配置项。
@@ -196,14 +196,6 @@
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，按既定决定并入 12 月第 11 项的启动种类与队列契约，补动态通道与载荷验证。
-- **REF-09 · 重构护栏**（状态：第 1–3 批全部完成）
-  - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
-  - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
-  - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
-  - 第 2 批原定首发后做；2026-12-12 用户决定提前实现，2026-12-13 用户接受 Windows 本机门禁例外验收（普通单测无新增失败，加合入后同一提交的 macOS 公开 CI 全绿）后合入 `main`。第 2 批（Margin gates 在收集并上传原生模块之后、`Run gates` 之前，于 `native-module` 先 `cargo fetch --locked`，再经 `scripts/margin/isolation/run-native-tests.mjs` 隔离运行 `cargo test --frozen --lib`，日志进 `ci-evidence`，`scripts/margin/rust-test-log.mjs` 按 macOS 25 个及逐模块下限核对执行数，并核对已收集的原生产物未被测试链接改动）在 `claude/ref-09b` 实现（`4d1828845`），由 `fa1677d06` 合入 `main`，公开 CI Margin gates #308 在该提交上成功（`49062862069`，Rust 25/25、16 步门禁、S42 和两种身份契约都通过）；证据见 [evidence/REF-09b](evidence/REF-09b/README.md)。
-  - 第 3 批 REF-09c（2026-12-14 在 `claude/ref-09c-windows-gates` 实现，由合并提交 `7e9658594` 合入 `main`，分支提交 `19f2c5136`）：`run-gates.mjs` 用 Node 直接运行 vite 与 tsc 的入口文件（Windows 可跑 `vite-build`、`tsc-*`），两处进程树清理合并为 `scripts/margin/gate-runtime.mjs` 的 `killTree`（Windows `taskkill /T /F`，POSIX 进程组加后代，结束后 5 秒仍未关闭则销毁管道），加入构建失败阻断下游、轻量环境前置检查和新的证据目录规则（R17），并修 `startup-smoke.test.mjs` 未清理的 20 秒退出计时器（G1）。本地 Windows：前段 9 步全过，普通单测全过；5 套 Electron 套件和 `guard-selftest` 因本工作树未跑 `npm run setup:native` 未验证。公开 CI Margin gates #313 第 2 次尝试在 `7e9658594` 上成功（`49228596952`）；第 1 次因既有 `native-module/src/capture_tail.rs` 紧循环单测偶发失败，重跑通过。
-  - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
-  - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，仅余第 2、3 批，Windows 普通单测已能清理进程树，余下门禁适配与 12 月第 12C 项一并核对。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）
   - 在数据库边界统一使用记录的编解码，详情页和 PDF 共用读出类型，兼容三种旧 `metadata_json` 形状，不改表。分数 24，2 批。来自独立审计交叉核对。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-11-会议使用记录的类型与旧格式解码)。
@@ -214,3 +206,14 @@
 - **REF-13 · 把彩排朗读回执绑定到具体会话**（状态：2026-12-12 用户确认，首发后，排在 REF-12 之后）
   - 使前一场彩排的迟到回执无法推进新一场的同一句，保留场内重播校验。1 批。见[复审详情](evidence/refactor-reaudit/audit.md#ref-13)。
   - 待决事项按复审建议：主进程给每场彩排分配会话标识，不用全局播放 ID；不改彩排节奏。
+- **12 月审查剩余项**（状态：首发后排期，按复审建议的顺序，见[首发后执行顺序](evidence/refactor-reaudit/audit.md#首发后执行顺序)）
+  - 来源：2026-12-12 架构审查第 04–12 项；第 08 项（Groq 回答残留）已并入 REF-04，第 11 项（会议启动种类与队列契约）已并入 REF-08。其余各项不单开 REF 票，逐项结论见[复审的 12 月审查复核](evidence/refactor-reaudit/audit.md#12-月审查复核)。
+  - 12A：显式声明直接使用但根清单未列的 dompurify、esbuild、@electron/asar、playwright，不借机升级。
+  - 12B：发布工作流先 build-native 再 setup:native，原生模块重复构建；先在测试发布验证只构建一次，再改正式流程。
+  - 12C：门禁用例数下限与运行集重复维护。未随 REF-09c 处理，`scripts/margin/gate-evidence.mjs` 与 `electron/margin/__tests__/gateEvidence.test.mjs` 仍各自维护用例数。
+  - 04：Rust 未接入模块树的 `vad.rs`、`resampler.rs` 及只被它用到的 `rubato`。
+  - 05：`native-module/Cargo.toml` 中未见直接使用的依赖，按平台逐项核对后再删。
+  - 06：无消费者的 React Query 与两个未启用的 vite-plugin-electron 包。
+  - 07：`ChannelCard.tsx`、`AIProvidersSettings.tsx` 中只写不读的状态。
+  - 09：提示词上下文中无读者的元数据字段和检测器，删后模拟请求须逐字节一致。
+  - 10：Electron 主进程每个文件单独打包；先量干净构建的包内容，再分离测试与发行入口。
