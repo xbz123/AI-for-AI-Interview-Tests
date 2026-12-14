@@ -34,6 +34,7 @@ if (!local) {
 console.log(`Package output: ${out}`);
 const revision = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
 if (revision.status !== 0) throw new Error('Cannot identify package source revision');
+if (!local && revision.stdout.trim() !== process.env.GITHUB_SHA) throw new Error(`Checkout HEAD ${revision.stdout.trim()} is not GITHUB_SHA ${process.env.GITHUB_SHA}`);
 const commit = local ? revision.stdout.trim() : process.env.GITHUB_SHA;
 const run = local ? 'local' : `${process.env.GITHUB_RUN_ID}/${process.env.GITHUB_RUN_ATTEMPT}`;
 if (local && spawnSync('git', ['diff', '--quiet', 'HEAD'], { cwd: ROOT }).status !== 0) {

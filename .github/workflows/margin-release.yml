@@ -5,14 +5,20 @@
 # every release needs its own authorization (PLAN R9, R13).
 #   margin-v<MAJOR>.<MINOR>.<PATCH>-macos    Apple Silicon zip and dmg
 #   margin-v<MAJOR>.<MINOR>.<PATCH>-windows  x64 NSIS installer
-# Mac first, then Windows (U12): a Windows tag needs the published macOS release of the
-# same version. Test tags (margin-v<ver>-test.<n>-<platform>, PLAN R14) belong to
-# margin-test-release.yml and are ignored here.
-# The preflight job fails before anything is built unless scripts/margin/release-preflight.mjs
-# accepts the tag: exact release pattern, version equal to package.json, tagged commit
-# on main, successful public CI on exactly that commit (Margin gates; for Windows also
-# Windows compile) and no published release for the tag (a leftover draft is emptied
-# and reused).
+# Mac first, then Windows (U12): a Windows tag needs the published, non-prerelease macOS
+# release of the same version. Test tags (margin-v<ver>-test.<n>-<platform>, PLAN R14)
+# belong to margin-test-release.yml and are ignored here.
+# The read-only preflight job builds nothing and decides with main's copy of
+# scripts/margin/release-preflight.mjs, not the tagged commit's: the tag must be one
+# lightweight tag on the pushed commit, match the exact release pattern and
+# package.json, the commit must be on main with a successful Margin gates run on main
+# on exactly that commit (Windows also a successful Windows compile run), and no
+# published release may exist for the tag. The platform job checks out the preflighted
+# commit and, before installing anything, runs release-publish.mjs assert-target with
+# its write token, which also sees drafts: any existing release for the tag, draft or
+# published, stops the run (a leftover draft is deleted by hand on GitHub Releases,
+# then the workflow is rerun). release-publish.mjs publish creates the draft with all
+# assets in one command and reads it back.
 # The gates are not rerun here. Nothing is signed or notarized (PLAN R12); the build
 # guard refuses signing variables. The release app is never uploaded as a workflow
 # artifact (PLAN R15); only its reports are. Only this repository runs the workflow.
@@ -25,9 +31,7 @@ on:
       - 'margin-v[0-9]*.[0-9]*.[0-9]*-windows'
       - '!margin-v*-test.*'
 
-permissions:
-  contents: write
-  actions: read
+permissions: {}
 
 concurrency:
   group: margin-release-${{ github.ref_name }}
@@ -38,11 +42,15 @@ jobs:
     if: github.repository == 'xbz123/AI-for-AI-Interview-Tests' && !contains(github.ref_name, '-test.')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     outputs:
-      sha: ${{ steps.facts.outputs.sha }}
+      sha: ${{ steps.check.outputs.sha }}
       version: ${{ steps.check.outputs.version }}
       platform: ${{ steps.check.outputs.platform }}
-      existing_draft: ${{ steps.check.outputs.existing_draft }}
+      gates_run_id: ${{ steps.check.outputs.gates_run_id }}
+      windows_run_id: ${{ steps.check.outputs.windows_run_id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,41 +60,60 @@ jobs:
         with:
           node-version: 26.0.0
 
-      # Facts for the preflight, read with this run's token: whether the tagged commit
-      # is on main, the Margin gates and Windows compile runs on that commit, and every
-      # release of the repository (drafts included).
+      # The decision uses main's script (node built-ins only), not the tagged commit's.
+      - name: Take the preflight script from main
+        run: git show refs/remotes/origin/main:scripts/margin/release-preflight.mjs > "$RUNNER_TEMP/release-preflight.mjs"
+
+      # The tag name is validated before git sees it; origin must hold exactly one
+      # lightweight tag of that name on the pushed commit, and the checkout must be it.
+      - name: Check the remote tag and the checkout
+        run: |
+          node "$RUNNER_TEMP/release-preflight.mjs" remote-tag --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      # Facts for the preflight: whether the commit is on main, the successful main runs
+      # on that commit (Windows compile only for a Windows tag) and the releases this
+      # read-only token can see (any query failure stops the job).
       - name: Gather release facts
         id: facts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha=$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")
-          if git merge-base --is-ancestor "$sha" origin/main; then on_main=yes; else on_main=no; fi
-          echo "commit $sha, on main: $on_main"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/margin-gates.yml/runs?head_sha=$sha&per_page=100" > "$RUNNER_TEMP/gates-runs.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/windows-compile.yml/runs?head_sha=$sha&per_page=100" > "$RUNNER_TEMP/windows-runs.json"
+          if git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then on_main=yes; else on_main=no; fi
+          echo "commit $GITHUB_SHA, on main: $on_main"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/margin-gates.yml/runs?head_sha=$GITHUB_SHA&branch=main&status=success&per_page=100" > "$RUNNER_TEMP/gates-runs.json"
+          case "$GITHUB_REF_NAME" in
+            *-windows) gh api "repos/$GITHUB_REPOSITORY/actions/workflows/windows-compile.yml/runs?head_sha=$GITHUB_SHA&branch=main&status=success&per_page=100" > "$RUNNER_TEMP/windows-runs.json" ;;
+          esac
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "on_main=$on_main" >> "$GITHUB_OUTPUT"
 
       - name: Release preflight
         id: check
+        env:
+          ON_MAIN: ${{ steps.facts.outputs.on_main }}
         run: |
-          node scripts/margin/release-preflight.mjs check --tag "$GITHUB_REF_NAME" \
-            --sha "${{ steps.facts.outputs.sha }}" --on-main "${{ steps.facts.outputs.on_main }}" \
-            --package package.json --gates-runs "$RUNNER_TEMP/gates-runs.json" \
-            --windows-runs "$RUNNER_TEMP/windows-runs.json" --releases "$RUNNER_TEMP/releases.json"
+          windows_runs=()
+          if [ -f "$RUNNER_TEMP/windows-runs.json" ]; then windows_runs=(--windows-runs "$RUNNER_TEMP/windows-runs.json"); fi
+          node "$RUNNER_TEMP/release-preflight.mjs" check --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA" \
+            --on-main "$ON_MAIN" --package package.json --gates-runs "$RUNNER_TEMP/gates-runs.json" \
+            "${windows_runs[@]}" --releases "$RUNNER_TEMP/releases.json"
 
   macos:
     needs: preflight
     if: needs.preflight.outputs.platform == 'macos'
     runs-on: macos-15
     timeout-minutes: 90
+    permissions:
+      contents: write
     env:
       VERSION: ${{ needs.preflight.outputs.version }}
       SHA: ${{ needs.preflight.outputs.sha }}
+      GATES_RUN_ID: ${{ needs.preflight.outputs.gates_run_id }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.preflight.outputs.sha }}
 
       - name: Check the checkout is the preflighted commit
         run: test "$(git rev-parse HEAD)" = "$SHA"
@@ -94,6 +121,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26.0.0
+
+      # Seconds, not a 90-minute build: stops here if the tag moved or any release
+      # (draft included) already exists for the tag.
+      - name: Check the release target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/margin/release-publish.mjs assert-target --mode release --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" --platform macos --version "$VERSION"
 
       - name: Toolchain versions
         run: |
@@ -127,7 +161,8 @@ jobs:
 
       # LICENSE and NOTICE are the repository files the package hook checked byte for
       # byte; the licenses archive is the packaged notice inventory and texts, with the
-      # Electron/Chromium notices of this target.
+      # Electron/Chromium notices of this target. BUILD-INFO-macos.txt is written beside
+      # the package reports and copied into the assets.
       - name: Collect the release assets
         env:
           COPYFILE_DISABLE: '1'
@@ -144,36 +179,24 @@ jobs:
           {
             cat "$pkg/BUILD-INFO.txt"
             echo "tag: $GITHUB_REF_NAME"
+            echo "version: $VERSION"
+            echo "gates_run_id: $GATES_RUN_ID"
             echo "source bundle: $(tail -n 1 margin-source/BUILD-INFO.txt)"
             echo "release assets:"
             (cd release-assets && shasum -a 256 Margin-* LICENSE NOTICE)
-          } > release-assets/BUILD-INFO-macos.txt
+          } > "$pkg/BUILD-INFO-macos.txt"
+          cp "$pkg/BUILD-INFO-macos.txt" release-assets/
           cat release-assets/BUILD-INFO-macos.txt
           ls -l release-assets
 
-      - name: Attach to the draft release
+      - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
-          # The upload runs outside the checkout, where gh cannot infer the repository.
-          GH_REPO: ${{ github.repository }}
-          EXISTING_DRAFT: ${{ needs.preflight.outputs.existing_draft }}
           TITLE: Margin ${{ needs.preflight.outputs.version }} (macOS)
         run: |
           node scripts/margin/release-preflight.mjs notes --tag "$GITHUB_REF_NAME" --sha "$SHA" --out "$RUNNER_TEMP/release-notes.md"
-          if [ "$EXISTING_DRAFT" = true ]; then
-            gh release edit "$GITHUB_REF_NAME" --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
-          else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
-          fi
-          # Never touch a published release: confirm it is a draft before deleting or uploading.
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
-          # A reused draft is emptied first, so it holds only this run's assets.
-          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | while IFS= read -r name; do
-            echo "deleting old draft asset: $name"
-            gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes
-          done
-          cd "$RUNNER_TEMP/release-assets"
-          gh release upload "$GITHUB_REF_NAME" * --clobber
+          node scripts/margin/release-publish.mjs publish --mode release --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" \
+            --platform macos --version "$VERSION" --dir "$RUNNER_TEMP/release-assets" --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
 
       # Reports only: the release app itself is never a workflow artifact (PLAN R15).
       - name: Upload the release reports
@@ -185,7 +208,7 @@ jobs:
             ${{ runner.temp }}/margin-package/release/*.json
             ${{ runner.temp }}/margin-package/release/*.log
             ${{ runner.temp }}/margin-package/release/BUILD-INFO.txt
-            ${{ runner.temp }}/release-assets/BUILD-INFO-macos.txt
+            ${{ runner.temp }}/margin-package/release/BUILD-INFO-macos.txt
             ${{ runner.temp }}/margin-source/MANIFEST.json
           retention-days: 30
           if-no-files-found: warn
@@ -195,14 +218,20 @@ jobs:
     if: needs.preflight.outputs.platform == 'windows'
     runs-on: windows-2025
     timeout-minutes: 120
+    permissions:
+      contents: write
     defaults:
       run:
         shell: bash
     env:
       VERSION: ${{ needs.preflight.outputs.version }}
       SHA: ${{ needs.preflight.outputs.sha }}
+      GATES_RUN_ID: ${{ needs.preflight.outputs.gates_run_id }}
+      WINDOWS_RUN_ID: ${{ needs.preflight.outputs.windows_run_id }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.preflight.outputs.sha }}
 
       - name: Check the checkout is the preflighted commit
         run: test "$(git rev-parse HEAD)" = "$SHA"
@@ -210,6 +239,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26.0.0
+
+      # Seconds, not a two-hour build: stops here if the tag moved, any release (draft
+      # included) already exists for the tag, or the macOS release is not published.
+      - name: Check the release target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/margin/release-publish.mjs assert-target --mode release --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" --platform windows --version "$VERSION"
 
       - name: Toolchain versions
         run: |
@@ -249,36 +285,25 @@ jobs:
           {
             cat "$pkg/BUILD-INFO.txt"
             echo "tag: $GITHUB_REF_NAME"
+            echo "version: $VERSION"
+            echo "gates_run_id: $GATES_RUN_ID"
+            echo "windows_run_id: $WINDOWS_RUN_ID"
             echo "source bundle: $(tail -n 1 margin-source/BUILD-INFO.txt)"
             echo "release assets:"
             (cd release-assets && sha256sum Margin-* LICENSE NOTICE)
-          } > release-assets/BUILD-INFO-windows.txt
+          } > "$pkg/BUILD-INFO-windows.txt"
+          cp "$pkg/BUILD-INFO-windows.txt" release-assets/
           cat release-assets/BUILD-INFO-windows.txt
           ls -l release-assets
 
-      - name: Attach to the draft release
+      - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
-          # The upload runs outside the checkout, where gh cannot infer the repository.
-          GH_REPO: ${{ github.repository }}
-          EXISTING_DRAFT: ${{ needs.preflight.outputs.existing_draft }}
           TITLE: Margin ${{ needs.preflight.outputs.version }} (Windows)
         run: |
           node scripts/margin/release-preflight.mjs notes --tag "$GITHUB_REF_NAME" --sha "$SHA" --out "$RUNNER_TEMP/release-notes.md"
-          if [ "$EXISTING_DRAFT" = true ]; then
-            gh release edit "$GITHUB_REF_NAME" --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
-          else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
-          fi
-          # Never touch a published release: confirm it is a draft before deleting or uploading.
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
-          # A reused draft is emptied first, so it holds only this run's assets.
-          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | while IFS= read -r name; do
-            echo "deleting old draft asset: $name"
-            gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes
-          done
-          cd "$RUNNER_TEMP/release-assets"
-          gh release upload "$GITHUB_REF_NAME" * --clobber
+          node scripts/margin/release-publish.mjs publish --mode release --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" \
+            --platform windows --version "$VERSION" --dir "$RUNNER_TEMP/release-assets" --title "$TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"
 
       # Reports only: the release app itself is never a workflow artifact (PLAN R15).
       - name: Upload the release reports
@@ -290,7 +315,7 @@ jobs:
             ${{ runner.temp }}/margin-package/release/*.json
             ${{ runner.temp }}/margin-package/release/*.log
             ${{ runner.temp }}/margin-package/release/BUILD-INFO.txt
-            ${{ runner.temp }}/release-assets/BUILD-INFO-windows.txt
+            ${{ runner.temp }}/margin-package/release/BUILD-INFO-windows.txt
             ${{ runner.temp }}/margin-source/MANIFEST.json
           retention-days: 30
           if-no-files-found: warn
