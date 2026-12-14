@@ -12,21 +12,20 @@
 # not rerun here; they run in this repository's public CI (PLAN R18).
 # The read-only preflight job builds nothing. It passes only when the tag is one
 # lightweight tag on the pushed commit, its version equals package.json, the commit is
-# on main and a Margin gates run on main succeeded on exactly that commit (the query
-# asks only for successful main runs on the commit; the script still checks each
-# run's branch, commit, status and workflow path). It decides
+# on main and a Margin gates run on main succeeded on exactly that commit. It decides
 # with main's copy of scripts/margin/release-preflight.mjs (check-test and remote-tag),
 # not the tagged commit's. Only then does the matching platform job start; it checks
-# out the preflighted commit, confirms it before installing anything, rechecks the
-# remote tag before creating the prerelease and before uploading, and uploads only to
-# a published (non-draft) prerelease. Only the platform jobs may write.
+# out the preflighted commit, confirms it and runs release-publish.mjs assert-target
+# (the tag still on that commit; no release, or only a published prerelease, for the
+# tag) before installing anything. release-publish.mjs publish repeats that check,
+# creates the prerelease or updates the published one, and reads the assets back.
+# Only the platform jobs may write.
 # Boundary: this YAML itself still comes from the tagged commit, so the preflight stops
 # a test tag put on the wrong commit by mistake, not a commit that deliberately edits
 # this workflow; that needs repository rules on who may create test tags (not done
-# here). Only this
-# repository runs this workflow (a fork skips it). It publishes only the temp identity,
-# unsigned, never the release identity. The tagged commit, public in this repository,
-# is the corresponding source.
+# here). Only this repository runs this workflow (a fork skips it). It publishes only
+# the temp identity, unsigned, never the release identity. The tagged commit, public in
+# this repository, is the corresponding source.
 name: Margin test release
 
 on:
@@ -34,6 +33,10 @@ on:
     tags: ['margin-v*-test.*-windows', 'margin-v*-test.*-macos']
 
 permissions: {}
+
+concurrency:
+  group: margin-test-release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   preflight:
@@ -45,8 +48,9 @@ jobs:
       actions: read
     outputs:
       sha: ${{ steps.check.outputs.sha }}
-      platform: ${{ steps.check.outputs.platform }}
       version: ${{ steps.check.outputs.version }}
+      platform: ${{ steps.check.outputs.platform }}
+      gates_run_id: ${{ steps.check.outputs.gates_run_id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -56,13 +60,9 @@ jobs:
         with:
           node-version: 26.0.0
 
-      # The decision uses main's script (node built-ins only), not the tagged commit's;
-      # an older main without the test-release commands fails here.
+      # The decision uses main's script (node built-ins only), not the tagged commit's.
       - name: Take the preflight script from main
-        run: |
-          git show refs/remotes/origin/main:scripts/margin/release-preflight.mjs > "$RUNNER_TEMP/release-preflight.mjs"
-          grep -q "'check-test'" "$RUNNER_TEMP/release-preflight.mjs"
-          grep -q "'remote-tag'" "$RUNNER_TEMP/release-preflight.mjs"
+        run: git show refs/remotes/origin/main:scripts/margin/release-preflight.mjs > "$RUNNER_TEMP/release-preflight.mjs"
 
       # The tag name is validated before git sees it; origin must hold exactly one
       # lightweight tag of that name on the pushed commit, and the checkout must be it.
@@ -71,8 +71,8 @@ jobs:
           node "$RUNNER_TEMP/release-preflight.mjs" remote-tag --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
-      # Facts for the preflight: whether the commit is on main and the Margin gates
-      # runs on that commit (any query failure stops the job).
+      # Facts for the preflight: whether the commit is on main and the successful main
+      # Margin gates runs on that commit (any query failure stops the job).
       - name: Gather test release facts
         id: facts
         env:
@@ -99,7 +99,9 @@ jobs:
     permissions:
       contents: write
     env:
+      VERSION: ${{ needs.preflight.outputs.version }}
       SHA: ${{ needs.preflight.outputs.sha }}
+      GATES_RUN_ID: ${{ needs.preflight.outputs.gates_run_id }}
     defaults:
       run:
         shell: bash
@@ -114,6 +116,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26.0.0
+
+      - name: Check the prerelease target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/margin/release-publish.mjs assert-target --mode test --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" --platform windows --version "$VERSION"
 
       - name: Toolchain versions
         run: |
@@ -135,24 +142,28 @@ jobs:
       - name: Launch the packaged temp app in a throwaway profile
         run: node scripts/margin/packaged-launch.mjs "$RUNNER_TEMP/margin-package/temp/builder/win-unpacked" temp io.github.xbz123.temp "$RUNNER_TEMP/margin-package/temp/launch.json"
 
-      # The remote tag is rechecked against the preflighted commit right before the
-      # prerelease is created and right before the upload, and the release must be a
-      # published prerelease (not a draft) before anything is uploaded.
+      - name: Collect the prerelease assets
+        run: |
+          pkg="$RUNNER_TEMP/margin-package/temp"
+          assets="$RUNNER_TEMP/release-assets"
+          mkdir -p "$assets"
+          cp "$pkg/builder/temp-Setup-$VERSION.exe" "$assets/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe"
+          {
+            cat "$pkg/BUILD-INFO.txt"
+            echo "tag: $GITHUB_REF_NAME"
+            echo "version: $VERSION"
+            echo "gates_run_id: $GATES_RUN_ID"
+          } > "$assets/BUILD-INFO-windows.txt"
+          cat "$assets/BUILD-INFO-windows.txt"
+          ls -l "$assets"
+
       - name: Publish to the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pkg="$RUNNER_TEMP/margin-package/temp"
-          cp "$pkg/builder/temp-Setup-$(node -p "require('./package.json').version").exe" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe"
-          cp "$pkg/BUILD-INFO.txt" "$RUNNER_TEMP/BUILD-INFO-windows.txt"
-          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
-            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
-              --notes "Unsigned temp-identity test build of $SHA for Windows x64. Windows SmartScreen will warn before the first launch."
-          fi
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')" = 'false true'
-          node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
-          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-x64-setup.exe" "$RUNNER_TEMP/BUILD-INFO-windows.txt" --clobber
+          node scripts/margin/release-publish.mjs publish --mode test --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" \
+            --platform windows --version "$VERSION" --dir "$RUNNER_TEMP/release-assets" --title "Margin test $GITHUB_REF_NAME" \
+            --notes "Unsigned temp-identity test build of $SHA for Windows x64. Windows SmartScreen warns before the first launch; see https://github.com/xbz123/AI-for-AI-Interview-Tests#unsigned-packages for how to open it."
 
   macos:
     needs: preflight
@@ -162,7 +173,9 @@ jobs:
     permissions:
       contents: write
     env:
+      VERSION: ${{ needs.preflight.outputs.version }}
       SHA: ${{ needs.preflight.outputs.sha }}
+      GATES_RUN_ID: ${{ needs.preflight.outputs.gates_run_id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -174,6 +187,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26.0.0
+
+      - name: Check the prerelease target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/margin/release-publish.mjs assert-target --mode test --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" --platform macos --version "$VERSION"
 
       - name: Toolchain versions
         run: |
@@ -196,27 +214,30 @@ jobs:
       - name: Make the dmg from the checked app
         run: |
           stage="$RUNNER_TEMP/dmg-stage"
-          mkdir "$stage"
+          mkdir -p "$RUNNER_TEMP/release-assets" "$stage"
           ditto "$RUNNER_TEMP/margin-package/temp/builder/mac-arm64/temp.app" "$stage/temp.app"
           ln -s /Applications "$stage/Applications"
-          hdiutil create -volname "Margin temp" -srcfolder "$stage" -fs HFS+ -format UDZO "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
-          hdiutil verify "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
+          hdiutil create -volname "Margin temp" -srcfolder "$stage" -fs HFS+ -format UDZO "$RUNNER_TEMP/release-assets/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
+          hdiutil verify "$RUNNER_TEMP/release-assets/Margin-temp-$GITHUB_REF_NAME-arm64.dmg"
 
-      # The remote tag is rechecked against the preflighted commit right before the
-      # prerelease is created and right before the upload, and the release must be a
-      # published prerelease (not a draft) before anything is uploaded.
+      - name: Collect the prerelease assets
+        run: |
+          pkg="$RUNNER_TEMP/margin-package/temp"
+          assets="$RUNNER_TEMP/release-assets"
+          cp "$pkg/temp-temp-arm64.zip" "$assets/Margin-temp-$GITHUB_REF_NAME-arm64.zip"
+          {
+            cat "$pkg/BUILD-INFO.txt"
+            echo "tag: $GITHUB_REF_NAME"
+            echo "version: $VERSION"
+            echo "gates_run_id: $GATES_RUN_ID"
+          } > "$assets/BUILD-INFO-macos.txt"
+          cat "$assets/BUILD-INFO-macos.txt"
+          ls -l "$assets"
+
       - name: Publish to the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pkg="$RUNNER_TEMP/margin-package/temp"
-          cp "$pkg/temp-temp-arm64.zip" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.zip"
-          cp "$pkg/BUILD-INFO.txt" "$RUNNER_TEMP/BUILD-INFO-macos.txt"
-          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
-            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Margin test $GITHUB_REF_NAME" \
-              --notes "Unsigned, ad hoc signed temp-identity test build of $SHA for Apple Silicon Macs. Open it with right-click > Open the first time."
-          fi
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')" = 'false true'
-          node scripts/margin/release-preflight.mjs remote-tag --tag "$GITHUB_REF_NAME" --sha "$SHA"
-          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.zip" "$RUNNER_TEMP/Margin-temp-$GITHUB_REF_NAME-arm64.dmg" "$RUNNER_TEMP/BUILD-INFO-macos.txt" --clobber
+          node scripts/margin/release-publish.mjs publish --mode test --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" --sha "$SHA" \
+            --platform macos --version "$VERSION" --dir "$RUNNER_TEMP/release-assets" --title "Margin test $GITHUB_REF_NAME" \
+            --notes "Unsigned, ad hoc signed temp-identity test build of $SHA for Apple Silicon Macs. macOS Gatekeeper warns before the first launch; see https://github.com/xbz123/AI-for-AI-Interview-Tests#unsigned-packages for how to open it."

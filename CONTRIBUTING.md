@@ -85,6 +85,9 @@ matching spec entry is not finished.
    exactly one lightweight ref on that commit (the `-windows` and `-macos`
    tags may share a commit). A docs-only commit needs its own mainline run before it is tagged;
    a success on its parent or on the same file tree does not count.
+   Release tags (`margin-v<ver>-macos` / `-windows`) follow the same rules
+   (Windows also needs Windows compile on `main`), and a leftover draft is
+   never reused: delete it on GitHub Releases and rerun (PLAN R13).
 
 Workflow, native-module or toolchain changes may, with authorization, run
 public CI on the work branch before the merge. A branch run never replaces the
