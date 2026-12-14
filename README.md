@@ -11,11 +11,6 @@ The [product spec](docs/product.md) owns current expectations; the
 [Wayfinder](docs/wayfinder.md) records current progress. Expectations are not
 claims that implementation or real-world acceptance is complete.
 
-For the latest development branch handoff, read the
-[2026-10-15 direction and architecture review](docs/margin/REVIEW-2026-10-15.md).
-It covers the S45 baseline, two independent Astra reviews, and the recommended
-next steps before real-device acceptance and release.
-
 ## Current implementation
 
 ### Intended interview scope
@@ -123,9 +118,10 @@ speech continues the same sentence.
 
 ### Platform and sharing status
 
-This is a development branch, not a signed-off distributable release. macOS is
-the first delivery target; Windows implementation, acceptance and release follow,
-before deciding final branch integration. The default build identity is `temp`.
+All development happens on the single mainline `main`, where the macOS and
+Windows lines have already been merged; it is not a signed-off distributable
+release. macOS is the first release target and Windows follows. The default
+build identity is `temp`.
 The formal `Margin` identity (`io.github.xbz123.margin`) is built only in
 GitHub Actions; a package built there runs on users' machines with its own
 `Margin` data directory. No formal release has been published yet, and each

@@ -1,5 +1,7 @@
 # Windows 10/11 对等功能开发
 
+> 这是 2026-10 的历史开发记录，正文不再更新。现行 Windows 状态与待测项见 [PLAN WIN-DEVICE](PLAN.md#未完成的-ticket) 与 [Windows 最小清单](WINDOWS-TEST-CHECKLIST.md)。
+
 **最新恢复结论（2026-10-24）**：AG-71/72 单屏软件范围独立验收通过，公开代码 `39a36d1e` 双平台 CI 原始证据已核验，见 [交付](evidence/AG-72/delivery.md)。AG-73 软件前置满足，等待用户批准开发；未进入、未合并安装，Win10/11 实机仍未验。跨屏拼接不在本阶段范围。
 
 **实机测试（2026-11-01）**：用户同意只测核心场景、不过度测试、不再做 SHA256 核对；本机 Win11 环境已就绪，按 [Windows 实机最小清单](WINDOWS-TEST-CHECKLIST.md) 进行。下文各票“Validation”中被该清单删除的人工项不再安排。
