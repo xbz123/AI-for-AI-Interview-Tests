@@ -56,6 +56,9 @@
   | 16 | `diff-check` | `git diff HEAD --check` |
 
   - 每步只看自己的结果，不和以前的运行比较（`--ref` 已删除）。
+  - 证据目录：不传 `--out` 时写到 `.margin-cache/gates/<UTC 时间戳>-<pid>/`，试跑和局部运行都用它；只有每票最终验收写 `docs/margin/evidence/<票号>`，此时不得带 `--only` / `--skip`，目录也必须尚不存在（不覆盖历史证据），否则在运行任何步骤前以退出码 2 拒绝。CI 的 `--out ci-evidence` 和 `windows-compile.yml` 的 `--out "$RUNNER_TEMP/..."` 不受影响。
+  - 构建失败阻断下游：本轮选中的 `clean-dist` 未通过时 `build-electron` 不运行；`build-electron` 未通过时 `tests` 和 5 套 Electron 套件不运行；`vite-build` 未通过时 5 套 Electron 套件不运行。被阻断的步骤记为 `blocked: true`、`passed: false` 并写明 `reason`，整轮失败（退出码 1）；类型检查、`retired`、`preload-contract`、`ipc-channels`、`guard-selftest`、`diff-check` 照常运行。规则在 `scripts/margin/gate-runtime.mjs` 的 `BLOCKED_BY`。
+  - 选中 `tests` 或任一 Electron 套件时，先核对 Electron 二进制（`node_modules/electron/path.txt`）存在，缺失则以退出码 2 停止并提示安装；`guard-selftest` 缺当前平台原生模块、Windows 上不能建符号链接（未开开发者模式）时只打印一行诊断，不改变结果。
   - `tests` 在守卫拦下任何调用、找不到测试文件或退出码无法由失败用例解释时也算失败。
   - `regression`、`storage`、`practice-demo`、`startup`、`outbound-renderer` 的最少用例数登记在 `scripts/margin/gate-evidence.mjs` 的 `PINNED_NODE_TEST_STEPS`（`minTests`）。
   - 来源检查不是门禁，已暂停（R4）。
@@ -193,11 +196,12 @@
   - `ElectronAPI` 只保留一份并由类型和门禁双向检查。分数 20，3 批。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-08-ipc-契约单一来源)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定部分成立需调整范围，按既定决定并入 12 月第 11 项的启动种类与队列契约，补动态通道与载荷验证。
-- **REF-09 · 重构护栏**（状态：第 1、2 批已完成，第 3 批首发后）
+- **REF-09 · 重构护栏**（状态：第 1、2 批已完成，第 3 批 REF-09c 实现中）
   - 主进程开启严格类型检查、CI 运行 Rust 测试、门禁脚本适配 Windows。分数 20，3 批。
   - 第 1 批（`electron/tsconfig.json` 开启 `strict`，修完 16 处诊断，运行行为不变）2026-12-11 合入 `main`（`eeb95f362`），公开 CI Margin gates 通过（`48724251765`）；证据见 [evidence/REF-09a](evidence/REF-09a/README.md)。
   - 按 2026-12-10 的两份评审（Codex、gemini-4-neon），第 2–3 批（CI 运行 `cargo test`、Windows 门禁脚本）推迟到首个正式版发布之后；`cargo test` 步骤要放在“Collect the native module”步骤之后：macOS 链接映射文件路径固定，测试若触发重新链接可能覆盖它。
   - 第 2 批原定首发后做；2026-12-12 用户决定提前实现，2026-12-13 用户接受 Windows 本机门禁例外验收（普通单测无新增失败，加合入后同一提交的 macOS 公开 CI 全绿）后合入 `main`。第 2 批（Margin gates 在收集并上传原生模块之后、`Run gates` 之前，于 `native-module` 先 `cargo fetch --locked`，再经 `scripts/margin/isolation/run-native-tests.mjs` 隔离运行 `cargo test --frozen --lib`，日志进 `ci-evidence`，`scripts/margin/rust-test-log.mjs` 按 macOS 25 个及逐模块下限核对执行数，并核对已收集的原生产物未被测试链接改动）在 `claude/ref-09b` 实现（`4d1828845`），由 `fa1677d06` 合入 `main`，公开 CI Margin gates #308 在该提交上成功（`49062862069`，Rust 25/25、16 步门禁、S42 和两种身份契约都通过）；第 3 批（REF-09c，Windows 门禁脚本）仍在首发后；证据见 [evidence/REF-09b](evidence/REF-09b/README.md)。
+  - 第 3 批 REF-09c（2026-12-14 在 `claude/ref-09c-windows-gates` 实现，未提交）：`run-gates.mjs` 用 Node 直接运行 vite 与 tsc 的入口文件（Windows 可跑 `vite-build`、`tsc-*`），两处进程树清理合并为 `scripts/margin/gate-runtime.mjs` 的 `killTree`（Windows `taskkill /T /F`，POSIX 进程组加后代，结束后 5 秒仍未关闭则销毁管道），加入构建失败阻断下游、轻量环境前置检查和新的证据目录规则（R17），并修 `startup-smoke.test.mjs` 未清理的 20 秒退出计时器（G1）。本地 Windows：前段 9 步全过，普通单测全过；5 套 Electron 套件和 `guard-selftest` 因本工作树未跑 `npm run setup:native` 未验证。待主线程审查、用户授权提交合入，以及合入后 macOS 公开 CI。
   - 详情：[架构审计](evidence/refactor-audit/audit.md#ref-09-重构护栏)。
   - [2026-12-12 复审](evidence/refactor-reaudit/audit.md#原票复审)判定仍成立，仅余第 2、3 批，Windows 普通单测已能清理进程树，余下门禁适配与 12 月第 12C 项一并核对。
 - **REF-11 · 会议使用记录的类型与旧格式解码**（状态：待确认）

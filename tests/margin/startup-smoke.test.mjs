@@ -149,10 +149,17 @@ test('the app starts, opens the launcher and settings, stays up, and quits clean
     });
     assert.equal(overlayVisible, true, 'quit must close even a visible overlay after credential cleanup');
     await app.evaluate(({ app: electronApp }) => { setTimeout(() => electronApp.quit(), 0); });
-    const { code, signal } = await Promise.race([
-      exited,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('app did not exit within 20 s of app.quit()')), 20_000)),
-    ]);
+    let quitDeadline;
+    let code;
+    let signal;
+    try {
+      ({ code, signal } = await Promise.race([
+        exited,
+        new Promise((_, reject) => { quitDeadline = setTimeout(() => reject(new Error('app did not exit within 20 s of app.quit()')), 20_000); }),
+      ]));
+    } finally {
+      clearTimeout(quitDeadline);
+    }
     assert.equal(signal, null, `main process ended by signal ${signal}`);
     assert.equal(code, 0, `main process exit code ${code}`);
 

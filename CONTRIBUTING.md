@@ -136,9 +136,16 @@ node scripts/build-electron.js
 npx vite build
 node scripts/margin/isolation/run-node.mjs --allow-exec Electron \
   --test --test-timeout=180000 tests/margin/answer-regression.test.mjs
-node scripts/margin/run-gates.mjs --out <new-evidence-directory>
+node scripts/margin/run-gates.mjs            # trial run: .margin-cache/gates/<UTC>-<pid>/
+node scripts/margin/run-gates.mjs --out docs/margin/evidence/<ticket>   # final, full run only
 git diff --check
 ```
+
+Trial and partial runs (`--only` / `--skip`) write to `.margin-cache/gates/` by
+default. Only a ticket's final acceptance writes `docs/margin/evidence/<ticket>`:
+the runner refuses that target (exit 2, nothing written) with `--only` / `--skip`
+or when the directory already exists. A step whose build failed in the same run
+is recorded as `blocked` and fails the run ([PLAN R17](docs/margin/PLAN.md#门禁与-ci)).
 
 Keep implementation, synthetic checks, full gates, fresh CI, package inspection,
 real-service/device tests and independent review separate. State deferred cases
