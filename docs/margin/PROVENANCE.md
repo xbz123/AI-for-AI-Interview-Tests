@@ -2054,8 +2054,7 @@ was copied from the earlier branch, and the commit as a whole is not approved.
 | `scripts/icons/generate.mjs` | `098beb1d465ffb28bd2804f32e2d954f5ca1e545` | Adapted on this branch: URL decoding with `fileURLToPath`, output-directory creation, precise temporary-directory cleanup on failure, removal of unused output copies, lossless WebP and a SHA-256 manifest |
 
 The earlier commit is on the old ai-assistant line, which is kept only in private
-repositories: the archive `xbz123/ai-assistant-archive` and the backup
-`xbz123/AI-for-AI-Interview-Tests-private` (PLAN R15, R16); `origin` holds
+repositories kept by the maintainers (PLAN R15, R16); `origin` holds
 `main`, work branches and test tags with no old-line history, so a clone does not
 have it. The four original files are checked in unchanged
 under `docs/margin/approved-sources/cbb92b8a/` (outside the scanned paths), and
