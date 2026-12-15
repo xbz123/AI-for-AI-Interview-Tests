@@ -126,6 +126,16 @@ export function createOut({ out, underEvidence }) {
   }
 }
 
+// Replaces the current user's home directory with `~` in text a gate writes to disk, so
+// committed evidence logs carry no local account name. Matches the plain, forward-slash
+// and JSON-escaped (doubled backslash) spellings, ignoring case on Windows.
+export function redactHome(text, { home = os.homedir(), platform = process.platform } = {}) {
+  if (!home || home === path.parse(home).root) return text;
+  const forms = new Set([home, home.replace(/\\/g, '/'), home.replace(/\\/g, '\\\\')]);
+  const pattern = [...forms].map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return text.replace(new RegExp(`(?:${pattern})(?![A-Za-z0-9_-])`, platform === 'win32' ? 'gi' : 'g'), '~');
+}
+
 // Checks run before any step, for the selected steps only. `errors` stop the run (exit 2);
 // `notes` are one-line diagnostics that change no result.
 export function preflight(repo, selected, { platform = process.platform, arch = process.arch, tmpdir = os.tmpdir() } = {}) {

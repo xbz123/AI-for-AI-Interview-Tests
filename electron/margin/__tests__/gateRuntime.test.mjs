@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { fileURLToPath } from 'node:url';
-import { TASKKILL_TIMEOUT_MS, blockedBy, createOut, killTree, preflight, resolveOut } from '../../../scripts/margin/gate-runtime.mjs';
+import { TASKKILL_TIMEOUT_MS, blockedBy, createOut, killTree, preflight, redactHome, resolveOut } from '../../../scripts/margin/gate-runtime.mjs';
 
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 
@@ -187,4 +187,12 @@ test('preflight: missing Electron binary stops runs that need it; native and sym
       assert.deepEqual(fs.readdirSync(probeRoot), [], 'probe directory removed');
     } finally { fs.rmSync(probeRoot, { recursive: true, force: true }); }
   } finally { fs.rmSync(repo, { recursive: true, force: true }); }
+});
+
+test('redactHome replaces the home directory in every spelling and leaves look-alikes alone', () => {
+  const win = { home: 'C:\\Users\\user', platform: 'win32' };
+  assert.equal(redactHome('at C:\\Users\\user\\x and c:/users/user/y and "C:\\\\Users\\\\user"', win), 'at ~\\x and ~/y and "~"');
+  assert.equal(redactHome('C:\\Users\\162889\\x', win), 'C:\\Users\\162889\\x', 'a longer name is not the home');
+  const posix = { home: '/Users/user', platform: 'darwin' };
+  assert.equal(redactHome('/Users/user/a /users/mac/b /Users/mac2', posix), '~/a /users/mac/b /Users/mac2', 'case matters off Windows');
 });
