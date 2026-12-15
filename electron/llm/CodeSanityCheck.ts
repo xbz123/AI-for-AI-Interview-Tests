@@ -13,7 +13,7 @@
 //     that's worse than the original bug. The right product response is to
 //     mark the answer for regeneration or surface a warning to the user.
 //
-// See: docs/testing/MODES_PROFILE_INTELLIGENCE_BUGFIX_LOG.md FINDING-012.
+// See: docs/margin/archive/testing/MODES_PROFILE_INTELLIGENCE_BUGFIX_LOG.md FINDING-012.
 
 export type CodeSanityIssueCode =
     | 'subtraction_as_tuple'

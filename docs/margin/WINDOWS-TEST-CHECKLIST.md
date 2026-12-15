@@ -1,6 +1,6 @@
 # Windows 实机最小清单
 
-2026-11-01 用户同意：Windows 实机只测笔试截图提问和面试双路语音回答两个核心场景用得到的项，不过度测试；不再做源码包、安装包或原生产物的 SHA256 核对。删除项见文末，不算通过，也不写成支持。开发计划和软件验收见 [WINDOWS-DEVELOPMENT](WINDOWS-DEVELOPMENT.md)，产品要求见 [Spec](../product.md)。
+2026-11-01 用户同意：Windows 实机只测笔试截图提问和面试双路语音回答两个核心场景用得到的项，不过度测试；不再做源码包、安装包或原生产物的 SHA256 核对。删除项见文末，不算通过，也不写成支持。历史开发计划和软件验收见 [WINDOWS-DEVELOPMENT](archive/WINDOWS-DEVELOPMENT.md)，产品要求见 [Spec](../product.md)。
 
 ## 怎么记录
 

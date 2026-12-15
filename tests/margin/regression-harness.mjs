@@ -1,5 +1,5 @@
 // Shared base of the Margin answer regression suite
-// (tests/margin/answer-regression.test.mjs; docs/margin/REGRESSION-SUITE-REBUILD.md).
+// (tests/margin/answer-regression.test.mjs; docs/margin/archive/REGRESSION-SUITE-REBUILD.md).
 //
 // One app for the whole suite; every case starts with resetCase(), a fixed sequence that
 // leaves no stream, gate, patch, recorder, attachment or message row behind. Cases scope
@@ -187,7 +187,7 @@ export const waitDetached = (locator, { timeoutMs = 30_000, what = String(locato
   until(async () => (await locator.count()) === 0, { timeoutMs, what: `${what} detached`, locator });
 
 // The only fixed wait. Allowed for product clocks and "something does not happen"
-// observation windows (docs/margin/REGRESSION-SUITE-REBUILD.md, kept list).
+// observation windows (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, kept list).
 export async function observeWindow(ms, reason) {
   if (!reason) throw new Error('observeWindow needs a reason');
   console.log(`[harness] observeWindow ${ms} ms: ${reason}`);
@@ -602,7 +602,7 @@ async function resetStep(n, name, timeoutMs, fn) {
   } finally { clearTimeout(timer); }
 }
 
-// The fixed per-case reset (docs/margin/REGRESSION-SUITE-REBUILD.md, "resetCase() 的固定序列").
+// The fixed per-case reset (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, "resetCase() 的固定序列").
 export async function resetCase() {
   state.caseCount += 1;
   const { overlay, mock } = state;

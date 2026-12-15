@@ -1,5 +1,5 @@
 // Margin answer regression suite, rebuilt on tests/margin/regression-harness.mjs
-// (docs/margin/REGRESSION-SUITE-REBUILD.md, W2; replaced the previous suite in W5). Same
+// (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, W2; replaced the previous suite in W5). Same
 // scenarios as the previous version of this file (PLAN.md AG-09, at commit 31ba5a3ea)
 // except the SQLite round trip (moved to tests/margin/meeting-storage.test.mjs) and S50
 // (deleted). "old line N" below is a line number in that previous version. Two cases marked
@@ -109,7 +109,7 @@ test('S42-04 actual hidden DOM cannot acknowledge quick EOF until the answer bec
       { timeoutMs: 6_000, what: 'the hidden answer text in a row' });
     // A premature receipt would come from the renderer's next frame callbacks after the
     // text lands, then one IPC hop and the main process's done: tens of milliseconds, a
-    // few hundred when the hidden overlay's frame rate dips (REGRESSION-SUITE-REBUILD.md
+    // few hundred when the hidden overlay's frame rate dips (docs/margin/archive/REGRESSION-SUITE-REBUILD.md
     // W1: 14-26 frames/s for a second). 1 s covers that several times over and keeps the
     // case inside the 10 s first-token clock: at most 6 s (above) + 1 s before visibility
     // is restored below.

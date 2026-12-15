@@ -497,7 +497,7 @@ test('a failed save is kept, blocks start without side effects, and is saved on 
   assert.deepEqual(mock.requests.slice(requestsBefore).map((r) => r.url), [], 'the failed-save run sends nothing');
 });
 
-// Moved from answer-regression.test.mjs (docs/margin/REGRESSION-SUITE-REBUILD.md, W3):
+// Moved from answer-regression.test.mjs (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, W3):
 // assertions, the three-attempt retry and the diagnostics of a14f7e827 are unchanged. It
 // runs on this suite's shared app; at the end the AG33-sqlite-roundtrip row is deleted
 // through the same DatabaseManager so it never shows up in this suite's meeting lists.
