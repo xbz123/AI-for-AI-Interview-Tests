@@ -1,14 +1,14 @@
 # Security boundaries and reporting
 
-Margin uses local storage, native capture APIs, configured providers and optional
-provider subprocesses. This repository asserts no security-audit certification,
-penetration-test result, bug bounty, response-time SLA or commercial support.
+Margin uses local storage, native capture APIs and configured providers. This
+repository asserts no security-audit certification, penetration-test result,
+bug bounty, response-time SLA or commercial support.
 
 Important boundaries include renderer/preload/IPC inputs, credentials and
 service-account files, outbound purposes/scopes/destinations, Markdown links and
 images, native audio, logging and package provenance. safeStorage depends on the
 OS/backend. SQLite and WAL are not encrypted by the application. Custom HTTP
-endpoints and opaque CLI transports remain limitations; see [PRIVACY](PRIVACY.md)
+endpoints remain a limitation; see [PRIVACY](PRIVACY.md)
 and [OUTBOUND](docs/margin/OUTBOUND.md).
 
 Synthetic checks and CI are not proof that a real provider, device, platform or

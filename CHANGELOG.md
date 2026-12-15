@@ -1,3 +1,7 @@
+> The entries below are the upstream Natively history, kept verbatim as
+> required by [PROVENANCE](docs/margin/PROVENANCE.md). Changes to Margin itself
+> are tracked in the repository's Releases.
+
     # Changelog
 
     ## [2.0.7] - 2026-03-20

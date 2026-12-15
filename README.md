@@ -20,12 +20,11 @@ technical fundamentals, project and behavioral questions, system design,
 coding and debugging. Its concise English system instructions do not require
 English answers; the configured answer language and explicit user requests
 still apply. It does not add sales, negotiation or general-meeting guidance.
-Written-question practice remains a separate mode. Use interview assistance
-only where the interview's rules permit it.
+Written-question practice remains a separate mode.
 
 面试模式仅用于软件开发工程师面试，包括基础知识、项目与行为问题、系统设计、
 编程和调试。英文系统提示词不限制回答语言；不附加销售、谈判或通用会议规则。
-笔试练习仍是独立模式，请仅在面试规则允许使用辅助工具时使用。
+笔试练习仍是独立模式。
 
 For coding questions in interview mode (typed, spoken or in a screenshot,
 including simple warm-up questions), the default answer is complete, runnable
@@ -45,6 +44,13 @@ they do not replace them.
 
 - Written-question practice and manual real-time meeting assistance, using text,
   screenshots, microphone speech and system-audio transcription.
+- Timed screenshots in written-exam mode: when you turn on auto-capture, Margin
+  takes a screenshot at a fixed interval (20 s by default, 5-300 s) during a
+  written-exam session and answers it. It stays off until you enable it.
+- Practice mode: **Demo** plays a built-in script with no configuration and no
+  outbound requests; **Rehearsal** has Margin act as the interviewer while using
+  your real configuration, so you can check devices and services before a real
+  interview.
 - Separate **What to answer**, **Answer / Stop** and text-send entry points;
   Clarify, Recap and Follow Up Question remain available (Brainstorm was
   removed). Stop finishes the current dictation for sending, not the meeting;
@@ -71,6 +77,9 @@ they do not replace them.
   instructions; they do not run tools or scripts.
 - Local meeting transcript and answer-usage records, with list/detail/copy. No
   automatic post-meeting summary, generated title or unfinished-meeting recovery.
+- Network proxy settings: follow the system proxy (default), set an HTTP,
+  HTTPS or SOCKS5 proxy manually, or use none. Local and private addresses and some
+  services always connect directly; see the product spec for details.
 - English/Simplified Chinese interface, independent recognition/answer language
   settings, configurable shortcuts, window protection, mouse passthrough and
   application disguise. Disguise does not hide a process from other software.
@@ -139,7 +148,7 @@ Windows 10 has not been tested, and no minimum Windows version or build is
 verified or promised.
 
 **No real screen-sharing application/OS-version combination has been verified
-for this branch.** In particular, whole-screen sharing through Chrome, Zoom,
+for this repository.** In particular, whole-screen sharing through Chrome, Zoom,
 Tencent Meeting and Feishu still needs receiver-side testing. A protection switch
 or successful API call is not proof of invisibility, and a black replacement
 rectangle is not an acceptable result. Verified combinations will be recorded
@@ -169,7 +178,7 @@ drawing in every one of these states.
 
 Tests use synthetic data and loopback transports. Local/macOS CI checks do not
 establish real-device, real-provider, Windows/Linux, keychain or adversarial
-security acceptance. This branch has no local model downloads, managed API,
+security acceptance. This repository has no local model downloads, managed API,
 paid activation, telemetry or automatic updater. Scope settings remain enforced
 at the covered outbound boundary; remote Markdown images are not loaded.
 Cancellation cannot retract data already received by a provider. See
@@ -180,10 +189,12 @@ Cancellation cannot retract data already received by a provider. See
 Margin packages are **unsigned and not notarized**: there is no Apple Developer
 ID signature, no Apple notarization and no Windows code signature. Do not
 present them as signed. Your system will warn you the first time you open one.
-Releases are published on this repository's
-[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases),
-together with their corresponding source and license notices. Only bypass the
-warning for a package you downloaded from there.
+The packages currently offered on this repository's
+[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
+are unsigned test pre-releases built with the `temp` identity; no formal
+Release has been published yet (what each kind carries is defined in PLAN
+[R13 and R14](docs/margin/PLAN.md#测试包与发布)). Only bypass the warning for a
+package you downloaded from there.
 
 - **macOS (Apple Silicon).** Gatekeeper refuses to open the app on the first
   attempt and says that Apple cannot verify it; the exact wording depends on the
