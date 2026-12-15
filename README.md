@@ -209,6 +209,9 @@ native builds are separate checks, not consequences of a successful JS build.
 npm ci --ignore-scripts
 node scripts/build-electron.js
 npx vite build
+# Before the Electron regression suite: install the Electron binary and build
+# native dependencies (not done by --ignore-scripts).
+npm run setup:native
 node scripts/margin/isolation/run-node.mjs --allow-exec Electron \
   --test --test-timeout=180000 tests/margin/answer-regression.test.mjs
 ```

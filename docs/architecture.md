@@ -1,9 +1,9 @@
 # Margin 架构
 
-Last confirmed: not yet confirmed
+Last confirmed: 2026-12-14（主体结构、代理、笔试定时截图与练习模式均已实现；发布交付边界随 `b381dae38` 确认）
 Product spec: product.md
 
-Margin 沿用现有结构：Electron 主进程负责业务编排、状态管理与外部通信，React 渲染层负责界面展示与用户交互，Rust 原生模块（`native-module`）在独立工作线程中负责跨平台音频采集与基础窗口能力。以下终态以[产品规格](product.md)为准，并在[2026-10-15 审阅](margin/REVIEW-2026-10-15.md)的基础上补全了网络代理与笔试定时截图两块新增能力 `(proposed)`。
+Margin 沿用现有结构：Electron 主进程负责业务编排、状态管理与外部通信，React 渲染层负责界面展示与用户交互，Rust 原生模块（`native-module`）在独立工作线程中负责跨平台音频采集与基础窗口能力。以下终态以[产品规格](product.md)为准，并在[2026-10-15 审阅](margin/REVIEW-2026-10-15.md)的基础上补全了网络代理与笔试定时截图两块新增能力。
 
 ## 目标结构
 
@@ -105,4 +105,4 @@ flowchart LR
 
 仅列会直接影响系统结构或交付形态的未决问题，详见[产品规格的 Open questions](product.md#open-questions)及[执行计划未完成的 ticket](margin/PLAN.md#未完成的-ticket)：
 
-- **AG-74（正式发布）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定）。发布工作流 `.github/workflows/margin-release.yml` 已写好、还没真正跑过：发布标签 `margin-v<ver>-macos` / `-windows` 先经主线上的 `scripts/margin/release-preflight.mjs`（单文件、只读、只用 Node 内置模块）预检，平台任务在构建前用 `scripts/margin/release-publish.mjs assert-target` 复核标签与目标 Release（已有草稿或已发布一律拒绝，残留草稿由用户手动删除后重跑），再在 CI 构建正式身份包并附源码包和许可声明，由 `release-publish.mjs publish` 一次建好草稿 Release 并读回核对，由用户手动发布；测试包工作流共用这两个脚本。依赖方向单向：`release-publish.mjs` 导入 `release-preflight.mjs`，反之不行（[PLAN R13](margin/PLAN.md#测试包与发布)）。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。
+- **AG-74（正式发布）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定），发布工作流还没真正跑过。正式发布 `.github/workflows/margin-release.yml` 与测试包 `.github/workflows/margin-test-release.yml` 共用两个脚本：`scripts/margin/release-preflight.mjs` 负责预检，`scripts/margin/release-publish.mjs` 负责交付。依赖方向单向：`release-publish.mjs` 导入 `release-preflight.mjs`，反之不行。完整流程见 [PLAN R13](margin/PLAN.md#测试包与发布)。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。

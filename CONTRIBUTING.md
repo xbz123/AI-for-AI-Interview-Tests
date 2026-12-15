@@ -61,7 +61,7 @@ matching spec entry is not finished.
 
 - One logical change per commit, in the form already used here:
   `type(scope): what changed`, where type is `feat`, `fix`, `refactor`,
-  `test`, `docs` or `chore`.
+  `test`, `docs`, `ci` or `chore`.
 - The body says why, cites the user decision or ticket, and names what was not
   checked.
 - Commit the docs that describe a change together with the change.
@@ -77,17 +77,12 @@ matching spec entry is not finished.
    that exact merge commit and wait for success (PLAN R15, R16, R18). If it
    fails, fixing it comes before any other merge.
    A docs-only commit skips CI.
-4. Test-package tags (`margin-v2.7.0-test.<n>-windows` / `-macos`) are
-   lightweight tags that go only on mainline commits whose own public CI
-   passed (PLAN R14). The test release workflow enforces this before it builds:
-   a Margin gates success on `main` for exactly the tagged commit, the tag
-   version equal to `package.json`, and the tag name resolving on `origin` to
-   exactly one lightweight ref on that commit (the `-windows` and `-macos`
-   tags may share a commit). A docs-only commit needs its own mainline run before it is tagged;
-   a success on its parent or on the same file tree does not count.
-   Release tags (`margin-v<ver>-macos` / `-windows`) follow the same rules
-   (Windows also needs Windows compile on `main`), and a leftover draft is
-   never reused: delete it on GitHub Releases and rerun (PLAN R13).
+4. Tag only mainline commits whose own public CI passed. Tag formats for test
+   packages and releases, the mainline CI the workflows check, and the rule
+   that a leftover draft is never reused are in
+   [PLAN R13, R14](docs/margin/PLAN.md#测试包与发布). A docs-only commit needs
+   its own successful mainline run before it is tagged; a success on its
+   parent or on the same file tree does not count.
 
 Workflow, native-module or toolchain changes may, with authorization, run
 public CI on the work branch before the merge. A branch run never replaces the
@@ -137,11 +132,15 @@ credentials, synthetic content, mock devices/keychain and loopback transports.
 ```sh
 node scripts/build-electron.js
 npx vite build
+# A clean checkout installed with --ignore-scripts has no Electron binary or
+# native modules yet; prepare them once, or gate-runtime.mjs and
+# tests/margin/launch-app.mjs refuse to run Electron tests:
+npm run setup:native            # or only the binary: node node_modules/electron/install.js
 node scripts/margin/isolation/run-node.mjs --allow-exec Electron \
   --test --test-timeout=180000 tests/margin/answer-regression.test.mjs
 node scripts/margin/run-gates.mjs            # trial run: .margin-cache/gates/<UTC>-<pid>/
 node scripts/margin/run-gates.mjs --out docs/margin/evidence/<ticket>   # final, full run only
-git diff --check
+git diff HEAD --check
 ```
 
 Trial and partial runs (`--only` / `--skip`) write to `.margin-cache/gates/` by
