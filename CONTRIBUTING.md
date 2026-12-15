@@ -51,11 +51,9 @@ matching spec entry is not finished.
   ai-assistant line, its tags, or any upstream content published on or after
   2026-06-01 (PLAN R3, R15).
 - **The old ai-assistant line is read-only history.** It has no common history
-  with Margin and lives only in the private archive repository
-  `xbz123/ai-assistant-archive` (tags `archive/old`, `archive/ai-assistant-main`,
-  `archive/ai-assistant-refactor`, `v1.0.0-macos` and `v1.0.0-windows`). Do not
-  merge or cherry-pick from it (PLAN R3); if something there is still wanted,
-  write it into the spec and implement it again.
+  with Margin and lives only in a private archive kept by the maintainers.
+  Do not merge or cherry-pick from it (PLAN R3); if something there is still
+  wanted, write it into the spec and implement it again.
 
 ## Commits
 
@@ -96,9 +94,8 @@ The person who runs an agent is responsible for what it commits.
 - One task, one branch, one worktree under `.worktrees/<branch>`. Only one
   writer works in a worktree at a time (PLAN R25). Parallel agents use separate
   worktrees.
-- An agent does not commit, push, tag, open pull requests or install builds
-  unless its human authorized that for the task (PLAN R9). Authorization for
-  one task does not carry over.
+- An agent takes the actions that need consent (PLAN R9) only when its human
+  authorized them for the task. Authorization for one task does not carry over.
 - An agent does not call paid services or use real devices without per-run
   approval naming the service, count and cost (PLAN R7), and never reads or
   prints keys.

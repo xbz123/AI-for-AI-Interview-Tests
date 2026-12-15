@@ -19,7 +19,7 @@ export interface AppSettings {
     disguiseMode?: 'terminal' | 'settings' | 'activity' | 'none';
     verboseLogging?: boolean;
     // Phase 9 — privacy/retention controls. Foundation only. Encryption is
-    // documented in docs/engineering/LOCAL_DB_ENCRYPTION_DESIGN.md.
+    // documented in docs/margin/archive/engineering/LOCAL_DB_ENCRYPTION_DESIGN.md.
     // 'forever' (default) or 'never' (do not store transcripts). Older builds also
     // saved '7d'/'30d', which were never enforced; getMeetingRetention() reads them as 'forever'.
     meetingRetention?: 'forever' | 'never';

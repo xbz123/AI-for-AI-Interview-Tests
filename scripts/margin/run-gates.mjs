@@ -27,7 +27,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nodeTestCounts, selectSteps } from './gate-evidence.mjs';
-import { blockedBy, createOut, killTree, preflight, resolveOut } from './gate-runtime.mjs';
+import { blockedBy, createOut, killTree, preflight, redactHome, resolveOut } from './gate-runtime.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const NODE = process.execPath;
@@ -303,7 +303,7 @@ for (const step of steps) {
     ? { status: testRun.status, stdout: testRun.log, stderr: '' }
     : await runStep(step);
   const text = (res.stdout ?? '') + (res.stderr ? `\n--- stderr ---\n${res.stderr}` : '');
-  fs.writeFileSync(log, text);
+  fs.writeFileSync(log, redactHome(text));
   const entry = {
     id: step.id,
     command: testRun
@@ -320,7 +320,7 @@ for (const step of steps) {
   let passed = res.status === 0;
   if (testRun) {
     const tapFile = path.join(out, 'tests.tap');
-    fs.writeFileSync(tapFile, testRun.tap);
+    fs.writeFileSync(tapFile, redactHome(testRun.tap));
     fs.writeFileSync(path.join(out, 'tests.files.json'), JSON.stringify(testRun.perFile, null, 2) + '\n');
     const now = testRun.failures;
     fs.writeFileSync(path.join(out, 'test-failures.txt'), now.join('\n') + (now.length ? '\n' : ''));

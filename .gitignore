@@ -7,8 +7,6 @@ performance-audit-report.md
 FIXES.md
 /.env
 python-installer.pkg
-Sales20260405-60-494j8t.csv
-/Sales20260405-60-494j8t.csv
 natively-api
 /natively-api
 /natively
@@ -21,7 +19,6 @@ env
 *.log
 # Raw gate output is committed as evidence (docs/margin/evidence/README.md)
 !docs/margin/evidence/**/*.log
-/Users/evin/natively-cluely-ai-assistant/natively
 natively
 npm-debug.log*
 yarn-debug.log*
@@ -119,8 +116,6 @@ web_modules/
 .env.production.local
 .env.local
 
-evinresume.pdf
-TPA Campus JD - SalesCode.pdf
 
 
 # parcel-bundler cache (https://parceljs.org/)

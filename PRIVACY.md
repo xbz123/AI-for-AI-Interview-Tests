@@ -89,5 +89,5 @@ synthetic tests and source inspection. See [SECURITY](SECURITY.md) for reports.
 
 Window protection and application disguise are not an assurance of invisibility
 or a substitute for consent. Receiver-side screen-sharing compatibility has not
-been verified for this branch. Mouse passthrough only changes interaction with
+been verified for this repository. Mouse passthrough only changes interaction with
 the assistant window; it does not establish capture protection or process hiding.

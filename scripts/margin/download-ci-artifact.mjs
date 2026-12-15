@@ -7,8 +7,8 @@
 //     [--commit <sha>] [--install-native] [--repo <owner/name>]
 // CI runs in the public xbz123/AI-for-AI-Interview-Tests, named xbz123/margin from S25
 // (2026-10-10) until 2026-12-11 (PLAN R15), so its runs since S25 are all here. Runs
-// before S25 and the test-release runs up to test.31 are in the private backup
-// xbz123/AI-for-AI-Interview-Tests-private (formerly Assessment-Assistant): use --repo.
+// before S25 and the test-release runs up to test.31 are in the maintainers' private
+// backup repository: use --repo.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

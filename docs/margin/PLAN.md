@@ -18,11 +18,10 @@
 - **R8 · 实测时的凭据和系统权限**：实测只用用户在应用里保存的 Key，不输出、不复制密钥。不重置系统权限，不改 TCC、证书和钥匙串。
 - **R9 · 需要用户同意的动作**：提交、推送、打标签和出测试包、安装或替换本机应用、正式发布、建 PR、建远程 issue、联系上游。用户可以按任务一次授权，例如“自动提交并出测试包”，范围只到这个任务。修改文档本身不算授权。
 - **R10 · 正式 Margin 身份只在 CI 构建**：`Margin` / `io.github.xbz123.margin` 只在 GitHub Actions 里构建，`scripts/margin/app-identity.cjs` 会拒绝在 CI 外构建。构建出的包可以在用户电脑上运行（2026-12-04 用户决定，运行时不再限制）。代理和测试仍不在开发机上启动正式包，也不伪造 CI 环境绕过构建守卫；发现读写真实 Margin 数据就立即停下。
-- **R16 · 主线与工作分支**：唯一主线是 `main`（2026-11-28 前叫 `codex/margin-unified`，该名称已停用），测试包、公开 CI 和发布都只从它出。改动在从主线开出的短期工作分支上做，当天推送到 `origin`。先在工作分支上完成本地验收（R17），再经用户授权（R9）用合并提交合回主线并推送，随后对确切的合并提交跑公开 CI（R18），取得 success 后才继续下一票；合回后删除分支，细则见 [CONTRIBUTING](../../CONTRIBUTING.md#merging-into-the-mainline)。工作流、原生模块或工具链改动可在获授权后先在工作分支上试跑公开 CI 做预验证；分支试跑不代替合并提交的主线 CI，也不能用来打测试标签或发布（R14）。`origin` 上长期只有 `main` 一个分支，工作分支合回后即删除。旧 ai-assistant 线与 Margin 没有共同历史，已不在 `origin` 里，只在私有存档仓库 `xbz123/ai-assistant-archive` 中只读保留（原标签 `archive/old`、`archive/ai-assistant-main`、`archive/ai-assistant-refactor`、`v1.0.0-macos`、`v1.0.0-windows`，后者原名 `windows-support`），不得推送到 `origin`（R15）。Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`）。旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
+- **R16 · 主线与工作分支**：唯一主线是 `main`，测试包、公开 CI 和发布都只从它出。分支的命名、当天推送、保持短期和删除见 [CONTRIBUTING](../../CONTRIBUTING.md#branches)，合并步骤见 [CONTRIBUTING](../../CONTRIBUTING.md#merging-into-the-mainline)。先在工作分支上完成本地验收（R17），再经用户授权（R9）合回主线并推送，随后对确切的合并提交跑公开 CI（R18），取得 success 后才继续下一票。工作流、原生模块或工具链改动可在获授权后先在工作分支上试跑公开 CI 做预验证；分支试跑不代替合并提交的主线 CI，也不能用来打测试标签或发布（R14）。旧 ai-assistant 线与 Margin 没有共同历史，已不在 `origin` 里，只在维护者持有的私有存档中只读保留，不得推送到 `origin`（R15）。历史：2026-11-28 前主线叫 `codex/margin-unified`，该名称已停用；Mac 线和 Windows 线已于 2026-11-10 合并到这里（`1ce0a7172`），旧分支 `codex/margin-agpl-migration`、`codex/windows-parity` 已从远端删除；需要回退时用合并提交的两个父提交：Mac 线 `1dab212b`、Windows 线 `a5ac933c`。
 - **R21 · 精简测试**：人工和实机测试只覆盖两个核心场景：笔试截图提问、面试双路语音。不核对安装包、源码包或原生产物的 SHA256。归档里的哈希核对要求都不再执行。
 - **R22 · 测试增删**：源码字符串测试，要等新代码有同类行为测试后才能删，删除时写明替代测试。优先看端到端行为，验证层次见 [U13](../product.md#u13)。
 - **R23 · 技术验收不代替用户签收**：CI、门禁或子代理验收通过，都不能代替用户签收。
-- **R24 · 执行人分工**：主线程定范围、写计划、审 diff、做最终验收。实现和测试都交给 Claude Opus 5.5（medium）子代理（2026-11-29 用户决定，不再默认用 Sonnet）。需要独立审查时，另派一个只读审查者，审查者不改代码。
 - **R25 · 单一写入者**：同一工作树同一时间只有一个写入者。并行开发要用不同的工作树或分支，由主线程合并。
 
 ## 门禁与 CI
@@ -82,8 +81,8 @@
 
 - **R15 · 唯一仓库**：`xbz123/AI-for-AI-Interview-Tests`（远端 `origin`）是唯一仓库，公开可见：`main`、工作分支、CI、测试预发布和正式 Release 都在这里（2026-12-04/05 用户决定，推翻 S25）。推送到 `origin` 的一切都是公开的。
   - 本仓库就是原公开仓库 `xbz123/margin`（S25 起跑公开 CI），2026-12-11 改名而来（用户决定）：GitHub Support 拒绝删除原私有仓库已关闭的 PR 1，它的 `refs/pull/1/head` 会一直指向旧线提交，所以原私有仓库不能转公开。改名后旧的 `xbz123/margin` 链接和 CI 运行会自动跳转到这里；不要再新建名为 `margin` 的仓库，否则跳转失效。
-  - 原私有仓库改名为 `xbz123/AI-for-AI-Interview-Tests-private`（本机远端 `private`），保持私有，作为只读备份：保留 S25 之前的 CI 运行、测试标签 test.1–test.31、预发布 test.25–test.31 和 PR 1、PR 2。不再向它推送；它的标签不推送到 `origin`（推标签会触发测试发布）。
-  - 旧 ai-assistant 线只在私有存档仓库 `xbz123/ai-assistant-archive` 和上面的私有备份里，永远不推送到 `origin`（R3、R16）。
+  - 原私有仓库改名后保持私有，作为维护者持有的只读备份（本机远端 `private`）：保留 S25 之前的 CI 运行、测试标签 test.1–test.31、预发布 test.25–test.31 和 PR 1、PR 2。不再向它推送；它的标签不推送到 `origin`（推标签会触发测试发布）。
+  - 旧 ai-assistant 线只在维护者持有的私有存档和上面的私有备份里，永远不推送到 `origin`（R3、R16）。
   - 公开仓库的 workflow artifact 谁都能下载，所以正式身份的应用从不作为 workflow artifact 上传，只上传它的报告、启动结果和 BUILD-INFO。只有手动开启 `package_apps` 时，才把 `temp` 包 zip 作为保留 14 天的 workflow artifact 上传；对应源码包作为 workflow artifact 保留 30 天。
   - 推送要用户同意（R9）。
 - **R14 · 测试包**：在 `origin` 推送轻量标签 `margin-v<ver>-test.<n>-windows` 和 `margin-v<ver>-test.<n>-macos`（如 `margin-v2.7.0-test.29-macos`），由 `.github/workflows/margin-test-release.yml` 构建未签名的 `temp` 身份包（`io.github.xbz123.temp`），发成该标签的预发布。预发布公开可见，任何人都能下载，仍是未签名的 `temp` 身份：
@@ -112,7 +111,7 @@
   - DeepSeek（`api.deepseek.com`）和阿里云、豆包语音一样始终直连（[网络与代理](../product.md#network-proxy)）。
   - 另外删除了快速回答模式。
   - 现状：代码已推送到 `1182c0d76`，[OUTBOUND](OUTBOUND.md) 已同步，公开 CI gates 通过（run 46150067737）。test.25（`7bbf55493`）两个平台已构建并发布为预发布版，2026-12-02 用户报告 Mac 上 test.25 两个核心场景没有问题。2026-12-02 已出 test.28（`efa18f29d`，含 B-01–B-04、WIN-UNIT、练习模式、REF-10），两个平台发布为预发布版，Windows 上已自动复测。其余已测与未测项见下面的 STAGE6 与 WIN-DEVICE。
-- **PROXY-CN · 代理国内实测**（等用户的朋友试用）
+- **PROXY-CN · 代理国内实测**（等外部试用者试用）
   - 已完成：test.24 在 Windows 上测过手动 HTTP 代理和中文错误提示。
   - 还没测：在国内用 Clash 等工具实际使用、带密码的代理、SOCKS5 和 HTTPS 代理、转写经代理、英文界面、macOS。
   - 详情：[network-proxy 记录](evidence/network-proxy/README.md#未验证)。

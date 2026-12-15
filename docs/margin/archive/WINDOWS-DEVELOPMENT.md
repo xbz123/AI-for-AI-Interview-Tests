@@ -1,10 +1,10 @@
 # Windows 10/11 对等功能开发
 
-> 这是 2026-10 的历史开发记录，正文不再更新。现行 Windows 状态与待测项见 [PLAN WIN-DEVICE](PLAN.md#未完成的-ticket) 与 [Windows 最小清单](WINDOWS-TEST-CHECKLIST.md)。
+> 这是 2026-10 的历史开发记录，正文不再更新。现行 Windows 状态与待测项见 [PLAN WIN-DEVICE](PLAN.md#未完成的-ticket) 与 [Windows 最小清单](../WINDOWS-TEST-CHECKLIST.md)。
 
-**最新恢复结论（2026-10-24）**：AG-71/72 单屏软件范围独立验收通过，公开代码 `39a36d1e` 双平台 CI 原始证据已核验，见 [交付](evidence/AG-72/delivery.md)。AG-73 软件前置满足，等待用户批准开发；未进入、未合并安装，Win10/11 实机仍未验。跨屏拼接不在本阶段范围。
+**最新恢复结论（2026-10-24）**：AG-71/72 单屏软件范围独立验收通过，公开代码 `39a36d1e` 双平台 CI 原始证据已核验，见 [交付](../evidence/AG-72/delivery.md)。AG-73 软件前置满足，等待用户批准开发；未进入、未合并安装，Win10/11 实机仍未验。跨屏拼接不在本阶段范围。
 
-**实机测试（2026-11-01）**：用户同意只测核心场景、不过度测试、不再做 SHA256 核对；本机 Win11 环境已就绪，按 [Windows 实机最小清单](WINDOWS-TEST-CHECKLIST.md) 进行。下文各票“Validation”中被该清单删除的人工项不再安排。
+**实机测试（2026-11-01）**：用户同意只测核心场景、不过度测试、不再做 SHA256 核对；本机 Win11 环境已就绪，按 [Windows 实机最小清单](../WINDOWS-TEST-CHECKLIST.md) 进行。下文各票“Validation”中被该清单删除的人工项不再安排。
 
 2026-10-23 用户授权 Claude 开发、Codex 独立验收；支持 Windows 10/11 x64，已有 Win11 实机。采用独立分支，Mac 实测不阻塞 Windows 开发；正式发布仍先 Mac 后 Windows。
 
@@ -40,7 +40,7 @@
 
 ## AG-72：窗口、输入与单屏截图（独立验收及双平台 CI 通过，实机待验）
 
-Codex 复验已关闭 P2，关键82/82、原失败场景1/1，同源门禁16/16；见 [独立复验](evidence/AG-72/independent-review.md)。双平台 CI 已核验；用户排除跨屏拼接，AG-73 软件前置满足但尚未授权启动。
+Codex 复验已关闭 P2，关键82/82、原失败场景1/1，同源门禁16/16；见 [独立复验](../evidence/AG-72/independent-review.md)。双平台 CI 已核验；用户排除跨屏拼接，AG-73 软件前置满足但尚未授权启动。
 
 **Outcome**：Win10/11 窗口保护、穿透、快捷键、输入与截图提问符合现有产品行为。
 
@@ -52,13 +52,13 @@ Codex 复验已关闭 P2，关键82/82、原失败场景1/1，同源门禁16/16�
 
 ## AG-73：x64 安装包与许可（2026-10-24 已授权开发，独立验收待完成）
 
-**最新交付（2026-10-24）**：用户批准仅代码推送与CI，公开`be029b94`已推，Windows真实打包检查及Mac回归正在运行；见 [交付](evidence/AG-73/delivery.md)。本地独立验收已过，远端产物未签收；不合并安装。下文先前“等待远端授权”是历史状态。
+**最新交付（2026-10-24）**：用户批准仅代码推送与CI，公开`be029b94`已推，Windows真实打包检查及Mac回归正在运行；见 [交付](../evidence/AG-73/delivery.md)。本地独立验收已过，远端产物未签收；不合并安装。下文先前“等待远端授权”是历史状态。
 
-**当前独立结论（2026-10-24）**：Codex 已关闭 P1/P2，本地软件范围通过；同源16/16、1286单测已核对，独立负例2/2及受影响回归已复验。Windows实际包/启动/源码包与实机仍待，AG-73整票未完成。等待用户身份/版本决定及本票公开推送、远端打包CI授权，详见 [独立记录](evidence/AG-73/independent-review.md)。
+**当前独立结论（2026-10-24）**：Codex 已关闭 P1/P2，本地软件范围通过；同源16/16、1286单测已核对，独立负例2/2及受影响回归已复验。Windows实际包/启动/源码包与实机仍待，AG-73整票未完成。等待用户身份/版本决定及本票公开推送、远端打包CI授权，详见 [独立记录](../evidence/AG-73/independent-review.md)。
 
 **远端第 1 轮（Claude 自报）**：公开 `be029b94` 首轮 CI 暴露的三处问题已做最小修正，待 Codex 独立验收：合成 ASAR 写入竞态、`elevate.exe` 改为不打包、2+1 行来源登记。见 `result-AG73-remote1.txt`。修正后的 Windows 和 Mac CI 尚未运行。
 
-**实施状态（Claude 自报，非验收）**：不依赖未决身份/版本的部分已本地实现并做隔离验证，见 [AG-73 证据](evidence/AG-73/README.md)、`result-AG73.txt`。打包 workflow 已定义（`windows-compile.yml` 的 `package_apps` 输入），未触发，Windows 包的构建、检查和启动均未在 Windows 上执行。测试包身份、Win10 最低 build 和 Win11 组合仍待用户决定；未产出供安装的包。
+**实施状态（Claude 自报，非验收）**：不依赖未决身份/版本的部分已本地实现并做隔离验证，见 [AG-73 证据](../evidence/AG-73/README.md)、`result-AG73.txt`。打包 workflow 已定义（`windows-compile.yml` 的 `package_apps` 输入），未触发，Windows 包的构建、检查和启动均未在 Windows 上执行。测试包身份、Win10 最低 build 和 Win11 组合仍待用户决定；未产出供安装的包。
 
 用户已批准原 Claude 会话继续实施，完成后当前 Codex 独立验收，每5分钟检查。任务 `/private/tmp/margin-windows-wchdTl/task-AG73.txt`，新报告 `result-AG73.txt`，原始 `checks-AG73/`、`gates-AG73/`；先实施不依赖未决身份/版本的部分。测试包身份与 Win10 最低 build 仍须用户确认；本轮不提交推送、远端 CI、合并、安装或发布。此前“未获启动授权”描述为历史状态，以本节最新授权为准。
 
@@ -80,9 +80,9 @@ Codex 复验已关闭 P2，关键82/82、原失败场景1/1，同源门禁16/16�
 
 ## 恢复点与待确认
 
-- AG-71 由 Claude 会话 `68357856-1194-4334-b15d-76528cc6501e` 实施，本地实现与检查已交回，等 Codex 独立验收；任务、原始日志与报告在 `/private/tmp/margin-windows-wchdTl/`（task-AG71.txt、result-AG71.txt、checks-AG71/、gates-AG71/），仓库摘要见 [AG-71 证据](evidence/AG-71/README.md)。Codex 第 1 轮复验的两项 P2 已修复并独立复验关闭。远端 Windows CI 的 POSIX 路径注入失败已最小修正，来源命中逐行登记（撤回了一次为避开命中而做的改名），见 `result-AG71-remote1.txt`、`checks-AG71-provenance/`。修正后双平台 CI 通过。Win10/Win11 实机未验证。
-- AG-72 由同一会话实施；报告 `result-AG72.txt`、`result-AG72-review1.txt`、`result-AG72-remote1.txt`。独立复验及双平台 CI 已核验，详见 [交付](evidence/AG-72/delivery.md)。用户只要求单屏；Win10/11 实机待验，AG-73 软件前置满足、未获启动授权。
-- AG-73 由同一会话实施（2026-10-24 授权）；报告 `result-AG73.txt`，原始 `checks-AG73/`、`gates-AG73/`，仓库摘要 [AG-73 证据](evidence/AG-73/README.md)。等待 Codex 独立验收；Windows runner 打包检查由 root 决定何时触发。
+- AG-71 由 Claude 会话 `68357856-1194-4334-b15d-76528cc6501e` 实施，本地实现与检查已交回，等 Codex 独立验收；任务、原始日志与报告在 `/private/tmp/margin-windows-wchdTl/`（task-AG71.txt、result-AG71.txt、checks-AG71/、gates-AG71/），仓库摘要见 [AG-71 证据](../evidence/AG-71/README.md)。Codex 第 1 轮复验的两项 P2 已修复并独立复验关闭。远端 Windows CI 的 POSIX 路径注入失败已最小修正，来源命中逐行登记（撤回了一次为避开命中而做的改名），见 `result-AG71-remote1.txt`、`checks-AG71-provenance/`。修正后双平台 CI 通过。Win10/Win11 实机未验证。
+- AG-72 由同一会话实施；报告 `result-AG72.txt`、`result-AG72-review1.txt`、`result-AG72-remote1.txt`。独立复验及双平台 CI 已核验，详见 [交付](../evidence/AG-72/delivery.md)。用户只要求单屏；Win10/11 实机待验，AG-73 软件前置满足、未获启动授权。
+- AG-73 由同一会话实施（2026-10-24 授权）；报告 `result-AG73.txt`，原始 `checks-AG73/`、`gates-AG73/`，仓库摘要 [AG-73 证据](../evidence/AG-73/README.md)。等待 Codex 独立验收；Windows runner 打包检查由 root 决定何时触发。
 - 已定：x64、已有 Win11 实机。不再询问 ARM/32 位。2026-12-04 用户决定：Windows 10 不测试、不承诺最低版本（AG-71 的 1703 / 22H2 建议不采用），README 如实说明；首发不签名；现有图标即最终图标。
 - 待确认：共享软件/接收端；系统音频是否需要跟随“通信”默认设备（当前只跟随多媒体/控制台默认设备）。
 - 后续才需决定：真实服务组合/费用；不要求用户选择代码组织或测试框架。
