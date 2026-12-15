@@ -1,6 +1,6 @@
 # CI 37944613051: S22 packaging with the rebuilt libvips
 
-Commit `ba9279fa`, dispatched 2026-10-09 on `macos-15` with `no_cache=true` and
+Commit `08b2446b`, dispatched 2026-10-09 on `macos-15` with `no_cache=true` and
 `package_apps=true` (the API reports no inputs for dispatch runs; the cache-free
 native build, the libvips jobs and the packaging steps only run with those
 inputs). All three jobs succeeded: libvips 9.7 min, gates 8.2 min,
@@ -10,12 +10,12 @@ the packaging evidence: the package now ships the rebuilt libvips (PLAN S22).
 
 ## The run before it
 
-Run 37942077338 on `40ba1b7b` (the S22 commit, same inputs) passed the libvips
+Run 37942077338 on `5951bb0a` (the S22 commit, same inputs) passed the libvips
 job (9.5 min) and the gates job (8.6 min, both packages built, checked and
 launched) and failed in libvips-replace after 0.3 min:
 `fetch-prebuilt.mjs` reads the prebuilt's sha256 from `package-check.cjs`, which
 loaded `@electron/asar` at the top, and that job installs no `node_modules`.
-`ba9279fa` loads it inside `checkPackage` only; nothing else changed. Its
+`08b2446b` loads it inside `checkPackage` only; nothing else changed. Its
 artifacts were not downloaded and were deleted on 2026-10-09 at the user's
 request.
 

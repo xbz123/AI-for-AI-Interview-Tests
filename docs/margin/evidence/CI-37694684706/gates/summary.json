@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-07T22:15:01.070Z",
-  "head": "ac879152d0da28ee73dd216de56ffc77038cff64",
+  "head": "8e94bca5af465b5b2709bc4209fc01ffab49ed63",
   "uncommittedPaths": 1,
   "reference": "docs/margin/evidence/AG-17",
   "note": "GitHub Actions run 37694684706 (attempt 1) on macos-15, no_cache=true, compared with docs/margin/evidence/AG-17",

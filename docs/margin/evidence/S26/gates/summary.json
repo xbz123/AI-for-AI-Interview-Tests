@@ -1,10 +1,10 @@
 {
   "startedAt": "2026-10-10T13:23:44.561Z",
-  "head": "a9b50edd44047bb98b3034ccff937377be26355c",
+  "head": "951fcf23251e9e7d3f664f216dc41e605512b97b",
   "uncommittedPaths": 0,
   "uncommittedPathList": [],
   "reference": "docs/margin/evidence/AG-26",
-  "note": "Local run on a9b50edd after S26 (Claude, 2026-10-10)",
+  "note": "Local run on 951fcf23 after S26 (Claude, 2026-10-10)",
   "steps": [
     {
       "id": "clean-dist",

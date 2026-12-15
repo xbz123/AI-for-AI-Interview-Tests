@@ -4,7 +4,7 @@ Reviewer: a separate `gpt-6.1-sol/high` agent, under the user's latest delegatio
 instructions. It ran no tests, builds, CI or external requests and made no edits.
 This file records its returned review conclusion.
 
-**Accepted source:** `c43b10e9e60e8e4bf634e4304289d2b4af36484c`.
+**Accepted source:** `607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733`.
 **Conclusion:** phase 1 is acceptable; no unresolved blocking finding.
 
 - Local gates and CI `37709440574` both use the accepted source, start with zero

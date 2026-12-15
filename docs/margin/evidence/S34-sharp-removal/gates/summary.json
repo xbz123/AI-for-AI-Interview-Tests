@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-10T23:54:10.046Z",
-  "head": "2ef1b3179f0f80ff93e5ecfd59e109abb70b7ae9",
+  "head": "f7d0f1d9395a86a6335e86b8ad117dab30be547f",
   "uncommittedPaths": 323,
   "uncommittedPathList": [
     "M .gitattributes",
@@ -205,7 +205,7 @@
     "D  scripts/margin/license-inputs/libvips/40be1e77825d7e49485a2e43d89bed29dfff29f8f529e71d3c683656021f0d08.txt"
   ],
   "reference": "docs/margin/evidence/AG-34",
-  "note": "S34 sharp removal (Claude, local, final uncommitted tree on 2ef1b317)",
+  "note": "S34 sharp removal (Claude, local, final uncommitted tree on f7d0f1d9)",
   "steps": [
     {
       "id": "clean-dist",

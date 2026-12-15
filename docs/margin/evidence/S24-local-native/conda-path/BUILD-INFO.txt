@@ -1,4 +1,4 @@
-commit: 06751c9567824cc8089cf4a4b3e047b33a3550d1
+commit: 7896935643d061fb2408907a6d726be31cb04fb7
 run: local (S24, Claude, 2026-10-09T20:18Z)
 no_cache: true (fresh clone, no native-module/target)
 rustc: rustc 1.98.1 (48a229cea 2026-09-01)

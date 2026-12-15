@@ -1,7 +1,7 @@
 # AG-23 CI evidence
 
 Run https://github.com/xbz123/Assessment-Assistant/actions/runs/37789252078
-passed on source `ca7ff6862ab6b62003a149758b04ab1178473281` (2026-10-08).
+passed on source `edf2d6491a6a14586e4e73c0700e8d1630561a99` (2026-10-08).
 It used the normal cache strategy, not the uncached S11 phase-1 mode.
 
 Downloaded evidence was independently checked: clean checkout (zero uncommitted

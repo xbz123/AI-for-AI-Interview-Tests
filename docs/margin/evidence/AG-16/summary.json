@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-07T17:32:37.988Z",
-  "head": "6c2d048e822b9eefdd4e9a9e5acf49d754cb0b56",
+  "head": "d42c9dcd1751b38eb846c2f0826f78b73f9a3f08",
   "uncommittedPaths": 82,
   "reference": "docs/margin/evidence/AG-15",
   "note": "AG-16 working tree before commit, compared with AG-15 (second run after fixing ScopeLocalFallback)",

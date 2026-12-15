@@ -1,10 +1,10 @@
 {
   "startedAt": "2026-10-10T20:58:36.329Z",
-  "head": "90fae433f92c7faed73114641ee2a50d9f519ed7",
+  "head": "5104e4ce002dd4df281c4ccd4e8b4ee79cb36836",
   "uncommittedPaths": 0,
   "uncommittedPathList": [],
   "reference": "docs/margin/evidence/AG-34",
-  "note": "Local run on the AG-33 prompt decision commit 90fae433 (Claude, 2026-10-10); isolation guard, temp identity, no real credentials or services",
+  "note": "Local run on the AG-33 prompt decision commit 5104e4ce (Claude, 2026-10-10); isolation guard, temp identity, no real credentials or services",
   "steps": [
     {
       "id": "clean-dist",

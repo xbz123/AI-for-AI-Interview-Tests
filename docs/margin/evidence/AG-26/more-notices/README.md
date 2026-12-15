@@ -1,6 +1,6 @@
 # AG-26 two further original notice bindings
 
-Status: data-only checkpoint after `45b11c5b`; AG-26 is not accepted.
+Status: data-only checkpoint after `ba866c3b`; AG-26 is not accepted.
 The preceding checkpoint closed two SPDX-package notices. This one closes only
 highlightjs-vue 1.0.0 and r-efi 5.3.0, reducing unresolved candidates from 17 to 15.
 No dependency, collector/checker, runtime, diagnostic or workflow logic changed.

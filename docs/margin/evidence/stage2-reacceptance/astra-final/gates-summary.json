@@ -1,10 +1,10 @@
 {
   "startedAt": "2026-10-10T09:30:37.144Z",
-  "head": "fa4ed3864b498b1e2d45deeb2f88e760297a72f5",
+  "head": "e6f961e705b5fbafd44e465527880740ebb522c7",
   "uncommittedPaths": 0,
   "uncommittedPathList": [],
   "reference": "docs/margin/evidence/stage2-reacceptance/gates",
-  "note": "Independent navigation fix review at fa4ed386; local guarded gates; no CI dispatch, native rebuild or package build",
+  "note": "Independent navigation fix review at e6f961e7; local guarded gates; no CI dispatch, native rebuild or package build",
   "steps": [
     {
       "id": "clean-dist",

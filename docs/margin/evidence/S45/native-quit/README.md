@@ -1,6 +1,6 @@
 # S45 native macOS quit repair
 
-2026-10-15. Base `2ca67bea`; user requested the repair after diagnosis.
+2026-10-15. Base `bc93a487`; user requested the repair after diagnosis.
 
 ## Failure and scope
 

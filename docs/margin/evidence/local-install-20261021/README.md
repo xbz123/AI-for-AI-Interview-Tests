@@ -1,7 +1,7 @@
 # Natively Local installation — 2026-10-21
 
 User authorized installing the recent repairs. Installed source is
-`44a5e3a8b41182d5ed2a5d7d4828c0099a59e8d5` on `codex/margin-agpl-migration`.
+`70afdd1b19b38ab9f8eaa3a4e2d1656e9989a43b` on `codex/margin-agpl-migration`.
 Identity remains Natively Local / `local.natively.desktop`, macOS arm64,
 ad-hoc signed. Production code was not changed for this installation.
 

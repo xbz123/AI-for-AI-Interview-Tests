@@ -1,4 +1,4 @@
-# AG-17 install check 2026-10-07T17:50:20Z at 7bcc0ed0 + working tree
+# AG-17 install check 2026-10-07T17:50:20Z at 6d70d339 + working tree
 $ npm ci
 Some issues need review, and may require choosing
 a different dependency.

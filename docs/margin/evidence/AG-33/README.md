@@ -1,6 +1,6 @@
 # AG-33 — answer lifecycle and image admission
 
-Starting commit: `060061497153de763c90e65b3f95c4bec909e76f`.
+Starting commit: `5f8c1f80886517f9d37943c3967e242014252494`.
 The code changes and local gates have passing evidence. The S12/S27 prompt
 decision, Claude review and stage-exit acceptance remain pending.
 

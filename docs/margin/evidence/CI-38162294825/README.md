@@ -2,7 +2,7 @@
 
 This is the third stage 4 exit run, dispatched 2026-10-11 at the user's request.
 
-- Commit: `fb66acce`.
+- Commit: `2b3b83ad`.
 - Repository: the public `xbz123/margin`.
 - Runner: `macos-15`.
 - Inputs: `package_apps=true`, `no_cache=false`.
@@ -11,7 +11,7 @@ This is the third stage 4 exit run, dispatched 2026-10-11 at the user's request.
 
 ## Earlier runs
 
-Two earlier runs failed: 38159055916 on `cc554522` and 38160933671 on `46abfe1c`. PLAN §9 has the details.
+Two earlier runs failed: 38159055916 on `b085787e` and 38160933671 on `224df25a`. PLAN §9 has the details.
 
 ## Acceptance (HANDOFF §5, as at stage 3)
 

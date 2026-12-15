@@ -1,6 +1,6 @@
 # Stage 5 exit acceptance: technical exit passed
 
-2026-10-13. Reviewed commit: `7915b627a736ba66867cc47e527974a594d59a1a`.
+2026-10-13. Reviewed commit: `c0c04280983852ad6678f71135e5cc67c2a5624a`.
 The user requested acceptance after the S42 delivery. This is the technical
 exit review, not user product sign-off. The initial review changed no application source.
 
@@ -16,7 +16,7 @@ Current evidence: targeted tests **92/92**, the original failing actual-UI probe
 exception, dependency, framework or Local Context/Skill behavior was changed.
 
 The repair was committed and pushed to both repositories as
-`aaf9b0711515fa92032e1698dd42fa8e81fac648`.
+`3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29`.
 [Exit CI 38447881500](https://github.com/xbz123/margin/actions/runs/38447881500)
 completed successfully on that exact commit with `package_apps=true`,
 `no_cache=false` and `gate_ref=docs/margin/evidence/S42-04`. All job steps passed.

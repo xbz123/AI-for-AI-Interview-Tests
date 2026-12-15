@@ -501,7 +501,7 @@ flowchart TD
 ## Decision sources
 
 - 各条款的原始决定、票据和执行记录见 [归档 PLAN](margin/archive/PLAN-2026-10.md)，以及 [S48 票据](margin/archive/S48-model-capabilities-and-reasoning.md)、[S50 票据](margin/archive/S50-written-exam.md)。
-- 提取基线：[S41 / U1–U13 及 Spec 说明](https://github.com/xbz123/margin/blob/6e869c23d2f9a4fcc6c241e5009a9fdf03d91adc/docs/margin/PLAN.md#L124-L181)、[S44](https://github.com/xbz123/margin/blob/6e869c23d2f9a4fcc6c241e5009a9fdf03d91adc/docs/margin/PLAN.md#L878-L889)。
+- 提取基线：[S41 / U1–U13 及 Spec 说明](https://github.com/xbz123/margin/blob/b1fd19a36b442d4daccdf6e32cacc0a264958769/docs/margin/PLAN.md#L124-L181)、[S44](https://github.com/xbz123/margin/blob/b1fd19a36b442d4daccdf6e32cacc0a264958769/docs/margin/PLAN.md#L878-L889)。
 - 2026-10-14 用户确认：“发布架构为支持mac m系芯片，win x64”；签名/公证“没有购买，后续进行解决”；图标“可以参考旧mrgin的设计，尽量简洁”；并提出减少输入的目标。
 - 2026-11-28：用户确认保留会后回顾（使用记录、PDF 导出、删除）和“不保存会议”开关。
 - 2026-11-28 用户决定：首发包含练习模式；随后授权实现，剧本内容、记录去留和彩排声音交由开发方决定。

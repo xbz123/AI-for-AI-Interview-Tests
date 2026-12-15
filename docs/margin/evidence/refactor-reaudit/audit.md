@@ -1,6 +1,6 @@
 # Margin 架构复审 · 2026-12-12
 
-复审分支 `codex/refactor-reaudit`，审计时的 HEAD 与当时的 `origin/main` 均为 `396e73dba846cf121636be0c4a52df86af46fde3`。对照 [11 月审计](../refactor-audit/audit.md) 的 `b3303bbf0593c675811b8b9981bdef963d54a54b` 和 [12 月审查](../PRERELEASE-FIXES/architecture-review-2026-12-12.md) 的正文编号。路径相对仓库根，行号均指审计基线。
+复审分支 `codex/refactor-reaudit`，审计时的 HEAD 与当时的 `origin/main` 均为 `c26af105540f66a959fb100fddbcfc20dae5a51b`。对照 [11 月审计](../refactor-audit/audit.md) 的 `6289a6f01423be675c7b868b567cb84a2ea245a0` 和 [12 月审查](../PRERELEASE-FIXES/architecture-review-2026-12-12.md) 的正文编号。路径相对仓库根，行号均指审计基线。
 
 **建议首发后先完成 REF-09 剩余护栏，再固定 REF-08 边界。** 10 张未完票中 5 张仍成立、5 张需调范围，无整票失效。12 月审查第 04–12 项中，第 11 项归 REF-08，其他 8 项继续沿用原编号。只新增两票，均待确认。REF-12 有明确的选择失败路径，REF-13 证明回执会碰撞，真实迟到概率未知。首发范围、原票状态和用户已定顺序均未擅改。
 
@@ -12,8 +12,8 @@ Windows 本机两套类型检查和标准构建均通过。**普通单测 1,398 
 
 | 边界 | 从旧基线到 HEAD | 目前由谁负责 |
 | --- | --- | --- |
-| 启动与会话 | 新增演示、彩排及练习标记，`5e2b24aa6`、`e7dc8449d`。不再等待练习分支 | `electron/main.ts:1482–1565,1654–1683` 装卸练习来源、驱动会议和复位。启动排序由 `electron/audio/meetingLifecycleQueue.ts:11–37` 控制。演示用 `electron/practice/PracticeSession.ts:25–47` 替换 STT、回答和图片，彩排由 `RehearsalPacer.ts` 决定时机，浮窗朗读 |
-| 输入与生成 | `2dc312b6b` 移除旧屏幕上下文等路径。Local Context 上限和缓存、网关图片默认值已变 | `electron/ipc/speechActions.ts` 和 `audio/MeetingSttSession.ts` 冻结语音，`services/WrittenExamMode.ts` 管定时帧，IPC 仍串接消费与抢占。`electron/LLMHelper.ts:185–197,222–287` 建任务、检查授权与记录缓存，`electron/llm/generateOnce.ts:105,127–151` 区分剧本及协议，`src/types/modelImageSupport.ts:9–36` 区分官方能力与用户关闭的网关绑定 |
+| 启动与会话 | 新增演示、彩排及练习标记，`32c0a5222`、`48202c6d5`。不再等待练习分支 | `electron/main.ts:1482–1565,1654–1683` 装卸练习来源、驱动会议和复位。启动排序由 `electron/audio/meetingLifecycleQueue.ts:11–37` 控制。演示用 `electron/practice/PracticeSession.ts:25–47` 替换 STT、回答和图片，彩排由 `RehearsalPacer.ts` 决定时机，浮窗朗读 |
+| 输入与生成 | `914f399a1` 移除旧屏幕上下文等路径。Local Context 上限和缓存、网关图片默认值已变 | `electron/ipc/speechActions.ts` 和 `audio/MeetingSttSession.ts` 冻结语音，`services/WrittenExamMode.ts` 管定时帧，IPC 仍串接消费与抢占。`electron/LLMHelper.ts:185–197,222–287` 建任务、检查授权与记录缓存，`electron/llm/generateOnce.ts:105,127–151` 区分剧本及协议，`src/types/modelImageSupport.ts:9–36` 区分官方能力与用户关闭的网关绑定 |
 | 持久化 | SQLite `user_version` 17 → 18。`meetings.practice` 为 INTEGER，默认 0。历史自定义笔记等建表迁移仍在 | `electron/db/DatabaseManager.ts:231–256,297–304,317–344,453,524`。原表无需删列。运行中由 `SessionTracker` 收集，`MeetingPersistence.ts:33–91` 在 reset 前取元数据。会议标记与每条回答的 `metadata_json` 分开 |
 | 配置与窗口 | 主进程严格类型已开，三个辅助窗口已收紧打包判断，Windows 文件导入有 `electron/services/regularFileOpen.ts:17`。开发覆盖新增剧本入口 `electron/margin/devOverrides.ts:58–69` | `electron/services/CredentialsManager.ts:610–665` 加密读写 `credentials.enc`，`SettingsManager.ts:43–44,104–148` 管 `settings.json` 和练习期间的内存覆盖。主题、快捷键、本地资料、提示词仍各自存储，不能按同一种失败策略迁移 |
 | 原生及构建 | `native-module/src` 两基线无差异。Windows CI 增加普通单测，正式身份仍只准 CI 构建 | `native-module/src/lib.rs:115–154,337–408` 暴露采集，`electron/audio/nativeModuleLoader.ts:37–43,72` 有手写接口及加载校验。与 `native-module/index.d.ts` 的对应关系另核对，IPC 类型检查不能覆盖 N-API |
@@ -22,7 +22,7 @@ Windows 本机两套类型检查和标准构建均通过。**普通单测 1,398 
 
 两次均用 `git ls-tree -r` 枚举、`git cat-file --batch` 读 blob。只计下列目录下 ts、tsx、js、mjs、cjs、rs，去掉声明、`__tests__`、`tests` 目录、`.test.`，末行无换行也计一行。Rust 包括未接入模块树的文件。旧报告的组件跨度与整文件行数分开比较。
 
-| 生产源 | b3303bbf0 文件 / 行 | HEAD 文件 / 行 |
+| 生产源 | 6289a6f01 文件 / 行 | HEAD 文件 / 行 |
 | --- | ---: | ---: |
 | `electron/` | 105 / 26,845 | 110 / 27,111 |
 | `src/` | 98 / 18,912 | 100 / 19,124 |
@@ -40,7 +40,7 @@ Windows 本机两套类型检查和标准构建均通过。**普通单测 1,398 
 | `electron/LLMHelper.ts` | 1029 → 1050 | 181 | 14 / 2 |
 | `src/components/SettingsOverlay.tsx` | 2165 → 2165 | 193 | 9 / 3 |
 
-`src/i18n.zh.ts` 28 / 13，但主要是字典更新。反过来 `src/utils/pdfGenerator.ts` 仅 169 行却有 8 / 7，`4fccb66f5`、`305886267` 都涉及用户看到的问题或标签，支持先做 REF-11。练习修复 `8202d4ce1`（预热）、`957bb9772`（回声）、`22463349d`（切笔试）说明生命周期边界应单独验证。
+`src/i18n.zh.ts` 28 / 13，但主要是字典更新。反过来 `src/utils/pdfGenerator.ts` 仅 169 行却有 8 / 7，`7f2db3179`、`fc3d32dc5` 都涉及用户看到的问题或标签，支持先做 REF-11。练习修复 `c7940dc98`（预热）、`114805c41`（回声）、`55d57524a`（切笔试）说明生命周期边界应单独验证。
 
 **依赖图。** 对 210 个 JS/TS 源用 TypeScript 转成 CommonJS 后取字面量本地依赖，解析相对路径、`@/` 与 `@hooks/`，按双向可达分组。含延迟加载，未解析计算路径、打包器改写和事件回调。发现一组 7 文件的潜在运行时环。它描述可达边，不能证明初始化期间必然重入。
 
@@ -71,7 +71,7 @@ Windows 本机两套类型检查和标准构建均通过。**普通单测 1,398 
 | REF-09 | 仍成立 | 只剩 2、3 批。`electron/tsconfig.json:8` 已 strict。Rust 源实际有 25 个字面 `#[test]`，不等于任一平台执行数。`.github/workflows/windows-compile.yml:80–88` 仅直接编译 loopback 和 capture_tail（10+2），`margin-gates.yml:75,115` 未跑 cargo test，须在收集原生产物后追加。Windows 普通测试已有 taskkill（`scripts/margin/run-gates.mjs:118–125`），仍查 27、51–53 的 .bin 启动、253–259 的其他步骤进程树及 `gate-evidence.mjs:120` 跳过策略。本次未复现旧全门禁的全部失败。 |
 | REF-11 | 仍成立 | `electron/SessionTracker.ts:564` 仍接收 any，`electron/db/DatabaseManager.ts:375–395,488–511` 分别编码和解码，`src/components/MeetingDetails.tsx:34`、`src/utils/pdfGenerator.ts:16` 重写 usage 类型。2 批先测 null、裸数组、对象及缺 entryPoint，再共享读出类型。保留 `src/lib/meetingUsageExport.mjs` 的展示职责，用 SQLite、历史页和 PDF 对照 displayQuestion、Retry 与练习标记，不改表。 |
 
-REF-10 已完成（`2dc312b6b`，合入 `6d931c3ca`），不重开。旧屏幕服务、旧 llm/types 等已移除，保留历史建表与练习测试钩子符合既定边界。REF-09 第 1 批合入 `eeb95f362`，旧版 16 个诊断不再是当前待办。
+REF-10 已完成（`914f399a1`，合入 `dfc98ee3e`），不重开。旧屏幕服务、旧 llm/types 等已移除，保留历史建表与练习测试钩子符合既定边界。REF-09 第 1 批合入 `7254049d9`，旧版 16 个诊断不再是当前待办。
 
 ## 12 月审查复核
 
@@ -132,7 +132,7 @@ REF-10 已完成（`2dc312b6b`，合入 `6d931c3ca`），不重开。旧屏幕�
 
 ## 验证基线
 
-**复审文档已由主线程提交为 `dacf37622`。** 本次在该提交补跑，上一轮受沙箱限制的本地构建和补测结果作废。复审基线 `396e73dba` 的 [#306](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48949647644) 为 skipped。其父提交 `6ab9e8ca7` 的 [#305 · 48947720087](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48947720087) 在 macOS 15 上通过，含原生准备、完整门禁和必跑项检查。两次 `gh run view` 均退出 0。`git diff --name-only 6ab9e8ca7 dacf37622` 仅列出 5 份文档和证据文件。该 CI 可对照同一份代码，不能替代 Windows 本机验证。
+**复审文档已由主线程提交为 `d8163480e`。** 本次在该提交补跑，上一轮受沙箱限制的本地构建和补测结果作废。复审基线 `c26af1055` 的 [#306](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48949647644) 为 skipped。其父提交 `4ad607a2c` 的 [#305 · 48947720087](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/48947720087) 在 macOS 15 上通过，含原生准备、完整门禁和必跑项检查。两次 `gh run view` 均退出 0。`git diff --name-only 4ad607a2c d8163480e` 仅列出 5 份文档和证据文件。该 CI 可对照同一份代码，不能替代 Windows 本机验证。
 
 **本地环境。** Windows x64，仅在当前进程把 `%LOCALAPPDATA%\margin-tools\node-v26.0.0-win-x64` 放在 PATH 首位。Node 26.0.0，TypeScript 5.9.3，Vite 5.4.21，`MARGIN_APP_VARIANT=local`。两份 `package-lock.json` 的 SHA-256 相同，工作树通过 `node_modules` 目录联接复用主检出依赖和已有 Electron。未安装、重建或下载依赖。测试走 R6 隔离守卫，未模拟 CI、构建正式身份、更新快照、自动修复或调用付费服务。
 

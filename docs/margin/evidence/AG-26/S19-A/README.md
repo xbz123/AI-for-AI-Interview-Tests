@@ -1,6 +1,6 @@
 # S19-A: exact eastasianwidth override
 
-Base: `518101fd`. The approved override changes only eastasianwidth 0.2.0 to
+Base: `6d2aeec5`. The approved override changes only eastasianwidth 0.2.0 to
 0.3.0. All 1334 lock nodes remain; only this node's version, resolved URL and
 integrity change. Every other parsed lock value, dependency edge and flag stays
 unchanged. npm's unrelated JSON key reordering was mechanically normalized back
@@ -58,7 +58,7 @@ path prefixes are redacted in the committed copies, with both hashes recorded.
 Fresh no-cache CI, native-from-scratch and actual package verification are
 required for the submitted checkpoint and are not inferred from this local run.
 
-Those checks subsequently passed on checkpoint `d23c4015` in no-cache CI
+Those checks subsequently passed on checkpoint `4082cdd0` in no-cache CI
 `37852628461`; see `../../CI-37852628461/`. Actual eaw 0.3.0 JavaScript and
 its new original notice match. The builder's documented package.json cleanup
 and README/type-file filters are separately verified, not confused with the

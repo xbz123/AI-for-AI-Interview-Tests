@@ -1,5 +1,5 @@
 recipe: 20b5e899954907a3039d6e3d4c200aaa0ec52c4c
-commit: cd71f14b3416e75a0c895bf0e4b93778aeed70ce
+commit: cab36147a43817aec6c2616a72922dfb9a77e7e4
 run: 37996030056 (attempt 1)
 rustc: rustc 1.98.1 (48a229cea 2026-09-01)
 cargo-c: v0.10.25+cargo-0.99.0

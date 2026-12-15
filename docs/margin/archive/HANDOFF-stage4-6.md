@@ -14,7 +14,7 @@ Claude 整理，2026-10-11，依据用户指示"可以把这些整理好，然�
   - 阶段 7（Windows 和发布）不在本次范围。
 - **开始时间**：用户把本交接交给 Astra 时，阶段 4 开始（S36）。
 - **起点**：
-  - 分支 `codex/margin-agpl-migration`，从包含本文的提交起（上一次 S35 修订为 `cec771ee`）。
+  - 分支 `codex/margin-agpl-migration`，从包含本文的提交起（上一次 S35 修订为 `42fe6ca9`）。
   - 工作目录 `/Users/user/code/Natively/.claude/worktrees/margin-agpl-migration`。
 - **开工前必读**：
   - PLAN §2 的 S8–S36，以及 S15、S21、S27、S28、S33、S35 的细则。

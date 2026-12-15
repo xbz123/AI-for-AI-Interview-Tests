@@ -1,6 +1,6 @@
 # REF-10 主线程验收（2026-12-01）
 
-补充 [verification.md](verification.md)。基线 `b3303bbf0593c675811b8b9981bdef963d54a54b` 加本分支未提交改动，Windows 11，Node 26.0.0。
+补充 [verification.md](verification.md)。基线 `6289a6f01423be675c7b868b567cb84a2ea245a0` 加本分支未提交改动，Windows 11，Node 26.0.0。
 
 ## 独立复跑
 
@@ -29,7 +29,7 @@
 ## Codex 审查与公开 CI（2026-12-02）
 
 - Codex（`codex review --base main`）静态审查没有发现产品行为回归。唯一一条 P2：要求在合并后的版本上跑完整门禁，包括 `regression`、`storage`、`guard-selftest`、`practice-demo`。
-- 分支并入含 B-01 的最新 `main` 后（`6d931c3ca`），推到公开仓库的临时分支，跑了两套 CI：
+- 分支并入含 B-01 的最新 `main` 后（`dfc98ee3e`），推到公开仓库的临时分支，跑了两套 CI：
   - Windows compile：通过。
   - macOS 完整门禁：通过。tests 1385/1385，regression 24/24，storage 4/4，practice-demo 4/4，startup 2/2，outbound-renderer 15/15，guard-selftest 通过。
 - 2026-12-02 合入 `main`。

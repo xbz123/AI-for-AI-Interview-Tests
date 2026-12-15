@@ -1,6 +1,6 @@
 # Checks for the fifth Astra review (PLAN.md section 9)
 
-Raw outputs of the one-off checks behind the fifth round of review fixes (`d26a9937`).
+Raw outputs of the one-off checks behind the fifth round of review fixes (`8bbfa65f`).
 All were run under the isolation guard. The mutation checks changed only
 `dist-electron/electron/main.js` (the bundle the app runs), never the source; it was
 copied first, restored from the copy after each mutation, and compared byte for byte

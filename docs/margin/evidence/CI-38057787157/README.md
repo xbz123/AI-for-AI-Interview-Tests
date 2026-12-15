@@ -1,6 +1,6 @@
 # CI 38057787157: full run after S26
 
-Commit `2c7f1e42` (the libvips pin, the provenance allowlist entry for upstream
+Commit `e5aa6f14` (the libvips pin, the provenance allowlist entry for upstream
 `ea316087` and the S26 trimming), dispatched 2026-10-10 in the public
 `xbz123/margin` on `macos-15` with `package_apps=true` and `no_cache=false` (S26:
 the native module, its Rust toolchain and Xcode did not change), at the user's

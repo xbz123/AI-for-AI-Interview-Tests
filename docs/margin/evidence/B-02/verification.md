@@ -7,7 +7,7 @@
 | 项 | 值 |
 | --- | --- |
 | 工作树 / 分支 | `.worktrees/claude-b02-navigation` / `claude/navigation-file-url` |
-| HEAD | `b3303bbf0593c675811b8b9981bdef963d54a54b`（= origin/main），实验前工作树干净 |
+| HEAD | `6289a6f01423be675c7b868b567cb84a2ea245a0`（= origin/main），实验前工作树干净 |
 | 系统 | Windows 11 企业版 26200 |
 | Electron | 43.1.0（从主检出 `node_modules/electron` 只读复制 `dist/` 与 `path.txt`） |
 | Node（构建/驱动） | 26.0.0（`%LOCALAPPDATA%\margin-tools\node-v26.0.0-win-x64`） |

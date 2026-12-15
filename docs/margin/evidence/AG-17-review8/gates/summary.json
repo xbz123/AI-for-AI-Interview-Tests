@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-08T00:50:35.803Z",
-  "head": "c43b10e9e60e8e4bf634e4304289d2b4af36484c",
+  "head": "607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733",
   "uncommittedPaths": 0,
   "uncommittedPathList": [],
   "reference": "docs/margin/evidence/AG-17-review7",
@@ -12,7 +12,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 112,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/clean-dist.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/clean-dist.log",
       "passed": true
     },
     {
@@ -22,7 +22,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 1604,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/build-electron.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/build-electron.log",
       "passed": true
     },
     {
@@ -32,7 +32,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 5373,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/vite-build.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/vite-build.log",
       "passed": true
     },
     {
@@ -42,7 +42,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 3538,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/tsc-renderer.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/tsc-renderer.log",
       "passed": true
     },
     {
@@ -52,7 +52,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 2946,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/tsc-electron.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/tsc-electron.log",
       "diagnostics": {
         "total": 0,
         "inherited": 0,
@@ -68,7 +68,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 3917,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/provenance.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/provenance.log",
       "passed": true
     },
     {
@@ -78,7 +78,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 2042,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/retired.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/retired.log",
       "passed": true
     },
     {
@@ -88,7 +88,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 94,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/preload-contract.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/preload-contract.log",
       "gaps": {
         "total": 0,
         "inherited": 0,
@@ -104,7 +104,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 198,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/ipc-channels.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/ipc-channels.log",
       "gaps": {
         "total": 0,
         "inherited": 0,
@@ -120,7 +120,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 1013,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/guard-selftest.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/guard-selftest.log",
       "passed": true
     },
     {
@@ -130,9 +130,9 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 11281,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/tests.log",
-      "tap": "../../../../../../../tmp/margin-review8-clean-c43b10e9/tests.tap",
-      "perFile": "../../../../../../../tmp/margin-review8-clean-c43b10e9/tests.files.json",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/tests.log",
+      "tap": "../../../../../../../tmp/margin-review8-clean-607ed1d1/tests.tap",
+      "perFile": "../../../../../../../tmp/margin-review8-clean-607ed1d1/tests.files.json",
       "files": 104,
       "filesNotFinished": [],
       "filesEndedAfterFooter": [],
@@ -161,7 +161,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 20951,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/regression.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/regression.log",
       "passed": true
     },
     {
@@ -171,7 +171,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 24578,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/storage.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/storage.log",
       "passed": true
     },
     {
@@ -181,7 +181,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 37971,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/startup.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/startup.log",
       "passed": true
     },
     {
@@ -191,7 +191,7 @@
       "signal": null,
       "timedOut": false,
       "durationMs": 39,
-      "log": "../../../../../../../tmp/margin-review8-clean-c43b10e9/diff-check.log",
+      "log": "../../../../../../../tmp/margin-review8-clean-607ed1d1/diff-check.log",
       "passed": true
     }
   ],

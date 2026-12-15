@@ -1,12 +1,12 @@
 # S18 dependency reduction: implementation and required verification passed
 
-The local checkpoint below was committed as `44377a01`. Its required no-cache
+The local checkpoint below was committed as `69acafd6`. Its required no-cache
 CI `37838491368` subsequently passed; actual package and artifact checks are in
 `evidence/CI-37838491368/`. S18's defined verification is complete, pending the
 user's independent read-only review. AG-26 and full AG-25 remain incomplete.
 
 This separate change follows the seven approved S18 conditions. Its working-tree
-base is `3ac02ece`. Only the root production declarations tap, sqlite3 and
+base is `b0c1048b`. Only the root production declarations tap, sqlite3 and
 screenshot-desktop are removed. No retained functionality or replacement library
 is introduced. The normal notice verifier still rejects ten unresolved candidates.
 

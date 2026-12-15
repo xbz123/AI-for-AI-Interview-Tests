@@ -1,5 +1,5 @@
 recipe: 20b5e899954907a3039d6e3d4c200aaa0ec52c4c
-commit: 399d22479fc735e511a38665010a213a39a8e30b
+commit: dea419c88267c6c943f2984b8329f6f5760a18a3
 run: 38052543358 (attempt 1)
 rustc (librsvg, recipe toolchain nightly-2026-10-09): rustc 1.101.0-nightly (a30aa9064 2026-10-08)
 rustc commits embedded in libvips-cpp: rustc/a30aa9064df6a504b6a323c6884a2f4cfbfff666 

@@ -2,7 +2,7 @@
 
 **当前独立结论**：两项阻断已由 Codex 复验关闭，本地软件范围通过；Windows 实际包/启动/安装仍未验证，不称整票完成。证据与首次沙箱图标失败及重跑见 [independent-review.md](independent-review.md)。下文保留实现者各轮摘要。
 
-2026-10-24，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（HEAD `fd989b3f`，加已验收未提交的 AG-71/72），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG73/`、`gates-AG73/`），完整报告 `result-AG73.txt`。本页是实现者摘要，**不是独立验收**。Windows runner 未运行，Windows 包的构建、检查和启动都没有在 Windows 上执行过。
+2026-10-24，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（HEAD `559d1441`，加已验收未提交的 AG-71/72），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG73/`、`gates-AG73/`），完整报告 `result-AG73.txt`。本页是实现者摘要，**不是独立验收**。Windows runner 未运行，Windows 包的构建、检查和启动都没有在 Windows 上执行过。
 
 ## 调用链
 

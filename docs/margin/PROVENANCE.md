@@ -91,18 +91,18 @@ exclusion was changed.
 
 | Statement | Original local commit and reviewed use |
 | --- | --- |
-| `private queuedBytes = 0;` | `759a64849`: STT queue byte-counter declaration |
-| `this.queuedBytes = 0;` | `759a64849`: stop resets the counter |
-| `this.ready = true;` | `759a64849`: acceptAudio marks readiness |
-| `this.socket = ws;` | `759a64849`: connect records socket ownership |
-| `if (this.socket !== ws) return;` | `759a64849`: three separate open/message/unexpected-response stale-socket guards |
-| `ws.on('unexpected-response', (_request, response) => {` | `759a64849`: standard ws event signature, no handler-body exemption |
-| `this.ready = false;` | `759a64849`: release resets readiness |
-| `stt.setAudioChannelCount(2);` | `759a64849`: synthetic stereo conversion test |
-| `for (let i = 0; i < sizes.length; i++) {` | `0f289314`: ICO header test indexed loop |
-| `left: number;` | `68593ebe`: nativeImage stitching coordinate interface |
-| `title={t('Meeting Interface Style')}` | `16c565a7`: current SettingsKit translated row label |
-| `const box = document.createElement('div');` | `cdb16ef9`: navigation-policy test DOM container |
+| `private queuedBytes = 0;` | `ec8c81cc6`: STT queue byte-counter declaration |
+| `this.queuedBytes = 0;` | `ec8c81cc6`: stop resets the counter |
+| `this.ready = true;` | `ec8c81cc6`: acceptAudio marks readiness |
+| `this.socket = ws;` | `ec8c81cc6`: connect records socket ownership |
+| `if (this.socket !== ws) return;` | `ec8c81cc6`: three separate open/message/unexpected-response stale-socket guards |
+| `ws.on('unexpected-response', (_request, response) => {` | `ec8c81cc6`: standard ws event signature, no handler-body exemption |
+| `this.ready = false;` | `ec8c81cc6`: release resets readiness |
+| `stt.setAudioChannelCount(2);` | `ec8c81cc6`: synthetic stereo conversion test |
+| `for (let i = 0; i < sizes.length; i++) {` | `7eba9d61`: ICO header test indexed loop |
+| `left: number;` | `0d7ae141`: nativeImage stitching coordinate interface |
+| `title={t('Meeting Interface Style')}` | `0f4c4fb8`: current SettingsKit translated row label |
+| `const box = document.createElement('div');` | `9193c905`: navigation-policy test DOM container |
 
 The accompanying MeetingPersistence test correction freezes its synthetic start
 instant. An incrementing mocked Date.now reproduces the previous 4999ms failure;
@@ -210,7 +210,7 @@ session and still uncommitted on this branch. It is a short alias for Node's
 coverage difference, not a clearance. It is registered exactly as written, with
 no renaming and no paths or pools excluded.
 ### AG-71 Windows audio and isolation: CI provenance hits (2026-10-23)
-Written for this branch in `fd989b3f` (AG-71, Windows audio and isolated
+Written for this branch in `559d1441` (AG-71, Windows audio and isolated
 platform checks) from the behavior requirements and the Microsoft WASAPI and
 Node `path` documentation. No restricted upstream content was read in that
 work. The restricted checks below list file names only.
@@ -228,7 +228,7 @@ work. The restricted checks below list file names only.
   `fn enter() -> Self {` (line 29, the `ComScope` constructor around
   `wasapi::initialize_mta()`) and `if frames == 0 {` (line 296, the empty-queue
   check on `get_next_nbr_frames()` in the packet drain). Neither line exists in
-  baseline `db992097`. Neither line is in any of the 140 local restricted tips:
+  baseline `c1574bae`. Neither line is in any of the 140 local restricted tips:
   the local pool has 664426 keys and the CI fetch has 679372. That is a
   coverage difference, not a clearance. Both lines are a generic
   constructor signature and a generic zero-count guard. They are registered
@@ -239,7 +239,7 @@ work. The restricted checks below list file names only.
 No paths or pools are excluded. A first local fix renamed `p` to clear the
 first hit; that rename is withdrawn because renaming does not resolve
 provenance (see Source rules).
-Earlier rewordings in `fd989b3f` were also shaped by local scanner hits:
+Earlier rewordings in `559d1441` were also shaped by local scanner hits:
 `Vec::with_capacity(4)` and `assert_eq!(out.len(), 0, …)` in the `loopback.rs`
 tests, `return Err(read_error);` in `windows.rs`, the `produce` thread helper in
 `capture_tail.rs`, the `track`/`fakeApp` fixture in
@@ -276,7 +276,7 @@ written, with no paths or pools excluded:
 Public CI 39783330684 then failed only on provenance: its fresh upstream fetch
 (679248 restricted keys) flagged one older line this change did not touch,
 `const i = process.argv.indexOf(name);` at `scripts/margin/run-gates.mjs:29`.
-It is this branch's own gate-runner argument parser from `fdf9cd7c`
+It is this branch's own gate-runner argument parser from `f163642f`
 (2026-10-07), a generic `process.argv` lookup, and is registered exactly as
 written, with no paths or pools excluded.
 Public CI 39785283178 on `acb45f7d` (config only) then passed 16/16 with 0
@@ -295,16 +295,16 @@ Each was reviewed in context; the surrounding lines are this branch's own and
 were not flagged. They are registered exactly as written, with no paths or
 pools excluded:
 
-- `const dir = tempDir();`: UiLanguageSettings.test.mjs (4), from `968ea59d`
+- `const dir = tempDir();`: UiLanguageSettings.test.mjs (4), from `b4ea405c`
 - `assert.equal(created.ok, true);`: credentialTransactions.test.mjs (2) and
-  answer-regression.test.mjs (1), from `dd3eb703` (that line has since moved to
+  answer-regression.test.mjs (1), from `ad19bad7` (that line has since moved to
   regression-harness.mjs, in startSuite)
-- `const safeStorage = {`: credentialTransactions.test.mjs, from `2db88817`
+- `const safeStorage = {`: credentialTransactions.test.mjs, from `408b586f`
 - `const [confirm, setConfirm] = useState(false);` and `setConfirm(false);`:
-  PromptSettings.tsx, from `45a4e9ce`
-- `id: crypto.randomUUID(),`: MeetingPersistence.ts, from `180a87c0`
+  PromptSettings.tsx, from `69f728cb`
+- `id: crypto.randomUUID(),`: MeetingPersistence.ts, from `6bbc2693`
 - `f.calls.length = 0;`: WindowProtectionLifecycle.test.mjs and
-  WindowPreferences.test.mjs, from `ffc08ab1`
+  WindowPreferences.test.mjs, from `8162b3e1`
 
 ### Answer configuration A and B (2026-10-18)
 
@@ -336,7 +336,7 @@ During the work, another session refreshed the shared upstream refs, which grew
 the restricted pool from 644185 to 664426 keys. The larger pool flagged 17
 unchanged older lines (13 distinct statements) that had passed against the
 previous pool. Blame dates each to this branch between 2026-10-07 and
-2026-10-13 (`31a86aa66` … `968ea59d5`). Where a matching upstream line could be
+2026-10-13 (`4ee473dd7` … `b4ea405c9`). Where a matching upstream line could be
 dated it first appears on 2026-10-15/17, except the
 `setAudioChannelCount() {},` no-op. That method is from the baseline STT
 interface (`a786910e:electron/audio/DeepgramStreamingSTT.ts:55`). Only these
@@ -357,9 +357,9 @@ on other platforms; the existing cross-platform internal-quit test remains.
 The first full run's updated restricted pool (644185 keys) flagged 16 old test
 lines, none changed by this fix. Surrounding tests and blame were reviewed:
 14 `const f = fixture();` occurrences in seven fixture consumers originate in
-`5241e414a`, `ffc08ab1c` and `51eeed7a6`; `assert.equal(calls, 3);` in logging
-privacy originates in `ca7ff6862`; `assert.equal(done, false);` in audio-test
-release originates in `5241e414a`. Only these three generic exact statements
+`9f9f0332b`, `8162b3e1c` and `25078c8c4`; `assert.equal(calls, 3);` in logging
+privacy originates in `edf2d6491`; `assert.equal(done, false);` in audio-test
+release originates in `9f9f0332b`. Only these three generic exact statements
 are registered. No fixture bodies, directories or source pools are excluded.
 
 ### S45 settings layout and independent gateways (2026-10-15)
@@ -388,10 +388,10 @@ pool had 630362 restricted keys; the refreshed pool has 641312. Repeating the
 scan locally with those refs reproduces the same 51 occurrences / 21 exact forms.
 
 Blame and surrounding control flow were checked: STT lifecycle statements from
-`759a64849`, pipeline and provider interface from `5241e414a`, task fields/close
-guards from `060061497`, `49b44e8c9`, `7915b627a`, scope/turn fields from
-`7c9f5b850`, cache generation from `85cade1cb`, and the translated tooltip from
-`968ea59d5`. These precede S45. The three interface declarations name methods
+`ec8c81cc6`, pipeline and provider interface from `9f9f0332b`, task fields/close
+guards from `5f8c1f808`, `f3513ab9c`, `c0c042809`, scope/turn fields from
+`49df4e0f3`, cache generation from `4fb4a77cd`, and the translated tooltip from
+`b4ea405c9`. These precede S45. The three interface declarations name methods
 already implemented by audio adapters in approved `a786910e`; matching the new
 upstream recovery interface does not import that recovery implementation.
 The other forms are ordinary assignments, guards, local calls and isolated
@@ -458,7 +458,7 @@ repair was written from the reproduced installed behavior, not copied code.
 
 ### AG-62 local setup guidance and current documentation (2026-10-13)
 
-Written against the accepted `ffc08ab1` branch and the AG-62 behavior contract.
+Written against the accepted `8162b3e1` branch and the AG-62 behavior contract.
 New `src/components/onboarding/SetupChecklist.tsx` and `setupChecklistStatus.ts`
 reuse existing settings UI, metadata getters and the current Codex consent check;
 they do not call connection tests, auth-file inspection or capture. The public
@@ -482,7 +482,7 @@ pool or excluded path changed.
 ### AG-61 window preferences and shortcut failure handling (2026-10-13)
 
 Written on this branch from PLAN U11 and the AG-61 execution contract against
-accepted source `968ea59d`. No earlier Margin or later upstream implementation,
+accepted source `b4ea405c`. No earlier Margin or later upstream implementation,
 tests, prompts or assets were imported. Existing helpers, AppState, settings,
 preload and renderer consumers are extended in place; no Controller/Bridge,
 dependency or native module is added. Existing platform icons are reused, not
@@ -511,7 +511,7 @@ their original identity, path-isolation and icon-path assertions are retained.
 ### AG-60 interface language and settings organization (2026-10-13)
 
 - Written on this branch against AG-60 and the accepted migration source at
-  `88b79c523ad21a5c8bd7c565d2917ae4f28d2d35`. No old Margin or later upstream
+  `78520d3a4773cd08fb21f7bfe993786fd87815ea`. No old Margin or later upstream
   source, translation dictionary, tests or assets were imported. This is not a
   clean-room claim.
 - New modules: `src/types/uiLanguage.ts` (language/result contract),
@@ -595,7 +595,7 @@ live session, not to an already-frozen question.
 Initial local unit results did not establish acceptance: independent probes
 exposed timing, cancellation, buffering, cutoff and history-scope defects.
 Corrections and their evidence are tracked in PLAN S43 and `evidence/S42-03`.
-Final local gates pass 16/16; public CI 38382098418 passes on `7c9f5b85`.
+Final local gates pass 16/16; public CI 38382098418 passes on `49df4e0f`.
 No source-pool expansion or
 scanner exclusion is authorized by this entry. The initial source scan reported
 29 matches comprising 26 exact generic statements: timestamp/interface fields,
@@ -668,7 +668,7 @@ logs are not replaced. Current gate and CI outcomes are recorded separately.
 
 ### AG-51 prompt layers and prompt-only Skills (2026-10-11)
 
-Review repair after `45a4e9ce` / `ccee35dd`: written from Claude's findings and
+Review repair after `69f728cb` / `f37699b7`: written from Claude's findings and
 the current call graph, without reading or importing further old/upstream code.
 This supersedes the initial library-retention and optional-Skill decisions below.
 Searches across electron/src/tests and the tracked file list confirmed that the
@@ -706,7 +706,7 @@ post-June upstream implementation or old implementation fragments are imported.
 Not a clean-room claim. Old Margin was inspected only with `git show b8ade3f7:<path>`.
 
 The starting `SkillsManager.ts` is byte-identical to baseline `a786910e` (empty
-baseline diff at `dd6ef564`); it therefore falls under this ledger's baseline
+baseline diff at `92850e0b`); it therefore falls under this ledger's baseline
 rule, not an unrecorded old-Margin import. Its library/parser/builtin text remains
 unchanged. New methods delegate prompt installation to an independent local
 snapshot store. `activeSkill` and the replacement behavior also exist in baseline
@@ -724,7 +724,7 @@ resolved from local settings at the shared stream consumer, not renderer text.
 | Other S35 AG-51 tests (`CodeHintV3Adoption`, `ProactiveV3PromptSubstitution`, `ResponseLanguageUnified`, `modePrompts`, `Issue303SkillInvocation`, old `SkillsIpcWiring`) | Not imported, including every S35 hit/near-snapshot/snapshot range. No retired modes or automatic answers return. Existing branch tests remain; ImagePathValidation's stub gains current scene prompt resolution and prompt tier only. |
 
 Default strings are split at their existing boundaries, not rewritten. Tests bind
-the joined written and interview strings to SHA-256 values from `dd6ef564` (see
+the joined written and interview strings to SHA-256 values from `92850e0b` (see
 AG-51 README). The base retains the already-settled identity/security variant of
 each prompt; forcing a single identical identity paragraph would change S29 text.
 Tiny-tier interview text and the default suffix remain unchanged.
@@ -812,7 +812,7 @@ after checking the current lock and regenerated inventory (PLAN section 9).
 
 ### AG-42 manual answer (2026-10-11)
 
-Review repair after `3ff20cbc` / `3bfcbe47`: written from Claude's three findings,
+Review repair after `a47c120f` / `a16b3692`: written from Claude's three findings,
 using this branch's ProviderScopeError, shared image validator, i18n hook and STT
 session. No additional old Margin/upstream files were read or imported. Local
 scope, invalid-image, configuration and cancelled outcomes use distinct fixed
@@ -872,7 +872,7 @@ and real-service/device behavior are not claimed by local checks.
 
 ### AG-41b five cloud STT providers (2026-10-11)
 
-Full-gate follow-up after `520dc16e`: the three existing domestic STT bridge
+Full-gate follow-up after `9f699212`: the three existing domestic STT bridge
 signatures are declared directly in both ElectronAPI interfaces, retaining the
 existing checker rather than relaxing it; the now-unused aggregate interface is
 removed. The existing isolated storage harness adds an unconfigured-start
@@ -881,7 +881,7 @@ endpoint via IPC. Its request assertions are strengthened, not removed. These
 changes use only this branch's code and the reported gate behavior; no old Margin
 or upstream source is imported. G2 reports no additional exact matches.
 
-Review repairs after `759a6484` are written against Claude's five reported issues,
+Review repairs after `ec8c81cc` are written against Claude's five reported issues,
 without reading or importing additional old Margin or upstream source. Overflow
 notifications are latched until accepted PCM, connection readiness or stop; the
 strict rejection policy is unchanged. Failure events carry locally assigned codes
@@ -897,7 +897,7 @@ declaration for fixed result expectations. The tests and expectation table were
 written here; this does not approve an upstream algorithm. Existing scan scope
 and all previous dispositions below are unchanged. Intermediate full-run logs
 `unit-tests.log` and `unit-tests-r2.log` were removed at the user's request; they
-remain recoverable from `759a6484`. The final log is replaced by the repair run.
+remain recoverable from `ec8c81cc`. The final log is replaced by the repair run.
 
 Written for this branch from HANDOFF 4.3 and the official protocol descriptions
 linked in `evidence/AG-41b/README.md`. No dependency was added or upgraded.
@@ -1566,7 +1566,7 @@ outside those sections intact. Missing/duplicate markers fail collection.
 Six now-unreferenced supplemental source entries are removed precisely: the
 node-options-to-argv standard binding, both SPDX standard bindings and their two
 README attachments, and the ansi-tokenize supplement. Their original licensing
-records remain in checkpoints `45b11c5b` and `3ac02ece`; retained historical SPDX
+records remain in checkpoints `ba866c3b` and `b0c1048b`; retained historical SPDX
 attribution does not assert current manifest or Resources inclusion. All remaining
 source bindings retain exact identity/hash checks. Native vendored composition,
 remaining missing notices, corresponding-source/relinking duties, and acceptance
@@ -1626,7 +1626,7 @@ imported. Generic one-line idioms the provenance check matched are registered in
 - Two generic lines are allowlisted in `provenance-config.json`:
   `return Promise.resolve();` and `const report = {`.
 - `const bytes = fs.readFileSync(file);` in `scripts/margin/package-inventory.cjs`
-  (written for this branch on 2026-10-08, `c49fb86d`) is allowlisted after upstream
+  (written for this branch on 2026-10-08, `854868df`) is allowlisted after upstream
   main added the same generic line in a test on 2026-10-10, found by the S24 local
   run's fresh upstream fetch.
 - On 2026-10-10 `sharp-smoke-local.mjs` and `package-inventory.cjs` were removed
@@ -1658,7 +1658,7 @@ imported. Generic one-line idioms the provenance check matched are registered in
 
 - `const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');`
   in `scripts/margin/libvips/install-rebuilt.mjs` was written for this branch on
-  2026-10-09 (`f142ca23`). Upstream `ea316087` (2026-10-10 11:33Z) added the same
+  2026-10-09 (`48d57880`). Upstream `ea316087` (2026-10-10 11:33Z) added the same
   generic line, and the CI run's fresh upstream fetch flagged it. It is
   allowlisted as a generic sha256 helper; nothing was taken from that commit.
 
@@ -1694,7 +1694,7 @@ imported. Generic one-line idioms the provenance check matched are registered in
 S21 removes the root production declarations `pdf-parse` and `mammoth`. Their
 only caller in the baseline was the mode reference-file parser in
 `electron/ipcHandlers.ts` (`a786910e`), deleted with the mode system in AG-13
-(`5c17d80d`). After AG-13 no file under `electron`, `src`, `scripts` or `tests`
+(`8dd638b8`). After AG-13 no file under `electron`, `src`, `scripts` or `tests`
 imports `pdf-parse`, `pdfjs-dist`, `@napi-rs/canvas` or `mammoth`, statically
 or through `require`; `npm ls` showed `pdf-parse` as the only path to
 `@napi-rs/canvas` and `pdfjs-dist`. Removing it takes `@napi-rs/canvas` and its
@@ -1835,7 +1835,7 @@ exact source URL, SHA-256 and Git-blob checks rather than weakening reuse.
 
 Only the following PLAN-listed tracked files are removed. Each entry was checked
 against the index before deletion and can be recovered from commit
-`a623e3f79cbb31b6461eb43e7c3e386b8c99dd11` using its exact path. The `.mcp.json`
+`823c30e9edcb840d774df804d22f4fad08673cf5` using its exact path. The `.mcp.json`
 entry was inventoried by metadata only; its contents were not read or printed.
 `CHANGELOG.md` and root `LICENSE` are preserved. No model, user data, credentials,
 training output or unlisted file is removed.

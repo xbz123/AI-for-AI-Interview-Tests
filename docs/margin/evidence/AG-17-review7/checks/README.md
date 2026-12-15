@@ -1,6 +1,6 @@
 # Checks for the seventh Astra review (PLAN.md section 9)
 
-Raw outputs of the one-off checks behind the seventh round of review fixes (`9a7dcf1c`).
+Raw outputs of the one-off checks behind the seventh round of review fixes (`bec32313`).
 All were run under the isolation guard. The mutation checks changed only build output
 (`dist-electron/electron/LLMHelper.js`, which the unit tests load, and the renderer
 bundle `dist/assets/index-DTglraGl.js`), never the source. Each mutated file was copied

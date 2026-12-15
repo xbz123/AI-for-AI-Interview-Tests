@@ -85,13 +85,13 @@ windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.2696299Z [command]"C
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.3048109Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eb6f290d-d6b2-4adb-bcb5-748640e6fb32.config
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.3405984Z ##[endgroup]
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.3406666Z ##[group]Fetching the repository
-windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.3408021Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e779466bb668951d9c9b6fe9fff79181bed61dc:refs/remotes/origin/codex/margin-agpl-migration
+windows-compile	Run actions/checkout@v7	2026-10-10T21:55:40.3408021Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66:refs/remotes/origin/codex/margin-agpl-migration
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4197823Z From https://github.com/xbz123/margin
-windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4199372Z  * [new ref]         3e779466bb668951d9c9b6fe9fff79181bed61dc -> origin/codex/margin-agpl-migration
+windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4199372Z  * [new ref]         4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66 -> origin/codex/margin-agpl-migration
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4252749Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/codex/margin-agpl-migration
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4548115Z   origin/codex/margin-agpl-migration
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4615440Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/codex/margin-agpl-migration
-windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4892248Z 3e779466bb668951d9c9b6fe9fff79181bed61dc
+windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4892248Z 4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4932570Z ##[endgroup]
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4933189Z ##[group]Determining the checkout info
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:43.4935707Z ##[endgroup]
@@ -146,7 +146,7 @@ windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.4845878Z Switched to
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.4889462Z branch 'codex/margin-agpl-migration' set up to track 'origin/codex/margin-agpl-migration'.
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.5338260Z ##[endgroup]
 windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.5811049Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
-windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.6121539Z 3e779466bb668951d9c9b6fe9fff79181bed61dc
+windows-compile	Run actions/checkout@v7	2026-10-10T21:55:45.6121539Z 4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66
 windows-compile	Run actions/setup-node@v7	﻿2026-10-10T21:55:45.6820865Z ##[group]Run actions/setup-node@v7
 windows-compile	Run actions/setup-node@v7	2026-10-10T21:55:45.6821212Z with:
 windows-compile	Run actions/setup-node@v7	2026-10-10T21:55:45.6821399Z   node-version: 26.0.0
@@ -427,7 +427,7 @@ windows-compile	Record the build	2026-10-10T21:59:37.3759523Z [36;1m} > "$RUNNE
 windows-compile	Record the build	2026-10-10T21:59:37.3760062Z [36;1mcat "$RUNNER_TEMP/windows-compile/BUILD-INFO.txt"[0m
 windows-compile	Record the build	2026-10-10T21:59:37.3776684Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
 windows-compile	Record the build	2026-10-10T21:59:37.3777157Z ##[endgroup]
-windows-compile	Record the build	2026-10-10T21:59:37.6275270Z commit: 3e779466bb668951d9c9b6fe9fff79181bed61dc
+windows-compile	Record the build	2026-10-10T21:59:37.6275270Z commit: 4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66
 windows-compile	Record the build	2026-10-10T21:59:37.6276727Z run: 38089471774 (attempt 1)
 windows-compile	Record the build	2026-10-10T21:59:37.6278661Z runner: win25-vs2026 20260925.250.1
 windows-compile	Record the build	2026-10-10T21:59:37.6280357Z node: v26.0.0
@@ -435,7 +435,7 @@ windows-compile	Record the build	2026-10-10T21:59:37.6280885Z rustc: rustc 1.98.
 windows-compile	Record the build	2026-10-10T21:59:37.6282986Z 6c243aef17ff49e3db09b8a7f98cf787c74b79f0df32c4fef8f0129d13f126c0 *native-module/index.win32-x64-msvc.node
 windows-compile	Run actions/upload-artifact@v7	﻿2026-10-10T21:59:37.6578832Z ##[group]Run actions/upload-artifact@v7
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6579316Z with:
-windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6579804Z   name: margin-windows-compile-3e779466bb668951d9c9b6fe9fff79181bed61dc
+windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6579804Z   name: margin-windows-compile-4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6580401Z   path: D:\a\_temp/windows-compile/
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6580764Z   retention-days: 30
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6581062Z   if-no-files-found: warn
@@ -447,14 +447,14 @@ windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.6582651Z ##[e
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.8558202Z With the provided path, there will be 6 files uploaded
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.8563395Z Artifact name is valid!
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:37.8564817Z Root directory input is valid!
-windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.1075344Z Uploading artifact: margin-windows-compile-3e779466bb668951d9c9b6fe9fff79181bed61dc.zip
+windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.1075344Z Uploading artifact: margin-windows-compile-4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66.zip
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.1151481Z Beginning upload of artifact content to blob storage
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.2866308Z Uploaded bytes 3978
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.3220294Z Finished uploading artifact content to blob storage!
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.3221783Z SHA256 digest of uploaded artifact is 94e8daa4bc91aa7e59f16e0de7355dc865b1617689015805182c3378dc9d4383
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.3222943Z Finalizing artifact upload
-windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.6423405Z Artifact margin-windows-compile-3e779466bb668951d9c9b6fe9fff79181bed61dc successfully finalized. Artifact ID 11683976591
-windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.6425732Z Artifact margin-windows-compile-3e779466bb668951d9c9b6fe9fff79181bed61dc has been successfully uploaded! Final size is 3978 bytes. Artifact ID is 11683976591
+windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.6423405Z Artifact margin-windows-compile-4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66 successfully finalized. Artifact ID 11683976591
+windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.6425732Z Artifact margin-windows-compile-4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66 has been successfully uploaded! Final size is 3978 bytes. Artifact ID is 11683976591
 windows-compile	Run actions/upload-artifact@v7	2026-10-10T21:59:38.6434426Z Artifact download URL: https://github.com/xbz123/margin/actions/runs/38089471774/artifacts/11683976591
 windows-compile	Post Run actions/setup-node@v7	﻿2026-10-10T21:59:38.6859760Z Post job cleanup.
 windows-compile	Post Run actions/checkout@v7	﻿2026-10-10T21:59:38.8652609Z Post job cleanup.

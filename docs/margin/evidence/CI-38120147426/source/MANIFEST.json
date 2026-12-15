@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "commit": "180a87c0f2a0083f12e8146389df7545cb80a8dd",
+  "commit": "6bbc2693fb43d1053c2b6fce8e794862692fc510",
   "run": "38120147426/1",
   "cleanTree": true,
   "trackedChanges": [],
@@ -16,7 +16,7 @@
   "scope": "CI workflow corresponding-source artifact for this commit; not a lasting source offer or legal verdict.",
   "files": [
     {
-      "path": "app-180a87c0f2a0083f12e8146389df7545cb80a8dd.tar.gz",
+      "path": "app-6bbc2693fb43d1053c2b6fce8e794862692fc510.tar.gz",
       "bytes": 123397277,
       "sha256": "27c112a155cadf4c36a09077aabb5d9accdc523cf8de225de9cb740c8a3d05c7",
       "kind": "app",

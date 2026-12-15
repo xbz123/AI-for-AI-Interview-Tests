@@ -1,6 +1,6 @@
 # REF-09a · 主进程开启 `strict`
 
-分支 `claude/ref-09a-strict`，基于 `main` 的 `c923742ab`。改动只涉及类型层面，运行行为不变。
+分支 `claude/ref-09a-strict`，基于 `main` 的 `a2438dd29`。改动只涉及类型层面，运行行为不变。
 
 ## 结果
 

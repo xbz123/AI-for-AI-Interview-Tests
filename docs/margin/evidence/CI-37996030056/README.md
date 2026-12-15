@@ -1,6 +1,6 @@
 # CI 37996030056: packaging after the stage 2 acceptance fixes
 
-Commit `cd71f14b` (the Astra fixes `cdb16ef9` and later records), dispatched
+Commit `cab36147` (the Astra fixes `9193c905` and later records), dispatched
 2026-10-09 in the private `xbz123/Assessment-Assistant` on `macos-15` with
 `no_cache=true` and `package_apps=true`, after the 8 artifacts of run 37944613051
 were deleted at the user's request. `job-proof.json` has the run, every step's
@@ -36,7 +36,7 @@ Downloaded and checked on this machine (`../AG-25/local-verify/`, where the
 temp package and source reports have since been replaced by those of run
 38004311007; the release reports are still this run's): every
 BUILD-INFO sha256 and commit; the source bundle (592 files, app archive equal to
-`git archive` of `cd71f14b`); the libvips sources (37 downloads, 184 crates); both
+`git archive` of `cab36147`); the libvips sources (37 downloads, 184 crates); both
 packages with `package-check.cjs`, `plutil` and `codesign` (same result as CI);
 `asar-smoke` and `sharp-smoke-local` (exit 0, the package's rebuilt libvips
 loaded). The packaged `navigationPolicy.js` is byte-identical to a local build of

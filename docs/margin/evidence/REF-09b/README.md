@@ -1,6 +1,6 @@
 # REF-09b · Margin gates 运行 Rust 单元测试
 
-分支 `claude/ref-09b`，基于 `main` 的 `5570919f6`。只改 CI 工作流、新增检查脚本和测试，不改 Rust 源码、Cargo 文件、工具链和 N-API 导出，应用运行行为不变。
+分支 `claude/ref-09b`，基于 `main` 的 `d4a596dac`。只改 CI 工作流、新增检查脚本和测试，不改 Rust 源码、Cargo 文件、工具链和 N-API 导出，应用运行行为不变。
 
 ## 改了什么
 
@@ -105,7 +105,7 @@ Node 守卫只在 Node 进程里生效，拦不住 cargo、rustc 和 Rust 测试
 | clean-dist、build-electron、retired、preload-contract、ipc-channels、diff-check | 通过 | 同基线 |
 | vite-build、tsc-renderer、tsc-electron | 失败（spawn `node_modules/.bin/*` ENOENT） | 已知 `.bin` 启动问题。直接运行均通过（[direct/](direct/)）：两次 `tsc` 退出 0，`build-electron.js` 退出 0，`vite build` 退出 0 |
 | guard-selftest | 失败 | 已知：找不到 `natively-audio-win32-x64-msvc`（本工作树没构建 Windows 原生模块） |
-| tests | 1421 项：通过 1407，失败 12，跳过 2 | 失败用例按名字与 [完整基线 test-failures.txt](../PRERELEASE-FIXES/gates/test-failures.txt) 逐行比对，**完全相同**（11 个 symlink EPERM + `licenseInventory` 父项连带）。2 个跳过与基线相同（macOS `iconutil`、Windows 上 `chmod`）。按文件对比 163 → 165 个文件：新增本票两个文件（3 + 6 项全过）；`releaseWorkflow.test.mjs` 1 → 3 项全过，是基线之后已合入 main 的 `57a77d376` 的改动，不是本票；没有文件丢失，其余文件计数不变 |
+| tests | 1421 项：通过 1407，失败 12，跳过 2 | 失败用例按名字与 [完整基线 test-failures.txt](../PRERELEASE-FIXES/gates/test-failures.txt) 逐行比对，**完全相同**（11 个 symlink EPERM + `licenseInventory` 父项连带）。2 个跳过与基线相同（macOS `iconutil`、Windows 上 `chmod`）。按文件对比 163 → 165 个文件：新增本票两个文件（3 + 6 项全过）；`releaseWorkflow.test.mjs` 1 → 3 项全过，是基线之后已合入 main 的 `c2fde63fd` 的改动，不是本票；没有文件丢失，其余文件计数不变 |
 | regression | 600 秒步骤超时，没有完整统计；日志里记录到的用例均失败；有守卫拦截 `taskkill` 的记录 | 本次日志里没有帧率诊断，也没有 `chrome-error://`，超时的具体原因未独立确认。完整基线为 0/24（launcher 窗口未出现）；帧率前置检查失败是复审短路径复跑里的现象，不能直接套用到本次。不能据此声称回答行为通过 |
 | storage | 600 秒步骤超时，没有完整统计；日志记录 4 项失败；有守卫拦截 `taskkill` 的记录 | 本次日志里没有 SQLite 绑定错误详情，超时原因未独立确认。完整基线同样整步超时；`better-sqlite3` 绑定缺失是复审短路径复跑里的证据 |
 | practice-demo | 0/4 | 本次日志明确记录 `better-sqlite3` 绑定文件找不到、launcher 窗口未出现，归因成立。完整基线为整步超时，复审短路径复跑为 0/4（其中 3 项缺同一绑定） |

@@ -1,7 +1,7 @@
 # Storage startup-query diagnostic evidence
 
 This is test-harness evidence, not application, license or distribution
-acceptance. The baseline is `ec1385c0`; local versions are Node v26.0.0,
+acceptance. The baseline is `37647326`; local versions are Node v26.0.0,
 Playwright 1.60.0 and Electron 43.1.0. Raw-artifact and sanitized-copy SHA-256
 values, final test-file hashes and outcomes are recorded in `summary.json`.
 Local workspace and temporary sandbox paths are replaced by placeholders in
@@ -64,7 +64,7 @@ it does not claim a precise classifier for every underlying protocol error.
   checks; they are not claimed from the first-test loop.
 
 Subsequent full verification: `../original-notices/gates-fixed/` passes all 16
-local steps, including storage 5/5. Source checkpoint `17bfc656` then passes
+local steps, including storage 5/5. Source checkpoint `2f9f7d48` then passes
 the same 16 steps and storage 5/5 in no-cache CI `37846880697`; see
 `../../CI-37846880697/`. Neither result accepts the unresolved license or full
 packaging scope.

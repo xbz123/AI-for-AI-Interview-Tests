@@ -1,6 +1,6 @@
 # B-01 主线程验收复跑（2026-12-01）
 
-补充 [verification.md](verification.md)。HEAD `b3303bbf0593c675811b8b9981bdef963d54a54b` 加本分支改动，Windows 11，Node 26.0.0。
+补充 [verification.md](verification.md)。HEAD `6289a6f01423be675c7b868b567cb84a2ea245a0` 加本分支改动，Windows 11，Node 26.0.0。
 
 复跑前从主工作区 `margin-mac/node_modules/electron`（43.1.0，与 lockfile 一致）只读复制 `dist/` 和 `path.txt` 到本工作树。每个文件单独经隔离守卫运行：`node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 --test-reporter=tap <file>`。
 

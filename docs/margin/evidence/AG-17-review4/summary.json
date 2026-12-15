@@ -1,10 +1,10 @@
 {
   "startedAt": "2026-10-07T22:46:53.074Z",
-  "head": "4bd2eb00ff0d55fc0bf4ace11bf9801b1186e35b",
+  "head": "ad7ab43541c3dd8e73b090206d9c5bd58d6d4524",
   "uncommittedPaths": 0,
   "uncommittedPathList": [],
   "reference": "docs/margin/evidence/AG-17-review3",
-  "note": "Fourth Astra review fixes, committed tree 4bd2eb00",
+  "note": "Fourth Astra review fixes, committed tree ad7ab435",
   "steps": [
     {
       "id": "clean-dist",

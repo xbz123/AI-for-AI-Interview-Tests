@@ -1,6 +1,6 @@
 # REF-10 删除死路径：验证记录
 
-- 分支 `claude/ref-10-dead-paths`，HEAD `b3303bbf0`（= origin/main），改动未提交。
+- 分支 `claude/ref-10-dead-paths`，HEAD `6289a6f01`（= origin/main），改动未提交。
 - 平台：Windows 11 x64，Node v26.0.0（`<HOME>\AppData\Local\margin-tools\node-v26.0.0-win-x64`），依赖 `npm ci --offline --ignore-scripts`，Electron 二进制从主检出只读复制。
 - 依据：refactor-audit `audit.md` 的“疑似死代码”表与 REF-10 小节；每项删除前重新检索了符号、通道名、事件名、键名（含 tests、scripts、tests/margin 回归脚手架）和 `origin/codex/practice-mode` 的改动。
 - 累计差异：48 个文件，+116 / −1036 行（3 个文件整删）。
@@ -96,7 +96,7 @@
 - macOS 上的任何行为、真实服务、打包产物。
 - 退役检查规则：规则文件在 `docs/margin/retired-rules.json`，本票不改 `docs/`（evidence 除外），未添加。可加的 symbol 条目：`ScreenContextService`、`screenContextStatus`、`visionFailureReason`、`detectRefinementIntent`、`skipRefinementCheck`、`skipCooldown`、`lastTriggerTime`、`mode_changed`、`undetectable-changed`、`overlay-mouse-passthrough-changed`、`disguise-changed`、`get-undetectable`、`get-overlay-mouse-passthrough`、`get-disguise`、`hide-overlay`、`ignoreKnowledgeMode`、`knowledgeMode`、`natively_show_profile_toaster`、`natively_undetectable`、`NativelyLogoMark`、`clampResponse`、`setOverlayBoundsProvider`。
 
-## 与练习模式分支（`origin/codex/practice-mode` `ba3be6fc5`）
+## 与练习模式分支（`origin/codex/practice-mode` `f8cce8bce`）
 
 - 该分支没有使用被删的符号、通道或字段；唯一相关的是 `natively_last_meeting_start`，已保留。它的 `LLMHelper` 用 `{ ...context, ... }` 构造快照，`context` 去掉 `customNotes` 后不受影响。
 - 两边都改到的文件：`electron/LLMHelper.ts`、`electron/db/DatabaseManager.ts`、`electron/ipcHandlers.ts`、`electron/main.ts`、`electron/preload.ts`、`electron/services/SettingsManager.ts`、`src/App.tsx`、`src/components/NativelyInterface.tsx`、`src/i18n.zh.ts`、`src/types/electron.d.ts`。其中 preload/`electron.d.ts` 的新增成员紧挨被删的 `hideOverlay` 行，`App.tsx` 的 `handleStartMeeting` 与本次改动相邻，合并时可能需要手工解决文本冲突。
@@ -107,12 +107,12 @@
 
 ## 并入最新 main 后复核（2026-12-02）
 
-- HEAD `70b784ded`（REF-10 `2dc312b6b` + 合并 main `b4e4ff7cc`：练习模式、B-02、B-03、B-04、WIN-UNIT），工作树无改动；本节证据在 `merged/`、`merged-gates/`，用户目录前缀替换为 `<USER>`。
-- 依赖未变（`b3303bbf0..main` 未改 `package.json`/`package-lock.json`），沿用已装的 `node_modules` 与 Electron 分发件。
+- HEAD `64d31c3a2`（REF-10 `914f399a1` + 合并 main `633e553e4`：练习模式、B-02、B-03、B-04、WIN-UNIT），工作树无改动；本节证据在 `merged/`、`merged-gates/`，用户目录前缀替换为 `<USER>`。
+- 依赖未变（`6289a6f01..main` 未改 `package.json`/`package-lock.json`），沿用已装的 `node_modules` 与 Electron 分发件。
 
 ### 死代码复核
 
-- 合并没有改变 REF-10 本身：`git diff -U0 b3303bbf0 2dc312b6b` 与 `git diff -U0 refs/heads/main HEAD`（electron、src、tests、scripts）的增删行逐行相同。
+- 合并没有改变 REF-10 本身：`git diff -U0 6289a6f01 914f399a1` 与 `git diff -U0 refs/heads/main HEAD`（electron、src、tests、scripts）的增删行逐行相同。
 - 对批次 ①②③ 的每个删除符号、IPC 通道、事件、桥成员、localStorage 键、i18n 原文在 electron、src、tests、scripts 全量检索：除 REF-10 自己写的说明注释和“断言不存在”的用例外无引用。仍命中的同名项都是保留的东西：主进程 `AppState.getUndetectable/getDisguise/getOverlayMousePassthrough`、`WindowHelper.hideOverlay`（窗口逻辑，批次 ② 已说明保留）、`SessionTracker/IntelligenceManager.handleTranscript`（会话入口，非被删的 `IntelligenceEngine.handleTranscript`）、测试伪 LLMHelper 上的 `customNotes: ''`。另有 `src/lib/__tests__/manualAnswerRenderer.test.mjs` 两处伪依赖 `setScreenContextStatus() {}`，被测代码已不读取，无效果，未改。
 - main 新增代码（`electron/practice/*`、`main.ts` 练习接线、`ipcHandlers` 的 `get-practice-state`/`rehearsal-line-ended`、preload/`electron.d.ts` 新成员、`App.tsx`、`Launcher`、`NativelyInterface`、`PracticeStartDialog`、`rehearsalVoice`、`practice-demo.test.mjs` 等）没有调用被删的函数、通道、事件或桥成员，也不依赖被删的键或字段。`App.tsx` 保留 `if (!practice) localStorage.setItem('natively_last_meeting_start', …)`。
 - 位置参数逐个人工核对（main 未新增任何调用点）：`streamChat`/`_streamChatInner` 取 `args[5]`=scopes、`args[6]`=signal，所有生产调用点（`WhatToAnswerLLM`、`RecapLLM` 非流式、`gemini-chat-stream`、`chat`、`chatWithGemini`、各 LLM 包装）和测试调用点、伪 `streamChat` 的下标都按新签名；`WhatToAnswerLLM.generateStream` 唯一生产调用点 `IntelligenceEngine` 传 5 个参数（第 5 个为 currentQuestion）；`addTranscript` 三处生产调用都只传一个段；`runWhatShouldISay` 的 options 不含 `screenContext`。练习模式的回答经 `LLMHelper.selectedGeneration` 里的 `practiceAnswers` 分支进入，不经新的位置参数。

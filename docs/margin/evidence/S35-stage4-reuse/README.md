@@ -13,7 +13,7 @@ still reviewed line by line and recorded in PROVENANCE.
 ## Inputs (`run-manifest.json`)
 
 Baseline `a786910e`, imported snapshot `fcfbb02a`, old Margin `b8ade3f7`, this
-branch `0769715e` (full SHAs in the manifest). Everything about this branch is read
+branch `ada4b9ae` (full SHAs in the manifest). Everything about this branch is read
 from that commit's tree, never from the working tree. The manifest also records
 the 125 upstream refs the provenance check pooled (SHA list and hash), the hashes
 of the check's script, configuration and output, the scan summary, the hashes of
@@ -28,8 +28,8 @@ the inputs and scripts here, and the tool versions.
       docs/margin/evidence/S35-stage4-reuse/hit-lines.json \
       docs/margin/evidence/S35-stage4-reuse/profile-all.json
     python3 -I docs/margin/evidence/S35-stage4-reuse/build_reuse_list.py \
-      docs/margin/evidence/S35-stage4-reuse "$PWD" 0769715e
-    python3 -I docs/margin/evidence/S35-stage4-reuse/run_manifest.py "$PWD" /tmp/prov.json 0769715e \
+      docs/margin/evidence/S35-stage4-reuse "$PWD" ada4b9ae
+    python3 -I docs/margin/evidence/S35-stage4-reuse/run_manifest.py "$PWD" /tmp/prov.json ada4b9ae \
       docs/margin/evidence/S35-stage4-reuse/run-manifest.json
     python3 -I docs/margin/evidence/S35-stage4-reuse/rule_probes.py "$PWD"
 
@@ -59,7 +59,7 @@ byte-identical files.
     followed); above zero, read the Margin commit diffs, not only the final lines.
   - `candidateRanges`: scanned Margin lines with no flag; `shortRanges`: Margin
     lines of 12 characters or fewer, never scanned.
-- `build_reuse_list.py` → `head-state.json` (each candidate against `0769715e`:
+- `build_reuse_list.py` → `head-state.json` (each candidate against `ada4b9ae`:
   `identical`, `differs`, `absent`), `reuse-map.json` (one candidate per line:
   ticket, action, counts, ranges, dependencies with status, the files to write that
   planned imports pull in, and the other tickets they need), `reuse-ranges.md` (the

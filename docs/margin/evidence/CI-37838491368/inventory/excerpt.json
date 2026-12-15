@@ -2,7 +2,7 @@
   "kind": "derived excerpt, not complete inventory",
   "source": {
     "run": 37838491368,
-    "commit": "44377a0129844d48349c26316a6c2b4971ab3380",
+    "commit": "69acafd64e8e10b45ac94b9b9424075552de587f",
     "inventoryBytes": 44616041,
     "inventorySHA256": "2fd88233ff0c3b60bfe528491d49f2d4615927cb85aec527585fa7ae88a90e4f",
     "workflowBytes": 104843,
@@ -369,13 +369,13 @@
   "artifacts": [
     {
       "id": 11577400707,
-      "name": "margin-gates-44377a0129844d48349c26316a6c2b4971ab3380",
+      "name": "margin-gates-69acafd64e8e10b45ac94b9b9424075552de587f",
       "size_in_bytes": 57527,
       "digest": "sha256:a187f9d980266a5a4cff17b32e5678e0c19653098a329b0559dbe36390be53e4"
     },
     {
       "id": 11577255966,
-      "name": "margin-package-inventory-44377a0129844d48349c26316a6c2b4971ab3380",
+      "name": "margin-package-inventory-69acafd64e8e10b45ac94b9b9424075552de587f",
       "size_in_bytes": 3152489,
       "digest": "sha256:ac2be769c64ba7ccb5ceff8877fbd9957858f3c5b407c2e8d10042c0e62acdef"
     }

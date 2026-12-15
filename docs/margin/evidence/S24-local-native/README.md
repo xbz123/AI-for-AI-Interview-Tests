@@ -12,13 +12,13 @@ build `71f9cf8e…`) was not replaced.
 
 ## Runs
 
-1. **`attempt1-no-first-launch/`** (`98d1cf0f`): cidre's build script failed.
+1. **`attempt1-no-first-launch/`** (`13e80d20`): cidre's build script failed.
    `xcodebuild` could not load its simulator plug-in because
    `/Library/Developer/PrivateFrameworks/CoreSimulator.framework` was missing;
    it asks for `xcodebuild -runFirstLaunch`. The gates then failed in guard
    self-test (no native module) and provenance, see below.
 2. The user ran `xcodebuild -runFirstLaunch` with admin rights. **`conda-path/`**
-   (`06751c95`): `setup:native` passed, `Compiling cidre v0.11.10`, release build
+   (`78969356`): `setup:native` passed, `Compiling cidre v0.11.10`, release build
    in 45 s; the gates passed. The module (`ea4673ac…`, 1,156,720 bytes) had been
    re-signed with a "fake signature" by `cctools-port`. The shell PATH puts
    anaconda's `otool`, `install_name_tool` and `ld` before `/usr/bin`, and
@@ -33,7 +33,7 @@ build `71f9cf8e…`) was not replaced.
 
 ## Comparison with CI 37944613051 (`compare/08-compare-normalized.log`)
 
-| | CI (`ba9279fa`, macOS 15 runner) | local, clean PATH |
+| | CI (`08b2446b`, macOS 15 runner) | local, clean PATH |
 | --- | --- | --- |
 | sha256 | `71f9cf8e…` | `44377f02…` |
 | size | 1,150,760 | 1,150,760 |
@@ -42,7 +42,7 @@ build `71f9cf8e…`) was not replaced.
 | strings, build paths replaced by placeholders | | identical |
 | linked crates, sysroot and system libraries (`link-set.json` without byte counts) | | identical |
 
-`native-module/` is unchanged between `ba9279fa` and `06751c95`. The bytes still
+`native-module/` is unchanged between `08b2446b` and `78969356`. The bytes still
 differ, for two reasons that a build on another machine cannot remove:
 
 - **Build paths are embedded.** 23 cargo registry paths (`/Users/runner/.cargo/…`
@@ -68,5 +68,5 @@ earlier local setup.
 
 The first fresh fetch found one new hit: upstream main added
 `const bytes = fs.readFileSync(file);` in a test on 2026-10-10, a line
-`scripts/margin/package-inventory.cjs` has had since `c49fb86d` (2026-10-08). It is
-allowlisted in `06751c95`; the next CI run would have failed on it.
+`scripts/margin/package-inventory.cjs` has had since `854868df` (2026-10-08). It is
+allowlisted in `78969356`; the next CI run would have failed on it.

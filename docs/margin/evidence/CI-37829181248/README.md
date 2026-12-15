@@ -1,6 +1,6 @@
 # S17 diagnostic evidence collection succeeded; package not accepted
 
-Run `37829181248`, source `f8c2dec04942044d61ea8849e585975f682657e2`,
+Run `37829181248`, source `e324af15d1c2c6d95fbc062f0a9da1169f7e83d9`,
 workflow_dispatch, package_inventory=true, gate_ref=docs/margin/evidence/AG-25,
 no_cache=false. The checkout was clean; npm ci/native setup succeeded. Normal
 CI caches were used, so this is not a no-cache-from-scratch build assertion.

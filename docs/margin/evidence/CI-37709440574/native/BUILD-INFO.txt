@@ -1,4 +1,4 @@
-commit: c43b10e9e60e8e4bf634e4304289d2b4af36484c
+commit: 607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 run: 37709440574 (attempt 1)
 no_cache: true
 rustc: rustc 1.98.1 (48a229cea 2026-09-01)

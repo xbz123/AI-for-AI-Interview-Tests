@@ -28,7 +28,7 @@ Noto Sans SC 2.004 (a subset of the official Google Fonts release, used for PDF
 export; origin and subsetting in src/font/NotoSansSC-2.004/README.md) retains
 SIL OFL.
 
-Historical SPDX attribution from checkpoints 45b11c5b and 3ac02ece follows.
+Historical SPDX attribution from checkpoints ba866c3b and b0c1048b follows.
 S18 removes these packages and their supplemental sources from the current
 candidate inventory. Original notice texts and metadata remain in those Git
 checkpoints; their presence in current licenses/manifest.json or Resources is

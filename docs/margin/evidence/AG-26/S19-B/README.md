@@ -1,6 +1,6 @@
 # S19-B: two explicitly approved metadata-MIT exceptions
 
-Baseline: `3cdb2b05`. This implements the approved evidence-policy adjustment
+Baseline: `d1e095c5`. This implements the approved evidence-policy adjustment
 only for react-remove-scroll-bar 2.3.8 and realfft 3.5.0. Neither dependency,
 runtime behavior, package lock nor Cargo lock changes. This is not a finding
 that the missing original full license/copyright notices were recovered.
@@ -47,7 +47,7 @@ normal verifier checks 989 notice references and returns
 See `checks/post-build-verification.log`. This normal candidate check now passes
 under S19-B, but cannot establish complete native-license/source coverage.
 
-Fresh no-cache CI `37856630750` subsequently passed on checkpoint `eaf759da`,
+Fresh no-cache CI `37856630750` subsequently passed on checkpoint `71ef44d9`,
 including a clean native build and independent S17 actual-package verification;
 see `../../CI-37856630750/`. All 415 notice files match. S17 still stops before
 signing, reports acceptance=false and uploads text only. Native nested notices,

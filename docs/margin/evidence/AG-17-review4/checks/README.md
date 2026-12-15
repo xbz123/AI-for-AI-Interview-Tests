@@ -1,7 +1,7 @@
 # Checks for the fourth Astra review (PLAN.md section 9)
 
-Raw outputs of the one-off checks behind the fourth round of review fixes (`4523c762`,
-`4bd2eb00`). All were run under the isolation guard. The mutation checks changed only
+Raw outputs of the one-off checks behind the fourth round of review fixes (`42820fb8`,
+`ad7ab435`). All were run under the isolation guard. The mutation checks changed only
 build output (`dist-electron/electron/*.js`, which the unit tests load, `main.js`,
 which the app runs, and the renderer bundle in `dist/assets`), never the source. Each
 mutated file was copied first, restored from the copy afterwards, and compared byte
@@ -18,4 +18,4 @@ for byte with it (`mutate.py.txt` is the replacement helper).
 | `m4-meeting-summary-always-included.storage.log` | Mutation: the meeting chat always includes the summary: with the scope denied it declares `post_call_summary`, the main process refuses ("Provider chat blocked by data scope policy: post_call_summary"), and the case fails waiting for the request |
 | `m5-flash-branch-check-removed.unit.log` | Mutation: the scope check of the second Gemini branch of `generateContentStructured` removed: the branch case fails (the static sweep alone would not catch this) |
 | `ppid-worker-match.*` | A copy of `isolationRecords()` from `run-gates.mjs` (the `.mjs.txt` file) run against made-up logs and against the real log of one guarded test run (`.real.jsonl`): a load record counts only when it comes from the process that ran the file, whose parent is the `node --test` runner started by run-node.mjs |
-| `gates-first-run-failed/` | The first gate run, on `4523c762`: the `tests` step failed in `suggestionPromptAssembly.test.mjs`, whose WhatToAnswer stub lacked the new `deniedDataScopes()` method. Fixed in `4bd2eb00`; the evidence in the parent directory is the rerun |
+| `gates-first-run-failed/` | The first gate run, on `42820fb8`: the `tests` step failed in `suggestionPromptAssembly.test.mjs`, whose WhatToAnswer stub lacked the new `deniedDataScopes()` method. Fixed in `ad7ab435`; the evidence in the parent directory is the rerun |

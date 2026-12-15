@@ -1,6 +1,6 @@
 # CI 37871598165: AG-25 packaging and S19-C, final code commit
 
-Commit `46e5c0cc`, dispatched 2026-10-09 on `macos-15` with `no_cache=true`,
+Commit `ddd7d208`, dispatched 2026-10-09 on `macos-15` with `no_cache=true`,
 `package_apps=true` and `libvips_rebuild=true` (the API reports no inputs for
 dispatch runs; the cache-free native build, the packaging steps and the libvips
 jobs only run with those inputs). All three jobs succeeded: gates 7.5 min, libvips

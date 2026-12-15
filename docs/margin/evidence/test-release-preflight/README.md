@@ -1,6 +1,6 @@
 # 测试包预检（CI 与门禁优化第一批）本地验收证据
 
-基底 `fa1677d0630423109ca49903f45efe377481ff7a`（`main` = `origin/main`），工作树 `.worktrees/claude/test-release-preflight`，分支 `claude/test-release-preflight`，改动未提交。验收口径按用户已接受的临时例外（PLAN TEST-PREFLIGHT）：两份发布相关测试通过、`git diff HEAD --check` 通过、普通单测与 [REF-09b gates-rerun-3](../REF-09b/gates-rerun-3/) 逐项比对无新增失败；最终以合入后合并提交在 `main` 上的 macOS Margin gates 成功为准（尚未运行）。
+基底 `1ba50d47d890b77780d5adb4a542f7218a0e02a7`（`main` = `origin/main`），工作树 `.worktrees/claude/test-release-preflight`，分支 `claude/test-release-preflight`，改动未提交。验收口径按用户已接受的临时例外（PLAN TEST-PREFLIGHT）：两份发布相关测试通过、`git diff HEAD --check` 通过、普通单测与 [REF-09b gates-rerun-3](../REF-09b/gates-rerun-3/) 逐项比对无新增失败；最终以合入后合并提交在 `main` 上的 macOS Margin gates 成功为准（尚未运行）。
 
 运行顺序见 [run-verify.ps1](run-verify.ps1)（任务书 3.2：定向测试 → `clean-dist,build-electron` → `--only tests` → `git diff HEAD --check`），Node 只在该进程切到便携 v26.0.0（`toolchain.txt`），系统默认是 v24.18.0。逐文件比对脚本 [compare-baseline.mjs](compare-baseline.mjs)，结果在各轮的 `baseline-compare.json`。PowerShell 5.1 写出的 `*.log` 是 UTF-16。
 
@@ -48,10 +48,10 @@ Codex gpt-6.3-astra 第四轮复核 run-5：0 个 blocker，工作流与脚本�
 
 ## 合入与主线 CI
 
-2026-12-13 经用户授权，分支提交 `6d2186a01` 由合并提交 `73cf5fb06` 合入 `main` 并推送。公开 CI Margin gates #310 在该提交上 `completed / success`（[`49140852641`](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/49140852641)）；跳过的 8 步只是手动触发时才跑的打包步骤。这次运行验证了门禁和两份发布相关测试，没有运行测试包工作流本身。之后清理了工作树和分支。
+2026-12-13 经用户授权，分支提交 `ecbf687da` 由合并提交 `3fbace3fb` 合入 `main` 并推送。公开 CI Margin gates #310 在该提交上 `completed / success`（[`49140852641`](https://github.com/xbz123/AI-for-AI-Interview-Tests/actions/runs/49140852641)）；跳过的 8 步只是手动触发时才跑的打包步骤。这次运行验证了门禁和两份发布相关测试，没有运行测试包工作流本身。之后清理了工作树和分支。
 
 ## 未验证
 
-- 工作流在 GitHub Actions 上的实际运行（取 `main` 脚本副本、预检任务、按 SHA 检出、发布前复核和 Release 状态核对）和真实测试标签的发包流程都没跑过；推送标签需单独授权。合入前 `main`（`fa1677d06`）上的脚本没有 `check-test`，所以只有合入后的 `main` 才能通过预检。
+- 工作流在 GitHub Actions 上的实际运行（取 `main` 脚本副本、预检任务、按 SHA 检出、发布前复核和 Release 状态核对）和真实测试标签的发包流程都没跑过；推送标签需单独授权。合入前 `main`（`1ba50d47d`）上的脚本没有 `check-test`，所以只有合入后的 `main` 才能通过预检。
 - 工作流 YAML 仍来自被打标签的提交，防不了故意修改工作流的提交；需要仓库对测试标签的创建权限限制，不在本批。
 - Windows 本机完整 16 步没有跑（本批不要求）。

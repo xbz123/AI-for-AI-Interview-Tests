@@ -4,7 +4,7 @@
 
 ## 范围与基线
 
-- 分支 `codex/margin-agpl-migration`，HEAD `9482439825469df77469b5b2bb2e9b8be538405d` 加未提交 S47/S48。
+- 分支 `codex/margin-agpl-migration`，HEAD `894c726fb0f24fb941ce8d22469a9b23395dc15b` 加未提交 S47/S48。
 - 审阅共享能力表及图片守卫、官方/网关身份边界、默认/会中状态、旧配置兼容、存储/IPC/preload/界面消费者、任务快照、备用与连接测试、会议结束与相关测试调整。没有扩展为整个仓库审计。
 - 审阅代码摘要 SHA256：`0d1ad041ca3f628b6c72d76a99fdeb9604d2c05aebfe0de6fdbc3ba0aadcd033`。计算范围为 `git diff HEAD --name-only` 中非 Markdown 文件，加六个新增生产/测试文件，路径排序后按 `path + NUL + bytes` 聚合。后续文档编辑不改变该摘要。
 
@@ -53,6 +53,6 @@ Claude 在原会话完成最小修复后，当前 Codex 按 code-review / test-v
 - 当前 Codex 重新运行 `node scripts/build-electron.js`：exit 0；原独立 `compatibility-probe.cjs` 通过隔离入口、精确 esbuild 白名单和 REVIEW 名称过滤：**1/1，exit 0**，live/cold 均为 `{effort:'high'}`。
 - 当前 Codex 独立复跑原五个关键套件（answerReasoning、SessionReasoningMeetingEnd、credentialTransactions、SpeechActions、ScopeLocalFallback）：**191/191，exit 0，0 skip/cancel**；`git diff --check` exit 0。复验日志在原独立审阅目录的 `p2-build.log`、`p2-probe.log`、`p2-key-tests.log`，没有覆盖原失败证据。
 - 核对修复后的原始 `gates-P2/summary.json` 与测试日志：**16/16**，单元 **1240/1240**，回答 21/21、存储 3/3、启动 2/2、挂载 16/16；无未完成单测文件或隔离拦截。此处是原始门禁复核，不冒称当前 Codex 再跑全量；这次生产修复未改界面，未重复挂载全量。
-- 复验代码摘要（沿用上文算法）：`e6d3a92692fdd84ba78fef3fa867d507615d933fa761a3b90dcdf8c054214221`。HEAD 仍为 `94824398`，S47/S48 尚未提交。
+- 复验代码摘要（沿用上文算法）：`e6d3a92692fdd84ba78fef3fa867d507615d933fa761a3b90dcdf8c054214221`。HEAD 仍为 `894c726f`，S47/S48 尚未提交。
 
 结论：原 P2 关闭；本轮修复未发现新的阻断项。真实服务字段受理、图片质量、费用、Windows 运行和安装后的用户操作仍未验证。代码验收通过不代表发布、安装或阶段 6 实机签收；后续推送/CI/安装等待明确授权。

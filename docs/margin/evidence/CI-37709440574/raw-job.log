@@ -112,7 +112,7 @@
 2026-10-08T00:46:00.5850640Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/margin-agpl-migration
 2026-10-08T00:46:00.5904600Z   origin/codex/margin-agpl-migration
 2026-10-08T00:46:00.5909600Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/margin-agpl-migration
-2026-10-08T00:46:00.5960010Z c43b10e9e60e8e4bf634e4304289d2b4af36484c
+2026-10-08T00:46:00.5960010Z 607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 2026-10-08T00:46:00.5964300Z ##[endgroup]
 2026-10-08T00:46:00.5965740Z ##[group]Determining the checkout info
 2026-10-08T00:46:00.5967620Z ##[endgroup]
@@ -124,7 +124,7 @@
 2026-10-08T00:46:01.0192340Z branch 'codex/margin-agpl-migration' set up to track 'origin/codex/margin-agpl-migration'.
 2026-10-08T00:46:01.0212200Z ##[endgroup]
 2026-10-08T00:46:01.0316930Z [command]/opt/homebrew/bin/git log -1 --format=%H
-2026-10-08T00:46:01.0390670Z c43b10e9e60e8e4bf634e4304289d2b4af36484c
+2026-10-08T00:46:01.0390670Z 607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 2026-10-08T00:46:01.0522680Z ##[group]Run # The empty extraheader keeps the checkout token from being sent to the upstream repository.
 2026-10-08T00:46:01.0523250Z [36;1m# The empty extraheader keeps the checkout token from being sent to the upstream repository.[0m
 2026-10-08T00:46:01.0523940Z [36;1mgit -c http.https://github.com/.extraheader= fetch --no-tags https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant.git \[0m
@@ -521,7 +521,7 @@
 2026-10-08T00:47:43.4790890Z   NO_CACHE: true
 2026-10-08T00:47:43.4791020Z ##[endgroup]
 2026-10-08T00:47:43.5235130Z    Compiling cidre v0.11.10
-2026-10-08T00:47:43.6564810Z commit: c43b10e9e60e8e4bf634e4304289d2b4af36484c
+2026-10-08T00:47:43.6564810Z commit: 607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 2026-10-08T00:47:43.6565180Z run: 37709440574 (attempt 1)
 2026-10-08T00:47:43.6565420Z no_cache: true
 2026-10-08T00:47:43.6565770Z rustc: rustc 1.98.1 (48a229cea 2026-09-01)
@@ -531,7 +531,7 @@
 2026-10-08T00:47:43.6567560Z native-artifact/index.darwin-arm64.node: Mach-O 64-bit dynamically linked shared library arm64
 2026-10-08T00:47:43.6646430Z ##[group]Run actions/upload-artifact@v7
 2026-10-08T00:47:43.6646660Z with:
-2026-10-08T00:47:43.6646870Z   name: margin-native-c43b10e9e60e8e4bf634e4304289d2b4af36484c
+2026-10-08T00:47:43.6646870Z   name: margin-native-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 2026-10-08T00:47:43.6647160Z   path: /Users/runner/work/_temp/native-artifact/
 2026-10-08T00:47:43.6647390Z   retention-days: 30
 2026-10-08T00:47:43.6647550Z   if-no-files-found: warn
@@ -543,14 +543,14 @@
 2026-10-08T00:47:43.8677180Z With the provided path, there will be 3 files uploaded
 2026-10-08T00:47:43.8678010Z Artifact name is valid!
 2026-10-08T00:47:43.8685090Z Root directory input is valid!
-2026-10-08T00:47:44.0788000Z Uploading artifact: margin-native-c43b10e9e60e8e4bf634e4304289d2b4af36484c.zip
+2026-10-08T00:47:44.0788000Z Uploading artifact: margin-native-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733.zip
 2026-10-08T00:47:44.0809650Z Beginning upload of artifact content to blob storage
 2026-10-08T00:47:44.5746890Z Uploaded bytes 426260
 2026-10-08T00:47:44.6135210Z Finished uploading artifact content to blob storage!
 2026-10-08T00:47:44.6135820Z SHA256 digest of uploaded artifact is f5e07dd23dafee2b1108619d5d6e2a6658e170f59414f02d11af55ee9adc1f56
 2026-10-08T00:47:44.6136280Z Finalizing artifact upload
-2026-10-08T00:47:44.8827960Z Artifact margin-native-c43b10e9e60e8e4bf634e4304289d2b4af36484c successfully finalized. Artifact ID 11520809186
-2026-10-08T00:47:44.8828890Z Artifact margin-native-c43b10e9e60e8e4bf634e4304289d2b4af36484c has been successfully uploaded! Final size is 426260 bytes. Artifact ID is 11520809186
+2026-10-08T00:47:44.8827960Z Artifact margin-native-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733 successfully finalized. Artifact ID 11520809186
+2026-10-08T00:47:44.8828890Z Artifact margin-native-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733 has been successfully uploaded! Final size is 426260 bytes. Artifact ID is 11520809186
 2026-10-08T00:47:44.8832900Z Artifact download URL: https://github.com/xbz123/Assessment-Assistant/actions/runs/37709440574/artifacts/11520809186
 2026-10-08T00:47:44.8898220Z ##[group]Run ref=$(node -e "
 2026-10-08T00:47:44.8898430Z [36;1mref=$(node -e "[0m
@@ -583,7 +583,7 @@
 2026-10-08T00:49:58.7426790Z [gates] all passed; summary: ci-evidence/summary.json
 2026-10-08T00:49:58.7502580Z ##[group]Run actions/upload-artifact@v7
 2026-10-08T00:49:58.7502780Z with:
-2026-10-08T00:49:58.7502970Z   name: margin-gates-c43b10e9e60e8e4bf634e4304289d2b4af36484c
+2026-10-08T00:49:58.7502970Z   name: margin-gates-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733
 2026-10-08T00:49:58.7503210Z   path: ci-evidence/
 2026-10-08T00:49:58.7503350Z   retention-days: 30
 2026-10-08T00:49:58.7503500Z   if-no-files-found: warn
@@ -595,14 +595,14 @@
 2026-10-08T00:49:58.9184730Z With the provided path, there will be 22 files uploaded
 2026-10-08T00:49:58.9185660Z Artifact name is valid!
 2026-10-08T00:49:58.9186060Z Root directory input is valid!
-2026-10-08T00:49:59.1988840Z Uploading artifact: margin-gates-c43b10e9e60e8e4bf634e4304289d2b4af36484c.zip
+2026-10-08T00:49:59.1988840Z Uploading artifact: margin-gates-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733.zip
 2026-10-08T00:49:59.2007480Z Beginning upload of artifact content to blob storage
 2026-10-08T00:49:59.4201190Z Uploaded bytes 48148
 2026-10-08T00:49:59.4571380Z Finished uploading artifact content to blob storage!
 2026-10-08T00:49:59.4672580Z SHA256 digest of uploaded artifact is bf89bf74123a8c8cb6bc8b3de07770a61e2083e824c531ce3ec446c901c90ee7
 2026-10-08T00:49:59.4773650Z Finalizing artifact upload
-2026-10-08T00:49:59.7682290Z Artifact margin-gates-c43b10e9e60e8e4bf634e4304289d2b4af36484c successfully finalized. Artifact ID 11521078166
-2026-10-08T00:49:59.7683300Z Artifact margin-gates-c43b10e9e60e8e4bf634e4304289d2b4af36484c has been successfully uploaded! Final size is 48148 bytes. Artifact ID is 11521078166
+2026-10-08T00:49:59.7682290Z Artifact margin-gates-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733 successfully finalized. Artifact ID 11521078166
+2026-10-08T00:49:59.7683300Z Artifact margin-gates-607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733 has been successfully uploaded! Final size is 48148 bytes. Artifact ID is 11521078166
 2026-10-08T00:49:59.7687130Z Artifact download URL: https://github.com/xbz123/Assessment-Assistant/actions/runs/37709440574/artifacts/11521078166
 2026-10-08T00:49:59.7793890Z Post job cleanup.
 2026-10-08T00:49:59.8966240Z Post job cleanup.

@@ -1,6 +1,6 @@
 # Windows 实机自动复测：test.28（2026-12-02）
 
-用户授权后，由 Claude 在本机安装 test.28（`efa18f29d`，构建 run 46827349277），通过调试端口（CDP + Playwright）操作安装版并调用真实服务。用户没有授权操作鼠标键盘，所以快捷键实际按下、鼠标穿透、中文输入法和拖选区域截图都没有测。人工勾选以 [WINDOWS-TEST-CHECKLIST](../../../WINDOWS-TEST-CHECKLIST.md) 为准。
+用户授权后，由 Claude 在本机安装 test.28（`7c9463269`，构建 run 46827349277），通过调试端口（CDP + Playwright）操作安装版并调用真实服务。用户没有授权操作鼠标键盘，所以快捷键实际按下、鼠标穿透、中文输入法和拖选区域截图都没有测。人工勾选以 [WINDOWS-TEST-CHECKLIST](../../../WINDOWS-TEST-CHECKLIST.md) 为准。
 
 ## 环境
 

@@ -1,6 +1,6 @@
 # AG-23 application log privacy
 
-Implementation and final local/CI gates passed on source `ca7ff686`;
+Implementation and final local/CI gates passed on source `edf2d649`;
 [CI 37789252078](../CI-37789252078/README.md) raw evidence was verified.
 Claude's read-only review remains pending. Dependencies were unchanged. No real
 provider, device or keychain acceptance is claimed.
@@ -23,7 +23,7 @@ Final `checks/precommit-2/`: all 15 commands exit zero, 108 completed test files
 812 tests / 807 pass / 0 fail / 5 existing skips; AG-09 6/6, storage 5/5, startup
 1/1. Raw TAP totals match the summary. The root summary/reference files are
 unchanged copies; their log paths still reference the original checks directory.
-This is a precommit run over `310b9341`, with its dirty paths recorded.
+This is a precommit run over `588901f5`, with its dirty paths recorded.
 
 The real temp startup checks main-process file/stdout/stderr and launcher/settings
 main-world console canaries with positive evidence of safe output. Its independent

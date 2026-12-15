@@ -1,7 +1,7 @@
 {
-  "baseline": "3cdb2b054c27ba8510af10864a20956bf8ad3d4e",
+  "baseline": "d1e095c58474e1124a968231523d49c6bb30f434",
   "branch": "codex/margin-agpl-migration",
-  "head": "3cdb2b054c27ba8510af10864a20956bf8ad3d4e",
+  "head": "d1e095c58474e1124a968231523d49c6bb30f434",
   "scope": "S19-B only; approved-metadata-MIT for exact react-remove-scroll-bar@2.3.8 and realfft@3.5.0; not legal/native/distribution acceptance",
   "commands": [
     {

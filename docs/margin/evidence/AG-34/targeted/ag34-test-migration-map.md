@@ -1,6 +1,6 @@
 # AG34 retired CLI test behavior map
 
-Baseline: AG33 commit 49b44e8c9e4450f8b1e5264a6f58a9db67d94cdc. Original file: electron/services/__tests__/CodexCliService.test.mjs (35 cases).
+Baseline: AG33 commit f3513ab9c83f5f5f2efb58a1cd7ef298d12ce984. Original file: electron/services/__tests__/CodexCliService.test.mjs (35 cases).
 
 Replacement names below identify executed assertions, not one-for-one semantic equivalence. Intentional changes: no executable/sandbox/discovery/process path; strict boolean instead of coercion; shared deadlines instead of independent timeout; explicit Responses completion instead of permissive plain-text/JSONL success; cancellation is a distinct task outcome instead of successful stream completion. Default fast model follows the existing startup/UI gpt-5.3-codex-spark, not the old leaf's inconsistent gpt-5.3-codex default.
 

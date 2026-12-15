@@ -1,7 +1,7 @@
 # Original-notice checkpoint: no-cache CI verification
 
-Run `37846880697`, source `17bfc6568d578d88511923039ec580b21a10a951`, succeeded
-in 6m1s. It includes the separate storage-query harness fix `f759094c`.
+Run `37846880697`, source `2f9f7d482cf3b6916fdab78cc92f791997a7e579`, succeeded
+in 6m1s. It includes the separate storage-query harness fix `2aaac3fb`.
 Inputs were no_cache=true, package_inventory=true and
 gate_ref=docs/margin/evidence/AG-26. This is a verified diagnostic checkpoint,
 not AG-26, full AG-25 or stage-2 acceptance.

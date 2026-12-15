@@ -1,9 +1,9 @@
 # CI 38090230126: stage 3 exit run (W3), failed
 
-Commit `0610e606` (W2 closed; code identical to `3e779466`), dispatched
+Commit `0b5705a6` (W2 closed; code identical to `4a234b0a`), dispatched
 2026-10-11 in the public `xbz123/margin` on `macos-15` with `package_apps=true`
 and `no_cache=false` (the native module, its toolchain, the dependencies and the
-libvips recipe did not change since `2c7f1e42`), at the user's request.
+libvips recipe did not change since `e5aa6f14`), at the user's request.
 `job-proof.json` has the run, every step's conclusion and every artifact's size
 and API digest. The run concluded **failure** after about 37 minutes.
 
@@ -24,7 +24,7 @@ unstable, then for 30 seconds a `<div>` intercepted pointer events, and the
 click timed out. Every assertion before the click passed: recovery sent nothing,
 the transcript stayed local and the failed generation metadata was kept.
 
-The click was added in `49b44e8c` (AG-33) to check that the history view marks
+The click was added in `f3513ab9` (AG-33) to check that the history view marks
 partial or timed-out output. It runs in CI here for the first time; it passes
 locally (`evidence/AG-3x-review/`, storage 5/5). The log does not name the
 intercepting element, so the cause is not known: it may be the CI window or

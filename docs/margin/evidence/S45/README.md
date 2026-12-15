@@ -1,6 +1,6 @@
 # S45 settings and independent gateways
 
-2026-10-15. Change over `dca94aef`. Claude implemented the initial UI and
+2026-10-15. Change over `cc6f932e`. Claude implemented the initial UI and
 gateway contract; the main agent completed integration tests and review repairs.
 The user explicitly chose fresh-install use with manually entered keys, without
 legacy retention, migration or compatibility requirements. No real application
@@ -65,7 +65,7 @@ Machine-specific paths in retained evidence are replaced with stable placeholder
 
 ## Delivery boundary
 
-Implementation `dd3eb703` reached both established repositories. Public run
+Implementation `ad19bad7` reached both established repositories. Public run
 [38655838677](https://github.com/xbz123/margin/actions/runs/38655838677) passed
 15/16 gates: all 1187 unit tests and all app/renderer tests passed; only G2 failed
 after its refreshed upstream pool introduced 51 exact matches. The same result
@@ -74,12 +74,12 @@ baseline method contracts. The repair registers 21 exact generic forms, without
 changing runtime source/tests or broadening exclusions. `provenance-recheck/`
 records the focused recheck. Follow-up public run
 [38657160310](https://github.com/xbz123/margin/actions/runs/38657160310) succeeded
-on `1bcd8ea07795e5b5727fb6c2e71831331932fba8`: downloaded evidence confirms
+on `94cd366db1f5415349be55357f3c211a918f4ad1`: downloaded evidence confirms
 **16/16**, **1187/1187** unit tests, answer **21/21**, storage **2/2**, startup
 **1/1**, renderer **13/13**, and the required S42 checks. The release/local
 identity checks passed; packaging, packaged launch and source-bundle steps were
 skipped as requested. This commit's application/test trees are identical to
-`dd3eb703`; the later receipt commit changes documentation only, so it does not
+`ad19bad7`; the later receipt commit changes documentation only, so it does not
 repeat testing of the same source. S45 software acceptance is complete.
 During software acceptance, no installation, packaging, release, live API call,
 personal-key read, OS permission reset or device/shared-screen acceptance was
@@ -90,7 +90,7 @@ The UI supports configuring a gateway, not a new multi-gateway management suite.
 ## User-authorized local installation (2026-10-15)
 
 The user requested installation for hands-on testing. Committed source
-`31587a4404c00f65a0ff8697a7364d7133a23431` was packaged through the existing local
+`363a91b74d2079926806b01fccd9c9c9c4bf718b` was packaged through the existing local
 identity path: Natively Local / `local.natively.desktop`, macOS arm64, ad-hoc
 signature and no publishing. Package checks passed **12/12**; the package's own
 asar and native modules passed the isolated startup smoke **10/10**. The native

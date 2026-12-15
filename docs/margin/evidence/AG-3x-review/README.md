@@ -1,6 +1,6 @@
 # Stage 3 review fixes — W2
 
-Starting commit: `832e5777`. Code commit: `3e779466`.
+Starting commit: `164e3e67`. Code commit: `4a234b0a`.
 R3-1, R3-2 and R3-5 are implemented; full local gates and the code commit's
 Windows compile gate pass. Claude closure remains pending; this is not
 phase-exit acceptance.
@@ -8,7 +8,7 @@ phase-exit acceptance.
 ## Windows compile result
 
 Public-repository run [38089471774](https://github.com/xbz123/margin/actions/runs/38089471774)
-was triggered by the push of `3e779466bb668951d9c9b6fe9fff79181bed61dc` and
+was triggered by the push of `4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66` and
 completed successfully. `windows-compile/run.json` records the exact commit,
 event and every step result; `job.log` retains the job output with only the
 runner workspace path normalized. Dependency installation, both typechecks,

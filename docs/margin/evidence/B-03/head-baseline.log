@@ -1,4 +1,4 @@
-## build-electron (HEAD b3303bbf0, fix reverted)
+## build-electron (HEAD 6289a6f01, fix reverted)
 $ node scripts/build-electron.js
 [build-electron] Done in 4919ms
 exit=0

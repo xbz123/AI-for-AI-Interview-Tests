@@ -1,5 +1,5 @@
 # Which compiler built the Rust part of the rebuilt libvips-cpp (Claude, 2026-10-10)
-# old: run 38004311007 (9ef2ed4a), new: run 38042681414 (7153aa07); libvips-cpp.8.17.3.dylib from each libvips artifact
+# old: run 38004311007 (873b4016), new: run 38042681414 (f4398234); libvips-cpp.8.17.3.dylib from each libvips artifact
 
 ## old
 sha256 64bcfea76e4b0668fac91da7b8000a556bbe3b3155ed50af856c791fb455c65e

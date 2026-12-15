@@ -1,9 +1,9 @@
 {
   "startedAt": "2026-10-07T21:22:48.967Z",
-  "head": "e9b25ec3d4ece9522d6b497a5c096a250702534f",
+  "head": "59eafca3bf0021af1c9bbdd2afa970164e4562d5",
   "uncommittedPaths": 19,
   "reference": "docs/margin/evidence/AG-17",
-  "note": "AG-17 review fixes (Astra findings 1-5) on top of e9b25ec3, uncommitted tree",
+  "note": "AG-17 review fixes (Astra findings 1-5) on top of 59eafca3, uncommitted tree",
   "steps": [
     {
       "id": "clean-dist",

@@ -1,6 +1,6 @@
 # 音频监测清理接口重构（2026-10-18）
 
-基线 `7217c23c`，分支 `codex/margin-agpl-migration`，本地验收通过。对应 [审阅 2026-10-15 第 3 项](../../REVIEW-2026-10-15.md)。这是接口重构，不是已复现缺陷的修复；停止、设备切换、初始化中止原本都经 `MeetingAudioPipeline.destroy`。
+基线 `b5e24f08`，分支 `codex/margin-agpl-migration`，本地验收通过。对应 [审阅 2026-10-15 第 3 项](../../REVIEW-2026-10-15.md)。这是接口重构，不是已复现缺陷的修复；停止、设备切换、初始化中止原本都经 `MeetingAudioPipeline.destroy`。
 
 ## 改动
 

@@ -4,7 +4,7 @@
 
 ## 环境
 
-- HEAD：`b3303bbf0593c675811b8b9981bdef963d54a54b`（分支 `claude/refactor-audit`，等于 origin/main；开始时工作树干净）
+- HEAD：`6289a6f01423be675c7b868b567cb84a2ea245a0`（分支 `claude/refactor-audit`，等于 origin/main；开始时工作树干净）
 - Windows 11 Enterprise 10.0.26200，未开开发者模式
 - Node v26.0.0、npm 11.12.1（`$LOCALAPPDATA/margin-tools/node-v26.0.0-win-x64`，只加在命令进程的 PATH 前面）、git 2.55.0.windows.2
 - 未设置 `MARGIN_APP_VARIANT`、`CI`、`GITHUB_ACTIONS`，身份默认解析为 `temp`（`scripts/margin/app-identity.cjs:11`）；运行后真实 `%APPDATA%\Margin`、`%APPDATA%\temp` 的修改时间均早于本次运行。
@@ -73,7 +73,7 @@ Electron 套件：regression 24 个（vite 后为“overlay 帧数”超时，�
 
 ## 已有失败
 
-本 worktree 相对 origin/main 无改动，以上全部失败都是基线（`b3303bb`）在这台 Windows 机器上已有的。没有发现可判定为“代码真实失败”的测试失败；navigationPolicy 的失败可能对应 Windows 上的真实缺陷（推断，未验证）。
+本 worktree 相对 origin/main 无改动，以上全部失败都是基线（`6289a6f`）在这台 Windows 机器上已有的。没有发现可判定为“代码真实失败”的测试失败；navigationPolicy 的失败可能对应 Windows 上的真实缺陷（推断，未验证）。
 
 ## 其他观察
 

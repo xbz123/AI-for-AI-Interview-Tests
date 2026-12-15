@@ -1,7 +1,7 @@
 # AG33 implementation test migration and evidence
 
 Workspace: `<repo>`
-Baseline: `060061497153de763c90e65b3f95c4bec909e76f` (AG32).
+Baseline: `5f8c1f80886517f9d37943c3967e242014252494` (AG32).
 This record covers local implementation checks, not CI or real credential/provider/device verification.
 
 ## Preserved and migrated checks

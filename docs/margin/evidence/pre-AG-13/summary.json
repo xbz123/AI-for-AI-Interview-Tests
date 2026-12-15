@@ -3,7 +3,7 @@
   "head": "2100479091bfa513383c18b2494f6297f0571356",
   "uncommittedPaths": 1,
   "reference": null,
-  "note": "Reference for AG-13: the tree of fdf9cd7c (git archive into a throwaway local repo so git ls-files works), with the runner from the AG-13 commit (clean dist, one process per test file, path normalization) and node_modules linked from the worktree. provenance and diff-check need the real history and were 0 hits / clean on fdf9cd7c itself; storage is new in AG-13.",
+  "note": "Reference for AG-13: the tree of f163642f (git archive into a throwaway local repo so git ls-files works), with the runner from the AG-13 commit (clean dist, one process per test file, path normalization) and node_modules linked from the worktree. provenance and diff-check need the real history and were 0 hits / clean on f163642f itself; storage is new in AG-13.",
   "steps": [
     {
       "id": "clean-dist",

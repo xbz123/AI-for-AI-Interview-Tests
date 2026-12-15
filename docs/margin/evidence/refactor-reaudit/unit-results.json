@@ -1,6 +1,6 @@
 {
   "gates": {
-    "head": "dacf3762273e008f6311dccf930ce06c80d54bbe",
+    "head": "d8163480e25d7c3be89301efc663d245c7e279e7",
     "command": "node scripts/margin/run-gates.mjs --only tests --out .reaudit-tmp/gates",
     "exit": 1,
     "startedAt": "2026-12-12T13:19:47.309Z",
@@ -27,7 +27,7 @@
     ]
   },
   "full": {
-    "head": "dacf3762273e008f6311dccf930ce06c80d54bbe",
+    "head": "d8163480e25d7c3be89301efc663d245c7e279e7",
     "command": "node scripts/margin/run-gates.mjs --out .reaudit-tmp/full",
     "exit": 1,
     "startedAt": "2026-12-12T13:21:23.035Z",

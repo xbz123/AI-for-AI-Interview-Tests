@@ -1,6 +1,6 @@
 # S42-04 prepared retry and visible-answer acceptance
 
-2026-10-13; source baseline `7c9f5b85` plus this ticket. Astra implemented
+2026-10-13; source baseline `49df4e0f` plus this ticket. Astra implemented
 the initial changes during Claude's quota limit. Claude Opus 5.5 medium / auto
 continued after a serial handoff, fixed the superseded-capture race and supplied
 the preparation-revocation repair. The main agent reviewed the full diff,
@@ -61,7 +61,7 @@ test left its HTTP 400 script active for later cases. Its own `finally` now
 restores that fixture. Both subsequent full runs passed renderer 20/20.
 Machine-specific paths in published evidence are normalized.
 
-Commit `7915b627a736ba66867cc47e527974a594d59a1a` is on both project repositories.
+Commit `c0c04280983852ad6678f71135e5cc67c2a5624a` is on both project repositories.
 Public [CI 38394532024](https://github.com/xbz123/margin/actions/runs/38394532024)
 completed successfully on that exact commit. Full gates, required-test evidence
 and the no-packaging release-identity check all pass; the receipt is

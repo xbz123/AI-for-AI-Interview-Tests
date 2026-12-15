@@ -1,6 +1,6 @@
 # GATEWAY-MODEL-LIST · 网关模型下拉显示全部已拉取的模型
 
-分支 `claude/gateway-model-list`，基于 `main` `a1b45adfa`。2026-12-06 在本机 Windows 11 上运行。
+分支 `claude/gateway-model-list`，基于 `main` `4709a4ff0`。2026-12-06 在本机 Windows 11 上运行。
 
 ## 问题
 
@@ -31,7 +31,7 @@
 
 ## 公开 CI 第一次失败
 
-合入 `main`（`df2354b3b`）后公开 CI [47619954206](https://github.com/xbz123/margin/actions/runs/47619954206) 只有 `tests` 步失败：`electron/margin/__tests__/gateEvidence.test.mjs` 要求 `scripts/margin/gate-evidence.mjs` 里 `outbound-renderer` 的用例数 pin 等于套件里顶层 `test(` 的个数，新增用例后套件是 16 个，pin 还是 15。原因是提交前只跑了改到的测试文件，没跑门禁的全量 `tests` 步。修复：pin 改为 16，`gateEvidence.test.mjs` 里相应数字顺移（含义不变，没放宽），`docs/margin/OUTBOUND.md` 里原本就过时的 “17” 改为 16。复核：`gateEvidence.test.mjs` 7/7 通过；本机 `run-gates.mjs --only tests` 1394 个用例 1380 通过、2 跳过、12 失败，失败清单和本机符号链接 EPERM 基线逐条一致。
+合入 `main`（`1afb818b2`）后公开 CI [47619954206](https://github.com/xbz123/margin/actions/runs/47619954206) 只有 `tests` 步失败：`electron/margin/__tests__/gateEvidence.test.mjs` 要求 `scripts/margin/gate-evidence.mjs` 里 `outbound-renderer` 的用例数 pin 等于套件里顶层 `test(` 的个数，新增用例后套件是 16 个，pin 还是 15。原因是提交前只跑了改到的测试文件，没跑门禁的全量 `tests` 步。修复：pin 改为 16，`gateEvidence.test.mjs` 里相应数字顺移（含义不变，没放宽），`docs/margin/OUTBOUND.md` 里原本就过时的 “17” 改为 16。复核：`gateEvidence.test.mjs` 7/7 通过；本机 `run-gates.mjs --only tests` 1394 个用例 1380 通过、2 跳过、12 失败，失败清单和本机符号链接 EPERM 基线逐条一致。
 
 ## 没覆盖的
 

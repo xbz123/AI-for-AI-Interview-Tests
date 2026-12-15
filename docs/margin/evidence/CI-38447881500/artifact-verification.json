@@ -1,35 +1,35 @@
 {
   "run": 38447881500,
-  "commit": "aaf9b0711515fa92032e1698dd42fa8e81fac648",
+  "commit": "3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
   "passed": true,
   "artifactDigestsVerified": [
     {
       "id": 11840266658,
-      "name": "margin-gates-aaf9b0711515fa92032e1698dd42fa8e81fac648",
+      "name": "margin-gates-3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
       "digest": "sha256:5a9b5d21d371034c33acf8c3c8e4b8835ba447fa99f5e06c812bfe2565386d5d",
       "size_in_bytes": 71527
     },
     {
       "id": 11840221730,
-      "name": "margin-source-aaf9b0711515fa92032e1698dd42fa8e81fac648",
+      "name": "margin-source-3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
       "digest": "sha256:62dfd29021500bc095b109a89ae66b513f76a91778d771c7198c7638a51718c2",
       "size_in_bytes": 210953891
     },
     {
       "id": 11840091974,
-      "name": "margin-app-temp-aaf9b0711515fa92032e1698dd42fa8e81fac648",
+      "name": "margin-app-temp-3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
       "digest": "sha256:3a1c20ff470f550a2302a6fc4ad79f13005c81e93192a413dfe4486ce0242ee8",
       "size_in_bytes": 288386334
     },
     {
       "id": 11839877062,
-      "name": "margin-app-release-aaf9b0711515fa92032e1698dd42fa8e81fac648",
+      "name": "margin-app-release-3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
       "digest": "sha256:8efbd3cdd47da4b957824bb7a2426400e253565cfdcfbe96d308fae2637d7726",
       "size_in_bytes": 29669
     },
     {
       "id": 11839187024,
-      "name": "margin-native-aaf9b0711515fa92032e1698dd42fa8e81fac648",
+      "name": "margin-native-3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
       "digest": "sha256:455df39fcbb5caa3fcbf7469df40b85bdecd18952579970a2b3648337bce945e",
       "size_in_bytes": 718280
     }
@@ -37,7 +37,7 @@
   "builds": {
     "native": {
       "fields": {
-        "commit": "aaf9b0711515fa92032e1698dd42fa8e81fac648",
+        "commit": "3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
         "run": "38447881500 (attempt 1)",
         "no_cache": "false",
         "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
@@ -61,7 +61,7 @@
     },
     "temp": {
       "fields": {
-        "commit": "aaf9b0711515fa92032e1698dd42fa8e81fac648",
+        "commit": "3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
         "run": "38447881500/1",
         "variant": "temp",
         "name": "temp",
@@ -77,7 +77,7 @@
     },
     "source": {
       "fields": {
-        "commit": "aaf9b0711515fa92032e1698dd42fa8e81fac648",
+        "commit": "3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29",
         "run": "38447881500/1"
       },
       "files": [

@@ -3,37 +3,37 @@
     {
       "digest": "sha256:08fd87d257c7a39da6008fafd0bc7ec10718f687f446edd63c011dc96adae919",
       "expires_at": "2026-10-25T18:12:24Z",
-      "name": "margin-app-release-fb66accee5029e0850c6772c939513882f9492a4",
+      "name": "margin-app-release-2b3b83ad536aac5bb0b586542f52bffa8c4981af",
       "size_in_bytes": 29693
     },
     {
       "digest": "sha256:05b9aa74a5b5b802e17c512d90fdf2ddffd84d5c9d8c3868dc6b8c538aa35b2d",
       "expires_at": "2026-10-25T18:12:21Z",
-      "name": "margin-app-temp-fb66accee5029e0850c6772c939513882f9492a4",
+      "name": "margin-app-temp-2b3b83ad536aac5bb0b586542f52bffa8c4981af",
       "size_in_bytes": 287963130
     },
     {
       "digest": "sha256:aac1081fd064524fba987fb100feb464e180f9b3a9b61a42693241877e54c1dd",
       "expires_at": "2026-11-10T18:12:28Z",
-      "name": "margin-gates-fb66accee5029e0850c6772c939513882f9492a4",
+      "name": "margin-gates-2b3b83ad536aac5bb0b586542f52bffa8c4981af",
       "size_in_bytes": 62253
     },
     {
       "digest": "sha256:7b36d8255f6644c63e76111dbbeada3d78f548ef000095bd29c0e72360d7b18b",
       "expires_at": "2026-11-10T18:06:26Z",
-      "name": "margin-native-fb66accee5029e0850c6772c939513882f9492a4",
+      "name": "margin-native-2b3b83ad536aac5bb0b586542f52bffa8c4981af",
       "size_in_bytes": 718278
     },
     {
       "digest": "sha256:b5d729c0e1cdca0c6b8a72d090e2033fa254d75ce9434eafaeebed3e4ff714d6",
       "expires_at": "2026-11-10T18:12:25Z",
-      "name": "margin-source-fb66accee5029e0850c6772c939513882f9492a4",
+      "name": "margin-source-2b3b83ad536aac5bb0b586542f52bffa8c4981af",
       "size_in_bytes": 210014642
     }
   ],
   "run": {
     "id": 38162294825,
-    "head_sha": "fb66accee5029e0850c6772c939513882f9492a4",
+    "head_sha": "2b3b83ad536aac5bb0b586542f52bffa8c4981af",
     "head_branch": "codex/margin-agpl-migration",
     "event": "workflow_dispatch",
     "status": "completed",

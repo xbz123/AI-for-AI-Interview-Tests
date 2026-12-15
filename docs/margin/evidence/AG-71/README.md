@@ -2,7 +2,7 @@
 
 **最新结论（Codex，2026-10-23）**：两项P2已独立复验关闭，本地整改/验证通过；Windows runner及双平台新原生构建、实机验收未完成，AG-72不放行。见[独立复验](independent-review.md)。下文保留实现者各轮历史报告。
 
-2026-10-23，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（基线 `db992097`），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG71/`、`gates-AG71/`），完整报告 `result-AG71.txt`。本页只是摘要，**不是独立验收**。
+2026-10-23，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（基线 `c1574bae`），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG71/`、`gates-AG71/`），完整报告 `result-AG71.txt`。本页只是摘要，**不是独立验收**。
 
 ## 调用链与缺口
 
@@ -25,7 +25,7 @@ WASAPI 回采（`native-module/src/speaker/windows.rs`）→ `lib.rs` 的 `Syste
 - Windows x64 MSVC `cargo check`（lib 与 `--tests`）：exit 0，0 警告；基线同样 0。使用 `/private/tmp` 下的官方 rust-std 1.98.1 sysroot；webrtc-vad 的 C 头和 `lib.exe` 用存根，只做类型检查，不产出可加载二进制。
 - WASAPI 辅助模块单元测试 7/7；4 个变异（忽略静音标志、不封顶、不累积余数、信任帧数）均被测出。
 - 新测试 `CaptureNativeErrorReleasesHandle` 修复前 4/4 失败，修复后 4/4 通过。Windows 隔离测试 4/4；去掉扩展名查找后 2 项失败。
-- 本地门禁（跳过 4 个需要 Electron 二进制的步骤）：12 步中 11 步 exit 0，provenance 0 命中。`tests` 共 136 个文件 1249/1249 通过、0 失败，但被判失败：10 个文件在缺少 Electron 二进制时尝试 `Downloading Electron binary`，访问 github.com:443 被隔离拦截。属环境原因，与 `local-ci-9af26551/gates-first-failed` 相同。
+- 本地门禁（跳过 4 个需要 Electron 二进制的步骤）：12 步中 11 步 exit 0，provenance 0 命中。`tests` 共 136 个文件 1249/1249 通过、0 失败，但被判失败：10 个文件在缺少 Electron 二进制时尝试 `Downloading Electron binary`，访问 github.com:443 被隔离拦截。属环境原因，与 `local-ci-097192dd/gates-first-failed` 相同。
 - 全 crate 的 Mac `cargo test` 无法执行（`cidre` 需要 Xcode，D5）。Mac 原生模块精确复制自已验收工作树，sha256 `71f9cf8e…fb2603`。
 
 ## Codex 复验第 1 轮的修复（review-1，实现者自报）

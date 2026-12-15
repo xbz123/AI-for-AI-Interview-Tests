@@ -1,7 +1,7 @@
 # AG-26 SPDX notice-binding checkpoint
 
 Status: two exact-version notice gaps closed; AG-26 and stage 2 remain blocked.
-This follow-up is based on `2408135f`, after S17 diagnostic CI `37829181248`.
+This follow-up is based on `ea1a3a8c`, after S17 diagnostic CI `37829181248`.
 It changes only notice sources, original texts, attribution and documentation.
 No dependency, collector, runtime, package hook or workflow logic changed.
 

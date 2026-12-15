@@ -1,7 +1,7 @@
 # Independent WIP review receipt
 
 The separate gpt-6-astra read-only reviewer inspected the final application/test
-diff against `987fd6ef` and the retained raw test/mutation output. This receipt
+diff against `c29d9d7b` and the retained raw test/mutation output. This receipt
 transcribes the review response, not a claim of clean-tree or CI acceptance.
 
 - No unresolved Standards or Spec finding in the reviewed WIP.
@@ -22,7 +22,7 @@ transcribes the review response, not a claim of clean-tree or CI acceptance.
   cancellation ended normally. This is a reviewer-reported supplemental check;
   no raw log was retained, so the repository's runnable tests remain primary.
 
-Reviewed diff fingerprint (`git diff 987fd6ef -- electron src tests scripts | shasum -a 256`):
+Reviewed diff fingerprint (`git diff c29d9d7b -- electron src tests scripts | shasum -a 256`):
 `564e1bedacced0744bb6b3936fef1724b079f2c7361f173bbac785be7b402b7b`.
 Vision source SHA-256:
 `559439ae4beb2a214c12f291ce884cf658d3bbf72d087ee899bd0d32a6ef7b4a`.

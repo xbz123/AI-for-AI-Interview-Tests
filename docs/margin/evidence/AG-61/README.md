@@ -1,6 +1,6 @@
 # AG-61 window preferences and shortcuts
 
-2026-10-13. Baseline `968ea59d` plus the AG-61 working diff. This is a ticket
+2026-10-13. Baseline `b4ea405c` plus the AG-61 working diff. This is a ticket
 record, not phase-6 exit, real-machine acceptance or permission to release.
 
 ## Scope
@@ -66,7 +66,7 @@ rerun successfully. Initial failures are retained in the working-run evidence;
 they are not counted as passing results. Machine-specific prefixes in the final
 generated logs are normalized without altering commands' outcomes or counts.
 
-Local code acceptance is complete. Commit `ffc08ab1c92604992e116004f0a3b88f041cc0f3`
+Local code acceptance is complete. Commit `8162b3e1c23202ba3de24162538ad2e4bc9ba8f5`
 is pushed and verified on both repositories' migration branches. Public ticket
 [CI 38472041728](https://github.com/xbz123/margin/actions/runs/38472041728)
 completed successfully on that SHA with `gate_ref=docs/margin/evidence/AG-61`,

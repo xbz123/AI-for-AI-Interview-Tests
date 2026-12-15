@@ -1,4 +1,4 @@
-## helperWindowStartUrl (before fix, HEAD b3303bbf0)
+## helperWindowStartUrl (before fix, HEAD 6289a6f01)
 $ node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000 electron/margin/__tests__/helperWindowStartUrl.test.mjs
 ✖ darwin: a packaged app started with NODE_ENV=development still loads the bundled page in all five windows (571.0771ms)
 ✔ darwin: an unpackaged development run loads the dev server in all five windows (251.9977ms)

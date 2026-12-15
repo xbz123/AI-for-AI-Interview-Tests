@@ -1,6 +1,6 @@
 # Original notices: seven missing-text entries closed, distribution not accepted
 
-Base: `ec1385c0d913fffe4c6a1cc8af1ce66fd9669f0a`. This supplement changes
+Base: `3764732685f87d73324f3134a4b5f0c58c2ff35f`. This supplement changes
 license inputs, generated inventory/texts and provenance documentation, not
 dependencies, lockfiles, production code, collector rules or license thresholds.
 It adds 32 supplemental sources, 20 license-only input containers and 28 distinct
@@ -56,7 +56,7 @@ copies redact local path prefixes only, with hashes in
 `checks/gates-log-redactions.json`. Subsequent diagnosis/verification must be
 recorded separately, not overwrite this first result.
 
-The separate `f759094c` correction (`../storage-query/`) reuses the existing bounded startup
+The separate `2aaac3fb` correction (`../storage-query/`) reuses the existing bounded startup
 read to return userData along with the guard status. It removes only the extra
 unguarded dbPath lookup from the storage test, not the sandbox assertion or any
 storage operation. Raw CDP evidence identifies `Promise was collected`, which
@@ -81,7 +81,7 @@ marker length to eight; no licensing byte, collector rule or other source-file
 check changes. All 49 newly staged notice/input files independently match their
 verified working bytes. The final staged check must pass before the commit.
 
-The submitted checkpoint `17bfc656` subsequently passed no-cache CI
+The submitted checkpoint `2f9f7d48` subsequently passed no-cache CI
 `37846880697`; see `../../CI-37846880697/` for exact-source gates, native build,
 downloaded text artifacts and package-byte verification. Its formed temp app
 contains all 28 new original texts and still fails normal verification for three

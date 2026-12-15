@@ -1,6 +1,6 @@
 # S42-01 domestic speech configuration acceptance
 
-2026-10-13; source baseline `a5b7c75a` plus this ticket. Claude Opus 5.5 medium
+2026-10-13; source baseline `d0afd8eb` plus this ticket. Claude Opus 5.5 medium
 implemented the configuration slice in auto mode; the main agent independently
 reviewed production callers, bridge types, persistence, UI and tests and repaired
 the findings below. No real STT, credential, audio device or installed app used.
@@ -32,7 +32,7 @@ Review and evidence:
   with reasons. No dependency, test skip or excluded-source expansion.
 
 Public CI [38335634377](https://github.com/xbz123/margin/actions/runs/38335634377)
-passed on `a790e320859f0ef02b4cf67c8fbcdfe1beefb79b`, including required-check and
+passed on `43c2cdc75dd0a1103c97ad0c48951d4be7ab2d2f`, including required-check and
 release-identity contract verification. See `ci-result.json`. No packaging or release.
 
 Generated evidence normalizes repository/account/temp prefixes and the Node binary

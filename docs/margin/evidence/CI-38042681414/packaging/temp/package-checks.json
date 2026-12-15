@@ -227,6 +227,6 @@
     "artifactRun": "38042681414 (attempt 1)",
     "upstreamCopy": "/Users/runner/work/_temp/libvips-upstream/libvips-cpp.8.17.3.dylib"
   },
-  "commit": "7153aa073f0ae7ee4264fc5be690bbf5a83a1bdc",
+  "commit": "f4398234b6c7de75c9ca6ebc9059e5eceff4aa50",
   "run": "38042681414/1"
 }

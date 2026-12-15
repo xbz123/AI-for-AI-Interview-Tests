@@ -1,7 +1,7 @@
 # First S17 CI diagnostic attempt: source gate rejected
 
 - Run: 37824733686, attempt 1, workflow_dispatch.
-- Source checkpoint: c49fb86d3de16d004ec5f27ee877ddd026200127; clean checkout.
+- Source checkpoint: 854868df1706c7d5be573bcb70ae745a9f0aa313; clean checkout.
 - Inputs: package_inventory=true, gate_ref=docs/margin/evidence/AG-25,
   no_cache=false. This is not a no-cache native-rebuild claim.
 - npm ci and native setup succeeded. Of the 16 gates, 15 exited zero; only
@@ -18,7 +18,7 @@
   the gate-text evidence below; the diagnostic upload had no files and created
   no artifact. A green upload step label is not proof of artifact creation.
 
-Downloaded artifact 11570853276, `margin-gates-c49fb86d3de16d004ec5f27ee877ddd026200127`:
+Downloaded artifact 11570853276, `margin-gates-854868df1706c7d5be573bcb70ae745a9f0aa313`:
 54,630 bytes; ZIP SHA-256
 `6d80aa53528326d7bf7828e17d9f235341da8b606a2a14f028df5393d0779275`, matching
 the API digest. All 23 entries were checked before extraction: regular relative

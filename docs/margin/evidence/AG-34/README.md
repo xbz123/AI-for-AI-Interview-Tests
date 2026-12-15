@@ -1,6 +1,6 @@
 # AG-34 — read-only Codex login source
 
-Starting commit: `49b44e8c9e4450f8b1e5264a6f58a9db67d94cdc`.
+Starting commit: `f3513ab9c83f5f5f2efb58a1cd7ef298d12ce984`.
 Implementation and full local gates pass. Claude review and phase-exit
 acceptance remain pending; this is not real-service verification.
 
@@ -108,7 +108,7 @@ not launch Electron inside the default sandbox. Both failures remain recorded.
 The subsequent runs used normal GUI permission while retaining the X2 guard,
 synthetic HOME, temp identity, fake keychain and no external service access.
 
-No manual ticket CI was triggered. Code and evidence commit `b1ed9fe3` is on the
-private remote; the public branch remains at `49b44e8c` pending explicit approval
+No manual ticket CI was triggered. Code and evidence commit `3f74d6e6` is on the
+private remote; the public branch remains at `f3513ab9` pending explicit approval
 for this upload. The phase-exit packaging run also awaits the S12/S27 prompt
 decision so the single exit build can use the settled source.

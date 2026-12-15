@@ -1,6 +1,6 @@
 # AG-31 — four protocols and explicit compatible targets
 
-Starting commit: `bcd7ebf5fb2c7a68ded818c616cd9bb786553819` on
+Starting commit: `28dfb52ae97321b766dfdbfb035917ab9a2368f9` on
 `codex/margin-agpl-migration`. This is ticket evidence, not phase-3 exit or
 independent-review approval.
 

@@ -1,6 +1,6 @@
 // Margin answer regression suite, rebuilt on tests/margin/regression-harness.mjs
 // (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, W2; replaced the previous suite in W5). Same
-// scenarios as the previous version of this file (PLAN.md AG-09, at commit 31ba5a3ea)
+// scenarios as the previous version of this file (PLAN.md AG-09, at commit b34bce209)
 // except the SQLite round trip (moved to tests/margin/meeting-storage.test.mjs) and S50
 // (deleted). "old line N" below is a line number in that previous version. Two cases marked
 // "New" close coverage gaps the previous version had.

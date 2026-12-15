@@ -1,6 +1,6 @@
 # S26 local gates
 
-Claude, 2026-10-10, on `a9b50edd` (CI 38052543358 records, the provenance
+Claude, 2026-10-10, on `951fcf23` (CI 38052543358 records, the provenance
 allowlist entry for upstream `ea316087`, and the S26 trimming) against AG-26,
 under the X2 guard: 16/16 exit 0; 110 files, 843 tests, 838 pass, 0 fail, 5
 skips; provenance 0 hits. Against the 853 tests of runs 38042681414 and

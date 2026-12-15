@@ -1,7 +1,7 @@
 # Stage 5 technical exit: passed
 
 2026-10-13. [Public CI run 38447881500](https://github.com/xbz123/margin/actions/runs/38447881500)
-completed successfully on `aaf9b0711515fa92032e1698dd42fa8e81fac648`.
+completed successfully on `3529f81ef9c3ef2ff3b50df55e3f2048d4e90d29`.
 Inputs: `gate_ref=docs/margin/evidence/S42-04`, `no_cache=false`, `package_apps=true`.
 The reference selects historical comparison evidence, not a substitute for the
 current run. The sole job and every step passed (12m37s).

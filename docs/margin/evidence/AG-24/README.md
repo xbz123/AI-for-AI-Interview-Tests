@@ -1,6 +1,6 @@
 # AG-24 outbound boundaries and S16
 
-Implementation and final local/CI gates passed on source `a623e3f7`;
+Implementation and final local/CI gates passed on source `823c30e9`;
 [CI 37811351032](../CI-37811351032/README.md) raw evidence was verified.
 Claude's read-only review remains pending. [OUTBOUND.md](../../OUTBOUND.md) inventories current
 transports, explicit configuration sources and retained limitations.
@@ -33,7 +33,7 @@ either redirect hop; no real OAuth or provider service was exercised.
 files, 864 tests / 859 pass / 0 fail / 5 existing skips. Raw TAP totals match.
 AG-09 6/6, storage 5/5, startup 1/1 and outbound renderer 1/1 passed. Root
 summary/reference files are unchanged copies and retain original log paths.
-This precommit run records dirty paths over `f7598036`, not a clean commit.
+This precommit run records dirty paths over `a776eb13`, not a clean commit.
 
 Earlier evidence is retained: cache-before-scope failure; URL construction and
 test-fixture corrections; restricted renderer launches; initial Google boundary

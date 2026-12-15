@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "commit": "0610e60619db4e74301f0ad1ac44b28b1d99dc5e",
+  "commit": "0b5705a629a5d7777a2de8cd53e775bb93b45403",
   "run": "38090230126/1",
   "cleanTree": true,
   "trackedChanges": [],
@@ -16,7 +16,7 @@
   "scope": "CI workflow corresponding-source artifact for this commit; not a lasting source offer or legal verdict.",
   "files": [
     {
-      "path": "app-0610e60619db4e74301f0ad1ac44b28b1d99dc5e.tar.gz",
+      "path": "app-0b5705a629a5d7777a2de8cd53e775bb93b45403.tar.gz",
       "bytes": 123091087,
       "sha256": "349ad461099e35549d66bc015de44989ff6f285917ffb67662179e8d4753ab59",
       "kind": "app",
@@ -5119,8 +5119,8 @@
     "note": "Electron is shipped unmodified from its release; its full source and Chromium build system are at the URLs above. ffmpeg is the LGPL library inside it (libffmpeg.dylib) and is included here with Electron's patch."
   },
   "libvips": {
-    "artifact": "margin-libvips-sources-0610e60619db4e74301f0ad1ac44b28b1d99dc5e",
-    "binary": "margin-libvips-0610e60619db4e74301f0ad1ac44b28b1d99dc5e",
+    "artifact": "margin-libvips-sources-0b5705a629a5d7777a2de8cd53e775bb93b45403",
+    "binary": "margin-libvips-0b5705a629a5d7777a2de8cd53e775bb93b45403",
     "recipe": "https://github.com/lovell/sharp-libvips/tree/20b5e899954907a3039d6e3d4c200aaa0ec52c4c",
     "note": "corresponding source of the libvips-cpp this package ships (S22): the recipe archive, every archive and patch it downloaded with manifest.tsv, and the crates compiled for librsvg with its Cargo.lock; the build log and the built tarball are in the binary artifact"
   },

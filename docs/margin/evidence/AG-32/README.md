@@ -1,6 +1,6 @@
 # AG-32 — one logical generation budget
 
-Starting commit: `85cade1cb18a532b56cc30b12d76f8766f2110ae`.
+Starting commit: `4fb4a77cd786ce5fe36e5781e8a4d89f8dcf421b`.
 Implementation and local checks are complete; Claude review and phase-3 exit
 acceptance remain separate.
 

@@ -4,7 +4,7 @@ On 2026-10-09 the user instructed that this native-source follow-up remain
 unchanged and be handed to Claude after the current S19-B verification. No
 canvas rebuild, replacement, upstream contact, inventory change or native build
 was performed. The reports here preserve read-only findings, not an implemented
-source bundle or a legal compliance verdict. S19-B's verified code is `eaf759da`
+source bundle or a legal compliance verdict. S19-B's verified code is `71ef44d9`
 with CI `37856630750`; the handoff adds documentation only.
 
 ## Established inputs and limits

@@ -1,6 +1,6 @@
 # S42-05 local acceptance
 
-2026-10-13. Source baseline `935f90a3` plus the S42-05 workflow, evidence checker,
+2026-10-13. Source baseline `05103fc2` plus the S42-05 workflow, evidence checker,
 three synthetic self-tests and exact generic-idiom provenance entries. No product
 STT, prompt, recording, retry or platform behavior changed in this ticket.
 
@@ -23,7 +23,7 @@ Local checks:
   completed real output, not only the synthetic fixtures.
 - `git diff --check`: pass.
 
-The main agent also checked the pending AG-51 repair (`ccee35dd..935f90a3`):
+The main agent also checked the pending AG-51 repair (`f37699b7..05103fc2`):
 removed library calls have no surviving consumers, scene guidance has one append
 site, explicit empty system instructions remain empty, and both real chat IPC
 paths retain data-scope rejection. Current guarded consumer and renderer tests
@@ -35,6 +35,6 @@ generated logs are normalized for publication. Outcomes, counts, test content an
 source commit are unchanged. No real service, credential, audio or display was used.
 
 Public CI: run [38333829717](https://github.com/xbz123/margin/actions/runs/38333829717)
-succeeded on `a5b7c75ab8d80c55a555ecbb72b35f3cc30a0bfb`, including the required-check
+succeeded on `d0afd8ebaa3d7519292d87719719691ad6816e51`, including the required-check
 and release-identity contract steps. See `ci-result.json`. `no_cache=false`,
 `package_apps=false`; packaging, release and real-service checks were not run.

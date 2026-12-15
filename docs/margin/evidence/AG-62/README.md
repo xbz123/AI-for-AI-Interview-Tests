@@ -1,6 +1,6 @@
 # AG-62 setup guidance and documentation — partial ticket
 
-2026-10-13. Source baseline `ffc08ab1` plus the AG-62 working diff. This record
+2026-10-13. Source baseline `8162b3e1` plus the AG-62 working diff. This record
 covers onboarding and documentation only. The formal-identity restriction and
 Mac packaging remain awaiting explicit decisions; neither the whole ticket nor
 phase 6 is signed off by completing this slice.
@@ -50,7 +50,7 @@ exclusions and isolation policy are unchanged. Generated evidence prefixes are
 normalized for publication without changing outcomes or counts.
 
 The main-agent software review has no remaining blocker within this slice.
-Commit `bae89f6c66a39ec416a83e39a17738f932f0d6e5` is pushed and verified on both
+Commit `537d3e0f8e82b5df30403c514e8c07aa3cd5f2c1` is pushed and verified on both
 repositories' migration branches. Public ordinary
 [CI 38474547270](https://github.com/xbz123/margin/actions/runs/38474547270)
 completed successfully on that commit with `gate_ref=docs/margin/evidence/AG-62`,

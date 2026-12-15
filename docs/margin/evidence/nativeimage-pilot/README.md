@@ -2,7 +2,7 @@
 
 Question: can Electron's own `nativeImage` do what sharp does in Margin, so that
 sharp, the rebuilt libvips and its CI jobs can be removed? Run by Claude on
-2026-10-11 at the user's request, on `bb13f119`, with Electron 43.1.0 and sharp's
+2026-10-11 at the user's request, on `2eac2490`, with Electron 43.1.0 and sharp's
 libvips 8.17.3. Synthetic images only; no app code changed.
 
 ## What sharp does today

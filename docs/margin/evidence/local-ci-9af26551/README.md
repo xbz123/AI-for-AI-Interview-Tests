@@ -1,4 +1,4 @@
-# Local CI equivalent on `9af26551`
+# Local CI equivalent on `097192dd`
 
 Claude, 2026-10-09, at the user's request ("在本地跑 CI，说明缺失什么内容"). The
 steps of `.github/workflows/margin-gates.yml` that this machine may run were run
@@ -10,7 +10,7 @@ started.
 
 | CI step | Local | Result |
 | --- | --- | --- |
-| checkout (fetch-depth 0) | `git clone --no-local` of the worktree; HEAD `9af26551` | ok |
+| checkout (fetch-depth 0) | `git clone --no-local` of the worktree; HEAD `097192dd` | ok |
 | upstream refs, extra restricted commits | same `git fetch` from GitHub, read-only, no token; 123 upstream refs | ok |
 | toolchain versions | node 26.0.0 and npm 11.12.1 as on CI; `xcodebuild` fails (Command Line Tools only); no rustup; Homebrew rustc/cargo 1.98.1 | see below |
 | `npm ci` | same, with the repository `.npmrc` (`ignore-scripts=true`); 1,128 packages | ok |
@@ -28,7 +28,7 @@ been run yet. After the setup steps above, the gates were run again.
 
 ## What is missing compared with CI
 
-The last full CI run is 37944613051 on `ba9279fa`. Since then `electron/preload.ts`
+The last full CI run is 37944613051 on `08b2446b`. Since then `electron/preload.ts`
 and `electron/services/navigationPolicy.ts` changed (stage 2 acceptance fixes),
 so the packaged app differs; `native-module/` and the libvips recipe and records
 did not change.
@@ -38,7 +38,7 @@ did not change.
    are not produced here: the machine has no Xcode and no rustup, and S11 item 5
    keeps local work on the CI-built module. The clone uses the module of run
    37944613051 (sha256 `71f9cf8e…`, matching that run's BUILD-INFO);
-   `native-module/` is unchanged between `ba9279fa` and `9af26551`. The pinned
+   `native-module/` is unchanged between `08b2446b` and `097192dd`. The pinned
    toolchain (`rust-toolchain.toml` via rustup) is not installed.
 2. **better-sqlite3 and keytar** were compiled with the Command Line Tools and the
    libc++ header workaround in `setup-native.mjs`, not with Xcode 16.4 as on CI.
@@ -64,7 +64,7 @@ did not change.
 10. **Workflow artifacts** and the package inventory diagnostic: not applicable.
 
 Items 3–9 are the evidence a CI run with `package_apps=true` would add for
-`9af26551`; item 1 is what `no_cache=true` would add.
+`097192dd`; item 1 is what `no_cache=true` would add.
 
 Items 1 and 2 were later covered on this machine with Xcode 16.4 and rustup
 (PLAN S24, `../S24-local-native/`).

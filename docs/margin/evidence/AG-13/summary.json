@@ -1,9 +1,9 @@
 {
   "startedAt": "2026-10-07T08:35:28.117Z",
-  "head": "fdf9cd7cb74f368abb8a7f6ad7dd1090b6fce100",
+  "head": "f163642f4ec0b259155131311d55c12c1670ae63",
   "uncommittedPaths": 154,
   "reference": "docs/margin/evidence/pre-AG-13",
-  "note": "AG-13 on the worktree (uncommitted changes on top of fdf9cd7c), compared with pre-AG-13",
+  "note": "AG-13 on the worktree (uncommitted changes on top of f163642f), compared with pre-AG-13",
   "steps": [
     {
       "id": "clean-dist",

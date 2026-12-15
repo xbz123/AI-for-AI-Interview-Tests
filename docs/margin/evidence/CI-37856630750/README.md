@@ -1,7 +1,7 @@
 # S19-B verified no-cache CI
 
 Run `37856630750` succeeded in 6m40s on exact source
-`eaf759dad50bbe25f4c2c4a78dcdf7261b37e465`. Inputs: no_cache=true,
+`71ef44d9728ec45845c203ff4df089224642a11d`. Inputs: no_cache=true,
 package_inventory=true, gate_ref=docs/margin/evidence/AG-26.
 
 Both caches and the native-binary upload were skipped. npm ci and native setup

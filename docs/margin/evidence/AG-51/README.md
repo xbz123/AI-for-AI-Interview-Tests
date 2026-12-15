@@ -1,11 +1,11 @@
 # AG-51 local implementation
 
-Starting revision: `dd6ef564`, branch `codex/margin-agpl-migration`. Local-only
+Starting revision: `92850e0b`, branch `codex/margin-agpl-migration`. Local-only
 delivery; no push, CI, real credentials, real user data, model service, device,
 permissions or formal application identity. Full Electron gates and review belong
 to Claude. The iconutil sandbox failure is the predeclared exception, not a pass.
 
-Review repair starts from `ccee35dd`. Claude reported full gates 16/16 on the
+Review repair starts from `f37699b7`. Claude reported full gates 16/16 on the
 initial implementation (985 pass / one existing skip); `gates/` remains untracked
 and is neither modified nor submitted by this repair. `checks/` now holds only
 the final repair run, not a claim that Claude reviewed the repaired revision.

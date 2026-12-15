@@ -1,8 +1,8 @@
 # AG-41b local implementation evidence
 
-Starting point: `1ca4be0b`, branch `codex/margin-agpl-migration`, 2026-10-11.
-Initial implementation: `759a6484`; first review repair: `520dc16e`. The retained
-final full-test log is the 2026-10-11 local gate-fix run on top of `520dc16e`, not
+Starting point: `a62863de`, branch `codex/margin-agpl-migration`, 2026-10-11.
+Initial implementation: `ec8c81cc`; first review repair: `9f699212`. The retained
+final full-test log is the 2026-10-11 local gate-fix run on top of `9f699212`, not
 the initial run or Claude's Electron gates.
 Implementation and local checks only. Claude owns full gates, independent review
 and pushing. No agent delegation, CI, installation, real credentials, live STT,
@@ -72,20 +72,20 @@ files are removed before commit. Node tests all use the isolation runner.
 | `node scripts/margin/preload-contract-check.mjs` | 0 | checks/preload-contract.log: declared 223, provided 231, missing 0 |
 | `node --check tests/margin/meeting-storage.test.mjs` | 0 | checks/storage-syntax.log; syntax only, Electron execution deferred to Claude |
 | `node scripts/margin/isolation/run-node.mjs --test --test-timeout=60000` with all six package.json test directory globs | 1 | checks/unit-tests-final.log: 955 total, 953 pass, 1 fail (known sandbox iconutil), 1 existing skip |
-| Same runner, DomesticStreamingLifecycle / DomesticSttSettings / settingsFoundation (historical first review repair) | 0 | checks/review-targeted.log, retained from 520dc16e: 20 pass, no skips |
-| Same runner, credentialTransactions / settingsFoundation / DomesticSttSettings (historical initial implementation) | 0 | checks/settings.log, retained from 759a6484 |
-| Same runner, OpenAIRealtimeGAProtocol / DomesticStreamingLifecycle / MeetingStartAudioGate / MicRecoveryEmitsTerminalIpc (historical initial implementation) | 0 | checks/targeted.log, retained from 759a6484: 42 pass, no skips |
+| Same runner, DomesticStreamingLifecycle / DomesticSttSettings / settingsFoundation (historical first review repair) | 0 | checks/review-targeted.log, retained from 9f699212: 20 pass, no skips |
+| Same runner, credentialTransactions / settingsFoundation / DomesticSttSettings (historical initial implementation) | 0 | checks/settings.log, retained from ec8c81cc |
+| Same runner, OpenAIRealtimeGAProtocol / DomesticStreamingLifecycle / MeetingStartAudioGate / MicRecoveryEmitsTerminalIpc (historical initial implementation) | 0 | checks/targeted.log, retained from ec8c81cc: 42 pass, no skips |
 | `node scripts/margin/retired-check.mjs --all` | 0 | checks/retired.log |
 | `node scripts/margin/provenance-check.mjs --max-hits 0` | 0 | checks/provenance.log |
 | `git diff --check` | 0 | checked before staging and commit |
 
 At the user's request, intermediate full-run logs unit-tests.log and
-unit-tests-r2.log are deleted (recoverable from 759a6484). Only the final repair
+unit-tests-r2.log are deleted (recoverable from ec8c81cc). Only the final repair
 full run is retained. The iconutil failure remains explicit and is for Claude to
 verify outside the sandbox. No additional test skip was added (four removed in
 the initial implementation).
 
-## Claude review repairs after 759a6484
+## Claude review repairs after ec8c81cc
 
 1. Continuous rejected PCM reports one overflow error, rearmed by accepted PCM,
    connection readiness or queue reset on stop. The 160 KiB rejection limit and
@@ -115,7 +115,7 @@ registered individually with its reason; no code was cosmetically changed to eva
 
 ## Boundaries
 
-### Follow-up: two full-gate failures on 520dc16e
+### Follow-up: two full-gate failures on 9f699212
 
 Claude ran full gates outside the sandbox: 14/16 passed. `gates/preload-contract.log`
 reports that `interface ElectronAPI` could not be found, because `extends` did not

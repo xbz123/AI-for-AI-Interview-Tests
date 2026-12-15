@@ -1,6 +1,6 @@
 # Phase 1 review 8 closeout
 
-Accepted source: `c43b10e9e60e8e4bf634e4304289d2b4af36484c`.
+Accepted source: `607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733`.
 `gates/` preserves the clean-tree local 15-step run (all exit 0), executed by
 gpt-6.1-sol after the user changed the test assignment. Original commands in
 the receipts refer to their temporary output paths; these files are unchanged

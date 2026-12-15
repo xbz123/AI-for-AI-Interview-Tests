@@ -1,9 +1,9 @@
 {
   "startedAt": "2026-10-07T21:44:31.090Z",
-  "head": "94a10fb15f945b23a70dad954ae7b7e86bdc3efd",
+  "head": "202f73969160df2b0fd73cbdd29c4dd7a6333d73",
   "uncommittedPaths": 0,
   "reference": "docs/margin/evidence/AG-17-review",
-  "note": "Second Astra review fixes, committed tree 94a10fb1",
+  "note": "Second Astra review fixes, committed tree 202f7396",
   "steps": [
     {
       "id": "clean-dist",

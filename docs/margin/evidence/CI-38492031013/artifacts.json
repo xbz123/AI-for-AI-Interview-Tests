@@ -3,7 +3,7 @@
     {
       "id": 11863210293,
       "node_id": "MDg6QXJ0aWZhY3QxMTg2MzIxMDI5Mw==",
-      "name": "margin-app-release-f35f7b3ff0244df17f18894367d611301137018a",
+      "name": "margin-app-release-ed51b80661dd5f30c48cee85d534811fe91dcd8e",
       "size_in_bytes": 30476,
       "url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11863210293",
       "archive_download_url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11863210293/zip",
@@ -17,13 +17,13 @@
         "repository_id": 1412515326,
         "head_repository_id": 1412515326,
         "head_branch": "codex/margin-agpl-migration",
-        "head_sha": "f35f7b3ff0244df17f18894367d611301137018a"
+        "head_sha": "ed51b80661dd5f30c48cee85d534811fe91dcd8e"
       }
     },
     {
       "id": 11863005926,
       "node_id": "MDg6QXJ0aWZhY3QxMTg2MzAwNTkyNg==",
-      "name": "margin-source-f35f7b3ff0244df17f18894367d611301137018a",
+      "name": "margin-source-ed51b80661dd5f30c48cee85d534811fe91dcd8e",
       "size_in_bytes": 211257980,
       "url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11863005926",
       "archive_download_url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11863005926/zip",
@@ -37,13 +37,13 @@
         "repository_id": 1412515326,
         "head_repository_id": 1412515326,
         "head_branch": "codex/margin-agpl-migration",
-        "head_sha": "f35f7b3ff0244df17f18894367d611301137018a"
+        "head_sha": "ed51b80661dd5f30c48cee85d534811fe91dcd8e"
       }
     },
     {
       "id": 11862821934,
       "node_id": "MDg6QXJ0aWZhY3QxMTg2MjgyMTkzNA==",
-      "name": "margin-gates-f35f7b3ff0244df17f18894367d611301137018a",
+      "name": "margin-gates-ed51b80661dd5f30c48cee85d534811fe91dcd8e",
       "size_in_bytes": 77270,
       "url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862821934",
       "archive_download_url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862821934/zip",
@@ -57,13 +57,13 @@
         "repository_id": 1412515326,
         "head_repository_id": 1412515326,
         "head_branch": "codex/margin-agpl-migration",
-        "head_sha": "f35f7b3ff0244df17f18894367d611301137018a"
+        "head_sha": "ed51b80661dd5f30c48cee85d534811fe91dcd8e"
       }
     },
     {
       "id": 11862692031,
       "node_id": "MDg6QXJ0aWZhY3QxMTg2MjY5MjAzMQ==",
-      "name": "margin-app-temp-f35f7b3ff0244df17f18894367d611301137018a",
+      "name": "margin-app-temp-ed51b80661dd5f30c48cee85d534811fe91dcd8e",
       "size_in_bytes": 289064911,
       "url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862692031",
       "archive_download_url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862692031/zip",
@@ -77,13 +77,13 @@
         "repository_id": 1412515326,
         "head_repository_id": 1412515326,
         "head_branch": "codex/margin-agpl-migration",
-        "head_sha": "f35f7b3ff0244df17f18894367d611301137018a"
+        "head_sha": "ed51b80661dd5f30c48cee85d534811fe91dcd8e"
       }
     },
     {
       "id": 11862178351,
       "node_id": "MDg6QXJ0aWZhY3QxMTg2MjE3ODM1MQ==",
-      "name": "margin-native-f35f7b3ff0244df17f18894367d611301137018a",
+      "name": "margin-native-ed51b80661dd5f30c48cee85d534811fe91dcd8e",
       "size_in_bytes": 718279,
       "url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862178351",
       "archive_download_url": "https://api.github.com/repos/xbz123/margin/actions/artifacts/11862178351/zip",
@@ -97,7 +97,7 @@
         "repository_id": 1412515326,
         "head_repository_id": 1412515326,
         "head_branch": "codex/margin-agpl-migration",
-        "head_sha": "f35f7b3ff0244df17f18894367d611301137018a"
+        "head_sha": "ed51b80661dd5f30c48cee85d534811fe91dcd8e"
       }
     }
   ]

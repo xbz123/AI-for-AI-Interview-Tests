@@ -1,7 +1,7 @@
 # Natively Local UI update installation — 2026-10-22
 
 User authorized installing the Settings redesign. Installed source:
-`9ea320d688ee3ae5f30149729ecc2df7ca8321cc`, including UI commit `16c565a7`.
+`65f76bc2c3957b7253fc9ab293baae7c27c7ce5d`, including UI commit `0f4c4fb8`.
 The intervening commit contains only the previous installation records.
 
 - Target: `/Applications/Natively Local.app`; identity `local.natively.desktop`, macOS arm64, ad-hoc signed.

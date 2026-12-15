@@ -1,7 +1,7 @@
 # B-01 验证记录：TCC 修复按钮使用本应用标识
 
 - 分支：`claude/tcc-bundle-id`
-- HEAD：`b3303bbf0593c675811b8b9981bdef963d54a54b`（改动未提交）
+- HEAD：`6289a6f01423be675c7b868b567cb84a2ea245a0`（改动未提交）
 - 日期：2026-12-01，Windows 11，Node v26.0.0（`%LOCALAPPDATA%\margin-tools\node-v26.0.0-win-x64` 仅加到命令进程 PATH 前）
 - 日志中的本机用户目录前缀已替换为 `<HOME>`；已检索日志，未发现密钥或个人信息。
 

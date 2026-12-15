@@ -3,31 +3,31 @@
     {
       "digest": "sha256:a255f8f94bbb226d60c8d080a8d9184d58fa3de3479373236d13b9231caede25",
       "expires_at": "2026-10-25T07:17:47Z",
-      "name": "margin-app-release-180a87c0f2a0083f12e8146389df7545cb80a8dd",
+      "name": "margin-app-release-6bbc2693fb43d1053c2b6fce8e794862692fc510",
       "size_in_bytes": 29821
     },
     {
       "digest": "sha256:9ea095eaa9fa4c4fea011a02c5a7c86d52dd12c51921819530b2c1a4b79cca28",
       "expires_at": "2026-10-25T07:17:43Z",
-      "name": "margin-app-temp-180a87c0f2a0083f12e8146389df7545cb80a8dd",
+      "name": "margin-app-temp-6bbc2693fb43d1053c2b6fce8e794862692fc510",
       "size_in_bytes": 313154879
     },
     {
       "digest": "sha256:33461a6faf1665991a32da78adabc687c0155a0621809f042c58f9173c1cdede",
       "expires_at": "2026-11-10T07:17:51Z",
-      "name": "margin-gates-180a87c0f2a0083f12e8146389df7545cb80a8dd",
+      "name": "margin-gates-6bbc2693fb43d1053c2b6fce8e794862692fc510",
       "size_in_bytes": 60002
     },
     {
       "digest": "sha256:15292399424aabe1d2a28a0e40674627cdf78a69e369f8f2b8d03ebaab587a01",
       "expires_at": "2026-11-10T07:07:29Z",
-      "name": "margin-native-180a87c0f2a0083f12e8146389df7545cb80a8dd",
+      "name": "margin-native-6bbc2693fb43d1053c2b6fce8e794862692fc510",
       "size_in_bytes": 718276
     },
     {
       "digest": "sha256:b3b1a0cac80e24958e16caee32168bbbc7f84ec655cc5d670f3b07b27fc87f21",
       "expires_at": "2026-11-10T07:17:48Z",
-      "name": "margin-source-180a87c0f2a0083f12e8146389df7545cb80a8dd",
+      "name": "margin-source-6bbc2693fb43d1053c2b6fce8e794862692fc510",
       "size_in_bytes": 217473456
     }
   ],
@@ -158,7 +158,7 @@
     "created_at": "2026-10-11T07:04:30Z",
     "event": "workflow_dispatch",
     "head_branch": "codex/margin-agpl-migration",
-    "head_sha": "180a87c0f2a0083f12e8146389df7545cb80a8dd",
+    "head_sha": "6bbc2693fb43d1053c2b6fce8e794862692fc510",
     "id": 38120147426,
     "inputs": null,
     "path": ".github/workflows/margin-gates.yml",

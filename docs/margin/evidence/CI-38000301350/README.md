@@ -1,6 +1,6 @@
 # CI 38000301350: first run in the public repository
 
-Commit `02f6dd81` (S25: CI moves to the public `xbz123/margin`, which holds only
+Commit `1363e3a3` (S25: CI moves to the public `xbz123/margin`, which holds only
 this branch; the release zip is no longer uploaded), dispatched 2026-10-09 on
 `macos-15` with `no_cache=true` and `package_apps=true`. `job-proof.json` has the
 run, every step's conclusion and every artifact's size.
@@ -16,7 +16,7 @@ skipped. Packaging ran, but its result is not used: the fixed commit was run aga
 as `../CI-38004311007/`. `gates-failed/` has the gate summary and the two failing
 logs.
 
-## Gate failures and fixes (`9ef2ed4a`)
+## Gate failures and fixes (`873b4016`)
 
 1. **provenance** (`provenance.log`): the four approved icon sources were read
    with `git show cbb92b8a:<path>`. That commit is in the private repository but

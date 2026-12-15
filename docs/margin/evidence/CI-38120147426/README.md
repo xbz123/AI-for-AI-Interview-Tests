@@ -1,6 +1,6 @@
 # CI 38120147426: stage 3 exit run (W3 rerun), failed
 
-Commit `180a87c0` (S34 sharp removal and the AG-52 trim), dispatched
+Commit `6bbc2693` (S34 sharp removal and the AG-52 trim), dispatched
 2026-10-11 in the public `xbz123/margin` on `macos-15` with `package_apps=true`
 and `no_cache=false`, at the user's request. `job-proof.json` has the run, every
 step's conclusion and every artifact's size and API digest. Since S34 the

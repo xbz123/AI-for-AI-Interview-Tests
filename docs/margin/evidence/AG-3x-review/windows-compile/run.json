@@ -4,7 +4,7 @@
   "databaseId": 38089471774,
   "event": "push",
   "headBranch": "codex/margin-agpl-migration",
-  "headSha": "3e779466bb668951d9c9b6fe9fff79181bed61dc",
+  "headSha": "4a234b0ae05c21a29b4a544f06c9f37ceb8c5e66",
   "jobs": [
     {
       "completedAt": "2026-10-10T21:59:42Z",

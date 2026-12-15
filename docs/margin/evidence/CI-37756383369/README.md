@@ -1,7 +1,7 @@
 # AG-20 clean-checkout CI
 
 - Run: https://github.com/xbz123/Assessment-Assistant/actions/runs/37756383369
-- Source: `831234342e5059029afed6a0fecec5393ebfeefa`.
+- Source: `441ae9a52dca2dedbd555047881fbf2520a98504`.
 - Result: success, 2026-10-08; job duration 3m42s. This push-triggered run used
   the normal Electron/cargo caches, not S11's uncached-build mode.
 - `npm ci` and native setup succeeded. The clean-checkout temp gate summary

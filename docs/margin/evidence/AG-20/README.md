@@ -1,7 +1,7 @@
 # AG-20 identity implementation
 
 Implementation, local gates and clean-checkout CI are complete for source
-`831234342e5059029afed6a0fecec5393ebfeefa`; Claude's ticket review is pending.
+`441ae9a52dca2dedbd555047881fbf2520a98504`; Claude's ticket review is pending.
 This is not phase 2 exit or packaged-app acceptance.
 
 ## Scope
@@ -32,7 +32,7 @@ protected-path probes and 25 recursive/ancestor probes using only synthetic data
 The root `summary.json` is an unchanged copy of the final local summary; its
 paths point into `checks/precommit-3/`. The four empty diagnostic/failure lists
 are copied for the CI runner's existing reference convention. This is explicitly
-a precommit run over `fe83da31`, not a clean-tree fixed-commit run.
+a precommit run over `6860fbf5`, not a clean-tree fixed-commit run.
 
 Earlier failed gates and the red/green recursive-guard probes are retained under
 `checks/`; see that directory's README. Five independently reviewed generic

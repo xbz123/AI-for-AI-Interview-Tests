@@ -498,7 +498,7 @@ test('a failed save is kept, blocks start without side effects, and is saved on 
 });
 
 // Moved from answer-regression.test.mjs (docs/margin/archive/REGRESSION-SUITE-REBUILD.md, W3):
-// assertions, the three-attempt retry and the diagnostics of a14f7e827 are unchanged. It
+// assertions, the three-attempt retry and the diagnostics of 6524055fa are unchanged. It
 // runs on this suite's shared app; at the end the AG33-sqlite-roundtrip row is deleted
 // through the same DatabaseManager so it never shows up in this suite's meeting lists.
 test('AG33 existing SQLite meeting storage round-trips exact generation status/target/partial/timeout and legacy items', async () => {

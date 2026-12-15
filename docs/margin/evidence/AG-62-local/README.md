@@ -31,7 +31,7 @@ No real service, capture, sharing receiver or release compatibility is claimed.
 
 ## Installed acceptance finding
 
-`2f989957` packaged successfully (12/12 checks; 861 notices) and passed the guarded
+`d08a5838` packaged successfully (12/12 checks; 861 notices) and passed the guarded
 asar smoke (10/10 using the canonical path; an earlier alias-path invocation failed
 two provenance assertions). It was installed without an old-app backup as requested.
 The native binary hash was unchanged. A real fresh profile opened welcome, launcher
@@ -55,7 +55,7 @@ Neither run is claimed as current acceptance evidence.
 
 ## Repaired local installation
 
-`f35f7b3ff0244df17f18894367d611301137018a` was packaged and installed under the
+`ed51b80661dd5f30c48cee85d534811fe91dcd8e` was packaged and installed under the
 approved local identity. Package checks 12/12 and guarded asar smoke 10/10 passed.
 A real packaged binary in a synthetic HOME reported all three window preferences
 successful; PNG decoding, Dock application and window titles succeeded. ZIP SHA-256:
@@ -78,7 +78,7 @@ or TCC configuration has been created/changed. Initial authorization and OS poli
 prompts may still apply even with stable signing.
 
 Exit CI [38492031013](https://github.com/xbz123/margin/actions/runs/38492031013)
-completed successfully for `f35f7b3f`, `package_apps=true`, `no_cache=false`, reference
+completed successfully for `ed51b806`, `package_apps=true`, `no_cache=false`, reference
 AG-62. All five archive digests, 499 source entries and exact Git source archive
 were verified. Gates 16/16, tests 1162/1162, both package checks 12/12 and CI launches
 8/8, identity contracts 7/7 each, downloaded asar smoke 10/10. See the

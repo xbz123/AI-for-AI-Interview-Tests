@@ -2,7 +2,7 @@
 
 补充 [verification.md](verification.md)。
 
-- 基线：`b3303bbf0593c675811b8b9981bdef963d54a54b`，加本分支 `claude/windows-ci-unit-tests` 未提交的改动。
+- 基线：`6289a6f01423be675c7b868b567cb84a2ea245a0`，加本分支 `claude/windows-ci-unit-tests` 未提交的改动。
 - 环境：Windows 11，Node 26.0.0。
 
 ## 范围
@@ -67,7 +67,7 @@ Windows CI（`windows-compile.yml`）原来只跑一份手写清单，现在改�
 
 ## 合入 B-02、B-03 后复跑（2026-12-02）
 
-提交本分支（`1b7247370`）后，把 B-02（`01902f752`）和 B-03（`227fe0f2b`）依次合并进来，合并提交是 `318c9058e` 和 `6861893c6`，没有冲突。然后在本机 Windows 上复跑：
+提交本分支（`c503aaf3c`）后，把 B-02（`42e431af4`）和 B-03（`8395bf318`）依次合并进来，合并提交是 `76cbf7831` 和 `7773ad840`，没有冲突。然后在本机 Windows 上复跑：
 
 | 步骤 | 结果 |
 | --- | --- |
@@ -86,8 +86,8 @@ Windows CI（`windows-compile.yml`）原来只跑一份手写清单，现在改�
 
 | 提交 | Windows compile | macOS gates |
 | --- | --- | --- |
-| `b9008dbc3`（已合入 B-02、B-03） | failure：150 个文件、1326 条，2 条失败 | success，9 分 20 秒 |
-| `0510c4787`（加 B-04 修复） | success：151 个文件、1341 条，0 失败，2 条按平台 skip，4 分 31 秒 | success，9 分 46 秒 |
+| `2bad6d97e`（已合入 B-02、B-03） | failure：150 个文件、1326 条，2 条失败 | success，9 分 20 秒 |
+| `c459d1ee0`（加 B-04 修复） | success：151 个文件、1341 条，0 失败，2 条按平台 skip，4 分 31 秒 | success，9 分 46 秒 |
 
 - runner 能创建 symlink，本机那 13 条 EPERM 在 CI 上都通过。
 - 第一次运行剩下的 2 条（AG50、AG51）暴露出产品问题 B-04：Windows 上没有 `O_NOFOLLOW`，导入时会跟随链接。B-04 已在本分支修复，见 [B-04 记录](../B-04/verification.md)。

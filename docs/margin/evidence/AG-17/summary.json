@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-07T17:55:41.447Z",
-  "head": "7bcc0ed0c1abea94b3f8bb944c6bae75d456b4cc",
+  "head": "6d70d339fcc0c188caba7f03d9cac3dd79e48817",
   "uncommittedPaths": 28,
   "reference": "docs/margin/evidence/AG-16",
   "note": "AG-17 working tree before commit (Electron 43.1.0), compared with AG-16 (second run, after explaining the provenance hits)",

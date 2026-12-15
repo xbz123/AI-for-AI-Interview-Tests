@@ -1,5 +1,5 @@
 $ node scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/practice-demo.test.mjs
-# head 4331086989f8014562242a546d04df06c10ed983 + working-tree changes, 2026-12-12T08:24:20+01:00, dist from rerun/vite-build.log
+# head abb727ef766e637f9767918a3497ee53997e6963 + working-tree changes, 2026-12-12T08:24:20+01:00, dist from rerun/vite-build.log
 ✖ a demo runs from the Practice button to its saved review with no key, no permission, no network and no screen capture (32157.2493ms)
 ✖ a rehearsal shows its cost notice, needs a local voice, and is refused with the real meeting reason without a speech service (22.5455ms)
 ✖ a version 17 database migrates to 18 with its old meetings unflagged, and new practices are flagged (11.9592ms)

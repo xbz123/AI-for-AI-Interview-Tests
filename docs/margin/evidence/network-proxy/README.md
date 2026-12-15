@@ -6,12 +6,12 @@
 
 | 提交 | 内容 | 测试包 |
 | --- | --- | --- |
-| `8604f2c53` | 代理设置（跟随系统 / 手动 HTTP、HTTPS、SOCKS5 / 不使用）；国内服务、本机和局域网地址始终直连；fetch、axios、STT WebSocket 共用一条隧道 | test.23 |
-| `980cc230b` | 代理失败显示 5 条固定提示之一，不再显示 “fetch failed”；这类失败不重试、不切到备用模型 | test.23 |
-| `fcc89ca19` | 合并 `codex/network-proxy`，依赖 undici 7.30.2 | test.23 |
-| `7b2c4a439` | 代理错误随界面语言显示；手动回答（What to answer 等）显示代理的具体原因，而不是通用的“回答失败” | test.24 |
+| `48c7dbb96` | 代理设置（跟随系统 / 手动 HTTP、HTTPS、SOCKS5 / 不使用）；国内服务、本机和局域网地址始终直连；fetch、axios、STT WebSocket 共用一条隧道 | test.23 |
+| `771eba829` | 代理失败显示 5 条固定提示之一，不再显示 “fetch failed”；这类失败不重试、不切到备用模型 | test.23 |
+| `4c1b0e4d8` | 合并 `codex/network-proxy`，依赖 undici 7.30.2 | test.23 |
+| `7382cdb6f` | 代理错误随界面语言显示；手动回答（What to answer 等）显示代理的具体原因，而不是通用的“回答失败” | test.24 |
 
-`fcc89ca19` 和 `7b2c4a439` 在公开仓库的 gates 都是 15/15 通过。test.23、test.24 的 Windows x64 和 macOS arm64 安装包都已发布为私有仓库的预发布版。
+`4c1b0e4d8` 和 `7382cdb6f` 在公开仓库的 gates 都是 15/15 通过。test.23、test.24 的 Windows x64 和 macOS arm64 安装包都已发布为私有仓库的预发布版。
 
 ## Windows 真机结果（`F:\margin\temp`，用户真实配置）
 

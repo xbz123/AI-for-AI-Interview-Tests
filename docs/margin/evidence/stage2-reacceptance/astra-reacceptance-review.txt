@@ -1,6 +1,6 @@
 阶段2只读复验 — 2026-10-10
 
-范围：8f2590f18364400ce6b99a5b0dbdabd6e6144cfc..95b88e849355acfd622613b56a32f375c7794228。
+范围：c6f601a01c5ae074a13e798f83facf6d54a69ceb..52c3663627ffd5460d0cfa74b1206fd5ab869fe9。
 结论：上轮四项中三项可关闭；导航问题的原路径已修复，但同一出站要求仍有一个已复现的P2残余边界，暂不无条件签署阶段2通过。
 
 Standards / 规范轴：0项阻塞发现
@@ -40,7 +40,7 @@ Spec / 需求轴：1项P2
 
 本轮执行和证据
 
-gates/summary.json：当前干净95b88e84，16步实际exit0；853测试，847pass，0fail，6既有skip；AG09 6/6、storage5/5、startup1/1、outbound renderer2/2。
+gates/summary.json：当前干净52c36636，16步实际exit0；853测试，847pass，0fail，6既有skip；AG09 6/6、storage5/5、startup1/1、outbound renderer2/2。
 retired-all.log：261条规则0失败。
 sharp-failure-retest.json：错误输入时外层/子进程均exit1。
 activation-window.mjs与activation-window.log：上述真实renderer残余边界复现。
@@ -49,7 +49,7 @@ license-recheck.json：511份文本hash正确，锁及libvips清单hash匹配，
 只读范围与限制
 
 没有修改仓库代码、PLAN或依赖；没有提交/推送、远程CI触发、安装、原生重编译或打包，两个工作区仍干净。
-现有CI38004311007的代码为9ef2ed4a，至95b88e84仅文档/证据变化。其新原生模块0f92a0b1与工作树沿用的已核验71f9cf8e不是同一字节；不把同源、字符串/符号相同冒充二进制逐字节相同。
+现有CI38004311007的代码为873b4016，至52c36636仅文档/证据变化。其新原生模块0f92a0b1与工作树沿用的已核验71f9cf8e不是同一字节；不把同源、字符串/符号相同冒充二进制逐字节相同。
 实际包/源码下载、签名和包内冒烟使用已归档证据，本轮未重新下载大型产物。正式身份本机检查按S25保留较早运行37996030056的报告，未冒称当前公开运行的release zip已下载。
 真实服务、设备、钥匙串、正式发布和长期源码可获得性未在本轮验证。
 

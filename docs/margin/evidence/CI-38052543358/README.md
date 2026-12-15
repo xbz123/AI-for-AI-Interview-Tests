@@ -1,6 +1,6 @@
 # CI 38052543358: libvips Rust toolchain pin
 
-Commit `399d2247` (the nightly and build-date pin `2e5f742f` and its records),
+Commit `dea419c8` (the nightly and build-date pin `9e9be1f9` and its records),
 dispatched 2026-10-10 in the public `xbz123/margin` on `macos-15` with
 `no_cache=true` and `package_apps=true`, at the user's request, to confirm that
 the pinned recipe rebuilds the libvips of the earlier runs. `job-proof.json` has
@@ -30,7 +30,7 @@ recorded sources), so the job reported no drift.
   files, 853 tests, 847 pass, 0 fail, 6 existing skips. `provenance` failed with
   one hit: line 28 of `scripts/margin/libvips/install-rebuilt.mjs`,
   `const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');`.
-  That file has not changed since `f142ca23` (2026-10-09) and passed in run
+  That file has not changed since `48d57880` (2026-10-09) and passed in run
   38042681414. Upstream `ea316087` (pushed 2026-10-10 11:33Z, after that run)
   added the same line, and this run's fresh upstream fetch saw it. The line is a
   generic sha256 helper written for this branch first; it is allowlisted in

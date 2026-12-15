@@ -1,7 +1,7 @@
 # Ninth review: phase 1 acceptance checks (2026-10-08)
 
 Supplementary checks run by Claude during the read-only acceptance review of source
-`c43b10e9` (PLAN.md section 8, "阶段 1 出口验收"). All ran under the X2 isolation guard
+`607ed1d1` (PLAN.md section 8, "阶段 1 出口验收"). All ran under the X2 isolation guard
 on the build output of the clean-tree gate run in `AG-17-review8/gates/`; no source
 file was changed.
 

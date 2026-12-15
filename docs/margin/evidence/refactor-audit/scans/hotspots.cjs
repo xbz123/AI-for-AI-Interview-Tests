@@ -7,7 +7,7 @@ const root = process.argv[2];
 const ts = require(path.join(root, 'node_modules/typescript'));
 const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true });
 const BASE = 'a786910e';
-const HEAD = 'b3303bbf';
+const HEAD = '6289a6f0';
 const FIX = /^(fix|hotfix|bugfix)\b|\bfix(es|ed)?\b|修复|修正/i;
 const isProd = (f) => /^(electron|src|native-module\/src)\//.test(f) && /\.(ts|tsx|mjs|rs)$/.test(f) && !/__tests__|\.d\.m?ts$/.test(f);
 

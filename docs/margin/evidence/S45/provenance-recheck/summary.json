@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-14T23:56:15.451Z",
-  "head": "dd3eb703adb33db79d4691ce49f5e3ce79f05fab",
+  "head": "ad19bad7dc833d8ddf1004f0f48fd912c454e1bd",
   "uncommittedPaths": 4,
   "uncommittedPathList": [
     "M docs/margin/PROVENANCE.md",
@@ -9,7 +9,7 @@
     "?? docs/margin/evidence/AG-51/gates/"
   ],
   "reference": null,
-  "note": "Refreshed upstream pool matches CI 38655838677; exact generic statements reviewed; runtime and tests unchanged from dd3eb703",
+  "note": "Refreshed upstream pool matches CI 38655838677; exact generic statements reviewed; runtime and tests unchanged from ad19bad7",
   "steps": [
     {
       "id": "provenance",

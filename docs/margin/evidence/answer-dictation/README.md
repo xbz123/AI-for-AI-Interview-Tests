@@ -34,13 +34,13 @@
 
 | 提交 | 内容 | 测试包 |
 | --- | --- | --- |
-| `47be35f0d` | 残留的未定稿文字不进 Answer 口述 | — |
-| `afb2ed594` | What to answer 以面试官最近的话为问题并显示 | test.6 |
-| `1c03d8876`、`8a5296f93` | 每次动作结束麦克风一路的请求；按下 Answer 不动连接；被更早动作结束的请求不进后续口述 | test.7 |
-| `f4f0be951`、`40b116b8b` | 空闲旧话不进口述；面试官正在说的那句留在问题里；Stop 后马上再按 Answer 不取消上一轮，第二次 Stop 不被吞 | test.8 |
-| `7a0e9c733` | Stop 时没有口述就用面试官的话作答 | test.9 |
+| `663d129da` | 残留的未定稿文字不进 Answer 口述 | — |
+| `dd2696139` | What to answer 以面试官最近的话为问题并显示 | test.6 |
+| `bb2daa923`、`5991e1f22` | 每次动作结束麦克风一路的请求；按下 Answer 不动连接；被更早动作结束的请求不进后续口述 | test.7 |
+| `3a212b6f6`、`848d27857` | 空闲旧话不进口述；面试官正在说的那句留在问题里；Stop 后马上再按 Answer 不取消上一轮，第二次 Stop 不被吞 | test.8 |
+| `e55502bb6` | Stop 时没有口述就用面试官的话作答 | test.9 |
 
-- 公开仓库 CI：`8a5296f93` 门禁 [43027991707](https://github.com/xbz123/margin/actions/runs/43027991707)；`40b116b8b` 门禁 [43133616127](https://github.com/xbz123/margin/actions/runs/43133616127)，Windows 编译在 `f4f0be951` 上通过（[43132135627](https://github.com/xbz123/margin/actions/runs/43132135627)）；`7a0e9c733` 门禁 [43157686316](https://github.com/xbz123/margin/actions/runs/43157686316)、Windows 编译 [43157689032](https://github.com/xbz123/margin/actions/runs/43157689032)。门禁均为 16/16。
+- 公开仓库 CI：`5991e1f22` 门禁 [43027991707](https://github.com/xbz123/margin/actions/runs/43027991707)；`848d27857` 门禁 [43133616127](https://github.com/xbz123/margin/actions/runs/43133616127)，Windows 编译在 `3a212b6f6` 上通过（[43132135627](https://github.com/xbz123/margin/actions/runs/43132135627)）；`e55502bb6` 门禁 [43157686316](https://github.com/xbz123/margin/actions/runs/43157686316)、Windows 编译 [43157689032](https://github.com/xbz123/margin/actions/runs/43157689032)。门禁均为 16/16。
 - 来源检查在 CI 上比本机严（对比用的分支更多）：本机 0 命中的 `this.queue.shift();` 和测试里一行路径字符串在 CI 命中，改写后通过。
 - 测试包由私有仓库标签 `margin-v2.7.0-test.<n>-windows` / `-macos` 触发，test.6 至 test.9 两个平台都构建成功。
 

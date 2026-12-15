@@ -1,6 +1,6 @@
 # WIN-UNIT：Windows CI 跑全部普通单测
 
-分支 `claude/windows-ci-unit-tests`，从 `origin/main`（`b3303bbf0`）开出。改动未提交，未在 GitHub 上运行。本机：Windows 11 x64，Node 26.0.0。日志里本机用户目录已替换成 `<USER>`。
+分支 `claude/windows-ci-unit-tests`，从 `origin/main`（`6289a6f01`）开出。改动未提交，未在 GitHub 上运行。本机：Windows 11 x64，Node 26.0.0。日志里本机用户目录已替换成 `<USER>`。
 
 ## 改了什么，为什么
 

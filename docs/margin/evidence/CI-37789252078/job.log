@@ -112,7 +112,7 @@ gates	Run actions/checkout@v7	2026-10-08T14:03:21.3460100Z  * [new tag]         
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3464190Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/margin-agpl-migration
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3525880Z   origin/codex/margin-agpl-migration
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3531440Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/margin-agpl-migration
-gates	Run actions/checkout@v7	2026-10-08T14:03:21.3573790Z ca7ff6862ab6b62003a149758b04ab1178473281
+gates	Run actions/checkout@v7	2026-10-08T14:03:21.3573790Z edf2d6491a6a14586e4e73c0700e8d1630561a99
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3575830Z ##[endgroup]
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3576180Z ##[group]Determining the checkout info
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.3576520Z ##[endgroup]
@@ -124,7 +124,7 @@ gates	Run actions/checkout@v7	2026-10-08T14:03:21.7945440Z Switched to a new bra
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.7950300Z branch 'codex/margin-agpl-migration' set up to track 'origin/codex/margin-agpl-migration'.
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.7970790Z ##[endgroup]
 gates	Run actions/checkout@v7	2026-10-08T14:03:21.8083100Z [command]/opt/homebrew/bin/git log -1 --format=%H
-gates	Run actions/checkout@v7	2026-10-08T14:03:21.8141250Z ca7ff6862ab6b62003a149758b04ab1178473281
+gates	Run actions/checkout@v7	2026-10-08T14:03:21.8141250Z edf2d6491a6a14586e4e73c0700e8d1630561a99
 gates	Fetch upstream refs and extra restricted commits (read-only)	﻿2026-10-08T14:03:21.8251850Z ##[group]Run # The empty extraheader keeps the checkout token from being sent to the upstream repository.
 gates	Fetch upstream refs and extra restricted commits (read-only)	2026-10-08T14:03:21.8252410Z [36;1m# The empty extraheader keeps the checkout token from being sent to the upstream repository.[0m
 gates	Fetch upstream refs and extra restricted commits (read-only)	2026-10-08T14:03:21.8253030Z [36;1mgit -c http.https://github.com/.extraheader= fetch --no-tags https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant.git \[0m
@@ -449,7 +449,7 @@ gates	Collect the native module	2026-10-08T14:04:34.6103990Z shell: /bin/bash -e
 gates	Collect the native module	2026-10-08T14:04:34.6104160Z env:
 gates	Collect the native module	2026-10-08T14:04:34.6104280Z   NO_CACHE: false
 gates	Collect the native module	2026-10-08T14:04:34.6104430Z ##[endgroup]
-gates	Collect the native module	2026-10-08T14:04:34.7358170Z commit: ca7ff6862ab6b62003a149758b04ab1178473281
+gates	Collect the native module	2026-10-08T14:04:34.7358170Z commit: edf2d6491a6a14586e4e73c0700e8d1630561a99
 gates	Collect the native module	2026-10-08T14:04:34.7358630Z run: 37789252078 (attempt 1)
 gates	Collect the native module	2026-10-08T14:04:34.7358820Z no_cache: false
 gates	Collect the native module	2026-10-08T14:04:34.7359070Z rustc: rustc 1.98.1 (48a229cea 2026-09-01)
@@ -459,7 +459,7 @@ gates	Collect the native module	2026-10-08T14:04:34.7360280Z 71f9cf8e25767a338e3
 gates	Collect the native module	2026-10-08T14:04:34.7360960Z native-artifact/index.darwin-arm64.node: Mach-O 64-bit dynamically linked shared library arm64
 gates	Run actions/upload-artifact@v7	﻿2026-10-08T14:04:34.7406480Z ##[group]Run actions/upload-artifact@v7
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7406710Z with:
-gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7406910Z   name: margin-native-ca7ff6862ab6b62003a149758b04ab1178473281
+gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7406910Z   name: margin-native-edf2d6491a6a14586e4e73c0700e8d1630561a99
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7407180Z   path: /Users/runner/work/_temp/native-artifact/
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7407390Z   retention-days: 30
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7407540Z   if-no-files-found: warn
@@ -471,14 +471,14 @@ gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.7408360Z ##[endgroup]
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.8517910Z With the provided path, there will be 3 files uploaded
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.8520160Z Artifact name is valid!
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:34.8520450Z Root directory input is valid!
-gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.1794890Z Uploading artifact: margin-native-ca7ff6862ab6b62003a149758b04ab1178473281.zip
+gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.1794890Z Uploading artifact: margin-native-edf2d6491a6a14586e4e73c0700e8d1630561a99.zip
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.1796210Z Beginning upload of artifact content to blob storage
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.5289800Z Uploaded bytes 424722
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.5790960Z Finished uploading artifact content to blob storage!
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.5892290Z SHA256 digest of uploaded artifact is 8041c2a8f28fb4a2c2f151310e04aeab82934bded7c300ba4f89f97a91a21e99
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.5992600Z Finalizing artifact upload
-gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.9291530Z Artifact margin-native-ca7ff6862ab6b62003a149758b04ab1178473281 successfully finalized. Artifact ID 11555119238
-gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.9292990Z Artifact margin-native-ca7ff6862ab6b62003a149758b04ab1178473281 has been successfully uploaded! Final size is 424722 bytes. Artifact ID is 11555119238
+gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.9291530Z Artifact margin-native-edf2d6491a6a14586e4e73c0700e8d1630561a99 successfully finalized. Artifact ID 11555119238
+gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.9292990Z Artifact margin-native-edf2d6491a6a14586e4e73c0700e8d1630561a99 has been successfully uploaded! Final size is 424722 bytes. Artifact ID is 11555119238
 gates	Run actions/upload-artifact@v7	2026-10-08T14:04:35.9296620Z Artifact download URL: https://github.com/xbz123/Assessment-Assistant/actions/runs/37789252078/artifacts/11555119238
 gates	Run gates against the newest local ticket evidence	﻿2026-10-08T14:04:35.9355400Z ##[group]Run ref=$(node -e "
 gates	Run gates against the newest local ticket evidence	2026-10-08T14:04:35.9355640Z [36;1mref=$(node -e "[0m
@@ -626,7 +626,7 @@ gates	Check release identity contract (CI only; no packaging)	2026-10-08T14:06:5
 gates	Check release identity contract (CI only; no packaging)	2026-10-08T14:06:59.3471760Z ℹ duration_ms 353.554083
 gates	Run actions/upload-artifact@v7	﻿2026-10-08T14:06:59.3784530Z ##[group]Run actions/upload-artifact@v7
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3784840Z with:
-gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3785080Z   name: margin-gates-ca7ff6862ab6b62003a149758b04ab1178473281
+gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3785080Z   name: margin-gates-edf2d6491a6a14586e4e73c0700e8d1630561a99
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3785370Z   path: ci-evidence/
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3785610Z   retention-days: 30
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3785810Z   if-no-files-found: warn
@@ -638,14 +638,14 @@ gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.3786750Z ##[endgroup]
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.5225360Z With the provided path, there will be 25 files uploaded
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.5225820Z Artifact name is valid!
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.5226050Z Root directory input is valid!
-gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.8189650Z Uploading artifact: margin-gates-ca7ff6862ab6b62003a149758b04ab1178473281.zip
+gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.8189650Z Uploading artifact: margin-gates-edf2d6491a6a14586e4e73c0700e8d1630561a99.zip
 gates	Run actions/upload-artifact@v7	2026-10-08T14:06:59.8332250Z Beginning upload of artifact content to blob storage
 gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.0657790Z Uploaded bytes 53598
 gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.1103270Z Finished uploading artifact content to blob storage!
 gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.1104040Z SHA256 digest of uploaded artifact is 2528351e2f8a8137b1d06dd3efbd95ca7966c6a2e3c6cf2d14bfc403e58c2337
 gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.1104920Z Finalizing artifact upload
-gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.4868120Z Artifact margin-gates-ca7ff6862ab6b62003a149758b04ab1178473281 successfully finalized. Artifact ID 11556540126
-gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.4875340Z Artifact margin-gates-ca7ff6862ab6b62003a149758b04ab1178473281 has been successfully uploaded! Final size is 53598 bytes. Artifact ID is 11556540126
+gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.4868120Z Artifact margin-gates-edf2d6491a6a14586e4e73c0700e8d1630561a99 successfully finalized. Artifact ID 11556540126
+gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.4875340Z Artifact margin-gates-edf2d6491a6a14586e4e73c0700e8d1630561a99 has been successfully uploaded! Final size is 53598 bytes. Artifact ID is 11556540126
 gates	Run actions/upload-artifact@v7	2026-10-08T14:07:00.4882070Z Artifact download URL: https://github.com/xbz123/Assessment-Assistant/actions/runs/37789252078/artifacts/11556540126
 gates	Post Run actions/cache@v6	﻿2026-10-08T14:07:00.6946740Z Post job cleanup.
 gates	Post Run actions/cache@v6	2026-10-08T14:07:00.7978400Z Cache hit occurred on the primary key cargo-target-macOS-ARM64-rustc-1.98.1-(48a229cea-2026-09-01)-e36cf2eb43312119caf49ee0020d56b83fea98b5f98f489d7ccddc5174866b37, not saving cache.

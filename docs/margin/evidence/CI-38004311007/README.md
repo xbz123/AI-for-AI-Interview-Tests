@@ -1,6 +1,6 @@
 # CI 38004311007: all three jobs on the fixed code in the public repository
 
-Commit `9ef2ed4a` (the fixes for the two gate failures of `../CI-38000301350/`),
+Commit `873b4016` (the fixes for the two gate failures of `../CI-38000301350/`),
 dispatched 2026-10-09 in the public `xbz123/margin` (PLAN S25) on `macos-15` with
 `no_cache=true` and `package_apps=true`. `job-proof.json` has the run, every
 step's conclusion and every artifact's size and API digest.
@@ -63,7 +63,7 @@ dyld loaded `52C60631…` after the swap.
 
 Every BUILD-INFO sha256 and the commit matched (release: all but the absent zip).
 The source bundle matches its manifest and its app archive equals a local
-`git archive` of `9ef2ed4a`; the libvips sources match `manifest.tsv` and
+`git archive` of `873b4016`; the libvips sources match `manifest.tsv` and
 `Cargo.lock`. The temp package passes `package-check.cjs` locally with the same
 13 checks and 21 Mach-O hashes as on CI; `plutil` and
 `codesign --verify --deep --strict` pass; `asar-smoke` and `sharp-smoke-local`

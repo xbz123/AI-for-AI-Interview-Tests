@@ -1,6 +1,6 @@
 # B-03 验证记录：设置 / 模型选择 / 截图选区窗口在打包版不再加载开发地址
 
-基线 `origin/main` = `b3303bbf0`，分支 `claude/helper-window-dev-url`，Windows 11 本机，Node 26.0.0，全部测试经隔离守卫运行。
+基线 `origin/main` = `6289a6f01`，分支 `claude/helper-window-dev-url`，Windows 11 本机，Node 26.0.0，全部测试经隔离守卫运行。
 
 ## 问题
 

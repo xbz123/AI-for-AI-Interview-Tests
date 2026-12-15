@@ -1,4 +1,4 @@
-range a786910e..b3303bbf non-merge commits touching these paths: 183, matching fix regex: 57
+range a786910e..6289a6f0 non-merge commits touching these paths: 183, matching fix regex: 57
 file | commits | fix | changed lines | LOC | decision points | score(commits*points)
 src/components/NativelyInterface.tsx | 47 | 10 | 1701 | 4611 | 648 | 30456
 electron/ipcHandlers.ts | 67 | 21 | 5451 | 2168 | 408 | 27336

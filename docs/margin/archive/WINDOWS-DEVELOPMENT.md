@@ -10,7 +10,7 @@
 
 ## 基线、范围与责任
 
-- 基线 `db992097e1342aef5abf0d794dec42b07b47d95c`，含 S47–S49 已验收源码 `9247cc19`；分支 `codex/windows-parity`，工作树 `/Users/user/code/Natively/.claude/worktrees/windows-parity`。
+- 基线 `c1574bae942481bb881fdef56dfc41aae9d72992`，含 S47–S49 已验收源码 `9be21229`；分支 `codex/windows-parity`，工作树 `/Users/user/code/Natively/.claude/worktrees/windows-parity`。
 - Claude 是本工作树唯一写入者；Codex 在其停止后审阅 diff、原始证据及必要复跑。AG-71 → 独立验收 → AG-72 → 独立验收 → AG-73；首轮只放行 AG-71。
 - 保留 Mac 工作树的未提交 `STAGE6-CHECKLIST.md`、未跟踪 `STAGE6-TEST-REPORT.md`、AG-51 和音频取证目录，不复制、覆盖或提交。
 - 复用多模型/能力表/推理、凭据事务、取消/重试、截图、STT、会议保存与界面，不分叉重写业务；只补平台缺口及其直接消费者。Mac 行为不变。

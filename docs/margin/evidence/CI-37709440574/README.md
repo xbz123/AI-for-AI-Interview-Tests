@@ -1,6 +1,6 @@
 # Uncached CI 37709440574
 
-S11 evidence for source commit `c43b10e9e60e8e4bf634e4304289d2b4af36484c`.
+S11 evidence for source commit `607ed1d134c6e1cdf89c0ea9c7f8c5c5a0af2733`.
 The workflow_dispatch run completed successfully with `no_cache=true`: the two
 Electron/cargo cache steps were skipped, `npm ci` and native setup succeeded,
 and `Compiling cidre v0.11.10` appears in the raw log. This does not claim that

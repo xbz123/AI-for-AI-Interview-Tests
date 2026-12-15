@@ -1,6 +1,6 @@
 # PRERELEASE-FIXES：首发前三处小修复
 
-分支 `claude/prerelease-fixes`，基于 `main` `433108698`。2026-12-12 在 Windows 11 开发机上实现和验证，未提交、未推送。没有在 macOS 上跑任何检查。
+分支 `claude/prerelease-fixes`，基于 `main` `abb727ef7`。2026-12-12 在 Windows 11 开发机上实现和验证，未提交、未推送。没有在 macOS 上跑任何检查。
 
 ## 改了什么、为什么
 
@@ -26,7 +26,7 @@
 
 - `docs/architecture.md`：
   - 不可逆点：数据库版本从“现为 17，新增一个版本”改为“17 → 18，已实现，当前版本为 18”（核对 `electron/db/DatabaseManager.ts` 的 v17 → v18 迁移和 `tests/margin/practice-demo.test.mjs` 断言 `schema.version === 18`）。
-  - 路线：第 1–3 步已于 2026-12-02 合入 `main`（`f7496178a`，PR #2），去掉“分支 `codex/practice-mode`”；彩排补上 Windows 两场真实服务彩排（test.26、test.27）通过、Mac 尚未用真实服务实测；第 4 步改为“不做”，钩子保留。依据 `docs/margin/PLAN.md` PRACTICE 和 `docs/wayfinder.md` 练习模式条目。
+  - 路线：第 1–3 步已于 2026-12-02 合入 `main`（`a562e3259`，PR #2），去掉“分支 `codex/practice-mode`”；彩排补上 Windows 两场真实服务彩排（test.26、test.27）通过、Mac 尚未用真实服务实测；第 4 步改为“不做”，钩子保留。依据 `docs/margin/PLAN.md` PRACTICE 和 `docs/wayfinder.md` 练习模式条目。
 - `README.md`：删除 `react-query` 别名异常那段。`package.json` 和 `package-lock.json` 里已没有 `react-query` 别名，只有 `@tanstack/react-query` 5.100.10。
 - `electron/preload.ts`：删除两处空的 `// Groq Fast Text Mode` 分区注释（接口声明一处、实现一处，下面都直接是 `// Audio Test`）。`src/types/electron.d.ts` 里同样的空注释也一并删掉。
 - 没有改 `docs/margin/evidence/` 下已有文件和 `docs/margin/archive/`。
@@ -50,7 +50,7 @@
 
 ## 二、单独重跑结果
 
-先 `node scripts/build-electron.js` 和 `npx vite build`，再依次运行，测试命令参数与 `run-gates.mjs` 对应步骤相同，但没有门禁外层的步骤总限时：outbound-renderer 两次整套分别用了 448 s 和 575 s，都超过门禁的 300 s，所以即使没有这两个偶发失败，本机门禁里这一步也会超时。代码是 `433108698` 加上本次未提交的改动。每个日志开头记录了命令和时间，结尾记录 exit code（`release-workflow-prefix-head.log` 例外：只记输入来源和解析结果）。
+先 `node scripts/build-electron.js` 和 `npx vite build`，再依次运行，测试命令参数与 `run-gates.mjs` 对应步骤相同，但没有门禁外层的步骤总限时：outbound-renderer 两次整套分别用了 448 s 和 575 s，都超过门禁的 300 s，所以即使没有这两个偶发失败，本机门禁里这一步也会超时。代码是 `abb727ef7` 加上本次未提交的改动。每个日志开头记录了命令和时间，结尾记录 exit code（`release-workflow-prefix-head.log` 例外：只记输入来源和解析结果）。
 
 | 检查 | 结果 | 日志 |
 | --- | --- | --- |

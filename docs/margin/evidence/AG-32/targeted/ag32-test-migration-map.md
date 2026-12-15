@@ -1,6 +1,6 @@
 # AG32 test migration ledger
 
-Baseline: 85cade1cb18a532b56cc30b12d76f8766f2110ae. This ledger distinguishes retained invariants, intentional new-contract behavior, and retired scheduling/telemetry behavior. The two deleted files contain **39 named leaf test calls: 30 + 9**. The previous summary's 31 + 9 = 40 was a counting error; do not use it as a verified baseline count.
+Baseline: 4fb4a77cd786ce5fe36e5781e8a4d89f8dcf421b. This ledger distinguishes retained invariants, intentional new-contract behavior, and retired scheduling/telemetry behavior. The two deleted files contain **39 named leaf test calls: 30 + 9**. The previous summary's 31 + 9 = 40 was a counting error; do not use it as a verified baseline count.
 
 Replacement aliases: GT = electron/llm/__tests__/generateTask.test.mjs; GI = electron/llm/__tests__/generationInterfaces.test.mjs; GO = electron/llm/__tests__/generateOnce.test.mjs; SL = electron/services/__tests__/ScopeLocalFallback.test.mjs; PG = electron/services/__tests__/ProviderGatewayPolicy.test.mjs. All actual generation entrance tests use built LLMHelper / wrappers / Engine / ProcessingHelper and mock/synthetic/loopback transports under X2.
 

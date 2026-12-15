@@ -3,49 +3,49 @@
     {
       "digest": "sha256:0756bfd01c6413487cac0f9ac3ca92eb99e04aff2e0683e1c21939a94b7e4c65",
       "expires_at": "2026-10-23T23:15:52Z",
-      "name": "margin-app-release-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-app-release-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 31198
     },
     {
       "digest": "sha256:3f162005cca34be518f97e21db151925ae56fd0d3bbcb36ff5f6776679ba4230",
       "expires_at": "2026-10-23T23:15:45Z",
-      "name": "margin-app-temp-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-app-temp-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 324314597
     },
     {
       "digest": "sha256:3ee00fddcb018edd74e9bdcc51a61c31aaf6031813bac74d71bef9c5c4641757",
       "expires_at": "2026-11-08T23:15:53Z",
-      "name": "margin-source-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-source-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 221882900
     },
     {
       "digest": "sha256:6b082908ea57b361eece415f62d10b8e2872b2f3dcf569ffc8f123b8fc64f2ce",
       "expires_at": "2026-11-08T23:06:35Z",
-      "name": "margin-native-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-native-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 719279
     },
     {
       "digest": "sha256:49c7f15aeb9dde354a66460f89fb769faee12f34047240342d2276003c09f027",
       "expires_at": "2026-11-08T23:16:59Z",
-      "name": "margin-libvips-replace-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-libvips-replace-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 213742
     },
     {
       "digest": "sha256:479aee77c0ac313408f66c9caeaa3c9a674b7133203ed2211e03172486ef30ef",
       "expires_at": "2026-11-08T23:15:58Z",
-      "name": "margin-gates-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-gates-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 54415
     },
     {
       "digest": "sha256:9139ae993db14bd56b57fa6e07fbc037eb007ea8ca40ed5507dfb4b44899b493",
       "expires_at": "2026-11-08T23:01:36Z",
-      "name": "margin-libvips-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-libvips-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 9389115
     },
     {
       "digest": "sha256:e27e7131b769d625be99c5cbf1dc1e5e69f2829e2083a3d127d7b4167f23aa61",
       "expires_at": "2026-11-08T23:01:38Z",
-      "name": "margin-libvips-sources-02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+      "name": "margin-libvips-sources-1363e3a39ba2283a93ce179ac260988e7805d028",
       "size_in_bytes": 173549660
     }
   ],
@@ -276,7 +276,7 @@
     "created_at": "2026-10-09T22:38:27Z",
     "event": "workflow_dispatch",
     "head_branch": "codex/margin-agpl-migration",
-    "head_sha": "02f6dd8167f1b8e060ae909a8d25a2c9abc37db4",
+    "head_sha": "1363e3a39ba2283a93ce179ac260988e7805d028",
     "id": 38000301350,
     "inputs": null,
     "path": ".github/workflows/margin-gates.yml",

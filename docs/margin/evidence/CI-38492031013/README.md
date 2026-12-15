@@ -1,7 +1,7 @@
 # Stage 6 automated and package verification
 
 2026-10-14. [CI 38492031013](https://github.com/xbz123/margin/actions/runs/38492031013)
-completed successfully for `f35f7b3ff0244df17f18894367d611301137018a`.
+completed successfully for `ed51b80661dd5f30c48cee85d534811fe91dcd8e`.
 Inputs: `package_apps=true`, `no_cache=false`, `gate_ref=docs/margin/evidence/AG-62`.
 All 29 reported job steps succeeded. No new run is needed for this receipt-only update.
 

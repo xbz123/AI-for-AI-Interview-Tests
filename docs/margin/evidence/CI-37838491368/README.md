@@ -1,6 +1,6 @@
 # S18 no-cache CI and non-distributing package verification
 
-Source `44377a0129844d48349c26316a6c2b4971ab3380`, run `37838491368`.
+Source `69acafd64e8e10b45ac94b9b9424075552de587f`, run `37838491368`.
 Inputs: no_cache=true, package_inventory=true,
 gate_ref=docs/margin/evidence/AG-26. The run succeeded in 6m24s.
 This verifies the S18 dependency-reduction scope; it does not accept AG-26,

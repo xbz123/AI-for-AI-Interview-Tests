@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "commit": "46e5c0cc4fb54aa98821a13f61abe86b8a4dd2e6",
+  "commit": "ddd7d20847bd67e0cb9afd6f522b07149eba3915",
   "run": "37871598165/1",
   "cleanTree": true,
   "trackedChanges": [],
@@ -16,7 +16,7 @@
   "scope": "Private CI corresponding-source artifact for this commit; not a public offer or legal verdict.",
   "files": [
     {
-      "path": "app-46e5c0cc4fb54aa98821a13f61abe86b8a4dd2e6.tar.gz",
+      "path": "app-ddd7d20847bd67e0cb9afd6f522b07149eba3915.tar.gz",
       "bytes": 118098394,
       "sha256": "8736a34f0f87c03f88664005bd654cf4208e6784172cc99b940bd9bb261aa2fc",
       "kind": "app",
@@ -5119,7 +5119,7 @@
     "note": "Electron is shipped unmodified from its release; its full source and Chromium build system are at the URLs above. ffmpeg is the LGPL library inside it (libffmpeg.dylib) and is included here with Electron's patch."
   },
   "libvips": {
-    "artifact": "margin-libvips-sources-46e5c0cc4fb54aa98821a13f61abe86b8a4dd2e6",
+    "artifact": "margin-libvips-sources-ddd7d20847bd67e0cb9afd6f522b07149eba3915",
     "note": "sources the libvips rebuild downloaded in the same run, with their own manifest.tsv"
   },
   "counts": {

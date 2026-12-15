@@ -1,6 +1,6 @@
 # AG-72 窗口、输入与截图
 
-2026-10-23，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（HEAD `fd989b3f`，加未提交的 AG-71 修正），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG72/`、`gates-AG72/`），完整报告 `result-AG72.txt`。本页只是摘要，**不是独立验收**。
+2026-10-23，Claude 会话 `68357856-1194-4334-b15d-76528cc6501e`，分支 `codex/windows-parity`（HEAD `559d1441`，加未提交的 AG-71 修正），未提交。原始日志在 `/private/tmp/margin-windows-wchdTl/`（`checks-AG72/`、`gates-AG72/`），完整报告 `result-AG72.txt`。本页只是摘要，**不是独立验收**。
 
 **当前状态**：本轮修改通过 [Codex 独立复验](independent-review.md)，关键82/82、原失败场景1/1，同源完整门禁16/16。用户已排除跨屏拼接，并批准代码专用推送；公开提交 `f02abb05` 的 Windows/Mac CI 正在运行，见 [交付记录](delivery.md)。私有文档未推送，实机未验，未进入 AG-73、未合并安装。随后 Windows CI 40028028386 有 5 项失败，均为测试夹具的 POSIX 路径写法；已修正，**待 Codex 复核**，见下文“Windows CI 测试夹具路径修正”。
 

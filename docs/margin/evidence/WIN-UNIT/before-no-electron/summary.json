@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-12-01T19:17:50.693Z",
-  "head": "b3303bbf0593c675811b8b9981bdef963d54a54b",
+  "head": "6289a6f01423be675c7b868b567cb84a2ea245a0",
   "uncommittedPaths": 4,
   "uncommittedPathList": [
     "M .github/workflows/windows-compile.yml",
@@ -8,7 +8,7 @@
     " M docs/margin/WINDOWS-DEVELOPMENT.md",
     " M docs/wayfinder.md"
   ],
-  "note": "before: origin/main b3303bbf0 test files; Windows 11 local; npm ci (ignore-scripts, no Electron dist); native module not built",
+  "note": "before: origin/main 6289a6f01 test files; Windows 11 local; npm ci (ignore-scripts, no Electron dist); native module not built",
   "steps": [
     {
       "id": "tests",

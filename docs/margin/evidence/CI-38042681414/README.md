@@ -1,6 +1,6 @@
 # CI 38042681414: packaging after the navigation fix
 
-Commit `7153aa07` (the openExternal fix `a0090760`, `85eb3d02` and its records),
+Commit `f4398234` (the openExternal fix `71fd6dcf`, `d2d78187` and its records),
 dispatched 2026-10-10 in the public `xbz123/margin` on `macos-15` with
 `no_cache=true` and `package_apps=true`, at the user's request, to refresh the
 packaging and source evidence for the code Astra accepted. `job-proof.json` has
@@ -68,7 +68,7 @@ re-signing; sharp's output identical; dyld loaded `52C60631…` after the swap.
 
 Every BUILD-INFO sha256 and the commit matched (release: all but the absent zip).
 The source bundle matches its manifest (592 files) and its app archive equals a
-local `git archive` of `7153aa07`; the libvips sources match `manifest.tsv` (37
+local `git archive` of `f4398234`; the libvips sources match `manifest.tsv` (37
 downloads) and `Cargo.lock` (184 crates, all 169 compiled ones kept). The temp
 package passes `package-check.cjs` with `MARGIN_LIBVIPS_SHA256` set to
 `832f9fa5…`, with the same 13 checks and 21 Mach-O hashes as on CI; `plutil` and

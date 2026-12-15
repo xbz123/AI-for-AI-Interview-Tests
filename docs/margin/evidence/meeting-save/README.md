@@ -1,6 +1,6 @@
 # Calendar residue removal and failed meeting save retention
 
-2026-10-17. Base `90b2ec62`. Stage 1 (`7cccf381`), Stage 2 (`506bf492`) and an
+2026-10-17. Base `c92da484`. Stage 1 (`986a68d4`), Stage 2 (`51dafa12`) and an
 acceptance fix that moves the banner; the decisions are recorded in PLAN §8. All runs used the isolation guard, a synthetic HOME, a fresh
 app-created database, mock credentials and a loopback mock. No real user data,
 devices, credentials or model services were used. Raw runner logs are kept
@@ -18,7 +18,7 @@ There is no drop-column migration and no handling of old databases.
 from the database the real app creates in the sandbox. It asserts
 `is_processed` is present and both retired columns are absent.
 
-Full local gates on the working tree over `90b2ec62`, compared against
+Full local gates on the working tree over `c92da484`, compared against
 `evidence/S45/native-quit/final-gates`: **16/16 passed**.
 
 | Gate | Result |
@@ -62,7 +62,7 @@ Existing test changes are limited to return-type expectations: the
 additions were needed: `getUnsavedMeeting` and an optional `console` in
 `mainMeetingFixture`.
 
-**Final local gates** on the working tree over `7cccf381`, compared with the
+**Final local gates** on the working tree over `986a68d4`, compared with the
 Stage 1 run: **16/16 passed**.
 
 | Gate | Result |
@@ -102,12 +102,12 @@ fix commit message.
 
 ## Publication state
 
-Stage 1 is private commit `7cccf381` and public code-only commit `03b059a8`.
+Stage 1 is private commit `986a68d4` and public code-only commit `03b059a8`.
 Public CI [38989960867](https://github.com/xbz123/margin/actions/runs/38989960867)
 passed 15/16 gates and failed only on provenance against the refreshed pool.
 The exact-statement registrations in Stage 2 address that failure.
 
-Stage 2 (`506bf492`) and the accepted navigation fix (`dbc6b2dc`) are published
+Stage 2 (`51dafa12`) and the accepted navigation fix (`be3cec3c`) are published
 as public code-only commit `55b981957270584e3ac599e519ea36a52442c123`.
 The code, tests and necessary gate configuration match the locally accepted
 version byte-for-byte. Neither private-only commit ancestry nor new documentation,
@@ -115,7 +115,7 @@ handoff records or evidence logs were imported. Public CI
 [38992504973](https://github.com/xbz123/margin/actions/runs/38992504973) completed
 successfully on that exact public commit. The private branch retains the three
 implementation commits and this delivery record; the public branch has only two
-new code-only commits above its previous `eddba6b8` head, not the private ancestry.
+new code-only commits above its previous `13fcecea` head, not the private ancestry.
 
 The downloaded gate artifact was verified against GitHub's SHA-256:
 `3f1df3a63aa557114b371d6e7fc1e6d482425275d6d927b7b515c83c4d06abc2`.

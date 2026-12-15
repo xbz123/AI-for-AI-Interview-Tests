@@ -1,6 +1,6 @@
 # Stage 2 re-acceptance fix
 
-Codex Astra re-checked stage 2 on 2026-10-10 (`8f2590f1..95b88e84`, read only;
+Codex Astra re-checked stage 2 on 2026-10-10 (`c6f601a0..52c36636`, read only;
 report `astra-reacceptance-review.txt`). Three of the four earlier findings were
 closed; one P2 remained: `electronAPI.openExternal` checked only
 `navigator.userActivation.isActive`, which stays true for about 5 s after any
@@ -10,7 +10,7 @@ gesture, clicks a plain button with no URL or handler, and the timer then opens
 (`astra-activation-window-before-fix.log`; the guard recorded the call, no
 browser opened).
 
-## Fix (Claude, `a0090760`, `85eb3d02`)
+## Fix (Claude, `71fd6dcf`, `d2d78187`)
 
 - `electron/preload.ts`: `openExternal(url)` sends the open-external IPC only
   while a trusted click is still being dispatched (a capture listener keeps the
@@ -52,14 +52,14 @@ change a link's href. Without a real click on that control nothing opens.
 
 ## Gates
 
-- `gates-first-failed/` (`a0090760`): two failures. Provenance hit
+- `gates-first-failed/` (`71fd6dcf`): two failures. Provenance hit
   `const STT_KEY_URLS: Record<string, string> = {` (the map first moved to module
   level; later upstream code in the same file has a line with that name, so it was
   restructured, not allowlisted) and the generic `const timer = setInterval(() => {`
   of the test (allowlisted). `FormatPermissionMessageCrossPlatform` refused the
   screen settings URL as a top-level constant without a darwin check nearby; it is
   inline in the darwin branch again.
-- `gates/` (`85eb3d02`, clean tree, against AG-26): 16/16 exit 0; 111 files, 853
+- `gates/` (`d2d78187`, clean tree, against AG-26): 16/16 exit 0; 111 files, 853
   tests, 847 pass, 0 fail, 6 existing skips; AG-09 6/6, storage 5/5, startup 1/1,
   outbound renderer 2/2, guard self-test 12/12; provenance 0 hits (128,377
   approved line keys); retired rules 261, 0 failing.

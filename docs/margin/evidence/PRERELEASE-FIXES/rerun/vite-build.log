@@ -1,5 +1,5 @@
 $ npx vite build
-# head 4331086989f8014562242a546d04df06c10ed983, 2026-12-12T08:02:19+01:00
+# head abb727ef766e637f9767918a3497ee53997e6963, 2026-12-12T08:02:19+01:00
 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
 transforming...
 Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:

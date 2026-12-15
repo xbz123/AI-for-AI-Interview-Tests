@@ -1,6 +1,6 @@
 # AG-22 transactional credential saves
 
-Implementation and final local/CI gates passed on source `2db88817`;
+Implementation and final local/CI gates passed on source `408b586f`;
 [CI 37767107984](../CI-37767107984/README.md) raw evidence was verified.
 Claude's read-only review remains pending. No real keychain, provider or device
 acceptance is claimed.
@@ -21,7 +21,7 @@ effects, including model fetch/selection and all retained STT providers.
 startup 1/1. No unfinished test files or isolation blocks were reported.
 The root summary and four reference files are unchanged copies from that run;
 its log paths still point into `checks/precommit-2/`. This precommit run records
-the dirty paths over `76d44ad4`, not a clean committed source tree.
+the dirty paths over `b55b9014`, not a clean committed source tree.
 
 `checks/precommit-1/` is retained: its regression/storage failures came from
 four harness preconditions still expecting `success` instead of `ok`. They now

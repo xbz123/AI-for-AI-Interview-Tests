@@ -1,6 +1,6 @@
 # AG-60 settings and bilingual UI acceptance
 
-2026-10-13. Source baseline `88b79c52` plus the AG-60 working diff. Phase 5 was
+2026-10-13. Source baseline `78520d3a` plus the AG-60 working diff. Phase 5 was
 signed off by the user before this ticket began. This is ticket acceptance,
 not phase-6 exit approval or a release.
 
@@ -60,7 +60,7 @@ test results, counts and content are unchanged. No dependencies, native modules,
 icons or packaging configuration changed. Public ticket CI passed on the
 committed source; no earlier green run substitutes for it.
 
-Delivery recovery: `968ea59d54e6c5a95a664b4051b9f738ded8be9f` is pushed to both
+Delivery recovery: `b4ea405c941983bb223069ea47670aa613a8f0cc` is pushed to both
 repositories. [Public ticket CI 38465269168](https://github.com/xbz123/margin/actions/runs/38465269168)
 was dispatched on that SHA with `gate_ref=docs/margin/evidence/AG-60`,
 `no_cache=false`, `package_apps=false`; it completed successfully. The downloaded

@@ -1,6 +1,6 @@
 # AG-60a shared settings foundation
 
-Implementation starts at `8c0c88ec`, on `codex/margin-agpl-migration`.
+Implementation starts at `14ace6f2`, on `codex/margin-agpl-migration`.
 Acceptance remains separate from Claude's read-only review and the stage exit.
 
 ## Scope and contracts

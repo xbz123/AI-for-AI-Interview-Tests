@@ -1,6 +1,6 @@
 # S44 answer-model settings
 
-2026-10-14. Worktree change over `2ba5cf92`; implementation by Claude Opus 5.5
+2026-10-14. Worktree change over `03f559e9`; implementation by Claude Opus 5.5
 medium with auto permissions, independent review and acceptance by the main agent.
 Software evidence is separate from the later installation receipts below,
 stage-6 user acceptance and public release.
@@ -57,7 +57,7 @@ The final code was independently checked using the existing complete gate runner
   and test source did not change after the full run, so those passing checks were
   reused rather than rerun. No directory exclusions or source pools were widened.
 
-Local software verification is complete. Commit `b66523c9` is pushed to both
+Local software verification is complete. Commit `75a95c85` is pushed to both
 repositories. Ordinary [CI 38611696710](https://github.com/xbz123/margin/actions/runs/38611696710)
 completed with 15/16 gates passing. Provenance flagged four occurrences of two
 generic line forms in older STT startup and credential tests. These are distinct
@@ -88,8 +88,8 @@ closure after before-quit has scrubbed the LLM service. The remaining UI then
 fails a connection test before sending anything. The installed-process lifecycle
 events are consistent with this sequence; the user's successful earlier test is
 not contradicted because a fresh, non-quitting process does not enter this state.
-The overlay veto is inherited; commit `06006149` added terminal generation
-closure, and `5241e414` added the two-pass asynchronous audio shutdown. The recent
+The overlay veto is inherited; commit `5f8c1f80` added terminal generation
+closure, and `9f9f0332` added the two-pass asynchronous audio shutdown. The recent
 settings change did not add the veto or generation-closed guard.
 
 The follow-up preserves the terminal guard and lets a quitting overlay close.
@@ -116,9 +116,9 @@ Claude Opus 5.5 medium reviewed read-only; two P2 discovery findings were correc
 and a second review returned no blocking findings. No original acceptance record
 was rewritten as if it covered this later fix.
 
-The repair is committed and pushed to both repositories as `51eeed7a`.
+The repair is committed and pushed to both repositories as `25078c8c`.
 [Public CI 38616962535](https://github.com/xbz123/margin/actions/runs/38616962535)
-completed successfully for `51eeed7a`, including the ordinary gates, S42 required
+completed successfully for `25078c8c`, including the ordinary gates, S42 required
 checks and both identity contracts; release packaging was not requested.
 The same-ticket local acceptance package passed 12/12 package checks
 and 10/10 guarded asar checks, then replaced Natively Local under the existing

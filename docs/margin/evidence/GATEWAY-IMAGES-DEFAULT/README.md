@@ -4,16 +4,16 @@
 
 ## 改动
 
-`main` 的 `2886a9163`。网关不再记录“已确认支持图片”（`imageSupportConfirmedFor`），改为记录“用户对哪个网关 + 协议 + 模型关闭了图片”（`imageSupportDisabledFor`，备用模型是 `backupImageSupportDisabledFor`）。没有关闭记录就发送图片；关闭后在发送前拒绝并保留附件；改地址/协议/模型后关闭记录失效。旧配置里的确认字段读取时丢弃。
+`main` 的 `69761201e`。网关不再记录“已确认支持图片”（`imageSupportConfirmedFor`），改为记录“用户对哪个网关 + 协议 + 模型关闭了图片”（`imageSupportDisabledFor`，备用模型是 `backupImageSupportDisabledFor`）。没有关闭记录就发送图片；关闭后在发送前拒绝并保留附件；改地址/协议/模型后关闭记录失效。旧配置里的确认字段读取时丢弃。
 
 ## 自动测试
 
 - 本机：两份类型检查通过；相关测试文件 answerReasoning 14、generationInterfaces 58、multiProtocolGeneration 43、credentialTransactions 77、gateEvidence 7、generateTask 25、generateOnce 17 全部通过。全量 tests 步失败 12 条，和本机已知基线（没开开发者模式不能建 symlink）逐条相同。
-- `answer-regression` 在本机因浮窗帧率不足无法运行（`main` 上相同）。公开 CI 在 `2886a9163` 上 Margin gates 通过（`47652984784`），回归 24 个用例全过，包括改写后的 AG33“关闭后输入和附件保留、重新开启后可重试”。
+- `answer-regression` 在本机因浮窗帧率不足无法运行（`main` 上相同）。公开 CI 在 `69761201e` 上 Margin gates 通过（`47652984784`），回归 24 个用例全过，包括改写后的 AG33“关闭后输入和附件保留、重新开启后可重试”。
 
 ## 安装版实测（test.31）
 
-test.31（`976cc28ca`，Windows）装在本机 `F:\margin\temp`，由 AGY（gemini-4-hydrogen）经 CDP 在页面 DOM 内操作，主线程复核截图和最终配置。全程没有发出真实模型生成调用，没有点“获取模型”和“保存并测试”。脚本是 `test_step2.cjs`–`test_step6.cjs`。
+test.31（`eeb1d8aa7`，Windows）装在本机 `F:\margin\temp`，由 AGY（gemini-4-hydrogen）经 CDP 在页面 DOM 内操作，主线程复核截图和最终配置。全程没有发出真实模型生成调用，没有点“获取模型”和“保存并测试”。脚本是 `test_step2.cjs`–`test_step6.cjs`。
 
 | 步骤 | 结果 | 依据 |
 | --- | --- | --- |

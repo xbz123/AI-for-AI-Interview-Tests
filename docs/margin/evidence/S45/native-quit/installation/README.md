@@ -2,7 +2,7 @@
 
 2026-10-15, Europe/Stockholm. User authorized updating Natively Local.
 
-- Source: `cfa3470552ad1cd1ad3ff5aaecf619bc71741a6b`.
+- Source: `0ea5500a0c010c7614a006221b21d791fc7ef2cb`.
 - Identity: Natively Local / `local.natively.desktop`, macOS arm64, ad-hoc signed.
 - Package checks: **12/12**; package-owned isolated asar startup: **10/10**.
 - ZIP SHA-256: `592b33589cab4d36b3d00458577a82ebb2e909898ac83af7361a06311f8ffd04`.

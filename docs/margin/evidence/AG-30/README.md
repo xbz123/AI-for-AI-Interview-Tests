@@ -1,6 +1,6 @@
 # AG-30 — Gemini single-send entry
 
-Starting point: `58a1b446d3da8a158255ea31822f4197cf9c7828` on
+Starting point: `6c707220605c7c573937ba6351af0e5a3d5a193a` on
 `codex/margin-agpl-migration`. PLAN S27–S28 govern this ticket. This record is
 not a phase-3 exit or independent-review approval.
 

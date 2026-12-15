@@ -1,6 +1,6 @@
 # INTERVIEW-PY-DARK · 暗色主题文字颜色检查
 
-分支 `claude/interview-python-dark-text`，基于 `main` `266b74ab1`。2026-12-05 在本机 Windows 11 上运行，未提交。
+分支 `claude/interview-python-dark-text`，基于 `main` `ba6f17401`。2026-12-05 在本机 Windows 11 上运行，未提交。
 
 ## 做了什么
 
@@ -16,7 +16,7 @@
 node scripts/margin/isolation/run-node.mjs --allow-exec Electron tests/margin/dark-text-scan.mjs --out <目录> --screenshots
 ```
 
-修复前的结果是这样得到的：把 `src/index.css`、`src/components/SettingsOverlay.tsx`、`src/components/settings/HelpSettings.tsx` 临时换成 `266b74ab1` 的版本，重新 `vite build` 后运行脚本，再换回来。回归测试 `tests/margin/dark-text.test.mjs` 用同一个扫描，断言暗色和浅色都是 0 条。
+修复前的结果是这样得到的：把 `src/index.css`、`src/components/SettingsOverlay.tsx`、`src/components/settings/HelpSettings.tsx` 临时换成 `ba6f17401` 的版本，重新 `vite build` 后运行脚本，再换回来。回归测试 `tests/margin/dark-text.test.mjs` 用同一个扫描，断言暗色和浅色都是 0 条。
 
 ## 结果
 
@@ -49,7 +49,7 @@ node scripts/margin/isolation/run-node.mjs --allow-exec Electron tests/margin/da
 
 ## 真实模型实测（2026-12-06）
 
-在本机安装的 test.29（`a1b45adfa`，包含新提示词）上，用 Margin 里保存的 CPA 网关（OpenAI Chat Completions）的 `vertex-hydrogen` 跑 5 个用例，应用处于面试模式。用户授权（R7）最多 10 次真实调用，实际用了 5 次。原始结果在 [real-model/](real-model/)。
+在本机安装的 test.29（`4709a4ff0`，包含新提示词）上，用 Margin 里保存的 CPA 网关（OpenAI Chat Completions）的 `vertex-hydrogen` 跑 5 个用例，应用处于面试模式。用户授权（R7）最多 10 次真实调用，实际用了 5 次。原始结果在 [real-model/](real-model/)。
 
 - 截图用例的题目用铺满每块屏幕的置顶窗口显示，截图里只有题目（[case1.shot.png](real-model/case1.shot.png)、[case3.shot.png](real-model/case3.shot.png)）。
 - 截图用例的调用方式和界面一致：`streamGeminiChat('Solve the question in this screenshot directly', [截图], …, { generationKind: 'interview', screenshotOnly: true })`。

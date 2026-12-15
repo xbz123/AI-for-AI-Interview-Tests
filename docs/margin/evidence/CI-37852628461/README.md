@@ -1,7 +1,7 @@
 # S19-A verified no-cache CI
 
 Run `37852628461` succeeded in 6m18s on source
-`d23c4015829303c7f6f68955a5255a57757692f8`. Inputs: no_cache=true,
+`4082cdd0eea9a0e66d438d5aba3405ec6b561f8e`. Inputs: no_cache=true,
 package_inventory=true, gate_ref=docs/margin/evidence/AG-26.
 
 Both caches were skipped. npm ci and native setup passed; raw logs record

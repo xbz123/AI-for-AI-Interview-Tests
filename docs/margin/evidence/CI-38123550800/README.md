@@ -1,7 +1,7 @@
 # CI 38123550800: stage 3 exit run (W3), passed
 
-Commit `d2bd8146` (the storage test dismisses the first-launch permissions
-card; code otherwise identical to `180a87c0`), dispatched 2026-10-11 in the
+Commit `3350207f` (the storage test dismisses the first-launch permissions
+card; code otherwise identical to `6bbc2693`), dispatched 2026-10-11 in the
 public `xbz123/margin` on `macos-15` with `package_apps=true` and
 `no_cache=false`, at the user's request. `job-proof.json` has the run, every
 step's conclusion and every artifact's size and API digest. The one job,

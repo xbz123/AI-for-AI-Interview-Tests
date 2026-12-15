@@ -7,7 +7,7 @@
 
 ## 1. 删除内容与范围
 
-### 1.1 第一阶段（提交 8f05e4cc）：退役 Google, Deepgram, ElevenLabs
+### 1.1 第一阶段（提交 f839d955）：退役 Google, Deepgram, ElevenLabs
 - **实现文件与专属服务（已删除）**:
   - `electron/audio/GoogleSTT.ts`: Google STT 客户端与流式识别实现
   - `electron/audio/DeepgramStreamingSTT.ts`: Deepgram WebSocket 流式转录实现

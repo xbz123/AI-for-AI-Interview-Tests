@@ -1,6 +1,6 @@
 # CI 37868935310: first full packaging run (failed)
 
-Commit `59426500`, dispatched 2026-10-09 with `no_cache=true`, `package_apps=true`
+Commit `f85980da`, dispatched 2026-10-09 with `no_cache=true`, `package_apps=true`
 and `libvips_rebuild=true`. Kept as the failure record for AG-25.
 
 - **gates job: failure.** Clean install, native build from scratch (cidre compiled),
@@ -17,7 +17,7 @@ and `libvips_rebuild=true`. Kept as the failure record for AG-25.
   353 locked crates were kept; the build log shows 169 compiled from the registry).
 - **libvips-replace: skipped** (it needed the gates job).
 
-The rule was a false positive, not forbidden content. Fix `2f11ad59`: the model
+The rule was a false positive, not forbidden content. Fix `0a514315`: the model
 rule now matches only `Resources/models` (where upstream's `extraResources` put
 models) and the app's own `resources/models` inside the asar. Checked offline
 against the 40,511 package entries of run 37852628461 before pushing: the only
@@ -26,6 +26,6 @@ matches were the packages S21 removed (canvas, pdf-parse, pdfjs-dist, mammoth).
 launch and source step run regardless of an earlier step, so one run reports every
 failing check.
 
-Run 37870671533 on `2f11ad59` then passed all three jobs. Its artifacts were used
+Run 37870671533 on `0a514315` then passed all three jobs. Its artifacts were used
 only to rehearse the local checks; the accepted evidence is run 37871598165 on the
 final code commit (`../CI-37871598165/`).

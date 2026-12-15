@@ -1,6 +1,6 @@
 # Second S17 CI attempt: complete code gates, incomplete native inspection
 
-Run `37826073783`, source `a7168997baee2e91b631436bbba773a18a2da828`,
+Run `37826073783`, source `1a21934c27949bb24f9f4fac9e890ce7f8ec4dba`,
 workflow_dispatch with package_inventory=true, gate_ref=AG-25 and no_cache=false.
 The checkout was clean. All 16 gates exited zero, with 880 tests / 875 passes /
 zero failures / five existing skips. The release-identity contract passed 6/6.

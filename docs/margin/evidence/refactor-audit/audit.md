@@ -1,6 +1,6 @@
 # 架构审计与重构票（2026-11-30）
 
-基线：`origin/main` `b3303bbf0593c675811b8b9981bdef963d54a54b`。分支 `claude/refactor-audit`（只在本地）。
+基线：`origin/main` `6289a6f01423be675c7b868b567cb84a2ea245a0`。分支 `claude/refactor-audit`（只在本地）。
 本次只读源码，只写文档、日志和扫描脚本，没有改任何源码，没有开始重构。同级 `margin-windows` 未作依据。
 
 读法：路径相对仓库根；行号对应基线。标“（推断）”的结论没有运行验证，或只靠文本检索得出。
@@ -122,7 +122,7 @@ flowchart LR
 
 | 编号 | 问题与证据 | 票 |
 | --- | --- | --- |
-| D-01 | REST 分段上传两套：`RestSTT.ts`（`flushAndUpload` 312 行起）与 `OpenAIStreamingSTT.ts`（`_restFlushAndUpload` 1070 行起）的缓冲、尾段登记、上传、重采样、静音判断、WAV 头、`padWithSilence`、4000 字节与阈值 50 基本一致。会议尾段缺陷在两边分别修（`0885ead35` 与 `9159ac8fc`；`341f36945`、`29fbcd439` 同时改两文件） | REF-07 |
+| D-01 | REST 分段上传两套：`RestSTT.ts`（`flushAndUpload` 312 行起）与 `OpenAIStreamingSTT.ts`（`_restFlushAndUpload` 1070 行起）的缓冲、尾段登记、上传、重采样、静音判断、WAV 头、`padWithSilence`、4000 字节与阈值 50 基本一致。会议尾段缺陷在两边分别修（`82987dc1e` 与 `724dec191`；`64a6bf6ae`、`fbc7742ef` 同时改两文件） | REF-07 |
 | D-02 | WAV 头第三份、Soniox 连接配置、multipart 上传在 `test-stt-connection`（`ipcHandlers.ts:1384` 附近）里重写；国内两家的测试复用适配器（好例子） | REF-07 |
 | D-03 | 语音服务商联合类型与密钥映射散落：`main.ts:244`、`ipcHandlers.ts:90, 1290, 1384`、`CredentialsManager.ts:41, 197`、`preload.ts:135, 666`、`electron.d.ts:106, 114`、`SettingsOverlay.tsx:808, 894`。`'whisper-large-v3-turbo'` 在 `RestSTT.ts:37`、`ipcHandlers.ts:1178, 1206`、`CredentialsManager.ts:208` | REF-06 |
 | D-04 | 默认模型和别名多处：`LLMHelper.ts:67-75` 与 `603-609`、`llm/llmTarget.ts:133-138`、`IntelligenceManager.ts:22`、`types/llmTarget.ts:55-59`、`NativelyInterface.tsx:4506-4511`、`HelpSettings.tsx:978-1008` | REF-04 |
@@ -187,7 +187,7 @@ flowchart LR
 
 ## 复杂度热点
 
-范围 `a786910e..b3303bbf` 的非合并提交，触及源码目录的共 183 个，其中标题匹配修复关键词的 57 个。决策点 = AST 中的分支与逻辑运算节点。完整数据与长函数清单见 `scans/hotspots.txt`。
+范围 `a786910e..6289a6f0` 的非合并提交，触及源码目录的共 183 个，其中标题匹配修复关键词的 57 个。决策点 = AST 中的分支与逻辑运算节点。完整数据与长函数清单见 `scans/hotspots.txt`。
 
 | 文件 | 提交 | 修复 | 行数 | 决策点 | 最长函数 |
 | --- | --- | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ flowchart LR
 
 完整记录见 [verification.md](verification.md)，原始日志在 `gates/`、`gates-after-vite/`、`supplement/`。
 
-- HEAD `b3303bbf0593c675811b8b9981bdef963d54a54b`，Windows 11（未开开发者模式），Node 26.0.0。依赖用 `npm ci --ignore-scripts` 安装（退出 0）；没有运行安装脚本，原生模块（`better-sqlite3`、`keytar`、`native-module`）没有构建；Electron 43.1.0 二进制从主工作区只读复制。
+- HEAD `6289a6f01423be675c7b868b567cb84a2ea245a0`，Windows 11（未开开发者模式），Node 26.0.0。依赖用 `npm ci --ignore-scripts` 安装（退出 0）；没有运行安装脚本，原生模块（`better-sqlite3`、`keytar`、`native-module`）没有构建；Electron 43.1.0 二进制从主工作区只读复制。
 - 门禁：`node scripts/margin/run-gates.mjs --out docs/margin/evidence/refactor-audit/gates`，经隔离守卫，退出 1。脚本没有自动修复或快照更新步骤。
 - **本机结果不能作为行为基线**：回归与存储套件没有通过。
 
@@ -225,7 +225,7 @@ flowchart LR
 
 43 个单元测试失败的归类（已按 TAP 错误类型复核）：符号链接 `EPERM` 及其父用例 13；`credentialTransactions` 23 和 `loggingPrivacy` 2，测试夹具写死 `/synthetic/...`，Windows 上 `path.join` 产生反斜杠；`navigationPolicy` 2（无盘符的 file URL，见 B-02）；macOS 专用工具或产物 2（`iconutil`、darwin Electron 摘要）；`chmod` 语义 1。
 
-参照：PLAN 记录 `1182c0d76` 的 macOS 公开 CI gates 通过（run 46150067737）；它到本基线之间 `electron/`、`src/`、`scripts/`、`tests/`、`package.json` 只有 `scripts/margin/download-ci-artifact.mjs` 一行差异（`git diff --stat` 核对）。本次没有重新核对或触发 CI。
+参照：PLAN 记录 `501da0359` 的 macOS 公开 CI gates 通过（run 46150067737）；它到本基线之间 `electron/`、`src/`、`scripts/`、`tests/`、`package.json` 只有 `scripts/margin/download-ci-artifact.mjs` 一行差异（`git diff --stat` 核对）。本次没有重新核对或触发 CI。
 
 因平台或依赖没有完成的项目：macOS 门禁（本机是 Windows）；原生模块构建与 `cargo test`（未授权运行安装脚本，也未构建）；storage 与 regression 的行为验证；打包与实机检查（R10、R7，不在本次范围）。
 
@@ -415,7 +415,7 @@ REF-11 来自[独立审计交叉核对](#与独立审计的交叉核对)，审�
 
 ### REF-11 会议使用记录的类型与旧格式解码
 
-- **问题与证据：** 写入端 `SessionTracker.pushUsage(entry: any)`（`SessionTracker.ts:563`）没有类型。`DatabaseManager.ts` 写入时（约 403 行起）按 `items`、数组形态的 `answer` 等多种形状拼 `metadata_json`，读出时（约 528 行起）再反向重建 `items`、生成信息和 `displayQuestion`。消费端 `MeetingDetails.tsx:33` 与 `pdfGenerator.ts:16` 各自手写一份相同的 `usage` 形状。相关修复：`7d91e678f`（保存后 Retry 关联）、`4fccb66f5`（导出显示的问题）。展示规则已共用 `src/lib/meetingUsageExport.mjs`，本票不动它。
+- **问题与证据：** 写入端 `SessionTracker.pushUsage(entry: any)`（`SessionTracker.ts:563`）没有类型。`DatabaseManager.ts` 写入时（约 403 行起）按 `items`、数组形态的 `answer` 等多种形状拼 `metadata_json`，读出时（约 528 行起）再反向重建 `items`、生成信息和 `displayQuestion`。消费端 `MeetingDetails.tsx:33` 与 `pdfGenerator.ts:16` 各自手写一份相同的 `usage` 形状。相关修复：`19558a0c9`（保存后 Retry 关联）、`7f2db3179`（导出显示的问题）。展示规则已共用 `src/lib/meetingUsageExport.mjs`，本票不动它。
 - **方案：**
   - A（推荐）：在数据库边界提出一对编码、解码函数，区分新写入的规范记录、历史磁盘行和读出的界面记录三种类型；详情页和 PDF 引用读出类型，删掉两份手写形状。不改表，不重写已有数据。
   - B：只给 `pushUsage` 加类型。写入端有约束，读出端仍是三份。
@@ -437,14 +437,14 @@ REF-11 来自[独立审计交叉核对](#与独立审计的交叉核对)，审�
 
 需要先定的事：
 
-1. **与练习模式的先后。** `origin/codex/practice-mode`（`3bb3ae071`，比主线多 16 个提交、少 4 个）改了 `main.ts`、`NativelyInterface.tsx`、`preload.ts`、`ipcHandlers.ts`、`LLMHelper.ts`、`SettingsManager.ts`、`DatabaseManager.ts` 等；主线 wayfinder 仍写“未开始”。建议先决定该分支是否合并，再动 REF-01、02、03、04、06、08；REF-07、REF-09 批次 1 不与它重叠。`PRACTICE` 在首发关键路径上。
+1. **与练习模式的先后。** `origin/codex/practice-mode`（`840fcfbf0`，比主线多 16 个提交、少 4 个）改了 `main.ts`、`NativelyInterface.tsx`、`preload.ts`、`ipcHandlers.ts`、`LLMHelper.ts`、`SettingsManager.ts`、`DatabaseManager.ts` 等；主线 wayfinder 仍写“未开始”。建议先决定该分支是否合并，再动 REF-01、02、03、04、06、08；REF-07、REF-09 批次 1 不与它重叠。`PRACTICE` 在首发关键路径上。
 2. **是否在首发前做重构。** 建议首发前只做 REF-09 批次 1、REF-10 和缺陷 B-01，其余排到练习模式之后。
 3. **B-01、B-02 是否单独立缺陷票。**
 4. 各票“需要决策”项。
 
 ## 与独立审计的交叉核对
 
-2026-12-02 用 Codex（`gpt-6.2-astra`，high）在同一基线 `b3303bbf0` 上做了一次独立审计，它没有读取本文。它的沙箱不能写 `.git`，所以只有静态分析，没有跑门禁和测试，也没有提交；原文保存在仓库外。它给出 7 张票（CRF-01 至 CRF-07），与本文的对应关系：
+2026-12-02 用 Codex（`gpt-6.2-astra`，high）在同一基线 `6289a6f01` 上做了一次独立审计，它没有读取本文。它的沙箱不能写 `.git`，所以只有静态分析，没有跑门禁和测试，也没有提交；原文保存在仓库外。它给出 7 张票（CRF-01 至 CRF-07），与本文的对应关系：
 
 | 独立审计 | 本文 | 说明 |
 | --- | --- | --- |

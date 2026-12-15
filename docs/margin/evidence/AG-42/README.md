@@ -1,8 +1,8 @@
 # AG-42 local implementation
 
-Scope: HANDOFF 4.4, starting at `4435616a`. Local commit only. No agents,
+Scope: HANDOFF 4.4, starting at `eee1af2b`. Local commit only. No agents,
 real credentials, services, devices, Electron gate launches, CI or dependency changes.
-Initial implementation: `3ff20cbc`, evidence: `3bfcbe47`. The current evidence is
+Initial implementation: `a47c120f`, evidence: `a16b3692`. The current evidence is
 the final local run after Claude's three review repairs, not the initial run.
 Verified source fingerprints are in `checks/source-sha256.json`.
 

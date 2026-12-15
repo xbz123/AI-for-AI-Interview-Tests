@@ -1,6 +1,6 @@
 # Read-only dependency follow-up, not a removal decision
 
-At source checkpoint `45b11c5b`, `npm explain --json --offline --ignore-scripts`
+At source checkpoint `ba866c3b`, `npm explain --json --offline --ignore-scripts`
 was queried for the remaining npm candidates, with a separate temporary cache.
 The installed dependency graph traces to these root dependencies:
 

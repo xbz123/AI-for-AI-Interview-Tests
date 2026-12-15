@@ -1,6 +1,6 @@
 # AG-21 icon implementation
 
-Implementation and local/CI gates passed for source `0f289314`;
+Implementation and local/CI gates passed for source `7eba9d61`;
 [CI 37762841891](../CI-37762841891/README.md) raw evidence was verified.
 Claude's read-only review remains pending. This ticket does not claim
 packaged-app or real-device acceptance.
@@ -21,7 +21,7 @@ generations, and native iconutil decoding of all macOS representations.
 
 Local gates: 15 actual exit-zero steps, 106 test files, 777 tests, 772 pass,
 0 fail and 5 existing skips. Icon checks 4/4; AG-09 6/6; storage 5/5; startup 1/1.
-This is a precommit run over `1537ba36`; the summary records the dirty paths.
+This is a precommit run over `290826d6`; the summary records the dirty paths.
 
 The original restricted-tool iconutil failure is preserved in
 `checks/iconutil-restricted-red.log`. The identical guarded operation passed

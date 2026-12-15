@@ -32,7 +32,7 @@ collector and normal package hook still reject unresolved notices.
 
 ## First CI attempt
 
-Checkpoint `c49fb86d` was pushed and dispatched as run `37824733686` with
+Checkpoint `854868df` was pushed and dispatched as run `37824733686` with
 `package_inventory=true`, explicit `gate_ref=docs/margin/evidence/AG-25` and
 `no_cache=false`. Only provenance failed; the other 15 gates, clean installation
 and native setup passed. The package step was skipped. Its verified raw evidence
@@ -43,7 +43,7 @@ verdicts. No application or diagnostic logic changed in that source-review fix.
 
 ## Second CI attempt and native-tool correction
 
-Run `37826073783` on `a7168997` passed all 16 code gates and the six release-
+Run `37826073783` on `1a21934c` passed all 16 code gates and the six release-
 identity contract cases. Its temp app formed, and the normal license verifier
 still rejected 19 candidates. The inventory failed closed on three parenthesized
 Helper names misinterpreted by otool-classic as archive members. The raw small
@@ -66,7 +66,7 @@ actual-package diagnostic before it is called complete.
 
 ## Completed S17 diagnostic
 
-Run `37829181248` on `f8c2dec0` passed all 16 code gates (882 tests, 876 passes,
+Run `37829181248` on `e324af15` passed all 16 code gates (882 tests, 876 passes,
 six documented skips), the six release-identity contract cases, and the actual
 package diagnostic. All 25 native architecture/link inspections succeeded;
 the unique pre-signing stop receipt was independently matched against the raw
@@ -87,13 +87,13 @@ still pending. Claude's independent read-only stage review is also pending.
 The pending items above are done by Claude under S21 and self-accepted; Astra's
 independent acceptance is still to come.
 
-- `gates-local/`: local gates on the uncommitted checkpoint before `59426500`
+- `gates-local/`: local gates on the uncommitted checkpoint before `f85980da`
   (16/16 exit 0; 845 tests, 839 pass, 6 existing skips). The failed first local
   run (provenance hits and a stale `TestDiscovery` expectation after the test
   cleanup) is not kept; both causes are fixed in the same commit.
 - CI: run 37868935310 failed on a false forbidden-content match
   (`../CI-37868935310/`); run 37870671533 on the fix passed; run 37871598165 on the
-  final code commit `46e5c0cc` passed all three jobs and is the accepted CI
+  final code commit `ddd7d208` passed all three jobs and is the accepted CI
   evidence (`../CI-37871598165/`).
 - `local-verify/`: download with sha256 checks, the CI native module installed
   locally, read-only checks of both packages, deletion of the release copy, and the

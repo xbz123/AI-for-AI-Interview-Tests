@@ -1,6 +1,6 @@
 # B-03 主线程验收（2026-12-01）
 
-补充 [verification.md](verification.md)。基线 `b3303bbf0593c675811b8b9981bdef963d54a54b`，加上本分支未提交的改动。环境：Windows 11，Node 26.0.0。
+补充 [verification.md](verification.md)。基线 `6289a6f01423be675c7b868b567cb84a2ea245a0`，加上本分支未提交的改动。环境：Windows 11，Node 26.0.0。
 
 ## 差异审查
 

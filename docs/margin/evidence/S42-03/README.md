@@ -1,6 +1,6 @@
 # S42-03 manual speech snapshot acceptance
 
-2026-10-13; source baseline `e7d9aaa9` plus this ticket. Claude Opus 5.5 medium
+2026-10-13; source baseline `039b21d2` plus this ticket. Claude Opus 5.5 medium
 implemented the ticket and review repairs. After its confirmed session quota
 limit, Astra completed the remaining regression coverage. The main agent
 independently reviewed the source and actual IPC/request consumers, repaired
@@ -52,7 +52,7 @@ The fixture was updated without relaxing any image/security assertion, then
 and initial failed independent probes do not establish final acceptance.
 Generated evidence normalizes machine-specific repository/account/temp/Node paths.
 
-Commit `7c9f5b850214d0d264488ad65a7fd84f8de4d262` is on both project repositories.
+Commit `49df4e0f37272a5097539a1173402257bb4dfb42` is on both project repositories.
 Public CI [38382098418](https://github.com/xbz123/margin/actions/runs/38382098418)
 completed successfully on that exact commit: full gates, required checks and
 release identity check passed. Packaging was disabled. The API receipt is

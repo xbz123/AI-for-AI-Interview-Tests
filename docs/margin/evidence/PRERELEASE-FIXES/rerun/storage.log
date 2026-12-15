@@ -1,5 +1,5 @@
 $ node scripts/margin/isolation/run-node.mjs --allow-exec Electron --test --test-timeout=240000 tests/margin/meeting-storage.test.mjs
-# head 4331086989f8014562242a546d04df06c10ed983 + working-tree changes, 2026-12-12T08:24:08+01:00, dist from rerun/vite-build.log
+# head abb727ef766e637f9767918a3497ee53997e6963 + working-tree changes, 2026-12-12T08:24:08+01:00, dist from rerun/vite-build.log
 ✖ a meeting is saved without any request, survives a restart, and stays deleted (3339.9978ms)
 ✖ a meeting opened from the history list shows its usage and rolls back a failed title edit (57.375ms)
 ✖ a failed save is kept, blocks start without side effects, and is saved on retry or discarded on confirmation (66.1833ms)

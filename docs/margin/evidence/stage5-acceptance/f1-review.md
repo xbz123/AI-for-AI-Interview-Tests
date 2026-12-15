@@ -1,8 +1,8 @@
 # F1 closure review — Claude Opus 5.5 medium
 
-2026-10-13. Read-only review on baseline 7915b627 plus the F1 diff.
+2026-10-13. Read-only review on baseline c0c04280 plus the F1 diff.
 
-**PASS: F1 is closed.** I found no blocking issues. This was a read-only review of the uncommitted diff on HEAD `7915b627`. I didn't build or run any tests, and I didn't re-check the 92/92 targeted pass, the 1/1 UI probe, or the 16 gates that are still running.
+**PASS: F1 is closed.** I found no blocking issues. This was a read-only review of the uncommitted diff on HEAD `c0c04280`. I didn't build or run any tests, and I didn't re-check the 92/92 targeted pass, the 1/1 UI probe, or the 16 gates that are still running.
 
 **The fix (`electron/llm/preparedInput.ts:116-117`)**
 - `clear` now deletes the window's entry first and only then aborts that entry's task. Because the entry is already gone when the abort runs, the old task can't affect whatever replaces it. Its later `close()` → `finish()` call also does nothing, because `finish` checks `requestId` (`:62`).

@@ -1,6 +1,6 @@
 # 回归套件测试底座重构计划
 
-状态：重建已完成并合入 `codex/margin-unified`（2026-11-14）。基线提交 `31ba5a3ea`，分支 `codex/margin-unified`。
+状态：重建已完成并合入 `codex/margin-unified`（2026-11-14）。基线提交 `b34bce209`，分支 `codex/margin-unified`。
 第 1 版经独立只读审查，结论为“需要修订”（2 项阻断、9 项实质问题）；本版已按审查改正事实性错误，仍有 4 项待用户决定，见“待决定”。
 
 ## 目标
@@ -115,7 +115,7 @@
 ### W3 移动 790 存储用例
 
 - **结果**：SQLite 往返用例在 `meeting-storage.test.mjs` 里通过，回归套件里不再有它。
-- **范围**：`tests/margin/meeting-storage.test.mjs`。断言和现有的三次重试与诊断输出（`a14f7e827`）原样带过去。
+- **范围**：`tests/margin/meeting-storage.test.mjs`。断言和现有的三次重试与诊断输出（`6524055fa`）原样带过去。
 - **步骤**：放在文件最后一条；用例结束时删除 `AG33-sqlite-roundtrip` 这一行，避免影响该套件第一条用例“新库没有会议”的断言（`:160`）在重跑时的结果。
 - **验证**：`node --check`；W4 循环里的 `storage` 步骤；断言数量与移动前一致。
 
