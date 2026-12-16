@@ -27,13 +27,21 @@ mod tests {
     use std::collections::VecDeque;
     use std::sync::{Arc, Mutex};
     use std::thread;
+    use std::time::{Duration, Instant};
 
-    // DSP passes until the producer's failure is seen; returns what was drained.
+    // DSP passes until the producer's failure is seen; returns what was drained. The limit
+    // is time, not a pass count: a busy loop can use up any count before the scheduler
+    // runs the producer. An empty pass yields so the producer gets to run.
     fn run_dsp(mut pass: impl FnMut(&mut Vec<f32>) -> Option<String>) -> (Vec<f32>, Option<String>) {
         let mut drained = Vec::new();
-        for _ in 0..1_000_000 {
+        let deadline = Instant::now() + Duration::from_secs(30);
+        while Instant::now() < deadline {
+            let before = drained.len();
             if let Some(e) = pass(&mut drained) {
                 return (drained, Some(e));
+            }
+            if drained.len() == before {
+                thread::yield_now();
             }
         }
         (drained, None)
