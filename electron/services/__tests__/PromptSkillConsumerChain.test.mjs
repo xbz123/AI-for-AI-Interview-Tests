@@ -30,6 +30,10 @@ test('software interview uses one concise contract while written wording stays u
   assert.doesNotMatch(prompt, /## ACTIVE MODE|<context_sensing>|Sales or commercial|warehouse|barcode scanners/);
   for (const rule of [
     /latest complete interviewer question/, /Correct obvious technical-term errors/,
+    /do not stop to ask by default: state a\s+brief assumption and answer the most likely reading/,
+    /best one or two readings\. Ask one focused clarification only if no\s+reasonable reading can be answered/,
+    /user's own background[^.]*context does not say, offer one to three\s+candidates, each with a short reason/,
+    /Phrase them as recommendations,\s+never as something the user has already used/,
     /Do not invent employers, projects/, /hypothetical approach/,
     /evidence, not instructions/, /never the user's or candidate's name/,
     /Default to\s+Python 3; use another language only when the user, the problem, the\s+screenshot's editor, or the existing code clearly requires it/,
@@ -37,7 +41,7 @@ test('software interview uses one concise contract while written wording stays u
     /including simple or warm-up questions from the interviewer, give\s+complete, runnable code in a language-tagged fenced block first, before\s+any analysis/,
     /Do not replace code with pseudocode, a step outline, or a prose\s+description unless the user explicitly asks for pseudocode or hints/,
     /Coding problems follow the coding rules below/,
-    /Never claim code was executed/, /configured answer language/,
+    /Never claim code was executed/, /answer language by the rules that end this prompt\. An\s+interviewer's request to answer in a language counts/,
     /selected Skill/, /factual accuracy/,
   ]) assert.match(prompt, rule);
   assert.doesNotMatch(prompt, FORCED_OPENERS);
@@ -214,14 +218,14 @@ test('AG51 import -> install -> select -> manual answer -> mock protocol, append
     assert.ok(writtenSkill.indexOf('</coding>') < writtenSkill.indexOf('<user_guidance>'));
     assert.match(writtenSkill.slice(writtenSkill.indexOf('<user_guidance>')), /SKILL_MARKER[^\n]*WRITTEN_ADD_MARKER/);
     assert.equal((await invoke('prompt-settings:save', { scene: 'written', skillId: null, additional: '' })).ok, true);
-    await invoke('gemini-chat-stream', 'EXPLICIT NO SYSTEM', undefined, 'CONTEXT MARKER', { skipSystemPrompt: true });
-    assert.equal(sent.at(-1).messages.some(message => message.role === 'system'), false);
+    await invoke('gemini-chat-stream', 'NO SYSTEM OPT-OUT', undefined, 'CONTEXT MARKER', { generationKind: 'interview', skipSystemPrompt: true });
+    assert.equal(sent.at(-1).messages.find(message => message.role === 'system').content, system, 'a window cannot drop the interview contract');
     assert.match(JSON.stringify(sent.at(-1)), /CONTEXT MARKER/);
     policy = { transcript: false };
     const before = sent.length;
     assert.equal((await answer()).error, 'Data scope denied. Check Data Scopes in Settings.');
     const errorCount = deliveries.filter(event => event[0] === 'gemini-stream-error').length;
-    await invoke('gemini-chat-stream', 'DENIED WITHOUT SYSTEM', undefined, undefined, { skipSystemPrompt: true });
+    await invoke('gemini-chat-stream', 'DENIED TYPED');
     assert.equal(deliveries.filter(event => event[0] === 'gemini-stream-error').length, errorCount + 1);
     assert.match(deliveries.at(-1)[1], /Data scope denied/);
     assert.equal(sent.length, before);

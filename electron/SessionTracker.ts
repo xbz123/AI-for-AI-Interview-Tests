@@ -48,7 +48,6 @@ export interface TranscriptView {
     getFormattedContext(lastSeconds?: number): string;
     getFormattedContextWithInterim(lastSeconds?: number): string;
     getLastInterimInterviewer(): TranscriptSegment | null;
-    getLastInterviewerTurn(): string | null;
     getAssistantResponseHistory(): AssistantResponse[];
     getLastAssistantMessage(): string | null;
     getDetectedCodingQuestion(): { question: string | null; source: 'screenshot' | 'transcript' | null };
@@ -62,11 +61,9 @@ export interface ConversationBase {
     readonly coding: { readonly question: string | null; readonly source: 'screenshot' | 'transcript' | null };
 }
 
-/** Text the answer handlers pass through addTranscript as prompts; never stored as a transcript line. */
+/** An assembled request passed through addTranscript; never stored as a transcript line. */
 function isInternalPrompt(text: string): boolean {
-    return text.startsWith("You are a real-time interview assistant") ||
-        text.startsWith("You are a helper") ||
-        text.startsWith("CONTEXT:");
+    return text.startsWith("CONTEXT:");
 }
 
 export function formatTranscriptItems(items: readonly ContextItem[]): string {
@@ -487,7 +484,6 @@ export class SessionTracker {
             getFormattedContext: lastSeconds => this.formatContextItems(recent(lastSeconds)),
             getFormattedContextWithInterim: lastSeconds => this.formatContextItems(recent(lastSeconds)),
             getLastInterimInterviewer: () => null,
-            getLastInterviewerTurn: () => items.findLast(item => item.role === 'interviewer')?.text ?? null,
             getAssistantResponseHistory: () => responses.map(response => ({ ...response })),
             getLastAssistantMessage: () => responses.at(-1)?.text ?? null,
             getDetectedCodingQuestion: () => ({ ...codingQuestion }),

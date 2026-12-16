@@ -15,6 +15,7 @@ import { DatabaseManager } from './db/DatabaseManager'; // Import Database Manag
 import { AppState } from './main';
 import { SettingsManager } from './services/SettingsManager';
 import { mainText } from './services/mainStrings';
+import { SCREENSHOT_QUESTION } from '../src/types/screenshotQuestion';
 import { isUiLanguage, type UiLanguageResult } from '../src/types/uiLanguage';
 import { SkillsManager } from './services/SkillsManager';
 import { PromptSettingsError } from './services/PromptSettingsStore';
@@ -452,9 +453,12 @@ export function initializeIpcHandlers(appState: AppState): void {
 
   // Matches narrow identity/meta probes only. Kept tight so coding/normal asks don't trip it.
   // Prevents a small model from over-firing the "I'm Margin" canned reply
-  // (which used to escape the prompt's hard rule for any ambiguous input).
+  // (which used to escape the prompt's hard rule for any ambiguous input). Typed questions only:
+  // anything dictated in an interview is answered by the model.
   const IDENTITY_PROBE_RE =
-    /^\s*(who\s+(are|r)\s+(you|u|this|margin)|what\s+(are|r)\s+(you|u)|are\s+you\s+(chatgpt|gpt[-\s]?\d?|claude|gemini|llama|an?\s+(ai|bot|llm|model|assistant))|what('?s|\s+is)\s+your\s+(name|model)|which\s+(ai|model|llm)\s+are\s+you|who\s+(made|built|created|developed|trained)\s+(you|this|margin)|what\s+model\s+(are\s+you|do\s+you\s+use)|introduce\s+yourself)\s*\??\s*$/i;
+    /^\s*(who\s+(are|r)\s+(you|u|this|margin)|what\s+(are|r)\s+(you|u)|are\s+you\s+(chatgpt|gpt[-\s]?\d?|claude|gemini|llama|an?\s+(ai|bot|llm|model|assistant))|what(['’]?s|\s+is)\s+your\s+(name|model)|which\s+(ai|model|llm)\s+are\s+you|who\s+(made|built|created|developed|trained)\s+(you|this|margin)|what\s+model\s+(are\s+you|do\s+you\s+use))[\s.?!。？！]*$/i;
+  const IDENTITY_PROBE_ZH_RE =
+    /^\s*(请问\s*)?([你您](到底|究竟)?是(谁|哪位)|[你您]叫(什么|啥)(名字)?|[你您]的名字(是|叫)什么|[你您](是|用的是|使用的是)(什么|啥|哪个|哪种)\s*(大?语言|大)?模型|[你您]是\s*(chatgpt|gpt[-\s]?\d?|claude|gemini|llama|ai|人工智能|机器人)\s*吗|[你您]是由?谁(开发|创建|创造|制作|训练)(出来)?的|是?谁(开发|创建|创造|制作|训练)[了的]?\s*([你您]的?|margin))[啊呀呢]?[\s.?!。？！]*$/i;
 
   safeHandle(
     'gemini-chat-stream',
@@ -463,7 +467,7 @@ export function initializeIpcHandlers(appState: AppState): void {
       message: string,
       imagePaths?: string[],
       context?: string,
-      options?: { skipSystemPrompt?: boolean; clientStreamId?: number; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; owner?: string; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
+      options?: { clientStreamId?: number; generationKind?: 'interview' | 'written'; speechActionId?: string; clickedAt?: number; owner?: string; examGeneration?: number; displayQuestion?: string; screenshotOnly?: boolean },
     ) => {
       let myController: AbortController | null = null;
       let chatTask: GenerationTask<any> | undefined;
@@ -478,7 +482,7 @@ export function initializeIpcHandlers(appState: AppState): void {
         if (options?.examGeneration !== undefined) {
           if (event.sender !== examOwner || !examFrame || options.examGeneration !== examFrame.generation
             || imagePaths?.length !== 1 || imagePaths[0] !== examFrame.path || options.generationKind !== 'written'
-            || options.speechActionId !== undefined || options.skipSystemPrompt
+            || options.speechActionId !== undefined
             || appState.processingHelper.getLLMHelper().isGenerationBusy() || !exam?.accept(options.examGeneration)) {
             throw new Error('Automatic capture is no longer available.');
           }
@@ -510,14 +514,17 @@ export function initializeIpcHandlers(appState: AppState): void {
           chatTask = llmHelper.beginGenerationTask(generationKind, myController.signal, undefined, Math.min(clickedAt ?? Date.now(), Date.now()));
         }
         llmHelper.attachPresentation(chatTask, event.sender, speechAction ? 'answer' : 'text', visibleOwners.has(event.sender.id) && (!options?.owner || options.owner === 'natively'));
-        // The text the window showed for this question when it differs from `message` (the
+        // A Stop with a screenshot and nothing dictated froze an empty question: the default one is
+        // sent and listed in its place, never stored as a transcript line.
+        const question = !message && imagePaths?.length ? SCREENSHOT_QUESTION : message;
+        // The text the window showed for this question when it differs from `question` (the
         // localized "solve the screenshot" line of a screenshot-only question). History lists it;
         // it is never sent to the model and never carries the assembled context.
-        const displayQuestion = typeof options?.displayQuestion === 'string' && options.displayQuestion.trim() && options.displayQuestion !== message
+        const displayQuestion = typeof options?.displayQuestion === 'string' && options.displayQuestion.trim() && options.displayQuestion !== question
           ? options.displayQuestion.trim().slice(0, 500) : undefined;
         // A Retry of this question is listed under the message the user sent, as a first-try
         // success is below; never the assembled prompt (context, reference material).
-        appState.getIntelligenceManager().rememberQuestion(chatTask, 'chat', message, displayQuestion);
+        appState.getIntelligenceManager().rememberQuestion(chatTask, 'chat', question, displayQuestion);
         llmHelper.dependPreparedImages(chatTask, imagePaths ?? []);
         chatTask.deferVisibleText = true;
 
@@ -534,8 +541,8 @@ export function initializeIpcHandlers(appState: AppState): void {
         // Identity probe short-circuit — bypasses the LLM entirely so small models can't
         // reframe the canned reply or misfire it on coding asks (the original bug).
         // Regex is `^...$` anchored, so non-probe questions cannot match.
-        if (!imagePaths?.length && typeof message === 'string') {
-          const identityHit = IDENTITY_PROBE_RE.test(message)
+        if (!speechAction && !imagePaths?.length && typeof message === 'string') {
+          const identityHit = IDENTITY_PROBE_RE.test(message) || IDENTITY_PROBE_ZH_RE.test(message)
             ? `I'm ${APP_IDENTITY.name}, an AI assistant.`
             : null;
           if (identityHit) {
@@ -569,12 +576,13 @@ export function initializeIpcHandlers(appState: AppState): void {
         const declaredScopes: ProviderDataScope[] = [];
         let dictationKeys: readonly string[] = [];
         if (speechAction) {
-          // Both channels as frozen for the action, without the dictated question itself.
+          // Both channels as frozen for the action, without the dictated question itself. This is
+          // the action's only context; anything the window sends is ignored.
           const frozen = await speechAction.frozen;
           dictationKeys = frozen.dictationKeys ?? [];
           const view = await frozenView(speechAction, scope => declaredScopes.push(scope), new Set(frozen.dictationKeys));
           const transcript = formatTranscriptItems(view.getContext(100));
-          if (transcript.trim()) context = context ? `${context}\n\nRecent conversation:\n${transcript}` : transcript;
+          context = transcript.trim() ? transcript : undefined;
         } else if (!context && !automaticPath) {
           try {
             const snap = intelligenceManager.getFormattedContext(100);
@@ -614,7 +622,7 @@ export function initializeIpcHandlers(appState: AppState): void {
         }
 
         // Typed questions default to written; the existing Question mode can override it.
-        const systemPromptOverride = options?.skipSystemPrompt ? '' : scenarioPrompt(generationKind, llmHelper.getPromptTier() === 'tiny');
+        const systemPromptOverride = scenarioPrompt(generationKind, llmHelper.getPromptTier() === 'tiny');
 
         try {
           // USE streamChat which handles routing. Pass the abort signal as
@@ -623,7 +631,7 @@ export function initializeIpcHandlers(appState: AppState): void {
           // The signature accepts a final optional `abortSignal?: AbortSignal`
           // that streamChat extracts from its variadic args.
           const stream = llmHelper.runGenerationStream(() => llmHelper.streamChat(
-            message,
+            question,
             imagePaths,
             context,
             systemPromptOverride,
@@ -654,7 +662,7 @@ export function initializeIpcHandlers(appState: AppState): void {
             if (fullResponse.trim().length > 0) {
               intelligenceManager.addAssistantMessage(fullResponse, llmHelper.getTaskMetadata(chatTask));
               // Log Usage for streaming chat
-              intelligenceManager.logUsage('chat', message, fullResponse, llmHelper.getTaskMetadata(chatTask), displayQuestion);
+              intelligenceManager.logUsage('chat', question, fullResponse, llmHelper.getTaskMetadata(chatTask), displayQuestion);
             }
           }
         } catch (streamError: any) {
@@ -665,7 +673,7 @@ export function initializeIpcHandlers(appState: AppState): void {
           }
           if (chatTask) {
             if (fullResponse.trim()) intelligenceManager.addAssistantMessage(fullResponse, llmHelper.getTaskMetadata(chatTask));
-            intelligenceManager.logUsage('chat', message, fullResponse, llmHelper.getTaskMetadata(chatTask), displayQuestion);
+            intelligenceManager.logUsage('chat', question, fullResponse, llmHelper.getTaskMetadata(chatTask), displayQuestion);
           }
           if (_chatStreamsBySender.get(senderId)?.streamId === myStreamId) {
             event.sender.send(

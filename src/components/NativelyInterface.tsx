@@ -94,11 +94,11 @@ import { getModifierSymbol, isMac } from '../utils/platformUtils';
 import GlassEffectLayer from './ui/GlassEffectLayer';
 import RollingTranscript from './ui/RollingTranscript';
 import TopPill from './ui/TopPill';
-import { GROUNDED_ANSWER_RULES, INTERVIEW_ANSWER_SHAPE } from '../types/answerGuidance';
 import { hasVisibleAnswer } from '../lib/visibleGeneration';
 import { ReasoningSelect } from './ReasoningSelect';
 import type { AnswerReasoningState, ReasoningChoice } from '../types/answerReasoning';
 import { isMeetingEndNotice } from '../lib/meetingEndNotice';
+import { SCREENSHOT_QUESTION } from '../types/screenshotQuestion';
 
 // PERF: hoisted plugin arrays. ReactMarkdown receives `remarkPlugins` and
 // `rehypePlugins` as new array literals if defined inline at the call site —
@@ -107,9 +107,6 @@ import { isMeetingEndNotice } from '../lib/meetingEndNotice';
 // across every ReactMarkdown render in this component.
 const REMARK_PLUGINS = [remarkGfm, remarkMath];
 const REHYPE_PLUGINS = [rehypeKatex];
-// Sent for a screenshot with no typed question. It asks for the solution, not an analysis
-// of the screen (user request 2026-11-09).
-const SCREENSHOT_QUESTION = 'Solve the question in this screenshot directly';
 
 interface Message {
   id: string;
@@ -2391,7 +2388,7 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
           {
             id: genMessageId(),
             role: 'user',
-            text: question,
+            text: question || t(SCREENSHOT_QUESTION),
             hasScreenshot: currentAttachments.length > 0,
             screenshotPreview: currentAttachments[0]?.preview,
           },
@@ -2425,35 +2422,12 @@ const NativelyInterface: React.FC<NativelyInterfaceProps> = ({
         setIsProcessing(true);
 
         try {
-          let prompt = '';
-
-          if (currentAttachments.length > 0) {
-            prompt = `You are a helper. The user has provided a screenshot and a spoken question/command.
-User said: "${question}"
-
-Instructions:
-1. Analyze the screenshot in the context of what the user said.
-2. Provide a direct, helpful answer the user can use right away.
-3. ${INTERVIEW_ANSWER_SHAPE}
-${GROUNDED_ANSWER_RULES}`;
-          } else {
-            prompt = `You are a real-time interview assistant. The user just repeated or paraphrased a question from their interviewer.
-Instructions:
-1. Extract the core question being asked
-2. Provide a clear and professional answer that the user can say out loud
-3. ${INTERVIEW_ANSWER_SHAPE}
-4. Do NOT include phrases like "The question is..." - just give the answer directly
-5. Format for speaking out loud, not for reading
-${GROUNDED_ANSWER_RULES}
-
-Provide only the answer, nothing else.`;
-          }
-
           await window.electronAPI.streamGeminiChat(
             question,
             currentAttachments.length > 0 ? currentAttachments.map((s) => s.path) : undefined,
-            prompt,
-            { skipSystemPrompt: true, speechActionId: frozen.speechActionId },
+            undefined,
+            // A screenshot with nothing dictated is listed under the line shown, as in submitQuestion.
+            { speechActionId: frozen.speechActionId, ...(question ? {} : { displayQuestion: t(SCREENSHOT_QUESTION) }) },
           );
         } catch (err) {
           setIsProcessing(false);

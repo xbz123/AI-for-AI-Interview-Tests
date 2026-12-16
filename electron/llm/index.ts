@@ -10,4 +10,3 @@ export { RecapLLM } from "./RecapLLM";
 export { WhatToAnswerLLM } from "./WhatToAnswerLLM";
 export { prepareTranscriptForWhatToAnswer } from "./transcriptCleaner";
 export { buildTemporalContext } from "./TemporalContextBuilder";
-export { classifyIntent } from "./IntentClassifier";

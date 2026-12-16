@@ -61,6 +61,11 @@ function isMeaningfulTurn(turn: TranscriptTurn, cleanedText: string): boolean {
         return true;
     }
 
+    // Chinese is written without spaces, so it is measured in characters, not words
+    if ((cleanedText.match(/\p{Script=Han}/gu)?.length ?? 0) >= 5) {
+        return true;
+    }
+
     // Minimum 3 words for other roles
     const wordCount = cleanedText.split(/\s+/).filter(w => w.length > 0).length;
     if (wordCount < 3) {

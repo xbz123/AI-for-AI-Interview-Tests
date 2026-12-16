@@ -15,7 +15,9 @@ export const PROXY_ERROR_MESSAGES = Object.freeze([
 
 export function localizeErrorText(error, translate) {
   const text = error instanceof Error ? error.message : String(error ?? '');
-  const whole = translate(text);
-  if (whole !== text) return whole;
+  // ProviderScopeError names the denied scopes; the translated message does not.
+  const known = text.replace(/^Data scope denied: [\w, ]+\. /, 'Data scope denied. ');
+  const whole = translate(known);
+  if (whole !== known) return whole;
   return PROXY_ERROR_MESSAGES.reduce((out, message) => out.split(message).join(translate(message)), text);
 }

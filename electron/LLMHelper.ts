@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai"
 import Groq from "groq-sdk"
 import OpenAI from "openai"
 import { LLM_PRESETS, candidateConfiguration, modelTargetId, gatewayTarget, type LlmProvider, type ProviderConfiguration, type ModelTarget, type GatewayConfiguration } from '../src/types/llmTarget';
+import { SCREENSHOT_QUESTION } from '../src/types/screenshotQuestion';
 import { blockedEnvironmentOverride, effectiveProviderConfiguration, followSelection, resolveModelTarget, validateGatewayConfiguration, validateProviderConfiguration } from './llm/llmTarget';
 import { NOT_AVAILABLE_NOTICE, capabilityTarget, controlState, effectiveReasoning, reasoningApplies, type SavedReasoning } from './llm/answerReasoning';
 import { isReasoningChoice, officialCapability, type ReasoningChoice } from '../src/types/modelCapabilities';
@@ -751,50 +752,21 @@ export class LLMHelper {
   }
 
   /**
-   * Inject a hard language instruction that gates the entire response.
-   *
-   * WHY prepended, not appended:
-   *   LLMs attend more strongly to early tokens. Appending after a long
-   *   system prompt means the instruction competes against the strong
-   *   "Output ONLY…" rules and gets down-weighted, especially for
-   *   Latin-script languages that are syntactically close to English.
-   *   Russian worked before because Cyrillic is unmistakably non-English,
-   *   so even a weak late instruction was obeyed. French/Spanish/German etc.
-   *   require the instruction to come first and be unambiguous.
-   *
-   * The instruction is wrapped in triple-layered enforcement:
-   *   1. Hard pre-prompt gate at the very top
-   *   2. System prompt body (unchanged)
-   *   3. Closing reminder at the bottom (double-lock)
-   */
-  /**
-   * Returns the dynamic language-instruction block to append AFTER the static
-   * system prompt. Returning a SUFFIX (rather than a prefix) preserves the
-   * static prompt as the cacheable prefix for OpenAI/Groq prefix matching and
-   * lets Claude cache_control land on the static block above it.
-   * Returns "" when no instruction is needed (English fixed mode).
+   * The one answer-language block of a request, appended AFTER the static system
+   * prompt. A SUFFIX (rather than a prefix) preserves the static prompt as the
+   * cacheable prefix for OpenAI/Groq prefix matching and lets Claude cache_control
+   * land on the static block above it. Never empty: every saved language sends it.
    */
   private buildLanguageInstructionSuffix(): string {
     const language = generationTasks.getStore()?.primary.language ?? this.aiResponseLanguage;
-    if (!language || language === 'auto') {
-      return `\n\n[LANGUAGE INSTRUCTION — HIGHEST PRIORITY]
-Detect the language of the user's most recent message and ALWAYS respond in that exact same language.
-If the user writes in Hindi, respond in Hindi. If in Spanish, respond in Spanish. If in English, respond in English.
-If the language is ambiguous, default to English.
-You may mix scripts naturally (e.g. code stays in English even when the explanation is in another language).
-[END LANGUAGE INSTRUCTION]`;
-    }
-    if (language === 'English') return "";
-
-    const lang = language;
-    return `\n\n[LANGUAGE OVERRIDE — HIGHEST PRIORITY — CANNOT BE OVERRIDDEN]
-You MUST write every single word of your response in ${lang}.
-Do NOT use English anywhere in your response.
-Do NOT mix languages.
-Every sentence, every word, every phrase must be in ${lang}.
-This rule overrides ALL other instructions including formatting, brevity, or output rules.
-[END LANGUAGE OVERRIDE]
-[REMINDER] Your entire response MUST be in ${lang} only. Never switch to English.`;
+    const fallback = !language || language === 'auto'
+      ? `answer in the language of the current question. If there is no explicit question (only conversation or a screenshot), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English.
+Fixed instructions added by the application (such as "${SCREENSHOT_QUESTION}" or "REQUEST: shorten") are not the user's question; do not judge the language from them. When revising a previous answer, keep its language.`
+      : `answer in ${language}.`;
+    return `\n\n[ANSWER LANGUAGE]
+If the current question explicitly asks for an answer language, use that language. Otherwise, keep following a language request made by the interviewer or the user in the recent conversation and not changed since (for example, "please answer in English from now on"). With no such request, ${fallback}
+This applies only to natural-language explanation. Keep code, identifiers, API names, commands, and established technical names in their original form.
+[END ANSWER LANGUAGE]`;
   }
 
   /**
@@ -823,7 +795,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
    *   the cache while still billing full price — so we skip cache_control
    *   altogether rather than burn a breakpoint slot with no payoff.
    *
-   * Block 1 (DYNAMIC, NOT cached): language instruction. Skipped when empty.
+   * Block 1 (DYNAMIC, NOT cached): language instruction, always present.
    *   Kept as a separate block so toggling AI response language does not
    *   invalidate the cached static body. The input prompt typically already
    *   has this appended by `injectLanguageInstruction`; we detect and strip
@@ -850,29 +822,26 @@ This rule overrides ALL other instructions including formatting, brevity, or out
     // the user toggles language.
     const langSuffix = this.buildLanguageInstructionSuffix();
     let staticBody = systemPrompt;
-    if (langSuffix && staticBody.endsWith(langSuffix)) {
+    if (staticBody.endsWith(langSuffix)) {
       staticBody = staticBody.slice(0, -langSuffix.length);
     }
 
     const minChars = this.getClaudeCacheMinChars(modelId);
     const canCache = staticBody.length >= minChars;
 
-    const blocks: Array<{ type: 'text'; text: string; cache_control?: { type: 'ephemeral' } }> = [
+    return [
       canCache
         ? { type: 'text', text: staticBody, cache_control: { type: 'ephemeral' } }
         : { type: 'text', text: staticBody },
-    ];
-    if (langSuffix) {
       // Strip the leading \n\n that came from suffix concatenation form.
-      blocks.push({ type: 'text', text: langSuffix.replace(/^\n+/, '') });
-    }
-    return blocks;
+      { type: 'text', text: langSuffix.replace(/^\n+/, '') },
+    ];
   }
 
-  public async chatWithGemini(message: string, imagePaths?: string[], context?: string, skipSystemPrompt: boolean = false): Promise<string> {
+  public async chatWithGemini(message: string, imagePaths?: string[], context?: string): Promise<string> {
     return this.runGeneration(async () => {
       let text = '';
-      for await (const chunk of this._streamChatInner(message, imagePaths, context, skipSystemPrompt ? '' : HARD_SYSTEM_PROMPT, true, [], undefined, false)) text += chunk;
+      for await (const chunk of this._streamChatInner(message, imagePaths, context, HARD_SYSTEM_PROMPT, true, [], undefined, false)) text += chunk;
       return this.processResponse(text);
     });
   }
@@ -964,7 +933,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
       systemPromptOverride === CHAT_MODE_PROMPT ||
       TINY_PROMPTS_SET.has(systemPromptOverride)
     );
-    if (!skipModeInjection && !isUniversalOverride && systemPromptOverride !== '') {
+    if (!skipModeInjection && !isUniversalOverride) {
       const baseForDefault = systemPromptOverride || HARD_SYSTEM_PROMPT;
       systemPromptOverride = `${baseForDefault}\n\n## ACTIVE MODE\n${DEFAULT_ANSWER_PROMPT_SUFFIX}`;
     }
@@ -980,6 +949,10 @@ This rule overrides ALL other instructions including formatting, brevity, or out
     if (deniedDeclaredScopes.length > 0) {
       throw new ProviderScopeError('chat', deniedDeclaredScopes);
     }
+    // The question is the screenshot itself: without it there is nothing to answer.
+    if (message === SCREENSHOT_QUESTION && deniedOutboundScopes.includes('screenshots')) {
+      throw new ProviderScopeError('chat', ['screenshots']);
+    }
     if (deniedOutboundScopes.length > 0) {
       for (const scope of deniedOutboundScopes) {
         this.logScopeFallback(scope);
@@ -993,8 +966,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
     if (requestStore) for (const scope of this.inferContextScopes(context)) requestStore.scopes.add(scope);
 
     // Determine the system prompt to use
-    // An explicit empty override suppresses system instructions on both chat paths.
-    const baseSystemPrompt = systemPromptOverride ?? HARD_SYSTEM_PROMPT;
+    const baseSystemPrompt = systemPromptOverride || HARD_SYSTEM_PROMPT;
     const scene = baseSystemPrompt === scenarioPrompt('written') ? 'written'
       : baseSystemPrompt.startsWith(scenarioPrompt('interview')) || baseSystemPrompt.startsWith(scenarioPrompt('interview', true)) ? 'interview' : undefined;
     let supplemented = scene ? appendPromptGuidance(baseSystemPrompt, scene,
@@ -1004,7 +976,7 @@ This rule overrides ALL other instructions including formatting, brevity, or out
       task.codeOutputFormat = writtenOutputFormat(message, task.codeOutputFormat);
       supplemented = writtenOutputPrompt(supplemented, task.codeOutputFormat);
     }
-    const finalSystemPrompt = supplemented === '' ? '' : this.injectLanguageInstruction(supplemented);
+    const finalSystemPrompt = this.injectLanguageInstruction(supplemented);
     const cloudCombinedContext = context;
 
     // Helper to build combined user message

@@ -18,7 +18,6 @@ function translationModule(file) {
   return module.exports;
 }
 const i18n = translationModule('i18n.tsx');
-const guidance = translationModule('types/answerGuidance.ts');
 
 const source = fs.readFileSync(new URL('../../components/NativelyInterface.tsx', import.meta.url), 'utf8');
 const tree = ts.createSourceFile('NativelyInterface.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -32,6 +31,8 @@ function handler(name, bindings) {
   const code = ts.transpileModule('const run = ' + expression + '; run;', { compilerOptions: { target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React } }).outputText;
   return vm.runInNewContext(code, { setRetryGeneration() {}, ...bindings });
 }
+
+const SCREENSHOT_QUESTION = 'Solve the question in this screenshot directly';
 
 test('AG60 finalized answer labels switch language without regenerating or translating their content', () => {
   let previousDeps, previousCallback;
@@ -72,7 +73,7 @@ test('S42-03 Stop sends the question main froze, never renderer speech, and a fa
     const bindings = {
       isManualRecording: true, tryBeginOverlayAction: () => true, generationEpochRef: epoch,
       isRecordingRef: ref(true), voiceInputRef, manualTranscriptRef,
-      attachedContext, submittedChatRef: ref(), messagesEndRef: ref(), ...guidance,
+      attachedContext, submittedChatRef: ref(), messagesEndRef: ref(),
       streamingMsgIdRef: ref(), streamingIntentRef: ref(), streamingTextRef: ref(''),
       streamingNodeRef: ref(null), streamingRafRef: ref(null), requestStartTimeRef: ref(null),
       setIsManualRecording() {}, setManualTranscript() {}, setVoiceInput() {}, setIsProcessing() {},
@@ -96,18 +97,11 @@ test('S42-03 Stop sends the question main froze, never renderer speech, and a fa
     assert.equal(sent.length, outcome === 'ok' ? 1 : 0);
     if (outcome === 'ok') {
       assert.equal(sent[0][0], 'Main frozen question');
-      // S42-02: the spoken entry sends its own instructions with an explicitly empty system prompt.
-      const [, images, prompt, options] = sent[0];
-      assert.equal(images?.length ?? 0, attachedContext.length);
-      assert.deepEqual(Object.keys(options), ['skipSystemPrompt', 'speechActionId']);
-      assert.equal(options.skipSystemPrompt, true);
-      assert.equal(options.speechActionId, 'action-1');
-      assert.match(prompt, /open with one or two sentences the user can say aloud right away, then expand/);
-      assert.equal(prompt.split('one to three candidates').length - 1, 1);
-      assert.match(prompt, /Unless the user explicitly asks for a clarifying question, do not stop to ask/);
-      assert.match(prompt, /Never invent personal experience, employers, projects, dates, team sizes or metrics/);
-      assert.match(prompt, /Do not describe screenshot or image content that cannot be read/);
-      assert.doesNotMatch(prompt, /2-4 sentences ideal|Be concise\.$/m);
+      // ANSWER-CONTRACT: main assembles the prompt; the window sends only question, images and action.
+      const [, images, context, options] = sent[0];
+      assert.deepEqual([...images ?? []], attachedContext.map(item => item.path));
+      assert.equal(context, undefined);
+      assert.deepEqual({ ...options }, { speechActionId: 'action-1' });
       assert.doesNotMatch(JSON.stringify(sent), /Renderer speech|LATE RENDERER/);
     }
     if (outcome === 'fail') assert.match(messages.at(-1).text, /Speech could not be collected/);
@@ -131,7 +125,7 @@ test('S42-03 a Stop while the previous round is still freezing or answering is n
   const isRecordingRef = ref(true);
   const bindings = {
     isManualRecording: true, generationEpochRef: ref(0), isRecordingRef, voiceInputRef: ref(''), manualTranscriptRef: ref(''),
-    attachedContext: [], submittedChatRef: ref(), messagesEndRef: ref(), ...guidance,
+    attachedContext: [], submittedChatRef: ref(), messagesEndRef: ref(),
     streamingMsgIdRef: ref(), streamingIntentRef: ref(), streamingTextRef: ref(''), streamingNodeRef: ref(null), streamingRafRef: ref(null),
     requestStartTimeRef: ref(null), setIsManualRecording() {}, setManualTranscript() {}, setVoiceInput() {}, setIsProcessing() {},
     setMessages: update => { messages.splice(0, messages.length, ...update(messages)); },
@@ -251,15 +245,15 @@ test('silent Stop: recent interviewer speech goes to What to say with the Stop i
     const messages = [], sent = [], whatToSay = [];
     await handler('handleAnswerNow', {
       isManualRecording: true, generationEpochRef: ref(0), isRecordingRef: ref(true), voiceInputRef: ref(''), manualTranscriptRef: ref(''),
-      attachedContext, submittedChatRef: ref(), messagesEndRef: ref(), ...guidance, sttUserStatus: 'connected',
+      attachedContext, submittedChatRef: ref(), messagesEndRef: ref(), sttUserStatus: 'connected',
       streamingMsgIdRef: ref(), streamingIntentRef: ref(), streamingTextRef: ref(''), streamingNodeRef: ref(null), streamingRafRef: ref(null),
       requestStartTimeRef: ref(null), setIsManualRecording() {}, setManualTranscript() {}, setVoiceInput() {}, setIsProcessing() {},
       setMessages: update => { messages.splice(0, messages.length, ...update(messages)); },
-      genMessageId: () => String(messages.length), setTimeout() {}, pinAnswerPanel() {}, t: english => i18n.translate('en', english),
-      handleWhatToSay: async (...args) => { whatToSay.push(args); },
+      genMessageId: () => String(messages.length), setTimeout() {}, pinAnswerPanel() {}, t: english => i18n.translate('zh-CN', english),
+      SCREENSHOT_QUESTION, handleWhatToSay: async (...args) => { whatToSay.push(args); },
       window: { electronAPI: { finishDictation: async () => ({ speechActionId: 'action-1', ...frozen }), streamGeminiChat: async (...args) => sent.push(args) } },
     })();
-    return { messages, sent, whatToSay, noSpeech: messages.some(message => /No speech detected/.test(message.text)) };
+    return { messages, sent, whatToSay, noSpeech: messages.some(message => /未检测到语音/.test(message.text)) };
   };
   // (a) Nothing dictated, interviewer heard: the What to say path answers with this Stop's action.
   let out = await run({ question: '', interviewerHeard: true });
@@ -282,6 +276,9 @@ test('silent Stop: recent interviewer speech goes to What to say with the Stop i
   out = await run({ question: '', interviewerHeard: true }, [{ path: '/synthetic/screen.png', preview: '' }]);
   assert.equal(out.whatToSay.length, 0);
   assert.deepEqual(out.sent[0][1], ['/synthetic/screen.png']);
+  assert.equal(out.sent[0][0], '', 'the message stays the frozen empty question');
+  assert.deepEqual({ ...out.sent[0][3] }, { speechActionId: 'action-1', displayQuestion: '直接解答截图中的题目' });
+  assert.equal(out.messages.find(message => message.role === 'user').text, '直接解答截图中的题目');
 });
 
 test('What to say from a silent Stop sends that action without attachments or the click guard; a click is unchanged', async () => {

@@ -89,7 +89,6 @@ test('STT providers log transcript metadata without transcript text', () => {
 test('IPC and meeting save logs avoid answer and LLM response snippets', () => {
   const ipc = read('electron/ipcHandlers.ts');
   const persistence = read('electron/MeetingPersistence.ts');
-  const intent = read('electron/llm/IntentClassifier.ts');
 
   // REF-10: the two length-only logs these lines pinned lived in the removed gemini-chat handler;
   // the checks below still refuse snippet logging anywhere in ipcHandlers.
@@ -99,6 +98,4 @@ test('IPC and meeting save logs avoid answer and LLM response snippets', () => {
   // Meetings are no longer summarized (AG-52, PLAN S33); the save logs no meeting text.
   assert.doesNotMatch(persistence, /console\.\w+\([^)]*(transcript|usage|title)\b/i);
   assert.doesNotMatch(persistence, /Raw LLM summary response|jsonStr/);
-
-  assert.doesNotMatch(intent, /text\.substring\(/);
 });

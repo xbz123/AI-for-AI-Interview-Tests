@@ -145,22 +145,19 @@ describe('PromptAssembler', () => {
     assert.ok(result, 'should return a valid packet with empty priorResponses');
   });
 
-  test('intent context is included as developer policy before untrusted transcript', async () => {
+  test('screen instruction is included as developer policy before untrusted transcript', async () => {
     const result = assembler.assemble({
       ...defaultParams,
-      intentContext: `<intent_and_shape>
-DETECTED INTENT: answer_question
-ANSWER SHAPE: concise
-</intent_and_shape>`,
+      screenInstruction: '<screen_direct_vision_instruction>SCREEN_RULE</screen_direct_vision_instruction>',
     });
 
-    const intentBlock = result.blocks.find(b => b.type === 'intent_context');
+    const screenBlock = result.blocks.find(b => b.type === 'screen_instruction');
     const transcriptBlock = result.blocks.find(b => b.type === 'transcript');
-    assert.ok(intentBlock, 'intent_context block should exist');
+    assert.ok(screenBlock, 'screen_instruction block should exist');
     assert.ok(transcriptBlock, 'transcript block should exist');
-    assert.equal(intentBlock.trustLevel, TrustLevels.TrustLevel.DEVELOPER_POLICY);
-    assert.ok(result.blocks.indexOf(intentBlock) < result.blocks.indexOf(transcriptBlock));
-    assert.match(result.userMessage, /DETECTED INTENT: answer_question/);
+    assert.equal(screenBlock.trustLevel, TrustLevels.TrustLevel.DEVELOPER_POLICY);
+    assert.ok(result.blocks.indexOf(screenBlock) < result.blocks.indexOf(transcriptBlock));
+    assert.match(result.userMessage, /SCREEN_RULE/);
   });
 
   // ── Additional: metadata is correctly set ──────────────────────────────────

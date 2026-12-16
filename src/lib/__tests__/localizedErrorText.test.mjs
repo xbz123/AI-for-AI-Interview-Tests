@@ -60,3 +60,11 @@ test('unrelated errors are left unchanged; known whole messages still translate'
   }
   assert.equal(localizeErrorText('Connection failed', zh), '连接失败');
 });
+
+test('a data scope refusal that names its scopes follows the UI language', () => {
+  for (const scopes of ['screenshots', 'transcript, profile_history']) {
+    const english = `Data scope denied: ${scopes}. Check Data Scopes in Settings.`;
+    assert.equal(localizeErrorText(english, zh), '数据范围已禁用，请检查设置中的数据范围。');
+    assert.equal(localizeErrorText(english, en), english);
+  }
+});
