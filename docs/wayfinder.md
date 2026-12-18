@@ -16,7 +16,7 @@
 - **STAGE6 · Mac 实测与阶段 6 用户签收** — 2026-12-02 用户报告 Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。未测：Mac 上的 Answer / Stop 口述（test.9 起）、代理、test.28 的 B-01 修复权限和练习模式彩排；实际采集、Zoom/腾讯会议共享接收端和真实服务质量；阶段 6 签收还没正式确认。只测核心场景，不做 SHA256 核对；resume：[口述记录](margin/evidence/answer-dictation/README.md)、[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 已出测试包 test.25（`fef78dab9`）和 test.28（`7c9463269`），具体已测与未测项见 [PLAN](margin/PLAN.md#未完成的-ticket)。
 - **正式发布** — 已定：正式 Margin 身份可在用户电脑上运行、首发不签名、只用单一公开仓库。发布加固与测试精简已由 `6c68ce0ca` 合入 `main`，公开 CI Margin gates #315 成功（`49232056663`）。next：第一次真正运行发布工作流，先 macOS，每次须用户授权；resume：[PLAN R13、AG-74](margin/PLAN.md#测试包与发布)。
-- **面试回答规则跨入口一致** — 已在分支 `claude/answer-contract-ticket` 改完并推送，本机普通单测通过；还没做完整门禁、公开 CI 和真实模型抽查，等用户同意后合入主线；resume：[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)。
+- **面试回答规则跨入口一致** — 代码 `0fc180d8` 于 2026-12-18 经用户授权合入 `main`，合入前公开 CI 完整 16 步通过（`49862845794`）；next：用真实模型抽查回答语言切换，须用户授权（R7）；resume：[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)。
 - **架构审计与重构票** — REF-10 与 REF-09 第 1–3 批全部完成。现行首发后顺序：REF-08 → REF-12 → REF-13 → REF-11 → REF-05 → REF-01 → REF-07 → REF-03 → REF-02 → REF-04 → REF-06。12C 与 12 月审查其余各项见 [PLAN 未完成的 ticket](margin/PLAN.md#未完成的-ticket) 与[复审记录](margin/evidence/refactor-reaudit/audit.md#12-月审查复核)。
 
 ## Watching
