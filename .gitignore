@@ -210,7 +210,6 @@ docs/superpowers/
 **/AGENTS.md
 **/CLAUDE.md
 !/AGENTS.md
-!/CLAUDE.md
 .worktrees/
 **/.claude/
 
