@@ -15,6 +15,8 @@
 //       assert-target, then creates the formal draft with all assets in one
 //       `gh release create --draft`, or creates / updates the test prerelease, and
 //       finally reads the release back: state, asset names and sizes must match.
+//       GitHub's release list can lag a write by seconds, so both reads after a write
+//       are repeated for up to a minute before they count as a failure.
 // Every gh call names the repository explicitly (`--repo`, `repos/<repo>/...`), so it
 // does not depend on the working directory. Any failure exits 1.
 import { execFileSync } from 'node:child_process';
@@ -29,7 +31,23 @@ const REPO_NAME = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 export const defaultClient = {
   gh: (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'] }),
   git: (args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }),
+  sleep: (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); },
 };
+
+// Waits between reads of the release list after a write: 60 s in all.
+export const READ_WAITS_MS = [2_000, 4_000, 8_000, 16_000, 30_000];
+
+// Reads once, then again after each wait until `done(result)`; returns the last result.
+// A read that throws still stops the run.
+function readUntil(read, done, client) {
+  let result = read();
+  for (const ms of READ_WAITS_MS) {
+    if (done(result)) break;
+    client.sleep(ms);
+    result = read();
+  }
+  return result;
+}
 
 // The exact file names each delivery attaches.
 export function expectedAssets({ mode, platform, tag, version }) {
@@ -145,13 +163,14 @@ export function publish(target, { dir, title, notesFile, notes }, client = defau
     // PLAN R14: the prerelease is published (without assets) and rechecked before any upload.
     if (!checked.existing) {
       client.gh(['release', 'create', tag, '--repo', repo, '--verify-tag', '--prerelease', '--title', title, ...notesArgs]);
-      const rechecked = assertTarget(target, client);
+      const rechecked = readUntil(() => assertTarget(target, client), ({ errors, existing }) => errors.length > 0 || existing !== null, client);
       if (rechecked.errors.length) return rechecked.errors;
       if (!rechecked.existing) return [`prerelease ${tag} is not visible after it was created`];
     }
     client.gh(['release', 'upload', tag, ...paths, '--repo', repo, '--clobber']);
   }
-  const errors = [...checkRemoteTag({ tag, sha: target.sha }, client.git), ...readBackErrors(fetchReleases(repo, client), { mode, tag, files: local.files })];
+  const readBack = readUntil(() => readBackErrors(fetchReleases(repo, client), { mode, tag, files: local.files }), (found) => !found.length, client);
+  const errors = [...checkRemoteTag({ tag, sha: target.sha }, client.git), ...readBack];
   if (!errors.length) console.log(`${tag}: ${local.files.length} assets on the ${mode === 'release' ? 'draft release' : 'prerelease'} match the local files`);
   return errors;
 }
