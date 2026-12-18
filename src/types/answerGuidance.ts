@@ -1,5 +1,5 @@
-// Answer requirements (PLAN U8) shared by the written and interview scene prompts and by
-// the spoken-question prompt the overlay sends with an empty system prompt.
+// Answer requirements (PLAN U8) shared by prompts.ts and tinyPrompts.ts. Live interview
+// questions use SOFTWARE_INTERVIEW_PROMPT (scenarioPrompts.ts), which states its own rules.
 export const WRITTEN_ANSWER_SHAPE = 'For a non-coding question, give the answer or solution first, then only the reasoning or steps needed to follow it; do not open with an analysis of the question. For a coding problem, follow the <coding> rules: complete submittable code first, then a brief explanation.';
 
 export const INTERVIEW_ANSWER_SHAPE = 'In a live interview, open with one or two sentences the user can say aloud right away, then expand with the supporting detail. For a coding problem, give the complete runnable code first, then one or two sentences on the approach the user can say aloud.';

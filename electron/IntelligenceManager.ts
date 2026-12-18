@@ -111,10 +111,6 @@ export class IntelligenceManager extends EventEmitter {
         return this.session.getFormattedContext(lastSeconds);
     }
 
-    getLastInterviewerTurn(): string | null {
-        return this.session.getLastInterviewerTurn();
-    }
-
     logUsage(type: string, question: string, answer: string, generation?: import('../src/types/generationMetadata').GenerationMetadata, displayQuestion?: string): void {
         this.session.logUsage(type, question, answer, generation, displayQuestion);
     }

@@ -81,6 +81,21 @@ test('Claude official + Local Context: only the Local Context turn carries a bre
   }
 });
 
+test('Claude official: the answer-language block is its own uncached block and appears once, in every setting', async () => {
+  setReference(undefined);
+  for (const language of ['auto', 'English', 'Chinese']) {
+    const helper = Object.assign(helperFor(CLAUDE), { aiResponseLanguage: language });
+    assert.equal(await collect(helper.streamChat('SYNTHETIC QUESTION', undefined, undefined, LONG_SYSTEM, true)), 'ANSWER');
+    const [body, suffix, ...rest] = sent.at(-1).system;
+    assert.equal(rest.length, 0);
+    assert.equal(body.text, LONG_SYSTEM, 'the cached prefix does not depend on the language');
+    assert.deepEqual(body.cache_control, { type: 'ephemeral' });
+    assert.match(suffix.text, /^\[ANSWER LANGUAGE\]\n[^[]+\n\[END ANSWER LANGUAGE\]$/);
+    assert.equal(suffix.cache_control, undefined);
+    if (language !== 'auto') assert.match(suffix.text, new RegExp(`answer in ${language}\\.`));
+  }
+});
+
 test('Claude without Local Context, or through a custom gateway, sends no message breakpoint', async () => {
   setReference(undefined);
   assert.equal(cacheMarks((await send(CLAUDE, 'SHORT SYSTEM')).messages), 0);

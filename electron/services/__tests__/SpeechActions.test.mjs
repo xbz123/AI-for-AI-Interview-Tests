@@ -8,6 +8,7 @@ import ts from 'typescript';
 import { EventEmitter } from 'node:events';
 import { createRequire } from 'node:module';
 import { mainFixture } from '../../audio/__tests__/mainMeetingFixture.mjs';
+import { usageExportBlocks } from '../../../src/lib/meetingUsageExport.mjs';
 
 // S42-03 on the real IPC -> IntelligenceManager -> LLMHelper chain with a mocked provider client:
 // actions cut speech at the click, read only their frozen view, and stale references never send.
@@ -18,6 +19,10 @@ const dist = file => require(`../../../dist-electron/electron/${file}.js`);
 const compiled = ts.transpileModule(fs.readFileSync(new URL('../../ipcHandlers.ts', import.meta.url), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
 }).outputText;
+const screenshotQuestion = {};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(new URL('../../../src/types/screenshotQuestion.ts', import.meta.url), 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText, { exports: screenshotQuestion });
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 class Sender extends EventEmitter {
@@ -69,6 +74,7 @@ function chain() {
       if (id === './services/SettingsManager') return { SettingsManager: modules.SettingsManager };
       if (id === './services/WrittenExamMode') return dist('services/WrittenExamMode');
       if (['./llm/scenarioPrompts', './services/PromptSettingsStore', './direct-assist/errors', './utils/imagePathValidation', './ipc/speechActions', './SessionTracker'].includes(id)) return dist(id.substring(2));
+      if (id === '../src/types/screenshotQuestion') return screenshotQuestion;
       if (id === './ipc/sttHandlers') return { registerDomesticSttHandlers() {} };
       if (id === './ipc/networkProxyHandlers') return { registerNetworkProxyHandlers() {} };
       if (id === './ipc/localContextHandlers') return { registerLocalContextHandlers() {} };
@@ -98,6 +104,8 @@ function chain() {
   const releaseSeals = () => { for (const resolve of seals.splice(0)) resolve('no-pending'); };
   return { sent, intelligence, user, interviewer, handlers, listeners, sender, invoke, begin, releaseSeals, helper, policy, state };
 }
+
+const systemOf = body => body.messages.find(message => message.role === 'system').content;
 
 async function failTyped(c, images) {
   c.helper.openaiClient.chat.completions.create = async body => {
@@ -453,7 +461,7 @@ async function historyAction(c, kind) {
   const ref = await c.begin('answer', { dictationId });
   c.releaseSeals();
   const frozen = await c.invoke('speech-action:freeze', ref);
-  return () => c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+  return () => c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId });
 }
 
 for (const kind of [...Object.keys(shortcuts), 'answer']) {
@@ -605,23 +613,217 @@ test('S42-03 Stop: main freezes the dictated question, the chat request carries 
   const frozen = await c.invoke('speech-action:freeze', ref);
   assert.equal(frozen.speechActionId, ref.speechActionId);
   assert.equal(frozen.question, 'how would you resize it', 'old final speech and speech after Stop are excluded');
-  await c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+  await c.invoke('gemini-chat-stream', frozen.question, undefined, 'RENDERER CONTEXT', { speechActionId: ref.speechActionId });
   assert.equal(c.sent.length, 1);
   const body = c.sent[0];
-  assert.equal(body.messages.some(message => message.role === 'system'), false, 'skipSystemPrompt is preserved');
+  assert.ok(systemOf(body).startsWith(dist('llm/scenarioPrompts').scenarioPrompt('interview')), 'Stop uses the interview contract');
   const request = JSON.stringify(body);
-  assert.match(request, /PROMPT/);
+  assert.doesNotMatch(request, /RENDERER CONTEXT/, 'only the frozen view is context');
   assert.match(request, /Interviewer asks about hash table collisions/);
   assert.doesNotMatch(request, /late live|after stop/i);
   assert.equal(request.split('how would you resize it').length - 1, 1, 'the dictated question is not repeated as context');
-  await assert.rejects(() => c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId }),
+  await assert.rejects(() => c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId }),
     { name: 'SpeechActionError' }, 'the Stop action is consumed once');
   const again = await c.begin('answer', { dictationId: (await c.invoke('dictation:begin', { dictationId: crypto.randomUUID(), clickedAt: Date.now() })).dictationId });
   c.releaseSeals();
   await c.invoke('speech-action:freeze', again);
-  await assert.rejects(() => c.invoke('gemini-chat-stream', 'a different question', undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: again.speechActionId }),
+  await assert.rejects(() => c.invoke('gemini-chat-stream', 'a different question', undefined, undefined, { speechActionId: again.speechActionId }),
     { name: 'SpeechActionError' });
   assert.equal(c.sent.length, 1, 'a question main did not freeze sends nothing');
+});
+
+// ANSWER-CONTRACT: the three manual entries share one interview contract, asserted on the final request.
+const entries = {
+  'What to answer': async (c, question) => {
+    c.interviewer.emit('transcript', { segmentId: crypto.randomUUID(), text: question, isFinal: true });
+    await pause(2);
+    const ref = await c.begin('what-to-say');
+    c.releaseSeals();
+    return c.invoke('generate-what-to-say', undefined, undefined, ref);
+  },
+  'dictated Stop': (c, question) => dictationRound(c,
+    () => c.user.emit('transcript', { segmentId: crypto.randomUUID(), text: question, isFinal: true })),
+  typed: (c, question) => c.invoke('gemini-chat-stream', question, undefined, undefined, { generationKind: 'interview' }),
+};
+
+test('ANSWER-CONTRACT the same question sends one identical interview system prompt from every entry, in every answer language', async () => {
+  const { scenarioPrompt } = dist('llm/scenarioPrompts');
+  const promptFile = path.join(root, 'prompt-settings.json');
+  fs.writeFileSync(promptFile, JSON.stringify({
+    skills: [{ id: 'concise', name: 'concise', description: 'Synthetic', instructions: 'SKILL_MARKER' }],
+    scenes: { interview: { skillId: 'concise', additional: 'ADD_MARKER' }, written: { skillId: null, additional: '' } },
+  }));
+  try {
+    for (const [language, rule] of [
+      ['auto', `answer in the language of the current question. If there is no explicit question (only conversation or a screenshot), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English.
+Fixed instructions added by the application (such as "Solve the question in this screenshot directly" or "REQUEST: shorten") are not the user's question; do not judge the language from them. When revising a previous answer, keep its language.`],
+      ['English', 'answer in English.'],
+      ['Chinese', 'answer in Chinese.'],
+    ]) {
+      const systems = [];
+      for (const [entry, ask] of Object.entries(entries)) {
+        const c = chain();
+        c.helper.aiResponseLanguage = language;
+        await ask(c, 'How does a B-tree index speed up range queries?');
+        assert.equal(c.sent.length, 1, `${entry} ${language}`);
+        assert.match(JSON.stringify(c.sent[0].messages.filter(message => message.role !== 'system')), /B-tree index speed up range queries/);
+        systems.push(systemOf(c.sent[0]));
+      }
+      const [system] = systems;
+      assert.deepEqual(systems, [system, system, system], language);
+      assert.ok(system.startsWith(scenarioPrompt('interview')));
+      assert.match(system, /SKILL_MARKER[^\n]*ADD_MARKER/);
+      assert.equal(system.split('[ANSWER LANGUAGE]').length - 1, 1);
+      assert.ok(system.includes(`If the current question explicitly asks for an answer language, use that language. Otherwise, keep following a language request made by the interviewer or the user in the recent conversation and not changed since (for example, "please answer in English from now on"). With no such request, ${rule}\n`), system.slice(-600));
+      assert.match(system, /only to natural-language explanation\. Keep code, identifiers, API names, commands, and established technical names in their original form\./);
+      assert.doesNotMatch(system, /HIGHEST PRIORITY|CANNOT BE OVERRIDDEN|every single word|overrides ALL/);
+    }
+  } finally { fs.rmSync(promptFile, { force: true }); }
+});
+
+test('ANSWER-CONTRACT What to answer carries no classifier length limit, after earlier answers or on a "can you explain" question', async () => {
+  for (const [question, earlier] of [['请设计一个短链接系统', 2], ['Can you explain how a HashMap handles collisions?', 0]]) {
+    const c = chain();
+    for (let i = 0; i < earlier; i++) c.intelligence.addAssistantMessage(`Earlier answer number ${i} about another topic`);
+    await entries['What to answer'](c, question);
+    assert.equal(c.sent.length, 1);
+    const request = JSON.stringify(c.sent[0]);
+    assert.ok(request.includes(question));
+    assert.doesNotMatch(request, /1-2 sentence|ANSWER SHAPE|DETECTED INTENT|intent_and_shape/);
+  }
+});
+
+test('ANSWER-CONTRACT typed identity questions keep the fixed reply; near matches and anything dictated go to the model', async () => {
+  const ask = async (entry, question, sends) => {
+    const c = chain();
+    await entries[entry](c, question);
+    assert.equal(c.sent.length, sends, `${entry}: ${question}`);
+    const token = c.sender.sent.find(([name]) => name === 'gemini-stream-token')[1];
+    assert.equal(token, sends ? 'MOCK ANSWER' : "I'm temp, an AI assistant.", `${entry}: ${question}`);
+  };
+  for (const question of ['who are you', 'Who made you?', 'What is your name.', '你是谁', '你是谁？', '你叫什么', '你叫什么名字？', '你是什么模型', '谁开发了你。', '谁创建了你！', '你是谁制作的?', '你是谁啊', '请问你是谁？', '你叫什么名字呀', '您是哪位', 'what’s your name']) {
+    await ask('typed', question, 0);
+  }
+  for (const question of ['introduce yourself', 'who are you working with', '你是谁的粉丝', '你叫什么外卖', '谁开发了你最喜欢的框架']) {
+    await ask('typed', question, 1);
+  }
+  for (const question of ['who are you', '你是谁？', 'introduce yourself']) await ask('dictated Stop', question, 1);
+});
+
+test('ANSWER-CONTRACT a denied transcript scope sends nothing from Stop or a typed question', async () => {
+  for (const entry of ['typed', 'dictated Stop']) {
+    const c = chain();
+    c.policy.current = { transcript: false };
+    c.interviewer.emit('transcript', { segmentId: 'i1', text: 'Interviewer asks about hash table collisions', isFinal: true });
+    await entries[entry](c, 'how would you resize it');
+    assert.equal(c.sent.length, 0, entry);
+    assert.match(c.sender.sent.findLast(([name]) => name === 'gemini-stream-error')[1], /Data scope denied/);
+  }
+});
+
+test('ANSWER-CONTRACT a Stop with a screenshot and nothing dictated is sent, listed and exported under the line shown, never as a transcript line', async () => {
+  const SHOWN = '直接解答截图中的题目';
+  const c = chain(), image = path.join(root, 'silent-stop.png');
+  fs.writeFileSync(image, 'synthetic image');
+  c.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+  const { ref, frozen } = await silentStop(c);
+  assert.equal(frozen.question, '');
+  await assert.rejects(() => c.invoke('gemini-chat-stream', SHOWN, [image], undefined, { speechActionId: ref.speechActionId }), { name: 'SpeechActionError' },
+    'the message must still be the frozen empty question');
+  const again = await silentStop(c);
+  await c.invoke('gemini-chat-stream', '', [image], undefined, { speechActionId: again.ref.speechActionId, displayQuestion: SHOWN });
+  assert.equal(c.sent.length, 1);
+  const user = c.sent[0].messages.at(-1).content;
+  assert.ok(user.some(part => part.type === 'image_url'));
+  assert.deepEqual(user.filter(part => part.type === 'text').map(part => part.text), ['Solve the question in this screenshot directly']);
+  assert.deepEqual(usageExportBlocks(c.intelligence.session.getFullUsage()), [{ kind: 'chat', question: SHOWN, answer: 'MOCK ANSWER' }]);
+  assert.deepEqual(userTexts(c), [], 'the default wording is not a transcript line');
+});
+
+test('ANSWER-CONTRACT a failed screenshot Stop and its Retry are both listed under the line shown', async () => {
+  const SHOWN = '直接解答截图中的题目';
+  const c = chain(), image = path.join(root, 'silent-stop-retry.png');
+  fs.writeFileSync(image, 'synthetic image');
+  c.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+  const create = c.helper.openaiClient.chat.completions.create;
+  c.helper.openaiClient.chat.completions.create = async body => { c.sent.push(body); throw Object.assign(Error('synthetic denied'), { status: 401 }); };
+  const { ref } = await silentStop(c);
+  await c.invoke('gemini-chat-stream', '', [image], undefined, { speechActionId: ref.speechActionId, displayQuestion: SHOWN });
+  const failure = c.sender.sent.findLast(([name]) => name === 'gemini-stream-error')[3];
+  c.helper.openaiClient.chat.completions.create = create;
+  assert.equal((await c.invoke('generation:retry', failure.requestId, Date.now())).answer, 'MOCK ANSWER');
+  const usage = c.intelligence.session.getFullUsage();
+  assert.deepEqual(usage.map(row => [row.displayQuestion, row.answer]), [[SHOWN, ''], [SHOWN, 'MOCK ANSWER']]);
+  assert.deepEqual(usageExportBlocks(usage), [{ kind: 'chat', question: SHOWN, answer: 'MOCK ANSWER' }]);
+  assert.deepEqual(userTexts(c), []);
+});
+
+test('ANSWER-CONTRACT with screenshots denied a screenshot-only question is refused; words are still answered without the image', async () => {
+  const image = path.join(root, 'denied.png');
+  fs.writeFileSync(image, 'synthetic image');
+  const denied = () => {
+    const c = chain();
+    c.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+    c.policy.current = { screenshots: false };
+    return c;
+  };
+  const whatToSay = async c => {
+    const ref = await c.begin('what-to-say');
+    c.releaseSeals();
+    return c.invoke('generate-what-to-say', undefined, [image], ref);
+  };
+  const streamError = c => c.sender.sent.findLast(([name]) => name === 'gemini-stream-error')?.[1];
+
+  let c = denied();
+  const { ref } = await silentStop(c);
+  await c.invoke('gemini-chat-stream', '', [image], undefined, { speechActionId: ref.speechActionId });
+  assert.equal(c.sent.length, 0);
+  assert.match(streamError(c), /Data scope denied/);
+
+  for (const generationKind of ['interview', 'written']) {
+    c = denied();
+    await c.invoke('gemini-chat-stream', screenshotQuestion.SCREENSHOT_QUESTION, [image], undefined, { generationKind, screenshotOnly: true });
+    assert.equal(c.sent.length, 0, generationKind);
+    assert.match(streamError(c), /Data scope denied/);
+  }
+
+  c = denied();
+  c.intelligence.addAssistantMessage('An earlier answer about another topic entirely');
+  assert.match((await whatToSay(c)).error, /Data scope denied/);
+  assert.equal(c.sent.length, 0);
+
+  c = denied();
+  await c.invoke('gemini-chat-stream', 'How does a B-tree index work?', [image], undefined, { generationKind: 'interview' });
+  assert.equal(c.sent.length, 1);
+  assert.doesNotMatch(JSON.stringify(c.sent[0].messages), /image_url/);
+
+  c = denied();
+  c.interviewer.emit('transcript', { segmentId: 'q', text: 'How does a B-tree index work?', isFinal: true });
+  await pause(2);
+  assert.equal((await whatToSay(c)).answer, 'MOCK ANSWER');
+  const request = JSON.stringify(c.sent[0].messages);
+  assert.match(request, /How does a B-tree index work/);
+  assert.doesNotMatch(request, /image_url|screen_direct_vision_instruction|attached screenshot is the primary/);
+});
+
+test('ANSWER-CONTRACT What to answer with nothing captured still asks the model with a non-empty request', async () => {
+  const c = chain();
+  const ref = await c.begin('what-to-say');
+  c.releaseSeals();
+  assert.equal((await c.invoke('generate-what-to-say', undefined, undefined, ref)).answer, 'MOCK ANSWER');
+  assert.equal(c.sent.length, 1);
+  assert.match(JSON.stringify(c.sent[0].messages.at(-1)), /No question or conversation has been captured yet\./);
+});
+
+test('ANSWER-CONTRACT What to answer sends the user\'s own Chinese speech as context', async () => {
+  const c = chain();
+  c.user.emit('transcript', { segmentId: 'u', text: '我先说一下缓存一致性的做法', isFinal: true });
+  await pause(2);
+  const ref = await c.begin('what-to-say');
+  c.releaseSeals();
+  await c.invoke('generate-what-to-say', undefined, undefined, ref);
+  assert.equal(c.sent.length, 1);
+  assert.match(JSON.stringify(c.sent[0].messages.at(-1)), /我先说一下缓存一致性的做法/);
 });
 
 const userLines = (c, text) => c.intelligence.session.getFullTranscript().filter(item => item.speaker === 'user' && item.text === text).length;
@@ -637,7 +839,7 @@ async function dictateAndStop(c, final) {
   assert.equal(frozen.question, 'how would you shard the cache');
   // Past SessionTracker's 500 ms same-text dedup, as in a real Stop.
   await new Promise(resolve => setTimeout(resolve, 600));
-  await c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+  await c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId });
   assert.equal(c.sent.length, 1);
   return frozen.question;
 }
@@ -692,7 +894,7 @@ async function dictationRound(c, speak, { beforeRequest } = {}) {
   beforeRequest?.();
   // Past SessionTracker's 500 ms same-text dedup, as in a real Stop.
   await pause(600);
-  await c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+  await c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId });
   return frozen.question;
 }
 
@@ -748,10 +950,19 @@ test('SessionTracker: a provisional stand-in never overwrites an STT final, and 
   assert.deepEqual(session.getFullTranscript().map(item => item.text), ['confirmed words', 'stt final']);
 });
 
+test('Stop: dictation that opens like an old prompt is an ordinary transcript line', async () => {
+  for (const text of ['You are a helper function reviewer, what would you flag', 'You are a real-time interview assistant, how would you build one']) {
+    const c = chain();
+    await dictationRound(c, () => c.user.emit('transcript', { segmentId: 'q', text, isFinal: true }));
+    assert.equal(c.sent.length, 1);
+    assert.deepEqual(userTexts(c), [text]);
+  }
+});
+
 test('Stop: a stand-in filtered as an internal prompt does not swallow its corrected final', async () => {
   const c = chain();
-  const question = await dictationRound(c, () => c.user.emit('transcript', { segmentId: 'q', text: 'You are a helper shard the cache', isFinal: false }));
-  assert.equal(question, 'You are a helper shard the cache');
+  const question = await dictationRound(c, () => c.user.emit('transcript', { segmentId: 'q', text: 'CONTEXT: shard the cache', isFinal: false }));
+  assert.equal(question, 'CONTEXT: shard the cache');
   assert.deepEqual(userTexts(c), [], 'the internal-prompt text is not a transcript line');
   c.user.emit('transcript', { segmentId: 'q', text: 'how would you shard the cache', isFinal: true });
   await pause(2);
@@ -775,7 +986,7 @@ test('S42-03 Answer pressed while the previous Stop is still freezing keeps that
   c.releaseSeals();
   const frozen1 = await freezing;
   assert.equal(frozen1.question, 'first dictated question');
-  await c.invoke('gemini-chat-stream', frozen1.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: stop1.speechActionId });
+  await c.invoke('gemini-chat-stream', frozen1.question, undefined, undefined, { speechActionId: stop1.speechActionId });
   assert.equal(c.sent.length, 1, 'the first round is answered');
   await clockMovesOn();
   const stop2 = await c.begin('answer', { dictationId: second.dictationId });
@@ -848,7 +1059,7 @@ test('S42-03 Stop context: previous suggestions are profile_history; denied mean
     const ref = await c.begin('answer', { dictationId });
     c.releaseSeals();
     const frozen = await c.invoke('speech-action:freeze', ref);
-    await c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+    await c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId });
     assert.equal(c.sent.length, 1, denied ? 'the permitted transcript still works' : 'allowed history is sent');
     const request = JSON.stringify(c.sent[0]);
     assert.match(request, /Interviewer asks about hash table collisions/);
@@ -959,10 +1170,10 @@ async function startAnswerStop(c) {
   const ref = await c.begin('answer', { dictationId });
   c.releaseSeals();
   const frozen = await c.invoke('speech-action:freeze', ref);
-  return c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId });
+  return c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: ref.speechActionId });
 }
 
-const startTyped = c => c.invoke('gemini-chat-stream', 'typed follow-up question', undefined, 'PROMPT', { skipSystemPrompt: true });
+const startTyped = c => c.invoke('gemini-chat-stream', 'typed follow-up question', undefined, 'PROMPT');
 
 // Records the old request leaves behind: history items and usage entries, as stored by the session.
 function oldRecords(c, requestId) {
@@ -1187,7 +1398,7 @@ test('silent Stop with recent interviewer speech answers their words through Wha
   assert.equal(tasks[0].terminalStatus, 'completed');
   // Completed: the reference is spent, and neither path can reuse it.
   assert.equal((await c.invoke('generate-what-to-say', undefined, undefined, ref)).error, 'Answer failed. Check the model configuration and try again.');
-  await assert.rejects(() => c.invoke('gemini-chat-stream', '', undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: ref.speechActionId }), { name: 'SpeechActionError' });
+  await assert.rejects(() => c.invoke('gemini-chat-stream', '', undefined, undefined, { speechActionId: ref.speechActionId }), { name: 'SpeechActionError' });
   assert.equal(c.sent.length, 1);
   assert.equal(c.sender.listenerCount('destroyed'), 0, 'the completed fallback leaves no entry listener');
   await c.invoke('dictation:begin', { dictationId: crypto.randomUUID(), clickedAt: Date.now() });
@@ -1210,7 +1421,7 @@ test('only a frozen silent Stop can be answered as What to say; a dictated or un
   assert.equal(frozen.question, 'how does it rebalance');
   assert.equal((await c.invoke('generate-what-to-say', undefined, undefined, dictated)).error, 'Answer failed. Check the model configuration and try again.');
   assert.equal(c.sent.length, 0);
-  await c.invoke('gemini-chat-stream', frozen.question, undefined, 'PROMPT', { skipSystemPrompt: true, speechActionId: dictated.speechActionId });
+  await c.invoke('gemini-chat-stream', frozen.question, undefined, undefined, { speechActionId: dictated.speechActionId });
   assert.equal(c.sent.length, 1, 'the dictated Stop is still answered as before');
 });
 

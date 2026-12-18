@@ -144,7 +144,7 @@ test('real SDK text/image serialization, saved opaque target, test and model lis
     assert.equal(row.body.model, 'opaque-model');
     assert.equal(row.body.prompt_cache_key, undefined);
     assert.equal(JSON.stringify(row.body).includes('cache_control'), false);
-    if (row.url.endsWith('/responses')) { assert.equal(row.body.store, false); if (row.body.input[0].content.length > 1) assert.equal(row.body.instructions, 'SYSTEM'); }
+    if (row.url.endsWith('/responses')) { assert.equal(row.body.store, false); if (row.body.input[0].content.length > 1) assert.match(row.body.instructions, /^SYSTEM\n\n\[ANSWER LANGUAGE\][^[]*With no such request, answer in English\.[^[]*\[END ANSWER LANGUAGE\]$/); }
   }
   const generations = observed.filter(row => row.body && JSON.stringify(row.body).includes('AAAA'));
   assert.equal(generations.length, 4, 'images were retained by every capable protocol adapter');

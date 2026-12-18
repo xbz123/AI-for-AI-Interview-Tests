@@ -12,7 +12,7 @@ import { SessionTracker, type TranscriptView } from './SessionTracker';
 import {
     AnswerLLM, ClarifyLLM, CodeHintLLM, FollowUpLLM, RecapLLM,
     FollowUpQuestionsLLM, WhatToAnswerLLM,
-    prepareTranscriptForWhatToAnswer, buildTemporalContext, classifyIntent
+    prepareTranscriptForWhatToAnswer, buildTemporalContext
 } from './llm';
 import { buildPreparedTranscriptContext as assemblePreparedTranscriptContext } from './utils/preparedTranscriptContext';
 
@@ -395,17 +395,9 @@ export class IntelligenceEngine extends EventEmitter {
                 180
             );
 
-            const lastInterviewerTurn = view.getLastInterviewerTurn();
-            const intentResult = await classifyIntent(
-                lastInterviewerTurn,
-                preparedTranscript,
-                view.getAssistantResponseHistory().length
-            );
-
             console.log('[IntelligenceEngine] Temporal RAG', {
                 previousResponses: temporalContext.previousResponses.length,
                 tone: temporalContext.toneSignals[0]?.type || 'neutral',
-                intent: intentResult.intent,
                 imageCount: imagePaths?.length || 0,
             });
 
@@ -421,7 +413,7 @@ export class IntelligenceEngine extends EventEmitter {
             };
             // RC-03 fix: hold a reference to the generator so we can call .return()
             // to properly terminate the network request when a new generation starts.
-            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, intentResult, imagePaths, interviewerQuestion);
+            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, imagePaths, interviewerQuestion);
             let streamAborted = false;
 
             try { for await (const token of stream) {

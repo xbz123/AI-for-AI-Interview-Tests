@@ -109,7 +109,6 @@ describe('S42-03 frozen transcript view', () => {
     session.addAssistantMessage('later reply');
     assert.deepEqual(view.getContext(180).map(item => [item.role, item.text]), [
       ['interviewer', 'old final turn'], ['interviewer', 'stored partial question completed'], ['user', 'my dictated words'], ['assistant', 'earlier reply']]);
-    assert.equal(view.getLastInterviewerTurn(), 'stored partial question completed');
     assert.equal(view.getLastInterimInterviewer(), null);
     assert.deepEqual(view.getAssistantResponseHistory().map(item => item.text), ['earlier reply']);
     assert.equal(view.getDetectedCodingQuestion().question, null);

@@ -43,7 +43,7 @@ async function makeEngine() {
 }
 
 // REF-10: the screen-context slot had no producer and was removed; the answer stream takes
-// (transcript, temporal, intent, imagePaths, currentQuestion).
+// (transcript, temporal, imagePaths, currentQuestion).
 test('runWhatShouldISay preserves imagePaths and sends no screen-context argument', async () => {
   const { engine, session } = await makeEngine();
   const calls = [];
@@ -58,8 +58,8 @@ test('runWhatShouldISay preserves imagePaths and sends no screen-context argumen
 
   engine.whatToAnswerLLM = {
     async *generateStream(...args) {
-      const [cleanedTranscript, temporalContext, intentResult, receivedImagePaths] = args;
-      calls.push({ cleanedTranscript, temporalContext, intentResult, receivedImagePaths, argCount: args.length });
+      const [cleanedTranscript, temporalContext, receivedImagePaths] = args;
+      calls.push({ cleanedTranscript, temporalContext, receivedImagePaths, argCount: args.length });
       yield 'Use the visible error message to explain the fix.';
     }
   };
@@ -69,7 +69,7 @@ test('runWhatShouldISay preserves imagePaths and sends no screen-context argumen
   assert.equal(answer, 'Use the visible error message to explain the fix.');
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].receivedImagePaths, imagePaths);
-  assert.equal(calls[0].argCount, 5);
+  assert.equal(calls[0].argCount, 4);
 });
 
 test('runWhatShouldISay works without images', async () => {
@@ -84,7 +84,7 @@ test('runWhatShouldISay works without images', async () => {
   });
 
   engine.whatToAnswerLLM = {
-    async *generateStream(_cleanedTranscript, _temporalContext, _intentResult, imagePaths) {
+    async *generateStream(_cleanedTranscript, _temporalContext, imagePaths) {
       receivedImagePaths = imagePaths;
       yield 'Answer from transcript only.';
     }

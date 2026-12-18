@@ -21,7 +21,8 @@ export class PromptAssembler {
         /** Screenshots ride with the request; the current question then only frames them. */
         hasImages?: boolean;
         priorResponses?: string[];
-        intentContext?: string;
+        /** Fixed app instruction for attached screenshots. */
+        screenInstruction?: string;
         tokenBudget: number;
         systemPrompt: string;
     }): ContextPacket {
@@ -35,9 +36,9 @@ export class PromptAssembler {
             },
         };
 
-        // 1. INTENT CONTEXT — classifier output from trusted app code.
-        if (params.intentContext) {
-            this.addBlock(packet, this.buildIntentContextBlock(params.intentContext));
+        // 1. SCREEN INSTRUCTION — fixed text from trusted app code.
+        if (params.screenInstruction) {
+            this.addBlock(packet, this.buildScreenInstructionBlock(params.screenInstruction));
         }
 
         // 2. ASSISTANT_HISTORY (anti-repetition) — must come early so later
@@ -151,13 +152,13 @@ export class PromptAssembler {
 
     // ── Block Builders ────────────────────────────────────────────────────────
 
-    private buildIntentContextBlock(intentContext: string): ContextBlock {
+    private buildScreenInstructionBlock(screenInstruction: string): ContextBlock {
         return {
-            type: 'intent_context',
+            type: 'screen_instruction',
             trustLevel: TrustLevel.DEVELOPER_POLICY,
-            source: 'intent_classifier',
+            source: 'app',
             tokenBudget: 300,
-            content: intentContext,
+            content: screenInstruction,
         };
     }
 
