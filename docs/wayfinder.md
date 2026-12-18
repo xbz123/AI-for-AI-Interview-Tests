@@ -4,7 +4,7 @@
 
 **Current answer:** 只有一条主线 `main`，改动都在主线上合入并用测试包交付。唯一公开仓库是 `xbz123/AI-for-AI-Interview-Tests`，私有备份见 [PLAN R15](margin/PLAN.md#测试包与发布)。正式 Margin 身份已启用、首发不签名，正式发布工作流已加固，但还没真正运行过。
 
-**Current focus:** 最新测试包 test.32（`9673a8c9d`，2026-12-11，Windows 和 macOS 都出了）是公开仓库的第一个测试包，预发布公开可下载；比 test.31 只多了 REF-09a（主进程 strict，不改运行行为）和发布流程、文档改动，也是 test.28 之后第一次出 Mac 包；还没装到本机，也还没实测。本机已装的是 test.31（`eeb1d8aa7`，2026-12-06，只出了 Windows），在它上面实测了网关“支持图片”开关（[记录](margin/evidence/GATEWAY-IMAGES-DEFAULT/README.md)），网关模型下拉修复还没在安装版上手动点过。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
+**Current focus:** 最新测试包 test.33（`74f0feb9`，2026-12-18，Windows 和 macOS 都出了，预发布公开可下载）比 test.32 主要多了面试回答规则跨入口一致（[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)）；还没装到本机，也还没实测。首次发布因 GitHub 发布列表更新延迟失败，重跑后成功（`50355672217`、`50355672520`）。test.32（`9673a8c9d`，2026-12-11）也没有实测。本机已装的是 test.31（`eeb1d8aa7`，2026-12-06，只出了 Windows），在它上面实测了网关“支持图片”开关（[记录](margin/evidence/GATEWAY-IMAGES-DEFAULT/README.md)），网关模型下拉修复还没在安装版上手动点过。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
 
 ## In progress
 

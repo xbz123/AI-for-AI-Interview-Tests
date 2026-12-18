@@ -5,27 +5,34 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UNSIGNED_URL } from '../../../scripts/margin/release-preflight.mjs';
-import { expectedAssets, assertTarget, publish, main } from '../../../scripts/margin/release-publish.mjs';
+import { expectedAssets, assertTarget, publish, main, READ_WAITS_MS } from '../../../scripts/margin/release-publish.mjs';
 
 // AG-74 / PLAN R13-R14 delivery, offline: a fake gh/git client stands in for GitHub.
 const REPO = 'xbz123/AI-for-AI-Interview-Tests';
 const SHA = 'a'.repeat(40);
 const TEST_WORKFLOW = fileURLToPath(new URL('../../../.github/workflows/margin-test-release.yml', import.meta.url));
 
-function fakeClient({ pages = [[]], api, tamper, tagAfterUpload = SHA } = {}) {
+// `lag`: after each write, that many release lists still show the state before it.
+function fakeClient({ pages = [[]], api, tamper, tagAfterUpload = SHA, lag = 0 } = {}) {
   const calls = [];
+  const sleeps = [];
+  let stale = { reads: 0, body: '' };
   const releases = pages.flat();
   const client = {
     calls,
+    sleeps,
+    sleep: (ms) => { sleeps.push(ms); },
     writes: () => calls.filter((args) => args[0] === 'release'),
     git: (args) => `${calls.some((call) => call[1] === 'upload') ? tagAfterUpload : SHA}\t${args[4]}\n`,
     gh: (args) => {
       calls.push(args);
       if (args[0] === 'api') {
         if (api) return api();
+        if (stale.reads > 0) { stale.reads -= 1; return stale.body; }
         return JSON.stringify(calls.some((call) => call[0] === 'release') ? [releases] : pages);
       }
       const [, action, tag] = args;
+      stale = { reads: lag, body: JSON.stringify([releases]) };
       const files = args.slice(3, args.indexOf('--repo'));
       const assets = files.map((file) => ({ name: path.basename(file), size: fs.statSync(file).size }));
       if (action === 'create') releases.push({ tag_name: tag, draft: args.includes('--draft'), prerelease: args.includes('--prerelease'), assets });
@@ -153,6 +160,20 @@ test('the read-back fails when an asset is missing or its size differs', () => {
   }
   const moved = fakeClient({ pages: [[{ tag_name: macTest.tag, draft: false, prerelease: true, assets: [] }]], tagAfterUpload: 'b'.repeat(40) });
   assert.match(publish(macTest, { dir: assetDir(expectedAssets(macTest)), ...notes }, moved).join('\n'), /the tag moved/, 'tag moved during upload');
+});
+
+test('a release list that lags behind a write is read again, for a bounded time', () => {
+  for (const target of [macTest, macRelease]) {
+    const late = fakeClient({ lag: 2 });
+    assert.deepEqual(publish(target, { dir: assetDir(expectedAssets(target)), ...notes }, late), [], target.mode);
+    const waits = READ_WAITS_MS.slice(0, 2);
+    assert.deepEqual(late.sleeps, target.mode === 'test' ? [...waits, ...waits] : waits, `${target.mode}: waits after each write`);
+    assert.equal(late.writes().length, target.mode === 'test' ? 2 : 1, `${target.mode}: nothing is written twice`);
+  }
+  const never = fakeClient({ lag: Infinity });
+  assert.match(publish(macTest, { dir: assetDir(expectedAssets(macTest)), ...notes }, never).join('\n'), /is not visible after it was created/);
+  assert.deepEqual(never.sleeps, READ_WAITS_MS);
+  assert.deepEqual(never.writes().map((args) => args[1]), ['create'], 'no upload to a release that never showed up');
 });
 
 test('an unrelated untagged draft (tag_name null) is tolerated; a malformed release is not', () => {
