@@ -54,6 +54,33 @@ export function normalizeAnswerLanguage(value: unknown): string {
     return isAnswerLanguage(value) ? value : 'auto';
 }
 
+/** Common English function, question and request words. Words that are also code keywords (for, in, if…) are left out. */
+const ENGLISH_WORDS = new Set(`a an the that these those it its is are was were be been do does did can could would should will have has had
+you your yourself we they me my to of on at by about between what why how when where which who whose
+explain describe tell give introduce compare design implement write solve please discuss talk walk`.split(/\s+/));
+
+/**
+ * The natural language of a question, or undefined when it is not clear (mixed, only technical
+ * names or code, fillers). Conservative on purpose: undefined only means no language reminder.
+ */
+export function detectQuestionLanguage(text: string): 'Chinese' | 'English' | undefined {
+    const prose = text
+        .replace(/```[\s\S]*?(?:```|$)/g, ' ')
+        .replace(/`[^`\n]*`/g, ' ')
+        .replace(/https?:\/\/[^\s\u4e00-\u9fff]+/gi, ' ')
+        .replace(/"[^"\n]{0,500}"|“[^”\n]{0,500}”|‘[^’\n]{0,500}’|「[^」\n]{0,500}」|『[^』\n]{0,500}』|《[^》\n]{0,500}》|(?<!\w)'[^'\n]{0,500}'(?!\w)/g, ' ')
+        .split('\n')
+        .filter(line => !/[;{}]\s*$|^\s*(?:\/\/|#include\b|(?:const|let|var)\s[^=]*=|[\w$.[\]]+\s*[-+*/]?=[^=]|(?:def|class|for|while|if|elif|with)\b.*:\s*(?:(?:return|print|break|continue|pass|raise)\b.*)?$)/.test(line))
+        .join('\n');
+    const chinese = prose.replace(/[嗯啊哦噢呃唔]/g, '').match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+    // Whole words only: parts of identifiers, calls and member access (this.a, what()) do not count.
+    const words = prose.toLowerCase().match(/(?<![\w.$/-])[a-z]+(?![\w$(/-]|\.\w)/g) ?? [];
+    const english = new Set(words.filter(word => ENGLISH_WORDS.has(word))).size;
+    if (chinese >= 2 && english <= 1) return 'Chinese';
+    if (!/[\u4e00-\u9fff]/.test(prose) && english >= 2) return 'English';
+    return undefined;
+}
+
 /** Language hints for a recognition key: Chinese and English in auto mode, otherwise the one language. */
 export function recognitionLanguageHints(key: string): string[] {
     const normalized = normalizeRecognitionLanguage(key);

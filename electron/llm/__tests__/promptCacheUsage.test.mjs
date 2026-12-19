@@ -92,7 +92,7 @@ test('Claude official: the answer-language block is its own uncached block and a
     assert.deepEqual(body.cache_control, { type: 'ephemeral' });
     assert.match(suffix.text, /^\[ANSWER LANGUAGE\]\n[^[]+\n\[END ANSWER LANGUAGE\]$/);
     assert.equal(suffix.cache_control, undefined);
-    if (language !== 'auto') assert.match(suffix.text, new RegExp(`answer in ${language}\\.`));
+    if (language !== 'auto') assert.match(suffix.text, new RegExp(`\\nAnswer in ${language}, even when `));
   }
 });
 

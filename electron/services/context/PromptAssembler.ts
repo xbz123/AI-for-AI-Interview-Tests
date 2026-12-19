@@ -199,7 +199,7 @@ ${this.escapeUserContent(transcript)}
     private buildCurrentQuestionBlock(question: string, hasImages: boolean): ContextBlock {
         const instruction = hasImages
             ? "The interviewer's most recent words, only to understand what is being asked; the attached screenshot is the primary request."
-            : "The interviewer's most recent words; the last line is the newest and earlier lines are context. Answer the newest complete question in them; use the transcript below only as background.";
+            : "The interviewer's most recent words; lines run from oldest to newest. Answer only the newest complete question. Earlier lines may be questions that were already answered: use them only to understand the newest question, and do not answer them again unless it explicitly refers to them. Use the transcript below only as background.";
         return {
             type: 'current_question',
             trustLevel: TrustLevel.UNTRUSTED_TRANSCRIPT,

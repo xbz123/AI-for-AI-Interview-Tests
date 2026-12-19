@@ -44,6 +44,18 @@ test('saved answer languages outside Auto, English and Chinese read as auto', ()
   for (const valid of ['auto', 'English', 'Chinese']) assert.equal(languages.normalizeAnswerLanguage(valid), valid);
 });
 
+test('a question language is reported only when it is clear', () => {
+  for (const [text, expected] of [
+    ['请解释 React 的 useEffect', 'Chinese'], ['TCP 和 UDP 的区别', 'Chinese'],
+    ['请解释这段代码：\n```js\n// what does this do to the list\n```', 'Chinese'],
+    ['How does React useEffect work?', 'English'], ['What does “线程” mean?', 'English'],
+    ['What is the difference between a process and a thread?', 'English'], ['Please introduce yourself', 'English'],
+    ['请解释 what is the difference between them', undefined], ['TCP vs UDP', undefined], ['useEffect()', undefined],
+    ['const x = await fetch(url)', undefined], ['for i in range(10): print(i)', undefined],
+    ['OK', undefined], ['yeah', undefined], ['嗯嗯', undefined], ['', undefined],
+  ]) assert.equal(languages.detectQuestionLanguage(text), expected, text);
+});
+
 function provider(name) {
   const sockets = [], timers = [], bodies = [];
   class Socket extends EventEmitter {

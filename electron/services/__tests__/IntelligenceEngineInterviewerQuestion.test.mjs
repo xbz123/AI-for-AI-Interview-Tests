@@ -63,10 +63,10 @@ test('the interviewer\'s last four final turns, oldest first, are the question; 
 
   const packet = new PromptAssembler().assemble({ transcript: 'BACKGROUND', currentQuestion: result.currentQuestion, tokenBudget: 4000, systemPrompt: '' });
   assert.match(packet.userMessage, /<current_question[^>]*>[\s\S]*Q5 under memory pressure\?[\s\S]*<\/current_question>[\s\S]*<transcript/);
-  assert.match(packet.userMessage, /last line is the newest[\s\S]*Answer the newest complete question/);
+  assert.match(packet.userMessage, /lines run from oldest to newest\. Answer only the newest complete question\.[^\n]*already answered[^\n]*do not answer them again unless it explicitly refers to them\. Use the transcript below only as background/);
   const withImage = new PromptAssembler().assemble({ transcript: 'BACKGROUND', currentQuestion: result.currentQuestion, hasImages: true, tokenBudget: 4000, systemPrompt: '' });
   assert.match(withImage.userMessage, /only to understand what is being asked; the attached screenshot is the primary request/);
-  assert.doesNotMatch(withImage.userMessage, /Answer the newest complete question/);
+  assert.doesNotMatch(withImage.userMessage, /Answer only the newest complete question|already answered/);
 
   // The renderer shows the same words just above the answer row.
   const rows = insertWhatToSayQuestionMessages([{ id: 'answer', role: 'system', text: '' }], 'answer', result.finals[0], 'q');
