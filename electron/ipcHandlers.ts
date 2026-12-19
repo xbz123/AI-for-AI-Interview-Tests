@@ -583,10 +583,16 @@ export function initializeIpcHandlers(appState: AppState): void {
           const view = await frozenView(speechAction, scope => declaredScopes.push(scope), new Set(frozen.dictationKeys));
           const transcript = formatTranscriptItems(view.getContext(100));
           context = transcript.trim() ? transcript : undefined;
-        } else if (!context && !automaticPath) {
+        } else if (!automaticPath) {
           try {
-            const snap = intelligenceManager.getFormattedContext(100);
-            if (snap && snap.trim().length > 0) autoContextSnapshot = snap;
+            if (!context) {
+              const snap = intelligenceManager.getFormattedContext(100);
+              if (snap && snap.trim().length > 0) autoContextSnapshot = snap;
+            } else if (generationKind === 'interview') {
+              // The window leaves the interviewer's words out of the context it sends.
+              const speech = formatTranscriptItems(intelligenceManager.getContext(100).filter(item => item.role === 'interviewer'));
+              if (speech) context = `${context}\n\nRECENT INTERVIEWER SPEECH (background; follow a language request in it unless it was changed later):\n${speech}`;
+            }
           } catch (ctxErr) {
             console.warn('[IPC] Failed to capture pre-turn context:', ctxErr);
           }
@@ -638,6 +644,8 @@ export function initializeIpcHandlers(appState: AppState): void {
             true, // scenarioPrompt already includes the settled default layers
             declaredScopes, // extraDataScopes
             myController!.signal,
+            undefined, undefined,
+            question === SCREENSHOT_QUESTION ? '' : question, // questionForLanguage
           ), generationKind, myController.signal, chatTask);
 
           for await (const token of stream) {

@@ -8,7 +8,7 @@ import { NOT_AVAILABLE_NOTICE, capabilityTarget, controlState, effectiveReasonin
 import { isReasoningChoice, officialCapability, type ReasoningChoice } from '../src/types/modelCapabilities';
 import type { ReasoningControlState } from '../src/types/answerReasoning';
 import { outboundFetch } from './services/outbound';
-import { normalizeAnswerLanguage } from './config/languages';
+import { detectQuestionLanguage, normalizeAnswerLanguage } from './config/languages';
 import Anthropic from "@anthropic-ai/sdk"
 import fs from "fs"
 import { AsyncLocalStorage } from "async_hooks"
@@ -758,15 +758,36 @@ export class LLMHelper {
    * land on the static block above it. Never empty: every saved language sends it.
    */
   private buildLanguageInstructionSuffix(): string {
-    const language = generationTasks.getStore()?.primary.language ?? this.aiResponseLanguage;
-    const fallback = !language || language === 'auto'
-      ? `answer in the language of the current question. If there is no explicit question (only conversation or a screenshot), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English.
+    const language = this.answerLanguage();
+    const exceptions = `Use another language only when the current question explicitly asks for an answer language, or when the interviewer or the user asked to use or switch to one in the recent conversation and that request has not been changed since. A request in the current question takes priority.`;
+    const rule = language === 'auto'
+      ? `Answer in the language of the current question. Do not copy the language of previous answers or older topics.
+${exceptions}
+If there is no explicit question (only conversation or a screenshot), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English.
 Fixed instructions added by the application (such as "${SCREENSHOT_QUESTION}" or "REQUEST: shorten") are not the user's question; do not judge the language from them. When revising a previous answer, keep its language.`
-      : `answer in ${language}.`;
+      : `Answer in ${language}, even when the question, transcript, or previous answers are in another language.
+${exceptions}`;
     return `\n\n[ANSWER LANGUAGE]
-If the current question explicitly asks for an answer language, use that language. Otherwise, keep following a language request made by the interviewer or the user in the recent conversation and not changed since (for example, "please answer in English from now on"). With no such request, ${fallback}
+${rule}
 This applies only to natural-language explanation. Keep code, identifiers, API names, commands, and established technical names in their original form.
 [END ANSWER LANGUAGE]`;
+  }
+
+  /** The answer language fixed for the running task, or the saved one outside a task. */
+  private answerLanguage(): string {
+    return generationTasks.getStore()?.primary.language || this.aiResponseLanguage || 'auto';
+  }
+
+  /**
+   * One language reminder for the end of the user message. Under auto it is empty when the question's
+   * language is unclear, and when the request names a language anywhere: that may be a language request
+   * ("please answer in English"), which the reminder would contradict, so the system rule decides alone.
+   */
+  private languageReminder(question: string, request: string): string {
+    const language = this.answerLanguage();
+    if (language !== 'auto') return `\n\nAnswer in ${language} unless an explicit language request that still applies says otherwise.`;
+    const detected = /中文|汉语|普通话|英文|英语|\b(?:chinese|mandarin|english)\b/i.test(request) ? undefined : detectQuestionLanguage(question);
+    return detected ? `\n\nThe current question is in ${detected}. Answer in ${detected} unless an explicit language request that still applies says otherwise, or this revises an earlier answer.` : '';
   }
 
   /**
@@ -912,7 +933,9 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
     // The logical task races and aborts transport when this signal is cancelled.
     abortSignal?: AbortSignal,
     stream = true,
-    purpose: GenerateRequest['purpose'] = 'answer'
+    purpose: GenerateRequest['purpose'] = 'answer',
+    // Question text to judge the language from; when given (even empty), a language reminder ends the user message.
+    questionForLanguage?: string,
   ): AsyncGenerator<string, void, unknown> {
 
     // ============================================================
@@ -980,9 +1003,12 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
     const cloudCombinedContext = context;
 
     // Helper to build combined user message
-    const userContent = cloudCombinedContext
+    const combinedMessage = cloudCombinedContext
       ? `CONTEXT:\n${cloudCombinedContext}\n\nUSER QUESTION:\n${message}`
       : message;
+    // Added before the prepared input is captured, so a Retry replays it once.
+    const userContent = questionForLanguage === undefined ? combinedMessage
+      : combinedMessage + this.languageReminder(questionForLanguage, combinedMessage);
 
     yield* this.selectedGeneration(userContent, imagePaths, finalSystemPrompt, stream, purpose);
   }

@@ -106,13 +106,14 @@ function chain() {
 }
 
 const systemOf = body => body.messages.find(message => message.role === 'system').content;
+const userTextOf = body => body.messages.at(-1).content.filter(part => part.type === 'text').map(part => part.text).join('\n');
 
 async function failTyped(c, images) {
   c.helper.openaiClient.chat.completions.create = async body => {
     c.sent.push(body);
     return (async function* () { yield { choices: [{ delta: { content: 'FIRST PARTIAL' } }] }; throw new Error('synthetic request failure'); })();
   };
-  await c.invoke('gemini-chat-stream', 'ORIGINAL question', images, 'ORIGINAL context');
+  await c.invoke('gemini-chat-stream', 'What is the ORIGINAL question?', images, 'ORIGINAL context');
   const event = c.sender.sent.findLast(([name]) => name === 'gemini-stream-error');
   assert.ok(event?.[3]?.retryable, `a prepared failed request is retryable: ${event?.[1]}`);
   return event[3];
@@ -125,6 +126,8 @@ test('S42-04 real retry sends the exact original input with a new model/client/t
   c.helper.processImage = async () => { decodes++; return { mimeType: 'image/jpeg', data: 'T1JJR0lOQUw=' }; };
   const failure = await failTyped(c, [file]);
   const original = structuredClone(c.sent[0]);
+  const reminders = body => JSON.stringify(body.messages).split('The current question is in English.').length - 1;
+  assert.equal(reminders(original), 1, 'the language reminder is part of the original input');
   fs.unlinkSync(file); // Automatic queue eviction does not revoke an already-owned image.
   c.intelligence.addAssistantMessage('LATER assistant context');
   c.interviewer.emit('transcript', { segmentId: 'new', text: 'LATER conversation unrelated to the original', isFinal: true });
@@ -139,6 +142,7 @@ test('S42-04 real retry sends the exact original input with a new model/client/t
   assert.equal(newClientCalls, 1); assert.equal(decodes, 1);
   assert.equal(c.sent[1].model, 'gpt-6-luna');
   assert.deepEqual(c.sent[1].messages, original.messages);
+  assert.equal(reminders(c.sent[1]), 1, 'a Retry does not add a second reminder');
   assert.doesNotMatch(JSON.stringify(c.sent[1]), /FIRST PARTIAL|LATER/);
   assert.notEqual(result.requestId, failure.requestId);
   assert.equal(result.questionId, failure.questionId); assert.equal(result.retryOf, failure.requestId);
@@ -654,18 +658,28 @@ test('ANSWER-CONTRACT the same question sends one identical interview system pro
     scenes: { interview: { skillId: 'concise', additional: 'ADD_MARKER' }, written: { skillId: null, additional: '' } },
   }));
   try {
-    for (const [language, rule] of [
-      ['auto', `answer in the language of the current question. If there is no explicit question (only conversation or a screenshot), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English.
-Fixed instructions added by the application (such as "Solve the question in this screenshot directly" or "REQUEST: shorten") are not the user's question; do not judge the language from them. When revising a previous answer, keep its language.`],
-      ['English', 'answer in English.'],
-      ['Chinese', 'answer in Chinese.'],
+    const question = 'How does a B-tree index speed up range queries?';
+    for (const [language, rules, reminder] of [
+      ['auto', [/^Answer in the language of the current question\. Do not copy the language of previous answers or older topics\.\n/,
+        /no explicit question \(only conversation or a screenshot\), use the language of the recent conversation; with no conversation, the language of the screenshot content; if still unclear, English\./,
+        /"Solve the question in this screenshot directly" or "REQUEST: shorten"\) are not the user's question; do not judge the language from them/,
+        /When revising a previous answer, keep its language\./],
+        'The current question is in English. Answer in English unless an explicit language request that still applies says otherwise, or this revises an earlier answer.'],
+      ...['English', 'Chinese'].map(name => [name,
+        [new RegExp(`^Answer in ${name}, even when the question, transcript, or previous answers are in another language\\.\\n`)],
+        `Answer in ${name} unless an explicit language request that still applies says otherwise.`]),
     ]) {
       const systems = [];
       for (const [entry, ask] of Object.entries(entries)) {
         const c = chain();
         c.helper.aiResponseLanguage = language;
-        await ask(c, 'How does a B-tree index speed up range queries?');
+        await ask(c, question);
         assert.equal(c.sent.length, 1, `${entry} ${language}`);
+        const content = userTextOf(c.sent[0]);
+        assert.ok(content.endsWith(`\n\n${reminder}`), `${entry} ${language}: ${content.slice(-300)}`);
+        assert.equal(content.split(reminder).length - 1, 1);
+        assert.doesNotMatch(JSON.stringify([c.intelligence.session.getFullUsage(), c.intelligence.session.getFullTranscript()]), /unless an explicit language request|The current question is in/,
+          'the reminder is neither listed nor stored');
         assert.match(JSON.stringify(c.sent[0].messages.filter(message => message.role !== 'system')), /B-tree index speed up range queries/);
         systems.push(systemOf(c.sent[0]));
       }
@@ -674,11 +688,96 @@ Fixed instructions added by the application (such as "Solve the question in this
       assert.ok(system.startsWith(scenarioPrompt('interview')));
       assert.match(system, /SKILL_MARKER[^\n]*ADD_MARKER/);
       assert.equal(system.split('[ANSWER LANGUAGE]').length - 1, 1);
-      assert.ok(system.includes(`If the current question explicitly asks for an answer language, use that language. Otherwise, keep following a language request made by the interviewer or the user in the recent conversation and not changed since (for example, "please answer in English from now on"). With no such request, ${rule}\n`), system.slice(-600));
+      const block = system.slice(system.indexOf('[ANSWER LANGUAGE]\n') + '[ANSWER LANGUAGE]\n'.length);
+      for (const rule of rules) assert.match(block, rule);
+      assert.match(block, /only when the current question explicitly asks for an answer language, or when the interviewer or the user asked [^.]* in the recent conversation and that request has not been changed since\. A request in the current question takes priority\./);
+      assert.ok(system.endsWith('\n[END ANSWER LANGUAGE]'));
       assert.match(system, /only to natural-language explanation\. Keep code, identifiers, API names, commands, and established technical names in their original form\./);
       assert.doesNotMatch(system, /HIGHEST PRIORITY|CANNOT BE OVERRIDDEN|every single word|overrides ALL/);
     }
   } finally { fs.rmSync(promptFile, { force: true }); }
+});
+
+test('ANSWER-CONTRACT auto: What to answer reminds of the newest clear question, not of older Chinese turns', async () => {
+  const c = chain();
+  c.intelligence.addAssistantMessage('TCP 是面向连接的协议，UDP 不是。');
+  for (const text of ['请解释 TCP 和 UDP 的区别', 'How does a hash map handle collisions?', 'OK.']) {
+    c.interviewer.emit('transcript', { segmentId: crypto.randomUUID(), text, isFinal: true });
+    await pause(2);
+  }
+  const ref = await c.begin('what-to-say');
+  c.releaseSeals();
+  await c.invoke('generate-what-to-say', undefined, undefined, ref);
+  const content = userTextOf(c.sent[0]);
+  assert.match(content, /请解释 TCP 和 UDP 的区别\nHow does a hash map handle collisions\?\nOK\./, 'the question itself is unchanged');
+  assert.match(content, /\n\nThe current question is in English\. Answer in English unless [^\n]*$/);
+});
+
+test('ANSWER-CONTRACT auto: What to answer skips short acknowledgements but never falls back past an unclear question', async () => {
+  for (const [turns, expected] of [
+    [['讲一下线程和进程', 'Explain deadlock.'], undefined],
+    [['请解释 TCP 和 UDP 的区别', 'Compare processes and threads.'], undefined],
+    [['How does a hash map handle collisions?', '好的，谢谢。'], 'English'],
+    [['请讲讲线程和进程', 'Okay, thank you.'], 'Chinese'],
+  ]) {
+    const c = chain();
+    for (const text of turns) {
+      c.interviewer.emit('transcript', { segmentId: crypto.randomUUID(), text, isFinal: true });
+      await pause(2);
+    }
+    const ref = await c.begin('what-to-say');
+    c.releaseSeals();
+    await c.invoke('generate-what-to-say', undefined, undefined, ref);
+    assert.equal(userTextOf(c.sent[0]).match(/The current question is in (\w+)\./)?.[1], expected, turns.join(' / '));
+  }
+});
+
+test('ANSWER-CONTRACT auto: no reminder when the question language is unclear or the request names a language', async () => {
+  const c = chain();
+  await entries.typed(c, 'TCP vs UDP');
+  assert.equal(userTextOf(c.sent[0]), 'TCP vs UDP');
+  for (const question of ['请用英文回答：线程和进程有什么区别？', 'Please answer in Chinese. What does a mutex do?']) {
+    for (const [entry, ask] of Object.entries(entries)) {
+      const named = chain();
+      await ask(named, question);
+      assert.doesNotMatch(userTextOf(named.sent[0]), /The current question is in/, `${entry}: ${question}`);
+    }
+  }
+});
+
+test('ANSWER-CONTRACT a typed interview question with window context also carries the interviewer\'s recent words, once', async () => {
+  const request = 'Let\'s switch to English for this part of the interview.';
+  const ask = async (options, speech = request) => {
+    const c = chain();
+    c.intelligence.addAssistantMessage('EARLIER ANSWER in the session');
+    if (speech) c.interviewer.emit('transcript', { segmentId: 'i1', text: speech, isFinal: true });
+    c.user.emit('transcript', { segmentId: 'u1', text: 'MY OWN WORDS', isFinal: true });
+    await c.invoke('gemini-chat-stream', '线程和进程有什么区别？', undefined, 'Assistant: WINDOW CONTEXT', options);
+    assert.equal(c.sent.length, 1);
+    return userTextOf(c.sent[0]);
+  };
+  const content = await ask({ generationKind: 'interview' });
+  assert.ok(content.startsWith(`CONTEXT:\nAssistant: WINDOW CONTEXT\n\nRECENT INTERVIEWER SPEECH (background; follow a language request in it unless it was changed later):\n[INTERVIEWER]: ${request}\n\nUSER QUESTION:\n线程和进程有什么区别？`), content);
+  assert.ok(content.endsWith('线程和进程有什么区别？'), 'the request names a language, so no reminder contradicts it');
+  assert.equal(content.split(request).length - 1, 1);
+  assert.equal(content.split('线程和进程有什么区别').length - 1, 1, 'read before the question is stored');
+  assert.doesNotMatch(content, /EARLIER ANSWER|MY OWN WORDS/);
+  assert.doesNotMatch(await ask({ generationKind: 'interview' }, ''), /RECENT INTERVIEWER SPEECH/);
+  assert.doesNotMatch(await ask({ generationKind: 'written' }), /RECENT INTERVIEWER SPEECH/);
+});
+
+test('ANSWER-CONTRACT a screenshot alone gets only the fixed-language reminder', async () => {
+  const image = path.join(root, 'language-image.png');
+  fs.writeFileSync(image, 'synthetic image');
+  for (const [language, expected] of [['auto', ''], ['English', '\n\nAnswer in English unless an explicit language request that still applies says otherwise.']]) {
+    for (const generationKind of ['interview', 'written']) {
+      const c = chain();
+      c.helper.aiResponseLanguage = language;
+      c.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+      await c.invoke('gemini-chat-stream', screenshotQuestion.SCREENSHOT_QUESTION, [image], undefined, { generationKind, screenshotOnly: true });
+      assert.deepEqual([userTextOf(c.sent[0])], [screenshotQuestion.SCREENSHOT_QUESTION + expected]);
+    }
+  }
 });
 
 test('ANSWER-CONTRACT What to answer carries no classifier length limit, after earlier answers or on a "can you explain" question', async () => {

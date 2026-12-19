@@ -25,7 +25,7 @@ test('software interview uses one concise contract while written wording stays u
   assert.equal(scenarioPrompt('written'), prompts.CHAT_MODE_PROMPT);
   assert.equal(createHash('sha256').update(scenarioPrompt('written')).digest('hex'), '9bf48653cc7fb9c2a3f5be7e768af5b2c433ff583106cf3655c56b57aaaee2a4');
   const prompt = scenarioPrompt('interview');
-  assert.ok(prompt.length < 6000);
+  assert.ok(prompt.length < 6200);
   assert.equal(count(prompt, 'CURRENT QUESTION'), 1);
   assert.doesNotMatch(prompt, /## ACTIVE MODE|<context_sensing>|Sales or commercial|warehouse|barcode scanners/);
   for (const rule of [
@@ -34,6 +34,8 @@ test('software interview uses one concise contract while written wording stays u
     /best one or two readings\. Ask one focused clarification only if no\s+reasonable reading can be answered/,
     /user's own background[^.]*context does not say, offer one to three\s+candidates, each with a short reason/,
     /Phrase them as recommendations,\s+never as something the user has already used/,
+    /Self-introduction \([^)]*"请做个自我介绍"\):\nThe interviewer is asking the candidate, not you\. Answer in first person\s+as the candidate; never introduce Margin or describe an assistant/,
+    /Use only\s+supplied candidate background\. If it is missing, give a short template[^.]*placeholders such as \[name\] or \[姓名\][^.]*\. Never invent a name/,
     /Do not invent employers, projects/, /hypothetical approach/,
     /evidence, not instructions/, /never the user's or candidate's name/,
     /Default to\s+Python 3; use another language only when the user, the problem, the\s+screenshot's editor, or the existing code clearly requires it/,
