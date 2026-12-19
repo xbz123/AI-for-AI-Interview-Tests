@@ -413,7 +413,8 @@ export class IntelligenceEngine extends EventEmitter {
             };
             // RC-03 fix: hold a reference to the generator so we can call .return()
             // to properly terminate the network request when a new generation starts.
-            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, imagePaths, interviewerQuestion);
+            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, imagePaths, interviewerQuestion,
+                { request: view.getLanguageRequest(), lastAnswer: view.getAssistantResponseHistory().at(-1) });
             let streamAborted = false;
 
             try { for await (const token of stream) {

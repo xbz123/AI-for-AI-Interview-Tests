@@ -171,7 +171,7 @@ test('Reset keeps interim interviewer speech and the recent interviewer turns', 
   const now = Date.now();
   session.handleTranscript(final('interviewer', 'Here is the next one.', now - 3000));
   session.addAssistantMessage('An earlier answer.');
-  session.handleTranscript(interim('interviewer', 'Now tell me how you would', now));
+  session.handleTranscript(interim('interviewer', 'Now tell me how you would', Date.now()));
   const manager = Object.assign(Object.create(IntelligenceManager.prototype), { session, engine: { reset() {} } });
   manager.resetConversation();
   assert.equal(session.getLastAssistantMessage(), null);

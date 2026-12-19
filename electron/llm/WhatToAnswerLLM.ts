@@ -4,6 +4,7 @@ import { estimateTokens } from "./modelCapabilities";
 import { TemporalContext } from "./TemporalContextBuilder";
 import { PromptAssembler } from "../services/context/PromptAssembler";
 import { checkAnswerForCodeBugs } from "./CodeSanityCheck";
+import type { LanguageEvidence } from "../config/answerLanguage";
 import { ProviderScopeError, type ProviderDataScope } from "./ProviderRouter";
 
 const SCREEN_DIRECT_VISION_INSTRUCTION = `<screen_direct_vision_instruction>
@@ -44,6 +45,7 @@ export class WhatToAnswerLLM {
         imagePaths?: string[],
         /** The interviewer's latest words, sent as the explicit question. */
         currentQuestion?: string,
+        languageEvidence?: LanguageEvidence,
     ): AsyncGenerator<string> {
         const MEASURE = process.env.MEASURE_LATENCY === 'true';
         let tStart = 0, tTemporal = 0, tMode = 0, tTrunc = 0, tPrompt = 0, tStream = 0;
@@ -119,7 +121,7 @@ export class WhatToAnswerLLM {
         // decides the language; when that one is unclear, older (perhaps answered) questions are not consulted.
         const languageLine = currentQuestion?.split('\n').findLast(line => line.trim() && !ACKNOWLEDGEMENT.test(line.trim())) ?? '';
         for await (const token of this.llmHelper.streamChat(userMessage, imagePaths, undefined, finalPromptOverride, true, packetScopes,
-            undefined, undefined, undefined, languageLine)) {
+            undefined, undefined, undefined, languageLine, languageEvidence)) {
             if (MEASURE) {
                 const now = performance.now();
                 if (tPrevToken > 0) interTokenLatencies.push(now - tPrevToken);

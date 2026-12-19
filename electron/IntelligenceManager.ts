@@ -103,6 +103,16 @@ export class IntelligenceManager extends EventEmitter {
         return this.session.getContext(lastSeconds);
     }
 
+    /** What decides the answer language of the next question, besides the question. */
+    getLanguageEvidence(view: TranscriptView = this.session) {
+        return { request: view.getLanguageRequest(), lastAnswer: view.getAssistantResponseHistory().at(-1) };
+    }
+
+    /** Also holds the interviewer sentence the STT has not finalized yet. */
+    getContextWithInterim(lastSeconds: number = 120) {
+        return this.session.getContextWithInterim(lastSeconds);
+    }
+
     getLastAssistantMessage(): string | null {
         return this.session.getLastAssistantMessage();
     }
