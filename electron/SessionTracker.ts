@@ -5,7 +5,7 @@
 import { isVerboseLogging } from './verboseLog';
 import type { GenerationMetadata } from '../src/types/generationMetadata';
 import type { FrozenSpeech } from './audio/MeetingSttSession';
-import { latestLanguageRequest, type LanguageRequest } from './config/answerLanguage';
+import { latestLanguageRequest, namesLanguage, type LanguageRequest } from './config/answerLanguage';
 
 export interface TranscriptSegment {
     marker?: string;
@@ -61,8 +61,8 @@ export interface ConversationBase {
     readonly cutoffAt: number;
     readonly items: readonly ContextItem[];
     readonly responses: readonly AssistantResponse[];
-    /** From lines the recent context no longer holds. */
-    readonly languageRequest?: LanguageRequest;
+    /** Lines naming a language that `items` does not hold: older ones, and the interviewer sentence still open. */
+    readonly languageLines: readonly TranscriptSegment[];
     readonly coding: { readonly question: string | null; readonly source: 'screenshot' | 'transcript' | null };
 }
 
@@ -461,6 +461,7 @@ export class SessionTracker {
             return text === undefined ? undefined
                 : Object.freeze({ role: item.role, text, timestamp: item.timestamp, ...(item.segmentId ? { segmentId: item.segmentId } : {}) });
         };
+        const open = this.lastInterimInterviewer;
         const inContext = new Set(this.contextItems.map(item => item.segmentId));
         const coding = this.codingQuestionSetAt !== null && this.codingQuestionSetAt > cutoffAt
             ? { question: null, source: null } : this.getDetectedCodingQuestion();
@@ -469,7 +470,8 @@ export class SessionTracker {
             items: Object.freeze(this.contextItems.map(atCutoff).filter((item): item is ContextItem => !!item)),
             responses: Object.freeze(this.assistantResponseHistory.filter(response => response.timestamp <= cutoffAt).map(response => Object.freeze({ ...response }))),
             coding: Object.freeze(coding),
-            languageRequest: latestLanguageRequest(this.fullTranscript.filter(row => row.timestamp <= cutoffAt && !(row.segmentId && inContext.has(row.segmentId)))),
+            languageLines: Object.freeze([...this.fullTranscript, ...(open && this.lastInterimReceivedAt <= cutoffAt ? [open] : [])]
+                .filter(row => row.timestamp <= cutoffAt && !(row.segmentId && inContext.has(row.segmentId)) && namesLanguage(row.text)).map(row => Object.freeze({ ...row }))),
         });
     }
 
@@ -492,8 +494,8 @@ export class SessionTracker {
         items.sort((a, b) => a.timestamp - b.timestamp);
         const responses = includeHistory ? base.responses.filter(response => response.timestamp <= cutoff).map(response => ({ ...response })) : [];
         const codingQuestion = { ...base.coding };
-        const spoken = latestLanguageRequest(items.map(({ role, text, timestamp }) => ({ speaker: role, text, timestamp })));
-        const languageRequest = spoken && !(base.languageRequest && base.languageRequest.timestamp > spoken.timestamp) ? spoken : base.languageRequest;
+        const languageRequest = latestLanguageRequest([...base.languageLines.filter(row => !(row.segmentId && keys.has(row.segmentId))),
+            ...items.map(({ role, text, timestamp }) => ({ speaker: role, text, timestamp }))]);
         const recent = (lastSeconds = 120) => items.filter(item => item.timestamp >= cutoff - lastSeconds * 1000).map(item => ({ ...item }));
         const view: TranscriptView = {
             getContext: recent,

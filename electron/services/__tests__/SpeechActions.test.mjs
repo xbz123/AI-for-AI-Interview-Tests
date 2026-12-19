@@ -874,10 +874,9 @@ test('ANSWER-CONTRACT a typed question follows the latest standing language requ
 test('ANSWER-CONTRACT What to answer and Stop read the language request as it stood at the click', async () => {
   for (const entry of ['What to answer', 'dictated Stop']) {
     const c = chain();
-    c.interviewer.emit('transcript', { segmentId: 'switch', text: SWITCH, isFinal: true });
-    // Long ago: only the meeting transcript still holds it.
-    c.intelligence.session.contextItems = [];
-    for (const row of c.intelligence.session.getFullTranscript()) row.timestamp -= 600_000;
+    // Ten minutes ago: only the meeting transcript holds it, neither the recent context nor the frozen speech.
+    c.intelligence.addTranscript({ speaker: 'interviewer', text: SWITCH, timestamp: Date.now() - 600_000, final: true });
+    assert.equal(c.intelligence.getContext(Number.MAX_SAFE_INTEGER).length, 0);
     await pause(5);
     await entries[entry](c, '线程池有什么好处？');
     const sent = userTextOf(c.sent.at(-1));
@@ -892,6 +891,28 @@ test('ANSWER-CONTRACT What to answer and Stop read the language request as it st
   c.releaseSeals();
   await c.invoke('generate-what-to-say', undefined, undefined, ref);
   assert.doesNotMatch(userTextOf(c.sent.at(-1)), /Answer in English/);
+});
+
+test('ANSWER-CONTRACT every entry follows a switch still interim after minutes of silence, over an older opposite request', async () => {
+  for (const [entry, ask] of Object.entries(entries)) {
+    const c = chain(), session = c.intelligence.session;
+    c.intelligence.addTranscript({ speaker: 'user', text: '接下来用中文回答。', timestamp: Date.now() - 900_000, final: true });
+    session.handleTranscript({ speaker: 'interviewer', text: SWITCH, timestamp: Date.now() - 600_000, final: false, segmentId: 'open' });
+    session.lastInterimReceivedAt -= 600_000;
+    if (entry === 'What to answer') c.interviewer.emit = () => true; // its own interviewer line would replace the interim
+    if (entry === 'What to answer') c.intelligence.addTranscript({ speaker: 'interviewer', text: '线程池有什么好处？', timestamp: Date.now() - 50, final: true });
+    await ask(c, '线程池有什么好处？');
+    assert.ok(userTextOf(c.sent.at(-1)).endsWith(languageCommand('English')), `${entry}: ${userTextOf(c.sent.at(-1))}`);
+  }
+});
+
+test('ANSWER-CONTRACT What to answer: a language asked for in an earlier sentence of the same question is not overruled', async () => {
+  const c = chain();
+  c.intelligence.addTranscript({ speaker: 'user', text: '接下来用中文回答。', timestamp: Date.now() - 600_000, final: true });
+  c.interviewer.emit('transcript', { segmentId: 'a', text: 'Please introduce yourself in English.', isFinal: true });
+  await pause(5);
+  await entries['What to answer'](c, 'Take your time.');
+  assert.doesNotMatch(userTextOf(c.sent.at(-1)), /Answer in Chinese/);
 });
 
 test('ANSWER-CONTRACT a short revision is told the language of the answer it revises, not when earlier answers are denied', async () => {
