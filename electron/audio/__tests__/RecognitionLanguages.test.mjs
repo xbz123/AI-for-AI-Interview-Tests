@@ -53,7 +53,17 @@ test('a question language is reported only when it is clear', () => {
     ['请解释 what is the difference between them', undefined], ['TCP vs UDP', undefined], ['useEffect()', undefined],
     ['const x = await fetch(url)', undefined], ['for i in range(10): print(i)', undefined],
     ['OK', undefined], ['yeah', undefined], ['嗯嗯', undefined], ['', undefined],
+    // Chinese pleasantries around an English question do not make it Chinese.
+    ['Explain deadlock 好吧', 'English'], ['你好，Explain deadlock', 'English'], ['你好，Can you introduce yourself?', 'English'],
+    ['您好，What is a mutex? 谢谢', 'English'], ['那个请问 explain deadlock', 'English'],
+    ['Redis 的 cache penetration 怎么解决？', 'Chinese'], ['Kafka consumer group rebalance 怎么处理', 'Chinese'], ['OK so 什么是死锁', 'Chinese'],
+    ['你好，什么是死锁？', 'Chinese'], ['请问 deadlock 是什么', 'Chinese'], ['那个 GIL 呢', 'Chinese'], ['好的，死锁是指一组进程互相等待资源。', 'Chinese'],
+    // A name alone asks nothing, and short English without pleasantries is judged as before.
+    ['你好，Redis', undefined], ['好的，Kafka', undefined], ['你好', undefined], ['好吧，谢谢', undefined], ['Explain deadlock', undefined],
   ]) assert.equal(languages.detectQuestionLanguage(text), expected, text);
+  const started = Date.now();
+  languages.detectQuestionLanguage(`x${'好'.repeat(50_000)}x 是`);
+  assert.ok(Date.now() - started < 1000, 'long repeated fillers are read in linear time');
 });
 
 function provider(name) {
