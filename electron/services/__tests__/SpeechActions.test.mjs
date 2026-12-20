@@ -732,17 +732,27 @@ test('ANSWER-CONTRACT auto: What to answer skips short acknowledgements but neve
   }
 });
 
-test('ANSWER-CONTRACT auto: no reminder when the question language is unclear or the request names a language', async () => {
+// Auto, and an explicit request decides: the program names the language instead of leaving it to the model.
+const languageCommand = language => `An explicit language request applies to this answer. Answer in ${language}.`;
+
+test('ANSWER-CONTRACT auto: no reminder when the question language is unclear, a direct command when the question asks for a language, nothing when it only names one', async () => {
   const c = chain();
   await entries.typed(c, 'TCP vs UDP');
   assert.equal(userTextOf(c.sent[0]), 'TCP vs UDP');
-  for (const question of ['请用英文回答：线程和进程有什么区别？', 'Please answer in Chinese. What does a mutex do?']) {
+  for (const [question, language] of [['请用英文回答：线程和进程有什么区别？', 'English'], ['Please answer in Chinese. What does a mutex do?', 'Chinese']]) {
     for (const [entry, ask] of Object.entries(entries)) {
       const named = chain();
       await ask(named, question);
-      assert.doesNotMatch(userTextOf(named.sent[0]), /The current question is in/, `${entry}: ${question}`);
+      assert.ok(userTextOf(named.sent[0]).endsWith(`\n\n${languageCommand(language)}`), `${entry}: ${question}`);
+      assert.doesNotMatch(userTextOf(named.sent[0]), /The current question is in/);
     }
   }
+  const named = chain();
+  await entries.typed(named, '请讲讲英文分词');
+  assert.equal(userTextOf(named.sent[0]), '请讲讲英文分词');
+  const written = chain();
+  await written.invoke('gemini-chat-stream', '请用英文回答：什么是死锁？', undefined, undefined, { generationKind: 'written' });
+  assert.equal(userTextOf(written.sent[0]), '请用英文回答：什么是死锁？', 'a written request stays as it was');
 });
 
 test('ANSWER-CONTRACT a typed interview question with window context also carries the interviewer\'s recent words, once', async () => {
@@ -757,13 +767,193 @@ test('ANSWER-CONTRACT a typed interview question with window context also carrie
     return userTextOf(c.sent[0]);
   };
   const content = await ask({ generationKind: 'interview' });
-  assert.ok(content.startsWith(`CONTEXT:\nAssistant: WINDOW CONTEXT\n\nRECENT INTERVIEWER SPEECH (background; follow a language request in it unless it was changed later):\n[INTERVIEWER]: ${request}\n\nUSER QUESTION:\n线程和进程有什么区别？`), content);
-  assert.ok(content.endsWith('线程和进程有什么区别？'), 'the request names a language, so no reminder contradicts it');
+  assert.ok(content.startsWith(`CONTEXT:\nAssistant: WINDOW CONTEXT\n\nRECENT INTERVIEWER SPEECH (background; may be earlier or later than the messages above; follow a language request in it unless it was changed later):\n[INTERVIEWER]: ${request}\n\nUSER QUESTION:\n线程和进程有什么区别？`), content);
+  assert.ok(content.endsWith(`线程和进程有什么区别？\n\n${languageCommand('English')}`), content);
   assert.equal(content.split(request).length - 1, 1);
   assert.equal(content.split('线程和进程有什么区别').length - 1, 1, 'read before the question is stored');
   assert.doesNotMatch(content, /EARLIER ANSWER|MY OWN WORDS/);
   assert.doesNotMatch(await ask({ generationKind: 'interview' }, ''), /RECENT INTERVIEWER SPEECH/);
   assert.doesNotMatch(await ask({ generationKind: 'written' }), /RECENT INTERVIEWER SPEECH/);
+});
+
+// Frames of the real Doubao adapter, whose open sentence stays interim until the next one starts.
+function doubao(c) {
+  const { DoubaoStreamingSTT } = dist('audio/DoubaoStreamingSTT');
+  const stt = new DoubaoStreamingSTT('synthetic');
+  stt.request = 'request-1';
+  stt.on('transcript', row => c.interviewer.emit('transcript', row));
+  return (...utterances) => {
+    const payload = Buffer.from(JSON.stringify({ result: { utterances: utterances.map(([text, definite, start_time, end_time = start_time + 900]) => ({ text, definite, start_time, end_time })) } }));
+    const frame = Buffer.alloc(8 + payload.length);
+    frame.set([0x11, 0x90, 0x10, 0]); frame.writeUInt32BE(payload.length, 4); payload.copy(frame, 8);
+    stt.received(frame);
+  };
+}
+const SWITCH = "let's switch to English for this part of the interview";
+
+test('ANSWER-CONTRACT a typed question carries the interviewer sentence Doubao has not finalized yet, up to the Gemini request', async () => {
+  for (const windowContext of ['Assistant: WINDOW CONTEXT', undefined]) {
+    const c = chain(), frames = doubao(c), requests = [];
+    Object.assign(c.helper, {
+      selectedTarget: { provider: 'gemini', protocol: 'gemini', model: 'gemini-3.1-flash-lite' }, currentModelId: 'gemini-3.1-flash-lite', geminiModel: 'gemini-3.1-flash-lite',
+      client: { models: { generateContentStream: async args => {
+        requests.push(args);
+        return (async function* () { yield { candidates: [{ content: { parts: [{ text: 'MOCK ANSWER' }] }, finishReason: 'STOP' }] }; })();
+      } } },
+      rateLimiters: { gemini: { acquire: async () => {} } }, geminiPromptCache: { getOrCreate: async () => null, invalidate() {} },
+    });
+    const ask = async () => {
+      await c.invoke('gemini-chat-stream', '线程池有什么好处？', undefined, windowContext, { generationKind: 'interview' });
+      return JSON.stringify(requests.at(-1).contents);
+    };
+    // The definite of the previous sentence and the first interim of this one arrive together (1 ms apart at most).
+    frames(['Explain deadlock.', false, 100]);
+    frames(['Explain deadlock.', true, 100], [SWITCH, false, 3000]);
+    const open = await ask();
+    assert.equal(open.split(SWITCH).length - 1, 1, open);
+    assert.match(open, /Explain deadlock\.[\s\S]*switch to English[\s\S]*线程池有什么好处？[\s\S]*Answer in English\./);
+    // A correction of the previous sentence, or a late earlier one, does not end the open sentence; its re-sent interim is filtered.
+    frames(['Explain a deadlock.', true, 100], [SWITCH, false, 3000]);
+    assert.equal((await ask()).split(SWITCH).length - 1, 1, 'after a corrected final of another sentence');
+    frames(['Next question.', true, 1500, 1900], [SWITCH, false, 3000]);
+    assert.equal((await ask()).split(SWITCH).length - 1, 1, 'after a late final of an earlier sentence');
+    assert.equal(c.intelligence.session.getFullTranscript().some(row => row.text.includes('switch to English')), false, 'an interim is not stored');
+    frames([SWITCH + '.', true, 3000]);
+    assert.equal((await ask()).split(SWITCH).length - 1, 1, 'its own final replaces it');
+  }
+});
+
+test('ANSWER-CONTRACT the 100 s window of a typed question counts from the latest words of a sentence, interim or final', async t => {
+  // ipcHandlers runs in its own realm on the real clock, so the mocked one stays behind it: ahead, its deadlines would be over.
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() - 600_000 });
+  const c = chain(), frames = doubao(c);
+  const speech = async () => {
+    await c.invoke('gemini-chat-stream', '线程池有什么好处？', undefined, 'Assistant: WINDOW CONTEXT', { generationKind: 'interview' });
+    return userTextOf(c.sent.at(-1)).includes(SWITCH);
+  };
+  frames(['So', false, 100]);
+  t.mock.timers.tick(120_000);
+  frames([`So ${SWITCH}`, false, 100]);
+  assert.equal(await speech(), true, 'a long sentence still being spoken');
+  t.mock.timers.tick(5_000);
+  frames([`So ${SWITCH}.`, true, 100]);
+  assert.equal(await speech(), true, 'the same sentence once final');
+  t.mock.timers.tick(101_000);
+  assert.equal(await speech(), false, 'too old');
+  frames([SWITCH, false, 130_000]);
+  t.mock.timers.tick(101_000);
+  assert.equal(await speech(), false, 'an old interim is not recent either');
+});
+
+test('ANSWER-CONTRACT the interviewer sentence still open stays before what the user said after it', async () => {
+  const c = chain(), frames = doubao(c);
+  frames([SWITCH, false, 100]);
+  await pause(5);
+  c.user.emit('transcript', { segmentId: 'user-1', text: '接下来还是用中文吧。', isFinal: true });
+  await pause(5);
+  await c.invoke('gemini-chat-stream', '线程池有什么好处？', undefined, undefined, { generationKind: 'interview' });
+  assert.match(userTextOf(c.sent[0]), /switch to English[\s\S]*接下来还是用中文吧。[\s\S]*线程池有什么好处？/);
+});
+
+test('ANSWER-CONTRACT a typed question follows the latest standing language request of the meeting, however old', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() - 3_600_000 });
+  const say = (c, channel, text) => { c[channel].emit('transcript', { segmentId: crypto.randomUUID(), text, isFinal: true }); t.mock.timers.tick(10); };
+  const c = chain();
+  say(c, 'interviewer', "Let's switch to English for this part.");
+  t.mock.timers.tick(600_000);
+  say(c, 'interviewer', '好的。');
+  await entries.typed(c, '线程池有什么好处？');
+  const sent = userTextOf(c.sent.at(-1));
+  assert.ok(sent.endsWith(languageCommand('English')), sent);
+  assert.doesNotMatch(sent, /switch to English/, 'the words themselves are too old to be sent');
+  say(c, 'user', '接下来还是用中文吧。');
+  await entries.typed(c, 'What is virtual memory?');
+  assert.ok(userTextOf(c.sent.at(-1)).endsWith(languageCommand('Chinese')));
+});
+
+test('ANSWER-CONTRACT What to answer and Stop read the language request as it stood at the click', async () => {
+  for (const entry of ['What to answer', 'dictated Stop']) {
+    const c = chain();
+    // Ten minutes ago: only the meeting transcript holds it, neither the recent context nor the frozen speech.
+    c.intelligence.addTranscript({ speaker: 'interviewer', text: SWITCH, timestamp: Date.now() - 600_000, final: true });
+    assert.equal(c.intelligence.getContext(Number.MAX_SAFE_INTEGER).length, 0);
+    await pause(5);
+    await entries[entry](c, '线程池有什么好处？');
+    const sent = userTextOf(c.sent.at(-1));
+    assert.ok(sent.endsWith(languageCommand('English')), `${entry}: ${sent}`);
+  }
+  const c = chain();
+  c.interviewer.emit('transcript', { segmentId: 'q', text: '线程池有什么好处？', isFinal: true });
+  await pause(5);
+  const ref = await c.begin('what-to-say');
+  await pause(5);
+  c.interviewer.emit('transcript', { segmentId: 'after', text: SWITCH, isFinal: true });
+  c.releaseSeals();
+  await c.invoke('generate-what-to-say', undefined, undefined, ref);
+  assert.doesNotMatch(userTextOf(c.sent.at(-1)), /Answer in English/);
+});
+
+test('ANSWER-CONTRACT every entry follows a switch still interim after minutes of silence, over an older opposite request', async () => {
+  for (const [entry, ask] of Object.entries(entries)) {
+    const c = chain(), session = c.intelligence.session;
+    c.intelligence.addTranscript({ speaker: 'user', text: '接下来用中文回答。', timestamp: Date.now() - 900_000, final: true });
+    session.handleTranscript({ speaker: 'interviewer', text: SWITCH, timestamp: Date.now() - 600_000, final: false, segmentId: 'open' });
+    session.lastInterimReceivedAt -= 600_000;
+    if (entry === 'What to answer') c.interviewer.emit = () => true; // its own interviewer line would replace the interim
+    if (entry === 'What to answer') c.intelligence.addTranscript({ speaker: 'interviewer', text: '线程池有什么好处？', timestamp: Date.now() - 50, final: true });
+    await ask(c, '线程池有什么好处？');
+    assert.ok(userTextOf(c.sent.at(-1)).endsWith(languageCommand('English')), `${entry}: ${userTextOf(c.sent.at(-1))}`);
+  }
+});
+
+test('ANSWER-CONTRACT What to answer: a language asked for in an earlier sentence of the same question is not overruled', async () => {
+  const c = chain();
+  c.intelligence.addTranscript({ speaker: 'user', text: '接下来用中文回答。', timestamp: Date.now() - 600_000, final: true });
+  c.interviewer.emit('transcript', { segmentId: 'a', text: 'Please introduce yourself in English.', isFinal: true });
+  await pause(5);
+  await entries['What to answer'](c, 'Take your time.');
+  assert.doesNotMatch(userTextOf(c.sent.at(-1)), /Answer in Chinese/);
+});
+
+test('ANSWER-CONTRACT a short revision is told the language of the answer it revises, not when earlier answers are denied', async () => {
+  const c = chain();
+  c.intelligence.session.addAssistantMessage('A deadlock is a state where the processes wait on each other.');
+  await c.invoke('gemini-chat-stream', '再短一点', undefined, 'Assistant: A deadlock is a state.', { generationKind: 'interview' });
+  assert.ok(userTextOf(c.sent[0]).endsWith('This revises an earlier answer. Answer in English.'), userTextOf(c.sent[0]));
+  const denied = chain();
+  denied.intelligence.session.addAssistantMessage('A deadlock is a state where the processes wait on each other.');
+  denied.helper.getProviderScopePolicy = () => ({ profile_history: false });
+  await denied.invoke('gemini-chat-stream', '再短一点', undefined, undefined, { generationKind: 'interview' }).catch(() => {});
+  for (const body of denied.sent) assert.doesNotMatch(userTextOf(body), /Answer in English/);
+});
+
+test('ANSWER-CONTRACT a language request heard in the meeting is not used when the transcript is denied', async () => {
+  const c = chain();
+  c.interviewer.emit('transcript', { segmentId: 'switch', text: SWITCH, isFinal: true });
+  c.helper.getProviderScopePolicy = () => ({ transcript: false });
+  const reminder = c.helper.languageReminder('线程池有什么好处？', '线程池有什么好处？', true, { request: { language: 'English', timestamp: 1 } });
+  assert.match(reminder, /Answer in Chinese unless/);
+});
+
+test('ANSWER-CONTRACT a Retry keeps the interim words it was sent with; a written question carries none', async () => {
+  const c = chain(), frames = doubao(c);
+  const create = c.helper.openaiClient.chat.completions.create;
+  c.helper.openaiClient.chat.completions.create = async body => { c.sent.push(body); throw new Error('synthetic request failure'); };
+  frames([SWITCH, false, 100]);
+  await c.invoke('gemini-chat-stream', '线程池有什么好处？', undefined, 'Assistant: WINDOW CONTEXT', { generationKind: 'interview' });
+  const failure = c.sender.sent.findLast(([name]) => name === 'gemini-stream-error')[3];
+  assert.ok(failure.retryable);
+  c.helper.openaiClient.chat.completions.create = create;
+  frames(['Let us go back to Chinese.', true, 100]);
+  await c.invoke('generation:retry', failure.requestId, Date.now());
+  assert.deepEqual(c.sent.at(-1).messages, c.sent[0].messages);
+  assert.ok(userTextOf(c.sent[0]).includes(SWITCH));
+  for (const context of ['Assistant: WINDOW CONTEXT', undefined]) {
+    const written = chain();
+    doubao(written)([SWITCH, false, 100]);
+    await written.invoke('gemini-chat-stream', '线程池有什么好处？', undefined, context, { generationKind: 'written' });
+    assert.doesNotMatch(userTextOf(written.sent[0]), /switch to English/);
+  }
 });
 
 test('ANSWER-CONTRACT a screenshot alone gets only the fixed-language reminder', async () => {

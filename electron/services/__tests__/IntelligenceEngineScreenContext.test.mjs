@@ -59,7 +59,7 @@ test('runWhatShouldISay preserves imagePaths and sends no screen-context argumen
   engine.whatToAnswerLLM = {
     async *generateStream(...args) {
       const [cleanedTranscript, temporalContext, receivedImagePaths] = args;
-      calls.push({ cleanedTranscript, temporalContext, receivedImagePaths, argCount: args.length });
+      calls.push({ cleanedTranscript, temporalContext, receivedImagePaths, rest: args.slice(3) });
       yield 'Use the visible error message to explain the fix.';
     }
   };
@@ -69,7 +69,10 @@ test('runWhatShouldISay preserves imagePaths and sends no screen-context argumen
   assert.equal(answer, 'Use the visible error message to explain the fix.');
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].receivedImagePaths, imagePaths);
-  assert.equal(calls[0].argCount, 4);
+  // After the images come only the question and what decides the answer language.
+  assert.equal(calls[0].rest.length, 2);
+  assert.equal(calls[0].rest[0], undefined);
+  assert.deepEqual(Object.keys(calls[0].rest[1]), ['request', 'lastAnswer']);
 });
 
 test('runWhatShouldISay works without images', async () => {

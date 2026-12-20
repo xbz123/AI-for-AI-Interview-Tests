@@ -36,6 +36,7 @@ import { streamingStttWsOptions } from './audio/dnsHelpers';
 import { registerLocalContextHandlers } from './ipc/localContextHandlers';
 import { SpeechActions, SpeechActionError, type SpeechAction, type SpeechActionKind } from './ipc/speechActions';
 import { formatTranscriptItems, type TranscriptView } from './SessionTracker';
+import type { LanguageEvidence } from './config/answerLanguage';
 import type { ProviderDataScope } from './llm/ProviderRouter';
 import { manualAnswerError, MANUAL_ANSWER_UNCONFIGURED, MANUAL_ANSWER_CANCELLED, InvalidImagePathError } from './direct-assist/errors';
 
@@ -575,23 +576,29 @@ export function initializeIpcHandlers(appState: AppState): void {
         let autoContextSnapshot: string | undefined;
         const declaredScopes: ProviderDataScope[] = [];
         let dictationKeys: readonly string[] = [];
+        let languageEvidence: LanguageEvidence | undefined;
         if (speechAction) {
           // Both channels as frozen for the action, without the dictated question itself. This is
           // the action's only context; anything the window sends is ignored.
           const frozen = await speechAction.frozen;
           dictationKeys = frozen.dictationKeys ?? [];
           const view = await frozenView(speechAction, scope => declaredScopes.push(scope), new Set(frozen.dictationKeys));
+          languageEvidence = intelligenceManager.getLanguageEvidence(view);
           const transcript = formatTranscriptItems(view.getContext(100));
           context = transcript.trim() ? transcript : undefined;
         } else if (!automaticPath) {
           try {
+            languageEvidence = intelligenceManager.getLanguageEvidence();
+            // An interview question does not wait for finals, so it also takes the interviewer's
+            // sentence as heard so far: some providers finalize it only once the next one starts.
             if (!context) {
-              const snap = intelligenceManager.getFormattedContext(100);
+              const snap = generationKind === 'interview' ? formatTranscriptItems(intelligenceManager.getContextWithInterim(100))
+                : intelligenceManager.getFormattedContext(100);
               if (snap && snap.trim().length > 0) autoContextSnapshot = snap;
             } else if (generationKind === 'interview') {
               // The window leaves the interviewer's words out of the context it sends.
-              const speech = formatTranscriptItems(intelligenceManager.getContext(100).filter(item => item.role === 'interviewer'));
-              if (speech) context = `${context}\n\nRECENT INTERVIEWER SPEECH (background; follow a language request in it unless it was changed later):\n${speech}`;
+              const speech = formatTranscriptItems(intelligenceManager.getContextWithInterim(100).filter(item => item.role === 'interviewer'));
+              if (speech) context = `${context}\n\nRECENT INTERVIEWER SPEECH (background; may be earlier or later than the messages above; follow a language request in it unless it was changed later):\n${speech}`;
             }
           } catch (ctxErr) {
             console.warn('[IPC] Failed to capture pre-turn context:', ctxErr);
@@ -646,6 +653,7 @@ export function initializeIpcHandlers(appState: AppState): void {
             myController!.signal,
             undefined, undefined,
             question === SCREENSHOT_QUESTION ? '' : question, // questionForLanguage
+            languageEvidence,
           ), generationKind, myController.signal, chatTask);
 
           for await (const token of stream) {

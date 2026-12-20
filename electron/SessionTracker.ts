@@ -5,6 +5,7 @@
 import { isVerboseLogging } from './verboseLog';
 import type { GenerationMetadata } from '../src/types/generationMetadata';
 import type { FrozenSpeech } from './audio/MeetingSttSession';
+import { latestLanguageRequest, namesLanguage, type LanguageRequest } from './config/answerLanguage';
 
 export interface TranscriptSegment {
     marker?: string;
@@ -50,6 +51,8 @@ export interface TranscriptView {
     getLastInterimInterviewer(): TranscriptSegment | null;
     getAssistantResponseHistory(): AssistantResponse[];
     getLastAssistantMessage(): string | null;
+    /** The latest standing answer-language request of the whole meeting, not only of the recent context. */
+    getLanguageRequest(): LanguageRequest | undefined;
     getDetectedCodingQuestion(): { question: string | null; source: 'screenshot' | 'transcript' | null };
 }
 
@@ -58,6 +61,8 @@ export interface ConversationBase {
     readonly cutoffAt: number;
     readonly items: readonly ContextItem[];
     readonly responses: readonly AssistantResponse[];
+    /** Lines naming a language that `items` does not hold: older ones, and the interviewer sentence still open. */
+    readonly languageLines: readonly TranscriptSegment[];
     readonly coding: { readonly question: string | null; readonly source: 'screenshot' | 'transcript' | null };
 }
 
@@ -104,6 +109,7 @@ export class SessionTracker {
 
     // Track interim interviewer segment
     private lastInterimInterviewer: TranscriptSegment | null = null;
+    private lastInterimReceivedAt = 0;
 
     // Detected coding question from transcript or screenshot extraction
     private detectedCodingQuestion: string | null = null;
@@ -345,8 +351,11 @@ export class SessionTracker {
 
             if (!segment.final) {
                 this.lastInterimInterviewer = segment;
+                this.lastInterimReceivedAt = Date.now();
             } else {
-                this.lastInterimInterviewer = null;
+                // A late final or correction of another sentence does not end the one still open.
+                const openId = this.lastInterimInterviewer?.segmentId;
+                if (!openId || !segment.segmentId || openId === segment.segmentId) this.lastInterimInterviewer = null;
 
                 // Add segment to rolling buffer and evict old entries
                 this.recentInterviewerBuffer.push({ text: segment.text, timestamp: segment.timestamp });
@@ -395,18 +404,21 @@ export class SessionTracker {
 
     /**
      * Context items for LLM prompts, including the latest interim interviewer
-     * partial when finals have not caught up yet (matches What to Answer path).
+     * partial when finals have not caught up yet. The window counts from when a
+     * sentence got its latest words, not from when it began: a provider may keep
+     * one sentence open for minutes.
      */
     getContextWithInterim(lastSeconds: number = 120): ContextItem[] {
-        const contextItems = [...this.getContext(lastSeconds)];
+        const cutoff = Date.now() - (lastSeconds * 1000);
+        const contextItems = this.contextItems.filter(item => (item.textSince ?? item.timestamp) >= cutoff);
 
         const lastInterim = this.lastInterimInterviewer;
-        if (lastInterim && lastInterim.text.trim().length > 0) {
+        if (lastInterim && lastInterim.text.trim().length > 0 && this.lastInterimReceivedAt >= cutoff) {
+            // Two sentences may begin within a millisecond, so only the identity tells them apart.
             const lastItem = contextItems[contextItems.length - 1];
-            const isDuplicate = lastItem &&
-                lastItem.role === 'interviewer' &&
-                (lastItem.text === lastInterim.text ||
-                    Math.abs(lastItem.timestamp - lastInterim.timestamp) < 1000);
+            const isDuplicate = lastInterim.segmentId
+                ? this.contextItems.some(item => item.segmentId === lastInterim.segmentId)
+                : lastItem?.role === 'interviewer' && lastItem.text === lastInterim.text;
 
             if (!isDuplicate) {
                 contextItems.push({
@@ -417,7 +429,8 @@ export class SessionTracker {
             }
         }
 
-        return contextItems;
+        // By when each sentence began, as in frozenView: an open one may be older than later finals.
+        return contextItems.sort((a, b) => a.timestamp - b.timestamp);
     }
 
     /**
@@ -448,6 +461,8 @@ export class SessionTracker {
             return text === undefined ? undefined
                 : Object.freeze({ role: item.role, text, timestamp: item.timestamp, ...(item.segmentId ? { segmentId: item.segmentId } : {}) });
         };
+        const open = this.lastInterimInterviewer;
+        const inContext = new Set(this.contextItems.map(item => item.segmentId));
         const coding = this.codingQuestionSetAt !== null && this.codingQuestionSetAt > cutoffAt
             ? { question: null, source: null } : this.getDetectedCodingQuestion();
         return Object.freeze({
@@ -455,6 +470,8 @@ export class SessionTracker {
             items: Object.freeze(this.contextItems.map(atCutoff).filter((item): item is ContextItem => !!item)),
             responses: Object.freeze(this.assistantResponseHistory.filter(response => response.timestamp <= cutoffAt).map(response => Object.freeze({ ...response }))),
             coding: Object.freeze(coding),
+            languageLines: Object.freeze([...this.fullTranscript, ...(open && this.lastInterimReceivedAt <= cutoffAt ? [open] : [])]
+                .filter(row => row.timestamp <= cutoffAt && !(row.segmentId && inContext.has(row.segmentId)) && namesLanguage(row.text)).map(row => Object.freeze({ ...row }))),
         });
     }
 
@@ -477,6 +494,8 @@ export class SessionTracker {
         items.sort((a, b) => a.timestamp - b.timestamp);
         const responses = includeHistory ? base.responses.filter(response => response.timestamp <= cutoff).map(response => ({ ...response })) : [];
         const codingQuestion = { ...base.coding };
+        const languageRequest = latestLanguageRequest([...base.languageLines.filter(row => !(row.segmentId && keys.has(row.segmentId))),
+            ...items.map(({ role, text, timestamp }) => ({ speaker: role, text, timestamp }))]);
         const recent = (lastSeconds = 120) => items.filter(item => item.timestamp >= cutoff - lastSeconds * 1000).map(item => ({ ...item }));
         const view: TranscriptView = {
             getContext: recent,
@@ -486,9 +505,15 @@ export class SessionTracker {
             getLastInterimInterviewer: () => null,
             getAssistantResponseHistory: () => responses.map(response => ({ ...response })),
             getLastAssistantMessage: () => responses.at(-1)?.text ?? null,
+            getLanguageRequest: () => languageRequest,
             getDetectedCodingQuestion: () => ({ ...codingQuestion }),
         };
         return Object.freeze(view);
+    }
+
+    /** Includes the interviewer sentence still open: some providers finalize it only once the next one starts. */
+    getLanguageRequest(): LanguageRequest | undefined {
+        return latestLanguageRequest(this.lastInterimInterviewer ? [...this.fullTranscript, this.lastInterimInterviewer] : this.fullTranscript);
     }
 
     private formatContextItems(items: ContextItem[]): string {
@@ -623,7 +648,8 @@ export class SessionTracker {
 
     private evictOldEntries(): void {
         const cutoff = Date.now() - (this.contextWindowDuration * 1000);
-        this.contextItems = this.contextItems.filter(item => item.timestamp >= cutoff);
+        // By the latest words: a sentence that stayed open longer than the window is stored only now.
+        this.contextItems = this.contextItems.filter(item => (item.textSince ?? item.timestamp) >= cutoff);
 
         // Safety limit
         if (this.contextItems.length > this.maxContextItems) {

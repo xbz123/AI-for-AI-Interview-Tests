@@ -59,6 +59,10 @@ const ENGLISH_WORDS = new Set(`a an the that these those it its is are was were 
 you your yourself we they me my to of on at by about between what why how when where which who whose
 explain describe tell give introduce compare design implement write solve please discuss talk walk`.split(/\s+/));
 
+/** Chinese pleasantries and fillers that open or close a question without saying what language it is in. */
+const PLEASANTRY = '(?:(?:你好|您好|大家好|好的|好吧|好|那个|请问|不好意思|麻烦[你您]?了?|谢谢[你您]?了?|[嗯啊哦噢呃唔])[^\\p{L}\\p{N}]*){1,6}';
+const PLEASANTRIES_AROUND = new RegExp(`^[^\\p{L}\\p{N}]*${PLEASANTRY}|${PLEASANTRY}$`, 'gu');
+
 /**
  * The natural language of a question, or undefined when it is not clear (mixed, only technical
  * names or code, fillers). Conservative on purpose: undefined only means no language reminder.
@@ -72,10 +76,16 @@ export function detectQuestionLanguage(text: string): 'Chinese' | 'English' | un
         .split('\n')
         .filter(line => !/[;{}]\s*$|^\s*(?:\/\/|#include\b|(?:const|let|var)\s[^=]*=|[\w$.[\]]+\s*[-+*/]?=[^=]|(?:def|class|for|while|if|elif|with)\b.*:\s*(?:(?:return|print|break|continue|pass|raise)\b.*)?$)/.test(line))
         .join('\n');
+    const commonEnglish = (value: string): number => {
+        // Whole words only: parts of identifiers, calls and member access (this.a, what()) do not count.
+        const words = value.toLowerCase().match(/(?<![\w.$/-])[a-z]+(?![\w$(/-]|\.\w)/g) ?? [];
+        return new Set(words.filter(word => ENGLISH_WORDS.has(word))).size;
+    };
+    // "你好，Explain deadlock": only pleasantries are Chinese. One common word then tells a question from a name ("你好，Redis").
+    const core = prose.replace(PLEASANTRIES_AROUND, ' ');
+    if (core !== prose && !/[\u4e00-\u9fff]/.test(core)) return commonEnglish(core) ? 'English' : undefined;
     const chinese = prose.replace(/[嗯啊哦噢呃唔]/g, '').match(/[\u4e00-\u9fff]/g)?.length ?? 0;
-    // Whole words only: parts of identifiers, calls and member access (this.a, what()) do not count.
-    const words = prose.toLowerCase().match(/(?<![\w.$/-])[a-z]+(?![\w$(/-]|\.\w)/g) ?? [];
-    const english = new Set(words.filter(word => ENGLISH_WORDS.has(word))).size;
+    const english = commonEnglish(prose);
     if (chinese >= 2 && english <= 1) return 'Chinese';
     if (!/[\u4e00-\u9fff]/.test(prose) && english >= 2) return 'English';
     return undefined;

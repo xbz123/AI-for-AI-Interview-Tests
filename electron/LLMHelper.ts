@@ -9,6 +9,7 @@ import { isReasoningChoice, officialCapability, type ReasoningChoice } from '../
 import type { ReasoningControlState } from '../src/types/answerReasoning';
 import { outboundFetch } from './services/outbound';
 import { detectQuestionLanguage, normalizeAnswerLanguage } from './config/languages';
+import { decideAnswerLanguage, type LanguageEvidence } from './config/answerLanguage';
 import Anthropic from "@anthropic-ai/sdk"
 import fs from "fs"
 import { AsyncLocalStorage } from "async_hooks"
@@ -779,13 +780,23 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
   }
 
   /**
-   * One language reminder for the end of the user message. Under auto it is empty when the question's
-   * language is unclear, and when the request names a language anywhere: that may be a language request
-   * ("please answer in English"), which the reminder would contradict, so the system rule decides alone.
+   * One language reminder for the end of the user message. Under auto an interview answer whose language
+   * the program can settle gets a direct command: told to weigh the requests itself, a small model
+   * followed the question's language. Otherwise the reminder is empty when the question's language is
+   * unclear, and when the request names a language anywhere: that may be a language request in other
+   * words, which the reminder would contradict, so the system rule decides alone.
    */
-  private languageReminder(question: string, request: string): string {
+  private languageReminder(question: string, request: string, interview: boolean, evidence: LanguageEvidence = {}): string {
     const language = this.answerLanguage();
     if (language !== 'auto') return `\n\nAnswer in ${language} unless an explicit language request that still applies says otherwise.`;
+    if (interview) {
+      const denied = this.deniedDataScopes(['transcript', 'profile_history']);
+      const decided = decideAnswerLanguage(question, {
+        request: denied.includes('transcript') ? undefined : evidence.request,
+        lastAnswer: denied.includes('profile_history') ? undefined : evidence.lastAnswer,
+      });
+      if (decided) return `\n\n${decided.reason === 'revision' ? 'This revises an earlier answer.' : 'An explicit language request applies to this answer.'} Answer in ${decided.language}.`;
+    }
     const detected = /中文|汉语|普通话|英文|英语|\b(?:chinese|mandarin|english)\b/i.test(request) ? undefined : detectQuestionLanguage(question);
     return detected ? `\n\nThe current question is in ${detected}. Answer in ${detected} unless an explicit language request that still applies says otherwise, or this revises an earlier answer.` : '';
   }
@@ -936,6 +947,7 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
     purpose: GenerateRequest['purpose'] = 'answer',
     // Question text to judge the language from; when given (even empty), a language reminder ends the user message.
     questionForLanguage?: string,
+    languageEvidence?: LanguageEvidence,
   ): AsyncGenerator<string, void, unknown> {
 
     // ============================================================
@@ -1008,7 +1020,7 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
       : message;
     // Added before the prepared input is captured, so a Retry replays it once.
     const userContent = questionForLanguage === undefined ? combinedMessage
-      : combinedMessage + this.languageReminder(questionForLanguage, combinedMessage);
+      : combinedMessage + this.languageReminder(questionForLanguage, combinedMessage, scene === 'interview', languageEvidence);
 
     yield* this.selectedGeneration(userContent, imagePaths, finalSystemPrompt, stream, purpose);
   }
