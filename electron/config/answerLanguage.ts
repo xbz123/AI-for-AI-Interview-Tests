@@ -69,6 +69,26 @@ const HINT = new RegExp(`(?:用|说|讲|聊|回到)${NAME}(?:$|就|来|吧|了|$
 const HINT_ONWARD = new RegExp(`${ONWARD}|就行|就好|就可以|回到|let'?s|you can|feel free|\\brest\\b|\\bnow\\b|i'd like`, 'i');
 /** Short remarks that only make sense about this conversation: "咱们中文来吧", "English only". */
 const HINT_SHORT = new RegExp(`^${LEAD}(?:(?:可以|能)(?:切?换|改)(?:成|到|回)${NAME}吗|试试(?:用|说)?${NAME}|(?:用|说|讲)?${NAME}(?:来|就好|就行|就可以|${VERB}(?:就|比较|更|吧))|${NAME}(?:部分|环节)(?:就|已经)?(?:先)?(?:到这|结束))|(?:^| )(?:do|try|prefer) ${NAME}$|(?:^| )${NAME} (?:only|please)$`, 'i');
+/**
+ * Openings of the next question, for speech the transcription ran together without punctuation
+ * ("…for this part of the interview 请问什么是…"). After a Chinese name only words that cannot continue
+ * the request count: "切换到英文怎么实现" and "换成英文界面" are about a page.
+ */
+const NEXT_CHINESE = '(?:(?:首先)?请(?!求|示|假|教|注意)|什么(?:是|叫)|(?:第[一二三四五]|下一?)(?:个|道)?(?:问)?题|你(?:能|可以)(?:先|简单|再)*(?:介绍|解释|说|讲|谈|描述|分享))';
+const NEXT_AFTER_ENGLISH = `(?:${NEXT_CHINESE}|(?:那么?|先|你)*(?:怎么(?!样)|为什么|为何|如何|哪|什么|谈谈|讲讲|说说|聊聊|(?:讲|说|聊|介绍|解释|描述)一?下))`;
+const NEXT_ENGLISH = "(?:(?:ok|okay|alright|so|now|um|uh|then|first|and(?= (?:then|please|can|could|tell|introduce))) )*(?:let'?s|let me|what|how|why|who|which|can you|could you|would you|do you|did you|have you|are you|please|tell me|explain|describe|introduce|give me|walk me|talk about|compare|(?:the |your |my )?(?:first|next) question)(?![a-z-])";
+const JOINT = new RegExp(`(?<=吧)(?![吧吗呢])|(?<=[\\u4e00-\\u9fff]) ?(?=${NEXT_CHINESE})|(?<=[a-z]) ?(?=[\\u4e00-\\u9fff])|(?:(?<=[\\u4e00-\\u9fff])| )(?=${NEXT_ENGLISH})|(?<=了)(?![了吧吗呢么嘛])`, 'gi');
+const STARTS_CHINESE = new RegExp(`^${NEXT_CHINESE}`);
+const STARTS_AFTER_ENGLISH = new RegExp(`^${NEXT_AFTER_ENGLISH}`);
+const STARTS_ENGLISH = new RegExp(`^${NEXT_ENGLISH}`, 'i');
+/** "用英文回答第二个问题", "用英文讲 what is a mutex": what follows is the object, so it is about that question. */
+const TAKES_OBJECT = /(?:答|复|说|讲|聊)\|(?:[第下]|(?:the |your |my )?(?:first|next) question)|[说讲聊]\|(?:什么|what|how|why|who|which)/i;
+const THIS_QUESTION = /[这下]一?(?:个|道)?(?:问题|题)|\bfor (?:this|the next|the last|one) (?:question|one)\b/i;
+const ASKS_YOU = /^(?:.* )?(?:(?:can|could) you|we'll|we will|we're going to|i'd like to|i would like to) /i;
+const ENDS_ONWARD = new RegExp(`${ONWARD_TAIL}$`, 'i');
+const OPENING = new RegExp(`^.*?${NAME}${VERB}?`, 'i');
+/** "接下来用英文文档举例" goes on to a thing, not to a question. */
+const NAMES_THING = new RegExp(`(?:用|\\buse )${NAME}$`, 'i');
 const CONDITION = /^(?:如果|要是|假如|除非|(?:if|when|unless|suppose)\b)/i;
 const ONLY_LEAD = new RegExp(`^${LEAD}$`, 'i');
 
@@ -76,6 +96,35 @@ const plainSpeech = (text: string): string => text
         .replace(/"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|「[^」\n]*」|『[^』\n]*』|`[^`\n]*`/g, ' " ') // quoted words are not the speaker's request
         .normalize('NFKC').replace(/’/g, "'")
         .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '');
+
+const match = (clause: string, patterns: RegExp[]) => patterns.map(pattern => clause.match(pattern)).find(Boolean)?.[1];
+
+const opensStanding = (request: string): boolean => !!match(request, SWITCH)
+    || (!!match(request, ANSWER_IN) && SAYS_ONWARD.test(request) && !THIS_QUESTION.test(request));
+
+/** Splits a clause that opens with a request for the meeting and runs on into the next question. */
+function splitJoined(clause: string, alone: boolean): [string, string] | undefined {
+    for (const { index, 0: gap } of clause.slice(0, 160).matchAll(JOINT)) {
+        const request = clause.slice(0, index), rest = clause.slice(index + gap.length).trim();
+        if (!rest || !ANY_NAME.test(request)) continue;
+        if (TAKES_OBJECT.test(`${request}|${rest}`)) continue;
+        if (/[a-z]$/i.test(request) && /^[\u4e00-\u9fff]/.test(rest) && !ENDS_ONWARD.test(request)
+            && !(/[\u4e00-\u9fff]/.test(request) ? STARTS_CHINESE : STARTS_AFTER_ENGLISH).test(rest)) continue;
+        if (match(request, REJECT)) return [request, rest];
+        const switched = !!match(request, SWITCH);
+        // "可以用英文了" is complete; "换成英文了为什么还是乱码" may be about a page.
+        if (/了$/.test(request) && (switched || !(STARTS_CHINESE.test(rest) || STARTS_ENGLISH.test(rest)))) continue;
+        if (opensStanding(request) && (BETWEEN_US.test(request) || (alone && (!switched || ASKS_YOU.test(request))))) return [request, rest];
+    }
+    return undefined;
+}
+
+/** The language a turn seems to move to, when what follows may be a question or part of a name ("我们换成英文线程池有什么好处"). */
+function unclearOpening(clause: string): AnswerLanguage | undefined {
+    const [opening, name] = clause.slice(0, 160).match(OPENING) ?? [];
+    if (!opening || NAMES_THING.test(opening) || THIS_QUESTION.test(clause) || !opensStanding(opening)) return undefined;
+    return BETWEEN_US.test(opening) || ASKS_YOU.test(opening) || /^please /i.test(opening) ? languageOf(name) : undefined;
+}
 
 /** The answer-language request of one turn; `standing` when it holds beyond that turn's own question. */
 export function languageRequest(text: string): { language?: AnswerLanguage; standing: boolean } | undefined {
@@ -93,14 +142,21 @@ export function languageRequest(text: string): { language?: AnswerLanguage; stan
             if (clause.length <= 60 && ONLY_LEAD.test(clause)) lead = clause && `${clause} `;
             else { clauses.push(clause); lead = ''; }
         }
-        for (const clause of clauses) {
-            if (clause.length > 160 || !ANY_NAME.test(clause)) continue;
-            const match = (patterns: RegExp[]) => patterns.map(pattern => clause.match(pattern)).find(Boolean)?.[1];
-            const switched = match(SWITCH), answerIn = match(ANSWER_IN), rejects = match(REJECT);
-            const name = switched ?? answerIn ?? match(ANSWER_THIS_IN);
+        const alone = clauses.length === 1;
+        for (let i = 0; i < clauses.length; i++) {
+            let clause = clauses[i];
+            if (!ANY_NAME.test(clause)) continue;
+            const joined = splitJoined(clause, alone);
+            if (joined) {
+                clause = joined[0];
+                clauses.splice(i + 1, 0, joined[1]);
+            }
+            if (clause.length > 160) continue;
+            const switched = match(clause, SWITCH), answerIn = match(clause, ANSWER_IN), rejects = match(clause, REJECT);
+            const name = switched ?? answerIn ?? match(clause, ANSWER_THIS_IN);
             if (name) {
                 // "点击按钮，切换到英文，页面怎么更新" is about a page; "这个先到这里，我们换成英文" is not.
-                const betweenUs = BETWEEN_US.test(clause) || rejected;
+                const betweenUs = !!joined || BETWEEN_US.test(clause) || rejected;
                 if (switched && (clauses.length > 1 || NEEDS_US.test(clause)) && !betweenUs) continue;
                 const language = languageOf(name);
                 // "Let's switch to English. Introduce yourself in English." still switches.
@@ -128,9 +184,15 @@ export function latestLanguageRequest(rows: Iterable<{ speaker: string; text: st
         if (request?.standing) {
             standing = { ...(request.language ? { language: request.language } : {}), timestamp };
             once = undefined;
-        } else if (request?.language) once = { language: request.language, timestamp };
+        } else if (request?.language) {
+            once = { language: request.language, timestamp };
+            // "接下来用英文回答 HTTP是什么": for that question or from now on.
+            if (standing?.language && plainSpeech(text).split(/[。.!?;\n,:]+/).some(clause => /[答复]\s/.test(clause) && (unclearOpening(clause.replace(/\s+/g, ' ').trim()) ?? standing!.language) !== standing!.language)) standing = { timestamp };
+        }
         else if (standing?.language) for (const part of plainSpeech(text).split(/[。.!?;\n]+/)) {
             const clauses = part.split(/[,:]+/).map(clause => clause.replace(/\s+/g, ' ').trim());
+            const opening = CONDITION.test(part.trim()) ? undefined : clauses.map(unclearOpening).find(Boolean);
+            if (opening && opening !== standing.language) { standing = { timestamp }; break; }
             const short = clauses.map(clause => clause.match(HINT_SHORT)?.[0]).find(Boolean);
             const hint = short ?? part.trim().match(HINT)?.[0];
             if (!hint) continue;
