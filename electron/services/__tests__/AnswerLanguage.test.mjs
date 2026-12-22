@@ -96,8 +96,41 @@ test('answer language: the current question first, then a revision keeps the ans
     assert.equal(decideAnswerLanguage(line, { lastAnswer: answer(en, 5) }), undefined, line);
 });
 
+test('answer language: a request the transcription ran together with the next question is read; what may belong to the question is not', () => {
+  const joined = {
+    English: ["let's switch to English for this part of the interview 请问什么是内存泄漏？", "Let's switch to English for this part of the interview 线程和进程有什么区别？", "Let's switch to English 为什么要用索引？",
+      "Let's switch to English what is a mutex", "OK let's switch to English please introduce yourself", "Let's continue in English can you explain deadlock?", 'From now on please answer in English what is a deadlock?',
+      '我们换成英文吧请介绍一下你自己', '我们换成英文吧线程池有什么好处', '好的，我们换成英文吧 请介绍一下你自己。', '这个问题先到这里，我们下面用英语交流吧请问什么是死锁？', '接下来用英文回答请问什么是死锁', '接下来用英文回答什么是死锁', '我们换成英文请介绍一下你自己', '我们换成英文第一个问题什么是死锁',
+      '接下来用英文回答 What is a mutex?', '我们换成英文吧 what is a mutex', '我们换成英文吧请用英文介绍一下你自己',
+      'Can you switch to English what is a mutex?', "We'll continue in English what is a mutex", 'Could you please switch to English 请介绍一下你自己', "Let's switch to English let's start with your project", "Let's switch to English and then introduce yourself", "Let's switch to English um what is a mutex",
+      '全程用英文回答请问什么是死锁', '剩下的部分用英文请介绍一下你自己', 'For the rest of the interview please answer in English what is a mutex', '你可以用英文回答了请问什么是死锁',
+      "不用中文了 let's switch to English", "Don't answer in Chinese let's switch to English what is a mutex", `Let's switch to English what is ${'a very long question about locks '.repeat(8)}`],
+    Chinese: ['接下来还是用中文吧请问什么是死锁', "Let's go back to Chinese what is a mutex?", '不用英文了换回中文吧请介绍一下你的项目'],
+  };
+  for (const [language, lines] of Object.entries(joined)) for (const line of lines) assert.deepEqual(languageRequest(line), { language, standing: true }, line);
+  for (const line of ['不用英文了线程池有什么好处', '别用英文回答请问什么是死锁', "Don't answer in English anymore what is a mutex?"]) assert.deepEqual(languageRequest(line), { standing: true }, line);
+  // About a page or a text, or the language of one question only.
+  for (const line of ['切换到英文怎么实现', '切换到英文请问页面怎么更新', '现在切换到英文怎么实现', '我们切换到英文为什么会乱码', '我们换成英文界面有什么好处', "Let's switch to English 界面怎么更新", "Let's use English stop words what is the effect?", "Let's switch to English when the user clicks the button",
+    'so we can switch to English how does the page update', '接下来用英文怎么说这个词', '接下来用英文请求接口', '他说我们换成英文吧请问这样合适吗', '如果我们换成英文吧请问页面怎么更新', '不用英文了吗',
+    '接下来用英文第一个字母排序', '我们切换到英文第一次加载很慢', '我们切换到English怎么实现', '我们切换到英文首先要加载语言包', '数据库表名，以后都用英文请注意大小写', 'Please switch to English how does the page update',
+    '下面请用英文回答第二个问题', '接下来用英文回答下一个问题', '下面请你用英文讲第一个项目', '接下来用英文说什么是死锁', '接下来这道题用英文回答 What is a mutex?',
+    '不要用English变量名，改成中文', "let's use English 说明文档当语料", "let's switch to English 介绍页怎么更新", "let's use English how-to guides as the corpus", '下面用英文回答 the first question', '下面用英文讲 what is a mutex', 'Can you switch to English for this question what is a mutex'])
+    assert.notEqual(languageRequest(line)?.standing, true, line);
+  assert.deepEqual(languageRequest('接下来用英文回答，不要用English缩写'), { language: 'English', standing: true });
+  assert.deepEqual(languageRequest('接下来请用英文介绍一下你自己'), { language: 'English', standing: false });
+
+  // Held for the meeting like any other request; too unclear to hold, it still ends the older one.
+  const row = (text, timestamp) => ({ speaker: 'interviewer', text, timestamp });
+  assert.deepEqual(latestLanguageRequest([row('接下来用中文回答', 10), row("let's switch to English for this part of the interview 请问什么是内存泄漏？", 20)]), { language: 'English', timestamp: 20 });
+  for (const line of ['我们换成英文线程池有什么好处', "Let's switch to English 线程池有什么好处", '接下来用英文回答 HTTP是什么', '下面请用英文回答第二个问题', 'Please switch to English what is a mutex?'])
+    assert.equal(latestLanguageRequest([row('接下来用中文回答', 10), row(line, 20)]).language, undefined, line);
+  for (const line of ['接下来都用英文文档举例', '后面我们用英文数据集微调', '接下来请用英文介绍一下你自己', '接下来这道题用英文回答 What is a mutex?', '切换到英文怎么实现',
+    'please switch to English for this question', '我们换成英文回答这道题', '如果用户的系统是英文，我们切换到英文页面，怎么避免闪烁？', "When the user picks English, can you switch to English strings without a reload?", '不要用Chinese变量名'])
+    assert.equal(latestLanguageRequest([row('接下来用中文回答', 10), row(line, 20)]).language, 'Chinese', line);
+});
+
 test('answer language: long or repetitive speech is scanned in linear time', () => {
-  for (const text of ['好的问题'.repeat(2000) + '英文', 'ok so now well and then please '.repeat(400) + 'english docs', '接下来都还是我们就'.repeat(800) + '中文']) {
+  for (const text of ['好的问题'.repeat(2000) + '英文', 'ok so now well and then please '.repeat(400) + 'english docs', '接下来都还是我们就'.repeat(800) + '中文', "let's switch to English " + 'please what is '.repeat(2000), '我们换成英文吧'.repeat(3000), '接下来我们还是用英文请'.repeat(3000)]) {
     const started = Date.now();
     languageRequest(text);
     assert.ok(Date.now() - started < 1000, text.slice(0, 20));

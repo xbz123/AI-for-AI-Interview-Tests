@@ -4,7 +4,7 @@
 
 **Current answer:** 只有一条主线 `main`，改动都在主线上合入并用测试包交付。唯一公开仓库是 `xbz123/AI-for-AI-Interview-Tests`，私有备份见 [PLAN R15](margin/PLAN.md#测试包与发布)。正式 Margin 身份已启用、首发不签名，正式发布工作流已加固，但还没真正运行过。
 
-**Current focus:** 最新测试包 test.34（`ea6b0f1b`，2026-12-19，Windows 和 macOS 都出了，预发布公开可下载）修了 test.33（`74f0feb9`）实测没通过的回答语言和自我介绍；Windows 版已用真实模型重测，还有一项未通过，见下方“面试回答规则跨入口一致”，macOS 版没有实测。test.32（`9673a8c9d`，2026-12-11）也没有实测。本机已装的是 test.34。在 test.31（`eeb1d8aa7`，2026-12-06，只出了 Windows）上实测了网关“支持图片”开关（[记录](margin/evidence/GATEWAY-IMAGES-DEFAULT/README.md)），网关模型下拉修复还没在安装版上手动点过。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
+**Current focus:** 最新测试包 test.35（`26e36b23`，2026-12-20，Windows 和 macOS 都出了，预发布公开可下载）修了 test.34（`ea6b0f1b`）实测没通过的“换语言后打字提问”；Windows 版已用真实语音和模型实测，还有一处换语言漏认和两处答错题，见下方“面试回答规则跨入口一致”，macOS 版没有实测。test.32（`9673a8c9d`，2026-12-11）也没有实测。本机已装的是 test.35。在 test.31（`eeb1d8aa7`，2026-12-06，只出了 Windows）上实测了网关“支持图片”开关（[记录](margin/evidence/GATEWAY-IMAGES-DEFAULT/README.md)），网关模型下拉修复还没在安装版上手动点过。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
 
 ## In progress
 
@@ -16,7 +16,7 @@
 - **STAGE6 · Mac 实测与阶段 6 用户签收** — 2026-12-02 用户报告 Mac 上 test.25 的两个核心场景（笔试截图提问、面试双路语音回答）没有问题。未测：Mac 上的 Answer / Stop 口述（test.9 起）、代理、test.28 的 B-01 修复权限和练习模式彩排；实际采集、Zoom/腾讯会议共享接收端和真实服务质量；阶段 6 签收还没正式确认。只测核心场景，不做 SHA256 核对；resume：[口述记录](margin/evidence/answer-dictation/README.md)、[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 最小清单](margin/WINDOWS-TEST-CHECKLIST.md)。
 - **2026-11-28 决定的代码改动** — 已出测试包 test.25（`fef78dab9`）和 test.28（`7c9463269`），具体已测与未测项见 [PLAN](margin/PLAN.md#未完成的-ticket)。
 - **正式发布** — 已定：正式 Margin 身份可在用户电脑上运行、首发不签名、只用单一公开仓库。发布加固与测试精简已由 `6c68ce0ca` 合入 `main`，公开 CI Margin gates #315 成功（`49232056663`）。next：第一次真正运行发布工作流，先 macOS，每次须用户授权；resume：[PLAN R13、AG-74](margin/PLAN.md#测试包与发布)。
-- **面试回答规则跨入口一致** — 代码 `0fc180d8` 于 2026-12-18 经用户授权合入 `main`，合入前公开 CI 完整 16 步通过（`49862845794`）；2026-12-18 test.33 真实模型实测有 4 项未通过（固定英语、自动切换、打字时面试官的语言要求、自我介绍），另有重复回答出现一次，修复以 `ea6b0f1b` 合入并出 test.34；2026-12-19 重测只剩“面试官要求换语言后打字提问”未通过，第二次修复在分支 `claude/typed-interim-speech`，已推送供查看、未合入；真实模型验证发现其中的语言判断提示不合格（4 次都答中文）；改由程序识别要求、末尾写一句直接命令后 8 次全对，识别代码已写并经独立审查收紧，真实模型 100 次语言全对；next：更新远程分支、跑公开 CI、合入并出测试包，从界面重测，补测 Stop 口述并核对首字时限，均须用户授权（R7、R9）；resume：[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)。
+- **面试回答规则跨入口一致** — 代码 `0fc180d8` 于 2026-12-18 经用户授权合入 `main`，合入前公开 CI 完整 16 步通过（`49862845794`）；2026-12-18 test.33 真实模型实测有 4 项未通过（固定英语、自动切换、打字时面试官的语言要求、自我介绍），另有重复回答出现一次，修复以 `ea6b0f1b` 合入并出 test.34；2026-12-19 重测只剩“面试官要求换语言后打字提问”未通过，改由程序识别要求、末尾写一句直接命令，以 `26e36b23` 合入并出 test.35；2026-12-20 实测该项通过，11 次里 10 次语言正确，新发现换语言和下一个问题连成一句时漏认（已在分支 `claude/merged-language-request` 修好并推送，未合入），以及两处答错题（未修）；next：跑公开 CI、合入，再决定是否先修答错题再出测试包；之后从界面重测，补测 Stop 麦克风口述并核对首字时限，均须用户授权（R7、R9）；resume：[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)。
 - **架构审计与重构票** — REF-10 与 REF-09 第 1–3 批全部完成。现行首发后顺序：REF-08 → REF-12 → REF-13 → REF-11 → REF-05 → REF-01 → REF-07 → REF-03 → REF-02 → REF-04 → REF-06。12C 与 12 月审查其余各项见 [PLAN 未完成的 ticket](margin/PLAN.md#未完成的-ticket) 与[复审记录](margin/evidence/refactor-reaudit/audit.md#12-月审查复核)。
 
 ## Watching
