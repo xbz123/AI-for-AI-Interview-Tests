@@ -598,7 +598,10 @@ export function initializeIpcHandlers(appState: AppState): void {
             } else if (generationKind === 'interview') {
               // The window leaves the interviewer's words out of the context it sends.
               const speech = formatTranscriptItems(intelligenceManager.getContextWithInterim(100).filter(item => item.role === 'interviewer'));
-              if (speech) context = `${context}\n\nRECENT INTERVIEWER SPEECH (background; may be earlier or later than the messages above; follow a language request in it unless it was changed later):\n${speech}`;
+              const lastAnswer = languageEvidence.lastAnswer;
+              // The window shows something newer than the last answer: "shorter" may be about that.
+              if (lastAnswer && !context.trimEnd().endsWith(lastAnswer.text)) languageEvidence = { ...languageEvidence, targetUnsure: true };
+              if (speech) context = `RECENT INTERVIEWER SPEECH (background; may be earlier or later than the conversation below; follow a language request in it unless it was changed later):\n${speech}\n\nCONVERSATION:\n${context}`;
             }
           } catch (ctxErr) {
             console.warn('[IPC] Failed to capture pre-turn context:', ctxErr);

@@ -12,7 +12,7 @@ import { SessionTracker, type TranscriptView } from './SessionTracker';
 import {
     AnswerLLM, ClarifyLLM, CodeHintLLM, FollowUpLLM, RecapLLM,
     FollowUpQuestionsLLM, WhatToAnswerLLM,
-    prepareTranscriptForWhatToAnswer, buildTemporalContext
+    prepareTranscriptForWhatToAnswer
 } from './llm';
 import { buildPreparedTranscriptContext as assemblePreparedTranscriptContext } from './utils/preparedTranscriptContext';
 
@@ -370,36 +370,27 @@ export class IntelligenceEngine extends EventEmitter {
                     contextItems.push({
                         role: 'interviewer',
                         text: lastInterim.text,
-                        timestamp: lastInterim.timestamp
+                        timestamp: lastInterim.timestamp,
+                        segmentId: lastInterim.segmentId
                     });
                 }
             }
 
-            // A manual press without a question answers the interviewer's latest words from the
-            // same snapshot as the background; the renderer shows them through the answer events.
-            const interviewerQuestion = options?.manual && !question
-                ? latestInterviewerQuestion(contextItems) : undefined;
+            // A manual press without a question answers the interviewer's latest words, less those an
+            // earlier press answered; the rest of the same snapshot is the background. The renderer
+            // shows them through the answer events.
+            const { heard, heardBefore, lines } = this.session.getHeardSpeech();
+            const asked = options?.manual && !question ? latestInterviewerQuestion(contextItems, heard, heardBefore, lines) : undefined;
+            const interviewerQuestion = asked?.question;
             const shownQuestion = question || interviewerQuestion;
 
-            const transcriptTurns = contextItems.map(item => ({
+            const transcriptTurns = (asked?.background ?? contextItems).map(item => ({
                 role: item.role,
                 text: item.text,
                 timestamp: item.timestamp
             }));
 
             const preparedTranscript = prepareTranscriptForWhatToAnswer(transcriptTurns, 12);
-
-            const temporalContext = buildTemporalContext(
-                contextItems,
-                view.getAssistantResponseHistory(),
-                180
-            );
-
-            console.log('[IntelligenceEngine] Temporal RAG', {
-                previousResponses: temporalContext.previousResponses.length,
-                tone: temporalContext.toneSignals[0]?.type || 'neutral',
-                imageCount: imagePaths?.length || 0,
-            });
 
             const generationId = ++this.currentGenerationId;
             let fullAnswer = "";
@@ -413,7 +404,7 @@ export class IntelligenceEngine extends EventEmitter {
             };
             // RC-03 fix: hold a reference to the generator so we can call .return()
             // to properly terminate the network request when a new generation starts.
-            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, temporalContext, imagePaths, interviewerQuestion,
+            const stream = this.whatToAnswerLLM.generateStream(preparedTranscript, imagePaths, interviewerQuestion,
                 { request: view.getLanguageRequest(), lastAnswer: view.getAssistantResponseHistory().at(-1) });
             let streamAborted = false;
 
@@ -448,7 +439,8 @@ export class IntelligenceEngine extends EventEmitter {
                 return null;
             }
 
-            if (!fullAnswer?.trim()) {
+            const answered = !!fullAnswer?.trim();
+            if (!answered) {
                 fullAnswer = "Could you repeat that? I want to make sure I address your question properly.";
             }
 
@@ -463,6 +455,8 @@ export class IntelligenceEngine extends EventEmitter {
             }
 
             this.session.addAssistantMessage(fullAnswer, this.generationMetadata());
+            // With a screenshot the answer is about the screenshot, so the words may still wait for theirs.
+            if (answered && asked && !imagePaths?.length) this.session.markHeard(contextItems, asked.repeated);
 
             this.recordUsage({
                 type: 'assist',

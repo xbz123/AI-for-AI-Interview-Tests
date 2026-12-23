@@ -16,6 +16,8 @@ export interface LanguageRequest { language?: AnswerLanguage; timestamp: number;
 export interface LanguageEvidence {
     request?: LanguageRequest;
     lastAnswer?: { text: string; timestamp: number };
+    /** A request to revise may be about something else than `lastAnswer`, so it is not quoted. */
+    targetUnsure?: boolean;
 }
 
 const NAME = '(英文|英语|中文|汉语|普通话|国语|english|chinese|mandarin)';
@@ -213,7 +215,7 @@ const REVISION = [
     /^(?:请|麻烦)?你?(?:能不能|可以|能)?(?:帮我)?(?:换个说法|重新?说一遍|(?:简化|缩短|精简|扩展|润色)(?:一下|一点)?(?:这个|上面的?|刚才的?|它)?(?:回答|答案)?)(?:吧|吗)?$/,
     /^(?:(?:can|could|would) you )?(?:please )?(?:make (?:it|this|that|the answer) (?:a (?:bit|little) )?(?:shorter|longer|simpler|briefer|clearer|more (?:concise|detailed|casual|natural))|(?:be )?(?:a (?:bit|little) )?(?:shorter|briefer|more (?:concise|detailed))|(?:shorten|rephrase|reword|simplify|condense|expand)(?: (?:it|this|that|the answer|your answer))?)(?: please)?$/i,
 ];
-function isRevision(question: string): boolean {
+export function isRevision(question: string): boolean {
     const text = question.normalize('NFKC').replace(/[\s,.!?。、~]+/g, ' ').trim();
     const compact = text.replace(/(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])/g, '');
     return REVISION.some(pattern => pattern.test(compact));

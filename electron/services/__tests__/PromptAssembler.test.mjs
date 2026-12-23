@@ -86,22 +86,21 @@ describe('PromptAssembler', () => {
   test('assemble orders blocks by trust level (highest first)', async () => {
     const result = assembler.assemble({
       ...defaultParams,
-      priorResponses: ['Response 1', 'Response 2'],
+      screenInstruction: 'SCREEN_RULE',
       currentQuestion: 'Current question?',
     });
+    assert.deepEqual(result.blocks.map(b => b.type), ['screen_instruction', 'transcript', 'current_question']);
+  });
 
-    const blocks = result.blocks;
-    assert.ok(blocks.length >= 3, 'should have at least 3 blocks');
-
-    // Get trust levels in order
-    const trustOrder = blocks.map(b => b.trustLevel);
-
-    // assistant_history should come before the untrusted transcript blocks
-    const ahIdx = trustOrder.indexOf(TrustLevels.TrustLevel.ASSISTANT_HISTORY);
-    const transcriptIdx = trustOrder.indexOf(TrustLevels.TrustLevel.UNTRUSTED_TRANSCRIPT);
-    assert.ok(ahIdx !== -1 && transcriptIdx !== -1);
-    assert.ok(ahIdx < transcriptIdx, 'ASSISTANT_HISTORY should come before UNTRUSTED_TRANSCRIPT');
-
+  test('over budget the question is kept whole and the transcript loses its oldest turns', async () => {
+    const transcript = Array.from({ length: 200 }, (_, i) => `[INTERVIEWER]: turn ${i} of the conversation.`).join('\n');
+    const { userMessage } = assembler.assemble({ ...defaultParams, transcript, currentQuestion: 'Current question?', tokenBudget: 600 });
+    assert.match(userMessage, /turn 199 of the conversation\.\n<\/transcript>[\s\S]*Current question\?\n<\/current_question>$/);
+    assert.doesNotMatch(userMessage, /turn 0 of/);
+    // A question larger than the budget is still whole, and so are its tags.
+    const long = `${'if (a < b && c) '.repeat(400)}END?`;
+    const over = assembler.assemble({ ...defaultParams, transcript, currentQuestion: long, tokenBudget: 600 }).userMessage;
+    assert.match(over, /^<current_question[\s\S]*END\?\n<\/current_question>$/);
   });
 
   // ── Test 8: escapeUserContent escapes <>&"' ───────────────────────────────
@@ -134,15 +133,6 @@ describe('PromptAssembler', () => {
     if (transcriptBlock) {
       assert.ok(transcriptBlock.content.includes('<transcript') || transcriptBlock.content === '', 'transcript block should be valid XML');
     }
-  });
-
-  test('assemble handles empty priorResponses array', async () => {
-    const result = assembler.assemble({
-      ...defaultParams,
-      priorResponses: [],
-    });
-
-    assert.ok(result, 'should return a valid packet with empty priorResponses');
   });
 
   test('screen instruction is included as developer policy before untrusted transcript', async () => {

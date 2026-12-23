@@ -9,7 +9,7 @@ import { isReasoningChoice, officialCapability, type ReasoningChoice } from '../
 import type { ReasoningControlState } from '../src/types/answerReasoning';
 import { outboundFetch } from './services/outbound';
 import { detectQuestionLanguage, normalizeAnswerLanguage } from './config/languages';
-import { decideAnswerLanguage, type LanguageEvidence } from './config/answerLanguage';
+import { decideAnswerLanguage, isRevision, type LanguageEvidence } from './config/answerLanguage';
 import Anthropic from "@anthropic-ai/sdk"
 import fs from "fs"
 import { AsyncLocalStorage } from "async_hooks"
@@ -780,6 +780,15 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
   }
 
   /**
+   * The answer a "make it shorter" is about, quoted next to that request: "an earlier answer" let a
+   * model pick another one. Empty when it is not certain which answer is meant, or history is denied.
+   */
+  private revisedAnswer(question: string, { lastAnswer, targetUnsure }: LanguageEvidence = {}): string {
+    if (!lastAnswer || targetUnsure || !isRevision(question) || this.deniedDataScopes(['transcript', 'profile_history']).length) return '';
+    return `\n\nThis asks to revise the answer quoted here, not any other:\n<answer_to_revise>\n${lastAnswer.text}\n</answer_to_revise>`;
+  }
+
+  /**
    * One language reminder for the end of the user message. Under auto an interview answer whose language
    * the program can settle gets a direct command: told to weigh the requests itself, a small model
    * followed the question's language. Otherwise the reminder is empty when the question's language is
@@ -1019,8 +1028,10 @@ This applies only to natural-language explanation. Keep code, identifiers, API n
       ? `CONTEXT:\n${cloudCombinedContext}\n\nUSER QUESTION:\n${message}`
       : message;
     // Added before the prepared input is captured, so a Retry replays it once.
+    const revised = questionForLanguage !== undefined && scene === 'interview' ? this.revisedAnswer(questionForLanguage, languageEvidence) : '';
+    if (revised) requestStore?.scopes.add('profile_history');
     const userContent = questionForLanguage === undefined ? combinedMessage
-      : combinedMessage + this.languageReminder(questionForLanguage, combinedMessage, scene === 'interview', languageEvidence);
+      : combinedMessage + revised + this.languageReminder(questionForLanguage, combinedMessage, scene === 'interview', languageEvidence);
 
     yield* this.selectedGeneration(userContent, imagePaths, finalSystemPrompt, stream, purpose);
   }

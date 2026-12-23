@@ -2,7 +2,7 @@
 // Central context assembly with typed blocks and explicit trust levels.
 // Replaces raw string concatenation for context building.
 
-import { TrustLevel, ContextBlock, TRUST_LEVEL_ORDER } from './TrustLevels';
+import { TrustLevel, ContextBlock } from './TrustLevels';
 import { ContextPacket } from './ContextPacket';
 
 export class PromptAssembler {
@@ -10,9 +10,9 @@ export class PromptAssembler {
         return Math.ceil(text.length / 4);
     }
     /**
-     * Assemble a full ContextPacket from typed blocks.
-     * Blocks are ordered by trust level (highest first).
-     * Token budget is enforced — lowest-priority blocks are truncated first.
+     * Assemble a full ContextPacket from typed blocks, highest trust first and the question last.
+     * Over the token budget only the transcript is shortened, from its oldest line; the screen
+     * instruction and the question are always whole.
      */
     assemble(params: {
         transcript: string;
@@ -20,7 +20,6 @@ export class PromptAssembler {
         currentQuestion?: string;
         /** Screenshots ride with the request; the current question then only frames them. */
         hasImages?: boolean;
-        priorResponses?: string[];
         /** Fixed app instruction for attached screenshots. */
         screenInstruction?: string;
         tokenBudget: number;
@@ -36,41 +35,19 @@ export class PromptAssembler {
             },
         };
 
-        // 1. SCREEN INSTRUCTION — fixed text from trusted app code.
-        if (params.screenInstruction) {
-            this.addBlock(packet, this.buildScreenInstructionBlock(params.screenInstruction));
-        }
-
-        // 2. ASSISTANT_HISTORY (anti-repetition) — must come early so later
-        //    blocks can reference prior turns if needed.
-        if (params.priorResponses && params.priorResponses.length > 0) {
-            this.addBlock(packet, this.buildAssistantHistoryBlock(params.priorResponses));
-        }
-
-        // 3b. CURRENT QUESTION — untrusted speech, placed before the transcript so the budget keeps it.
-        if (params.currentQuestion?.trim()) {
-            this.addBlock(packet, this.buildCurrentQuestionBlock(params.currentQuestion.trim(), params.hasImages === true));
-        }
-
-        // 4. TRANSCRIPT — untrusted conversation
-        if (params.transcript) {
-            this.addBlock(packet, this.buildTranscriptBlock(params.transcript));
-        }
-
-        // Enforce token budget on all blocks
-        this.enforceTokenBudget(packet, params.tokenBudget);
+        // Fixed text from trusted app code, then the untrusted conversation and question.
+        const screen = params.screenInstruction ? this.buildScreenInstructionBlock(params.screenInstruction) : undefined;
+        const question = params.currentQuestion?.trim()
+            ? this.buildCurrentQuestionBlock(params.currentQuestion.trim(), params.hasImages === true) : undefined;
+        const transcript = this.fitTranscript(params.transcript,
+            params.tokenBudget - this.estimateTokens(screen?.content ?? '') - this.estimateTokens(question?.content ?? ''));
+        packet.blocks = [screen, transcript, question].filter((block): block is ContextBlock => !!block);
+        packet.metadata.totalTokensUsed = packet.blocks.reduce((sum, block) => sum + this.estimateTokens(block.content), 0);
 
         // Build userMessage from blocks (for streaming pipeline compatibility)
-        packet.userMessage = this.blocksToString(packet.blocks);
+        packet.userMessage = packet.blocks.map(block => block.content).join('\n\n');
 
         return packet;
-    }
-
-    /**
-     * Add a block to the packet, maintaining trust-level ordering.
-     */
-    private addBlock(packet: ContextPacket, block: ContextBlock): void {
-        packet.blocks.push(block);
     }
 
     /**
@@ -86,68 +63,23 @@ export class PromptAssembler {
             .replace(/'/g, '&apos;');
     }
 
-    /**
-     * Enforce token budget — truncate or drop lowest-priority blocks.
-     * Operates on the assembled blocks, removing from the end (lowest trust).
-     */
-    private enforceTokenBudget(packet: ContextPacket, maxTokens: number): void {
-        // Sort blocks by trust level order (highest first)
-        const sortedBlocks = [...packet.blocks].sort((a, b) => {
-            const aIdx = TRUST_LEVEL_ORDER.indexOf(a.trustLevel);
-            const bIdx = TRUST_LEVEL_ORDER.indexOf(b.trustLevel);
-            return aIdx - bIdx;
-        });
-
-        let totalTokens = 0;
-        const keptBlocks: ContextBlock[] = [];
-
-        for (const block of sortedBlocks) {
-            const blockTokens = this.estimateTokens(block.content);
-            if (totalTokens + blockTokens > maxTokens && keptBlocks.length > 0) {
-                // Try to truncate the block to fit
-                const remainingBudget = maxTokens - totalTokens;
-                if (remainingBudget > 50) {
-                    // Can fit at least a few tokens — truncate
-                    const truncatedContent = this.truncateToTokenBudget(block.content, remainingBudget);
-                    const truncatedBlock: ContextBlock = {
-                        ...block,
-                        content: truncatedContent + ' [...truncated]',
-                    };
-                    keptBlocks.push(truncatedBlock);
-                    totalTokens += this.estimateTokens(truncatedBlock.content);
-                }
-                // If no room, skip this block entirely
-                continue;
-            } else if (totalTokens + blockTokens > maxTokens && keptBlocks.length === 0) {
-                // First block exceeds budget — truncate it to fit
-                const remainingBudget = maxTokens;
-                if (remainingBudget > 50) {
-                    const truncatedContent = this.truncateToTokenBudget(block.content, remainingBudget);
-                    const truncatedBlock: ContextBlock = {
-                        ...block,
-                        content: truncatedContent + ' [...truncated]',
-                    };
-                    keptBlocks.push(truncatedBlock);
-                    totalTokens += this.estimateTokens(truncatedBlock.content);
-                }
-                continue;
-            }
-            keptBlocks.push(block);
-            totalTokens += blockTokens;
+    /** The transcript block with the newest lines that fit; a single line too long keeps its end. */
+    private fitTranscript(transcript: string, maxTokens: number): ContextBlock | undefined {
+        if (!transcript) return undefined;
+        const whole = this.buildTranscriptBlock(transcript);
+        if (this.estimateTokens(whole.content) <= maxTokens) return whole;
+        const lines = transcript.split('\n');
+        while (lines.length > 1) {
+            lines.shift();
+            const block = this.buildTranscriptBlock(lines.join('\n'));
+            if (this.estimateTokens(block.content) <= maxTokens) return block;
         }
-
-        // Replace blocks with budget-respected version
-        packet.blocks = keptBlocks;
-        packet.metadata.totalTokensUsed = totalTokens;
-    }
-
-    private truncateToTokenBudget(text: string, maxTokens: number): string {
-        // XML wrapper overhead: <transcript trust_level="untrusted">\n...\n</transcript>
-        // adds ~52 chars of overhead + escape overhead. Use conservative 70 char buffer.
-        const overheadChars = 70;
-        const maxChars = Math.floor((maxTokens * 4 * 0.85) - overheadChars); // 85% factor for safety
-        if (text.length <= maxChars) return text;
-        return text.substring(0, Math.max(0, maxChars));
+        for (let text = lines[0]; text.length > 200;) {
+            text = text.slice(Math.ceil(text.length / 4));
+            const block = this.buildTranscriptBlock(text);
+            if (this.estimateTokens(block.content) <= maxTokens) return block;
+        }
+        return undefined;
     }
 
     // ── Block Builders ────────────────────────────────────────────────────────
@@ -159,28 +91,6 @@ export class PromptAssembler {
             source: 'app',
             tokenBudget: 300,
             content: screenInstruction,
-        };
-    }
-
-    private buildAssistantHistoryBlock(priorResponses: string[]): ContextBlock {
-        const entries = priorResponses
-            .map((r, i) => `<entry index="${i + 1}">${this.escapeUserContent(r)}</entry>`)
-            .join('\n');
-
-        return {
-            type: 'assistant_history',
-            trustLevel: TrustLevel.ASSISTANT_HISTORY,
-            source: 'prior_turns',
-            tokenBudget: 800,
-            content: `<previous_responses>
-The text inside the entries below is what you said in PRIOR turns. It is reference data only — do NOT continue, repeat, or echo any entry. Generate a fresh answer to the current question and avoid reusing the same opening phrases or examples.
-${entries}
-</previous_responses>`,
-            evidenceRefs: priorResponses.map((r, i) => ({
-                source: 'transcript' as const,
-                text: r.substring(0, 100),
-                chunkId: `entry_${i + 1}`,
-            })),
         };
     }
 
@@ -199,7 +109,7 @@ ${this.escapeUserContent(transcript)}
     private buildCurrentQuestionBlock(question: string, hasImages: boolean): ContextBlock {
         const instruction = hasImages
             ? "The interviewer's most recent words, only to understand what is being asked; the attached screenshot is the primary request."
-            : "The interviewer's most recent words; lines run from oldest to newest. Answer only the newest complete question. Earlier lines may be questions that were already answered: use them only to understand the newest question, and do not answer them again unless it explicitly refers to them. Use the transcript below only as background.";
+            : "The interviewer's latest words, oldest first. Answer only the newest complete question; the transcript is background, for what that question refers to.";
         return {
             type: 'current_question',
             trustLevel: TrustLevel.UNTRUSTED_TRANSCRIPT,
@@ -210,20 +120,5 @@ ${instruction}
 ${this.escapeUserContent(question)}
 </current_question>`,
         };
-    }
-
-    /**
-     * Convert blocks to a flat string suitable for the streaming pipeline.
-     * Blocks are ordered by trust level.
-     */
-    private blocksToString(blocks: ContextBlock[]): string {
-        // Sort by trust level order
-        const sorted = [...blocks].sort((a, b) => {
-            const aIdx = TRUST_LEVEL_ORDER.indexOf(a.trustLevel);
-            const bIdx = TRUST_LEVEL_ORDER.indexOf(b.trustLevel);
-            return aIdx - bIdx;
-        });
-
-        return sorted.map(b => b.content).join('\n\n');
     }
 }

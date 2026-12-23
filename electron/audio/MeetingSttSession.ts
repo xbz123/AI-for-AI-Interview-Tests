@@ -84,6 +84,8 @@ export interface FrozenSegment {
   final: boolean;
   revision: number;
   firstSeenAt: number;
+  /** When it got this text (or its final). */
+  updatedAt?: number;
   epoch?: string;
   media?: SttMedia;
 }
@@ -470,7 +472,7 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
         if (mark && lane.channel === 'interviewer') interviewerHeard = records.some(record => !!record.text.trim() && record.updatedAt > mark.at - INTERVIEWER_LEAD_MS);
         const segments = records
           .map(record => Object.freeze({ key: record.key, channel: record.channel, text: record.text, final: record.final,
-            revision: record.revision, firstSeenAt: record.firstSeenAt, epoch: record.epoch, media: record.media && Object.freeze({ ...record.media }) }));
+            revision: record.revision, firstSeenAt: record.firstSeenAt, updatedAt: record.updatedAt, epoch: record.epoch, media: record.media && Object.freeze({ ...record.media }) }));
         channels[lane.channel] = Object.freeze({ segments: Object.freeze(segments),
           reason: lane.earlyAt <= ending(lane) ? lane.earlyReason : 'deadline' });
       }
