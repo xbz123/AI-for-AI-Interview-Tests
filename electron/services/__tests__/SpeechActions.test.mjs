@@ -767,7 +767,7 @@ test('ANSWER-CONTRACT a typed interview question with window context also carrie
     return userTextOf(c.sent[0]);
   };
   const content = await ask({ generationKind: 'interview' });
-  assert.ok(content.startsWith(`CONTEXT:\nAssistant: WINDOW CONTEXT\n\nRECENT INTERVIEWER SPEECH (background; may be earlier or later than the messages above; follow a language request in it unless it was changed later):\n[INTERVIEWER]: ${request}\n\nUSER QUESTION:\n线程和进程有什么区别？`), content);
+  assert.ok(content.startsWith(`CONTEXT:\nRECENT INTERVIEWER SPEECH (background; may be earlier or later than the conversation below; follow a language request in it unless it was changed later):\n[INTERVIEWER]: ${request}\n\nCONVERSATION:\nAssistant: WINDOW CONTEXT\n\nUSER QUESTION:\n线程和进程有什么区别？`), content);
   assert.ok(content.endsWith(`线程和进程有什么区别？\n\n${languageCommand('English')}`), content);
   assert.equal(content.split(request).length - 1, 1);
   assert.equal(content.split('线程和进程有什么区别').length - 1, 1, 'read before the question is stored');
@@ -924,7 +924,160 @@ test('ANSWER-CONTRACT a short revision is told the language of the answer it rev
   denied.intelligence.session.addAssistantMessage('A deadlock is a state where the processes wait on each other.');
   denied.helper.getProviderScopePolicy = () => ({ profile_history: false });
   await denied.invoke('gemini-chat-stream', '再短一点', undefined, undefined, { generationKind: 'interview' }).catch(() => {});
-  for (const body of denied.sent) assert.doesNotMatch(userTextOf(body), /Answer in English/);
+  assert.equal(denied.sent.length, 1);
+  assert.doesNotMatch(userTextOf(denied.sent[0]), /Answer in English|answer_to_revise/);
+});
+
+const questionOf = body => userTextOf(body).match(/<current_question[^>]*>\n[^\n]*\n([\s\S]*?)\n<\/current_question>/)?.[1];
+async function whatToAnswer(c, images) {
+  await pause(5);
+  const before = c.sent.length;
+  const ref = await c.begin('what-to-say');
+  c.releaseSeals();
+  await c.invoke('generate-what-to-say', undefined, images, ref);
+  await pause(5);
+  assert.equal(c.sent.length, before + 1, 'every press sends one request');
+  return c.sent.at(-1);
+}
+
+test('ANSWER-CONTRACT What to answer: words already answered are background, however late they are finalized', async () => {
+  const c = chain(), frames = doubao(c);
+  // Doubao keeps the last sentence open until the next one starts, so its final comes after its answer.
+  frames(['请解释一下数据库的事务隔离级别', false, 100]);
+  assert.equal(questionOf(await whatToAnswer(c)), '请解释一下数据库的事务隔离级别');
+  frames(['请解释一下数据库的事务隔离级别。', true, 100], ['好的，下一题。What is the difference between a process and a thread?', false, 3000]);
+  assert.equal(questionOf(await whatToAnswer(c)), '好的，下一题。What is the difference between a process and a thread?');
+  // The next question is appended to the sentence still open.
+  frames(['好的，下一题。What is the difference between a process and a thread? Can you explain how a hash map works?', false, 3000]);
+  const sent = userTextOf(await whatToAnswer(c));
+  assert.equal(questionOf(c.sent.at(-1)), 'Can you explain how a hash map works?');
+  assert.equal(sent.split('隔离级别').length - 1, 1, 'the older question stays in the background, once');
+  assert.equal(sent.split('hash map works').length - 1, 1, 'the question is not repeated in the background');
+  assert.ok(sent.indexOf('隔离级别') < sent.indexOf('hash map works'), 'the question comes last');
+  assert.doesNotMatch(sent, /previous_responses|do NOT continue/);
+  // Pressed again with nothing new, or only an acknowledgement: the same question.
+  assert.equal(questionOf(await whatToAnswer(c)), 'Can you explain how a hash map works?');
+  c.interviewer.emit('transcript', { segmentId: 'ack', text: '好的，谢谢。', isFinal: true });
+  assert.match(questionOf(await whatToAnswer(c)), /Can you explain how a hash map works\?/);
+});
+
+test('ANSWER-CONTRACT What to answer: more than three minutes later, answered words are still known and new ones still asked', async t => {
+  const realNow = Date.now;
+  let skew = 0;
+  Date.now = () => realNow() + skew;
+  t.after(() => { Date.now = realNow; });
+  const minutes = count => { skew += count * 60_000; };
+  const start = async first => {
+    const c = chain(), frames = doubao(c);
+    frames([first, false, 100]);
+    assert.equal(questionOf(await whatToAnswer(c)), first);
+    return { c, frames };
+  };
+  // The next question continues a sentence that began, and was answered, long ago.
+  const open = await start('解释线程池。');
+  minutes(4);
+  open.frames(['解释线程池。什么是哈希表？', false, 100]);
+  assert.equal(questionOf(await whatToAnswer(open.c)), '什么是哈希表？');
+  // The split comes only then: the end of the answered sentence returns in a new segment.
+  const late = await start('解释线程池。什么是死锁？');
+  minutes(4);
+  late.frames(['解释线程池。', true, 100], ['什么是死锁？什么是哈希表？', false, 3000]);
+  assert.equal(questionOf(await whatToAnswer(late.c)), '什么是哈希表？');
+  // The split came at once, but the next question long after it, when the first part has left the window.
+  const early = await start('解释线程池。什么是死锁？');
+  early.frames(['解释线程池。', true, 100], ['什么是死锁？好的。', false, 3000]);
+  minutes(4);
+  early.frames(['什么是死锁？好的。什么是哈希表？', false, 3000]);
+  assert.equal(questionOf(await whatToAnswer(early.c)), '好的。什么是哈希表？');
+  assert.equal(questionOf(await whatToAnswer(early.c)), '好的。什么是哈希表？', 'nothing new: the same question again');
+});
+
+test('ANSWER-CONTRACT What to answer: a question pressed before its end stays whole, a failed or cancelled one stays asked, Reset asks again', async () => {
+  const c = chain();
+  const say = (segmentId, text) => c.interviewer.emit('transcript', { segmentId, text, isFinal: true });
+  say('a', 'How would you design');
+  await whatToAnswer(c);
+  say('a', 'How would you design a rate limiter?');
+  assert.equal(questionOf(await whatToAnswer(c)), 'How would you design a rate limiter?');
+  const create = c.helper.openaiClient.chat.completions.create;
+  c.helper.openaiClient.chat.completions.create = async body => { c.sent.push(body); throw new Error('synthetic failure'); };
+  say('b', 'And how would you test it?');
+  await whatToAnswer(c);
+  c.helper.openaiClient.chat.completions.create = async body => {
+    c.sent.push(body);
+    return (async function* () { yield { choices: [{ delta: { content: 'HALF AN ANSWER' } }] }; c.sender.emit('cut'); await new Promise(() => {}); })();
+  };
+  const halfway = new Promise(resolve => c.sender.once('cut', resolve));
+  const ref = await c.begin('what-to-say');
+  c.releaseSeals();
+  const cancelled = c.invoke('generate-what-to-say', undefined, undefined, ref).catch(() => {});
+  await halfway;
+  c.helper.openaiClient.chat.completions.create = create;
+  assert.equal(questionOf(await whatToAnswer(c)), 'And how would you test it?', 'the next press cancels the one still answering');
+  await cancelled;
+  say('c', 'What about clock skew?');
+  c.intelligence.session.resetConversation();
+  assert.match(questionOf(await whatToAnswer(c)), /rate limiter\?\nAnd how would you test it\?\nWhat about clock skew\?$/);
+});
+
+test('ANSWER-CONTRACT What to answer: a screenshot answer leaves the interviewer\'s words unanswered', async () => {
+  const c = chain();
+  c.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+  const file = path.join(root, 'heard.png'); fs.writeFileSync(file, 'synthetic image fixture');
+  c.interviewer.emit('transcript', { segmentId: 'a', text: 'What is a bloom filter?', isFinal: true });
+  assert.equal(questionOf(await whatToAnswer(c, [file])), 'What is a bloom filter?');
+  c.interviewer.emit('transcript', { segmentId: 'b', text: 'And its error rate?', isFinal: true });
+  assert.equal(questionOf(await whatToAnswer(c)), 'What is a bloom filter?\nAnd its error rate?');
+});
+
+test('ANSWER-CONTRACT a revision quotes the answer it is about, by every entry, whatever the language setting', async () => {
+  const last = 'A thread pool reuses a fixed set of threads, which avoids the cost of creating one per task.';
+  const quote = `This asks to revise the answer quoted here, not any other:\n<answer_to_revise>\n${last}\n</answer_to_revise>`;
+  const start = async language => {
+    const c = chain();
+    if (language) c.helper.setAiResponseLanguage(language);
+    c.interviewer.emit('transcript', { segmentId: 'i1', text: '请问什么是死锁？', isFinal: true });
+    await whatToAnswer(c);
+    c.intelligence.session.addAssistantMessage(last);
+    return c;
+  };
+  for (const [entry, ask] of Object.entries(entries)) {
+    const c = await start();
+    await pause(5);
+    await ask(c, '再短一点');
+    assert.ok(userTextOf(c.sent.at(-1)).includes(`${quote}\n\n`), `${entry}: ${userTextOf(c.sent.at(-1))}`);
+  }
+  const typed = async (c, window, generationKind = 'interview') => {
+    await c.invoke('gemini-chat-stream', '再短一点', undefined, window, { generationKind });
+    return userTextOf(c.sent.at(-1));
+  };
+  const window = `Assistant: DEADLOCK\nUser: 线程池有什么好处？\nAssistant: ${last}`;
+  const sent = await typed(await start(), window);
+  assert.ok(sent.endsWith(`USER QUESTION:\n再短一点\n\n${quote}\n\nThis revises an earlier answer. Answer in English.`), sent);
+  assert.match(sent, /请问什么是死锁？[\s\S]*CONVERSATION:\nAssistant: DEADLOCK/, 'the interviewer\'s words come first');
+  assert.ok((await typed(await start('Chinese'), window)).includes(quote), 'a fixed language does not drop the quote');
+  // Follow-up questions are shown but not kept as an answer: "shorter" may be about them.
+  assert.doesNotMatch(await typed(await start(), `${window}\nAssistant: 1. How big is the team?`), /answer_to_revise/);
+  assert.doesNotMatch(await typed(await start(), window, 'written'), /answer_to_revise/);
+
+  // After a new question, or with a screenshot, "keep it short" is not about the last answer.
+  const next = await start(), file = path.join(root, 'revise.png'); fs.writeFileSync(file, 'synthetic image fixture');
+  next.helper.processImage = async () => ({ mimeType: 'image/jpeg', data: 'U0lMRU5U' });
+  next.interviewer.emit('transcript', { segmentId: 'i2', text: '再短一点。', isFinal: true });
+  assert.match(userTextOf(await whatToAnswer(next)), /answer_to_revise/);
+  assert.doesNotMatch(userTextOf(await whatToAnswer(next, [file])), /answer_to_revise/);
+  next.interviewer.emit('transcript', { segmentId: 'i3', text: '那什么是活锁？', isFinal: true });
+  next.interviewer.emit('transcript', { segmentId: 'i4', text: '简短一点。', isFinal: true });
+  assert.doesNotMatch(userTextOf(await whatToAnswer(next)), /answer_to_revise/);
+
+  // The quote is history: a Retry after history was turned off sends nothing.
+  const retried = await start();
+  retried.helper.openaiClient.chat.completions.create = async body => { retried.sent.push(body); throw new Error('synthetic failure'); };
+  assert.match(await typed(retried, window), /answer_to_revise/);
+  const failed = retried.sender.sent.findLast(([name]) => name === 'gemini-stream-error')[3], count = retried.sent.length;
+  retried.policy.current = { profile_history: false };
+  await retried.invoke('generation:retry', failed.requestId, Date.now()).catch(() => {});
+  assert.equal(retried.sent.length, count);
 });
 
 test('ANSWER-CONTRACT a language request heard in the meeting is not used when the transcript is denied', async () => {

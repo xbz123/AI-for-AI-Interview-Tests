@@ -215,7 +215,7 @@ for (const state of ['SAFETY', 'MAX_TOKENS', 'EMPTY', 'AUTH', 'CONFIG', 'PARTIAL
 
 test('WhatToSay actual prompt entry sends every original image directly, with no generative preanalysis', async () => {
   const { self, requests } = helper();
-  assert.equal(await collect(new WhatToAnswerLLM(self).generateStream('QUESTION', undefined, ['original-1', 'original-2'])), 'answer');
+  assert.equal(await collect(new WhatToAnswerLLM(self).generateStream('QUESTION', ['original-1', 'original-2'])), 'answer');
   assert.equal(requests.length, 1);
   const inline = requests[0].contents.filter(p => p.inlineData).map(p => Buffer.from(p.inlineData.data, 'base64').toString());
   assert.deepEqual(inline, ['original-1', 'original-2']);

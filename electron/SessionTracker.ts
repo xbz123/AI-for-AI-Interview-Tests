@@ -6,6 +6,7 @@ import { isVerboseLogging } from './verboseLog';
 import type { GenerationMetadata } from '../src/types/generationMetadata';
 import type { FrozenSpeech } from './audio/MeetingSttSession';
 import { latestLanguageRequest, namesLanguage, type LanguageRequest } from './config/answerLanguage';
+import { heardKey, type HeardSpeech, type SpokenItem } from './llm/answerGeneration';
 
 export interface TranscriptSegment {
     marker?: string;
@@ -106,6 +107,10 @@ export class SessionTracker {
     private provisionalSegments = new Set<string>();
     private fullUsage: any[] = []; // UsageInteraction
     private sessionStartTime: number = Date.now();
+
+    // Interviewer words the successful What to Answer presses read, and the same before the last new question.
+    private heard: HeardSpeech = new Map();
+    private heardBefore: HeardSpeech = new Map();
 
     // Track interim interviewer segment
     private lastInterimInterviewer: TranscriptSegment | null = null;
@@ -398,6 +403,19 @@ export class SessionTracker {
         return this.assistantResponseHistory;
     }
 
+    /** `lines` are the interviewer's stored lines of the whole meeting, also those the recent context no longer holds. */
+    getHeardSpeech(): { heard: HeardSpeech; heardBefore: HeardSpeech; lines: SpokenItem[] } {
+        const lines = this.fullTranscript.map(row => ({ role: this.mapSpeakerToRole(row.speaker), text: row.text, timestamp: row.timestamp, segmentId: row.segmentId }))
+            .filter(row => row.role === 'interviewer');
+        return { heard: this.heard, heardBefore: this.heardBefore, lines };
+    }
+
+    /** A What to Answer that read these items succeeded; `repeated` when it answered the last question again. */
+    markHeard(items: readonly ContextItem[], repeated: boolean): void {
+        if (!repeated) this.heardBefore = this.heard;
+        this.heard = new Map([...this.heard, ...items.filter(item => item.role === 'interviewer').map(item => [heardKey(item), item.text] as const)]);
+    }
+
     getLastInterimInterviewer(): TranscriptSegment | null {
         return this.lastInterimInterviewer;
     }
@@ -456,10 +474,10 @@ export class SessionTracker {
         // text when that is known, otherwise it is left to the collector or omitted, never guessed.
         const atCutoff = (item: ContextItem): ContextItem | undefined => {
             if (item.timestamp > cutoffAt) return undefined;
-            const text = (item.textSince ?? item.timestamp) <= cutoffAt ? item.text
-                : item.previous && item.previous.since <= cutoffAt ? item.previous.text : undefined;
-            return text === undefined ? undefined
-                : Object.freeze({ role: item.role, text, timestamp: item.timestamp, ...(item.segmentId ? { segmentId: item.segmentId } : {}) });
+            const current = { text: item.text, since: item.textSince ?? item.timestamp };
+            const version = [current, item.previous].find(candidate => candidate && candidate.since <= cutoffAt);
+            return version && Object.freeze({ role: item.role, text: version.text, timestamp: item.timestamp,
+                ...(item.segmentId ? { segmentId: item.segmentId, textSince: version.since } : {}) });
         };
         const open = this.lastInterimInterviewer;
         const inContext = new Set(this.contextItems.map(item => item.segmentId));
@@ -489,14 +507,15 @@ export class SessionTracker {
             .filter(item => item.timestamp <= cutoff && !(item.segmentId && keys.has(item.segmentId)) && (includeHistory || item.role !== 'assistant'))
             .map(item => ({ ...item }));
         for (const segment of segments) {
-            items.push({ role: segment.channel === 'user' ? 'user' : 'interviewer', text: segment.text.trim(), timestamp: segment.firstSeenAt, segmentId: segment.key });
+            items.push({ role: segment.channel === 'user' ? 'user' : 'interviewer', text: segment.text.trim(), timestamp: segment.firstSeenAt, segmentId: segment.key, textSince: segment.updatedAt });
         }
         items.sort((a, b) => a.timestamp - b.timestamp);
         const responses = includeHistory ? base.responses.filter(response => response.timestamp <= cutoff).map(response => ({ ...response })) : [];
         const codingQuestion = { ...base.coding };
         const languageRequest = latestLanguageRequest([...base.languageLines.filter(row => !(row.segmentId && keys.has(row.segmentId))),
             ...items.map(({ role, text, timestamp }) => ({ speaker: role, text, timestamp }))]);
-        const recent = (lastSeconds = 120) => items.filter(item => item.timestamp >= cutoff - lastSeconds * 1000).map(item => ({ ...item }));
+        // From the latest words, as in getContextWithInterim: a new question may continue a sentence that began minutes ago.
+        const recent = (lastSeconds = 120) => items.filter(item => (item.textSince ?? item.timestamp) >= cutoff - lastSeconds * 1000).map(item => ({ ...item }));
         const view: TranscriptView = {
             getContext: recent,
             getContextWithInterim: recent,
@@ -615,6 +634,7 @@ export class SessionTracker {
         this.sessionStartTime = Date.now();
         this.lastAssistantMessage = null;
         this.assistantResponseHistory = [];
+        this.heard = this.heardBefore = new Map();
         this.lastInterimInterviewer = null;
         this.detectedCodingQuestion = null;
         this.codingQuestionSource = null;
@@ -631,6 +651,7 @@ export class SessionTracker {
         this.contextItems = this.contextItems.filter(item => item.role !== 'assistant');
         this.lastAssistantMessage = null;
         this.assistantResponseHistory = [];
+        this.heard = this.heardBefore = new Map();
         this.detectedCodingQuestion = null;
         this.codingQuestionSource = null;
         this.codingQuestionSetAt = null;

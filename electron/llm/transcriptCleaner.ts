@@ -2,6 +2,8 @@
 // Deterministic transcript cleaner - NO LLM calls
 // Fast string-based processing for interview copilot
 
+import { ACKNOWLEDGEMENT } from './answerGeneration';
+
 export interface TranscriptTurn {
     role: 'interviewer' | 'user' | 'assistant';
     text: string;
@@ -56,9 +58,9 @@ function cleanText(text: string): string {
  * Check if a turn is meaningful enough to keep
  */
 function isMeaningfulTurn(turn: TranscriptTurn, cleanedText: string): boolean {
-    // Always keep interviewer speech (priority)
-    if (turn.role === 'interviewer' && cleanedText.length >= 5) {
-        return true;
+    // Always keep interviewer speech (priority), also a short question such as "CAP？"
+    if (turn.role === 'interviewer') {
+        return !!cleanedText && !ACKNOWLEDGEMENT.test(cleanedText);
     }
 
     // Chinese is written without spaces, so it is measured in characters, not words

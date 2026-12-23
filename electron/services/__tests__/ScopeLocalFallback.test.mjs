@@ -283,36 +283,6 @@ test('streamChat refuses a request whose declared scope is denied, before anythi
   }
 });
 
-// WhatToAnswer leaves earlier answers out of the request when profile_history is
-// denied, so the answer still works without them.
-async function whatToAnswerWith(deniedScopes) {
-  const { WhatToAnswerLLM } = createRequire(import.meta.url)(path.resolve(__dirname, '../../../dist-electron/electron/llm/WhatToAnswerLLM.js'));
-  const calls = [];
-  const helper = {
-    runGeneration: factory => factory(), runGenerationStream: factory => factory(),
-    getCapabilities: () => ({ outputBudgetTokens: 2000 }),
-    fitContextForCurrentModel: (text) => text,
-    getPromptTier: () => 'standard',
-    deniedDataScopes: (scopes) => scopes.filter((s) => deniedScopes.includes(s)),
-    streamChat: async function* (...args) { calls.push(args); yield 'ok'; },
-  };
-  const temporal = { hasRecentResponses: true, previousResponses: ['PRIOR_ANSWER_SENTINEL from before'], recentTranscript: '', roleContext: '' };
-  for await (const _ of new WhatToAnswerLLM(helper).generateStream('Interviewer: TRANSCRIPT_SENTINEL what next?', temporal)) { /* drain */ }
-  assert.equal(calls.length, 1);
-  return { message: calls[0][0], scopes: calls[0][5] };
-}
-
-test('WhatToAnswer sends earlier answers only while profile_history is allowed', async () => {
-  const allowed = await whatToAnswerWith([]);
-  assert.match(allowed.message, /PRIOR_ANSWER_SENTINEL/);
-  assert.deepEqual(allowed.scopes, ['profile_history']);
-
-  const denied = await whatToAnswerWith(['profile_history']);
-  assert.doesNotMatch(denied.message, /PRIOR_ANSWER_SENTINEL/);
-  assert.match(denied.message, /TRANSCRIPT_SENTINEL/, 'the transcript still goes');
-  assert.deepEqual(denied.scopes, []);
-});
-
 test('the keyword fallback recognizes saved-meeting headings in a window-built context', () => {
   const self = helperWith({}, () => ({}));
   assert.deepEqual(self.inferContextScopes('MEETING: x\n\nSUMMARY:\ny'), ['profile_history']);
