@@ -113,6 +113,9 @@ test('S50 format and opt-in complete-code keep S46 rules and do not enable thems
     assert.match(prompt, /ACM-style/); assert.match(prompt, /LeetCode-style/); assert.match(prompt, /selected in the screenshot/);
     assert.match(prompt, /multiple-choice/); assert.match(prompt, /do not invent/i);
     if (format === 'plain') assert.doesNotMatch(prompt, /give the complete[^\n]*fenced code block/);
+    // The plain view shows the answer as is, so formula delimiters would be visible.
+    assert.equal(prompt.includes('$...$'), format === 'markdown');
+    assert.equal(/No LaTeX/.test(prompt), format === 'plain');
   }
   assert.equal(writtenOutputFormat('使用 Markdown', 'plain'), 'markdown');
   assert.equal(writtenOutputFormat('不要代码块，请用纯文本', 'markdown'), 'plain');

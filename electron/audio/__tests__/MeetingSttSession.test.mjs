@@ -175,6 +175,238 @@ test('S42-03 an old final with an unknown provider still gets the pending tail',
   assert.equal(frozen.done, true);
 });
 
+// The microphone proves nothing is pending, so the interviewer channel alone decides the freeze.
+function liveInterviewer(t, confirm = () => Promise.resolve()) {
+  const made = meeting(t);
+  made.user.seal = () => ({ scopes: [], done: Promise.resolve('no-pending') });
+  made.interviewer.confirmReceived = confirm;
+  const says = (segmentId, text, isFinal = false) => made.interviewer.emit('transcript', { segmentId, text, isFinal });
+  const collect = (deadline = 10_000) => made.session.collect({ cutoffAt: 0, deadline, signal: new AbortController().signal });
+  // Small steps: one long tick runs every timer late, which is what a blocked process looks like.
+  const advance = async ms => { await made.advance(0); for (let left = ms; left > 0; left -= 50) await made.advance(Math.min(50, left)); };
+  return { ...made, says, collect, advance };
+}
+const heardTexts = frozen => serialize(frozen.channels.interviewer.segments.map(item => item.text));
+
+test('quiet tail: a live interviewer channel ends 1 s after the receipt when its text stopped changing', async t => {
+  const { says, collect, advance } = liveInterviewer(t);
+  says('q', 'what is a heap');
+  const collector = collect();
+  collector.setStage1End(0);
+  const frozen = watch(collector.frozen);
+  await advance(0);
+  await advance(999);
+  assert.equal(frozen.done, false);
+  await advance(1);
+  assert.equal(frozen.done, true);
+  assert.equal(frozen.value.frozenAt, 1000);
+  assert.equal(frozen.value.channels.interviewer.reason, 'quiet');
+  assert.deepEqual(heardTexts(frozen.value), ['what is a heap']);
+});
+
+test('quiet tail: every change restarts the 1 s, later speech stays out, and 3 s is still the cap', async t => {
+  const { says, collect, advance } = liveInterviewer(t);
+  says('q', 'what');
+  let collector = collect();
+  collector.setStage1End(0);
+  let frozen = watch(collector.frozen);
+  await advance(800);
+  says('q', 'what is');
+  await advance(900);
+  says('q', 'what is a heap');
+  await advance(999);
+  assert.equal(frozen.done, false);
+  await advance(1);
+  assert.equal(frozen.done, true);
+  says('q', 'what is a heap and then');
+  assert.equal(frozen.value.frozenAt, 2700);
+  assert.deepEqual(heardTexts(frozen.value), ['what is a heap']);
+
+  t.mock.timers.reset();
+  const talking = liveInterviewer(t);
+  talking.says('q', 'word');
+  collector = talking.collect();
+  collector.setStage1End(0);
+  frozen = watch(collector.frozen);
+  for (let at = 500; at <= 2500; at += 500) { await talking.advance(500); talking.says('q', 'word' + at); }
+  await talking.advance(499);
+  assert.equal(frozen.done, false);
+  await talking.advance(1);
+  assert.equal(frozen.value.frozenAt, 3000);
+  assert.equal(frozen.value.channels.interviewer.reason, 'deadline');
+  assert.deepEqual(heardTexts(frozen.value), ['word2500']);
+});
+
+test('quiet tail: no text, or audio the service never confirmed, still waits the full 3 s', async t => {
+  const never = new Promise(() => {}), failed = () => Promise.reject(Error('replaced'));
+  for (const [confirm, text] of [[() => Promise.resolve(), false], [() => undefined, true], [() => never, true], [failed, true]]) {
+    const { says, collect, advance } = liveInterviewer(t, confirm);
+    if (text) says('q', 'what is a heap');
+    const collector = collect();
+    collector.setStage1End(0);
+    const frozen = watch(collector.frozen);
+    await advance(2999);
+    assert.equal(frozen.done, false);
+    await advance(1);
+    assert.equal(frozen.done, true);
+    assert.equal(frozen.value.channels.interviewer.reason, 'deadline');
+    t.mock.timers.reset();
+  }
+});
+
+test('quiet tail: a receipt learned late never drops a revision already taken, before or after the freeze', async t => {
+  for (const deliveredAt of [700, 1700, 5000]) {
+    const { says, collect, advance } = liveInterviewer(t);
+    says('q', 'what is');
+    const collector = collect();
+    await advance(0); // the confirmation arrives
+    await advance(600);
+    says('q', 'what is a');
+    await advance(deliveredAt === 700 ? 100 : 900);
+    if (deliveredAt !== 700) { says('q', 'what is a heap'); await advance(deliveredAt - 1500); }
+    collector.setStage1End(20);
+    await advance(3000);
+    const frozen = await collector.frozen;
+    assert.deepEqual(heardTexts(frozen), [deliveredAt === 700 ? 'what is a' : 'what is a heap']);
+    assert.equal(frozen.frozenAt, deliveredAt === 700 ? 1600 : 2500);
+    t.mock.timers.reset();
+  }
+});
+
+// Answers and results travel the same connection in order; a stall holds both until it ends.
+function stalling(t, from, to) {
+  const held = [];
+  const deliver = run => { if (Date.now() >= from && Date.now() < to) held.push(run); else run(); };
+  const made = liveInterviewer(t, () => new Promise(resolve => deliver(resolve)));
+  const advance = async ms => {
+    for (let left = ms; left > 0; left -= 50) { await made.advance(50); if (Date.now() >= to) while (held.length) held.shift()(); await made.advance(0); }
+  };
+  return { ...made, advance, says: (...args) => deliver(() => made.says(...args)) };
+}
+
+for (const [name, from, to, saidAt, frozenAt] of [
+  ['began before the click', 0, 1500, 100, 2500], ['began after the first answer', 100, 1300, 300, 2300], ['spans only the quiet end', 900, 1100, 950, 2100],
+]) test(`quiet tail: a question held by a network stall that ${name} is kept`, async t => {
+  const { says, collect, advance, interviewer } = stalling(t, from, to);
+  interviewer.emit('transcript', { segmentId: 'q', text: 'Thanks.' });
+  const collector = collect();
+  collector.setStage1End(20);
+  const frozen = watch(collector.frozen);
+  await advance(saidAt);
+  says('q', 'Thanks. What is a thread?');
+  await advance(3000);
+  assert.deepEqual(heardTexts(frozen.value), ['Thanks. What is a thread?']);
+  assert.equal(frozen.value.frozenAt, frozenAt);
+  assert.equal(frozen.value.channels.interviewer.reason, 'quiet');
+});
+
+test('quiet tail: speech held on its way to the service gets its full second once the connection moves again', async t => {
+  const { collect, advance, interviewer } = stalling(t, 100, 950);
+  interviewer.emit('transcript', { segmentId: 'q', text: 'What is' });
+  const collector = collect();
+  collector.setStage1End(0);
+  const frozen = watch(collector.frozen);
+  await advance(1250); // the service heard the rest at 950 and needs 300 ms for it
+  assert.equal(frozen.done, false);
+  interviewer.emit('transcript', { segmentId: 'q', text: 'What is a thread?' });
+  await advance(1750);
+  assert.deepEqual(heardTexts(frozen.value), ['What is a thread?']);
+  assert.equal(frozen.value.frozenAt, 2250);
+});
+
+test('quiet tail: only an answer to a check made at the quiet end closes the channel', async t => {
+  const { says, collect, advance } = liveInterviewer(t, () => new Promise(resolve => setTimeout(resolve, 250)));
+  says('q', 'What is');
+  const collector = collect();
+  collector.setStage1End(0);
+  const frozen = watch(collector.frozen);
+  await advance(1300); // quiet since the first answer at 250; the check answered at 1250 was made at 1000
+  assert.equal(frozen.done, false);
+  says('q', 'What is a thread?');
+  await advance(1700);
+  assert.deepEqual(heardTexts(frozen.value), ['What is a thread?']);
+});
+
+test('quiet tail: a connection that stops answering after the first check gets the full 3 s', async t => {
+  let asked = 0;
+  const { says, collect, advance } = liveInterviewer(t, () => asked++ ? new Promise(() => {}) : Promise.resolve());
+  says('q', 'what is a heap');
+  const collector = collect();
+  collector.setStage1End(0);
+  const frozen = watch(collector.frozen);
+  await advance(3000);
+  assert.equal(frozen.value.frozenAt, 3000);
+  assert.equal(frozen.value.channels.interviewer.reason, 'deadline');
+  assert.equal(asked, 2, 'an unanswered check is not repeated');
+});
+
+// `from`: the last turn before the block; `until`: its end. The rest of the question is read once the
+// block ends, or `later` ms after it when its audio was only sent then.
+for (const [name, from, later, ends] of [
+  ['results left unread', 950, 0, [1040, 1080, 1300]], ['speech whose audio could not be sent', 280, 300, [900, 980, 1100, 1300]],
+]) test(`quiet tail: ${name} while the process was blocked are kept`, async t => {
+  for (const until of ends) {
+    let now = 0, id = 0;
+    const timers = new Map(), unread = [];
+    // After a blocked stretch overdue timers run first, then the socket is read in order.
+    const { session } = fixture(undefined, { Date: class extends Date { static now() { return now; } },
+      setTimeout: (run, ms) => { timers.set(++id, { run, at: now + ms }); return id; }, clearTimeout: key => timers.delete(key) });
+    const turn = async at => {
+      now = at;
+      for (const [key, timer] of [...timers]) if (timer.at <= now) { timers.delete(key); timer.run(); }
+      while (unread.length) { unread.shift()(); await settle(); }
+    };
+    session.begin('blocked');
+    const user = session.ensure('user'), interviewer = session.ensure('interviewer');
+    user.seal = () => ({ scopes: [], done: Promise.resolve('no-pending') });
+    interviewer.confirmReceived = () => new Promise(resolve => unread.push(resolve));
+    interviewer.emit('transcript', { segmentId: 'q', text: 'tell me' });
+    const collector = session.collect({ cutoffAt: 0, deadline: 10_000, signal: new AbortController().signal });
+    collector.setStage1End(0);
+    const frozen = watch(collector.frozen);
+    for (let at = 0; at <= from; at += 10) await turn(at);
+    for (let at = until; at <= 3000; at += 10) {
+      if (at === until + later) unread.push(() => interviewer.emit('transcript', { segmentId: 'q', text: 'tell me what a deadlock is' }));
+      await turn(at);
+    }
+    assert.deepEqual(heardTexts(frozen.value), ['tell me what a deadlock is']);
+    assert.equal(frozen.value.channels.interviewer.reason, 'quiet');
+  }
+});
+
+test('quiet tail: both halves of a sentence split arriving exactly at the quiet end are kept', async t => {
+  const { session, says, collect, advance, interviewer } = liveInterviewer(t);
+  const split = (segmentId, text, isFinal) => interviewer.emit('transcript', { segmentId, epoch: 'r', text, isFinal });
+  split('0', 'Q one. Q two what is a heap', false);
+  const collector = collect();
+  collector.setStage1End(0);
+  const frozen = watch(collector.frozen);
+  await advance(0);
+  await advance(999);
+  const real = Date.now;
+  Date.now = () => 1000; // the message is read before the timer of the same millisecond
+  try { split('0', 'Q one.', true); split('1', 'Q two what is a heap', false); } finally { Date.now = real; }
+  await advance(2000);
+  assert.deepEqual(heardTexts(frozen.value), ['Q one.', 'Q two what is a heap']);
+});
+
+test('quiet tail: a collection that starts late counts from its start, so the open question is not lost', async t => {
+  const { says, collect, advance } = liveInterviewer(t);
+  says('q', 'what is a');
+  await advance(1800); // the main process was busy after the click at 0
+  says('q', 'what is a binary heap');
+  await advance(1);
+  const collector = collect();
+  collector.setStage1End(20);
+  const frozen = watch(collector.frozen);
+  await advance(0);
+  await advance(999);
+  assert.equal(frozen.done, false);
+  await advance(1);
+  assert.equal(frozen.value.frozenAt, 2801);
+  assert.deepEqual(heardTexts(frozen.value), ['what is a binary heap']);
+});
+
 test('S42-03 a completed channel cannot absorb another revision even in the same millisecond', async t => {
   const { session, user, interviewer, events, advance } = meeting(t);
   let complete;
@@ -587,13 +819,13 @@ test('retired provider errors cannot crash or re-enter the session', async () =>
   assert.equal(events.length, 0);
 });
 
-function fixture(createProvider) {
+function fixture(createProvider, globals = {}) {
   const source = fs.readFileSync(new URL('../MeetingSttSession.ts', import.meta.url), 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const exports = {};
   const warnings = [];
   vm.runInNewContext(code, { exports, setTimeout, clearTimeout, Promise, Error, Set, Map, Date, Array, Object, DOMException,
-    console: { warn: (...args) => warnings.push(args) } });
+    console: { warn: (...args) => warnings.push(args) }, ...globals });
   const events = [];
   const makeProvider = createProvider ?? (() => {
     const emitter = new EventEmitter();

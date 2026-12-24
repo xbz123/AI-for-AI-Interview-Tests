@@ -16,6 +16,8 @@ class Socket extends EventEmitter {
   constructor(url, options) { super(); this.url = url; this.options = options; Socket.instances.push(this); }
   send(data) { this.sent.push(data); }
   open() { this.readyState = 1; this.emit('open'); }
+  ping(data) { this.pings = [...this.pings ?? [], data]; }
+  pong() { for (const data of this.pings?.splice(0) ?? []) this.emit('pong', Buffer.from(data)); }
   terminate() { this.readyState = 3; this.emit('close', 1006); }
   close() { this.terminate(); }
 }
@@ -1010,16 +1012,54 @@ test('S42-03 Domestic seals only the microphone: the interviewer request keeps r
   user.write(Buffer.alloc(320));
   interviewer.write(Buffer.alloc(320));
   respondTo(system)([said('请你介绍一下你的', false, 0)]);
+  const clicked = Date.now();
   const collector = session.collect({ cutoffAt: Date.now(), deadline: Date.now() + 10_000, signal: new AbortController().signal });
   assert.equal(domestic.finishes('Doubao', mic), 1, 'the microphone request is sealed');
   assert.equal(domestic.finishes('Doubao', system), 0, 'the interviewer request goes on');
-  t.mock.timers.tick(800); // the question goes on after the action
+  const answering = async ms => { for (let left = ms; left > 0; left -= 50) { t.mock.timers.tick(50); system.pong(); for (let i = 0; i < 5; i++) await Promise.resolve(); } };
+  system.pong();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  await answering(800); // the question goes on after the action
   respondTo(system)([said('请你介绍一下你的项目经历', false, 0)]);
   respondTo(mic)([], true);
   for (let i = 0; i < 20; i++) await Promise.resolve();
-  t.mock.timers.tick(4000); // the interviewer lane ends in its tail window, as before seals
+  await answering(4000); // the interviewer lane ends once its text stops changing
   const frozen = await collector.frozen;
+  assert.equal(frozen.channels.interviewer.reason, 'quiet');
+  assert.equal(frozen.frozenAt - clicked, 1800, 'one second after the last change, not the full tail');
   assert.deepEqual(frozen.channels.interviewer.segments.map(segment => segment.text), ['请你介绍一下你的项目经历']);
+});
+
+test('quiet tail: Doubao confirms received audio only by an answered ping on the same connection; Aliyun never does', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 });
+  const { DoubaoStreamingSTT } = load('DoubaoStreamingSTT');
+  const { AliyunStreamingSTT } = load('AliyunStreamingSTT');
+  Socket.instances = [];
+  const doubao = new DoubaoStreamingSTT('synthetic');
+  t.after(() => doubao.stop(false));
+  doubao.on('error', () => {});
+  assert.equal(doubao.confirmReceived(), undefined, 'not started');
+  doubao.start();
+  doubao.write(Buffer.alloc(320));
+  assert.equal(doubao.confirmReceived(), undefined, 'connecting, audio queued');
+  const socket = Socket.instances.at(-1);
+  socket.open();
+  let confirmed = 0;
+  doubao.confirmReceived().then(() => { confirmed++; });
+  socket.emit('pong', Buffer.from('another ping'));
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  assert.equal(confirmed, 0, 'the answer to another ping proves nothing');
+  socket.pong();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  assert.equal(confirmed, 1);
+  assert.equal(socket.listenerCount('pong'), 1, 'one listener per connection, however many pings');
+  doubao.confirmReceived().then(() => { confirmed++; }, () => {});
+  socket.emit('close');
+  socket.pong();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  assert.equal(confirmed, 1, 'a lost connection confirms nothing');
+  assert.equal(doubao.confirmReceived(), undefined, 'waiting to reconnect');
+  assert.equal(AliyunStreamingSTT.prototype.confirmReceived, undefined);
 });
 
 for (const tail of ['answers', 'never answers']) test(`S42-03 Doubao: the meeting drain behind a seal that never ends stays within its 5 s budget; the tail ${tail}`, async t => {

@@ -63,6 +63,8 @@ export abstract class DomesticStreamingSTT extends EventEmitter {
   private sealing: Sealing | undefined;
   // A seal of audio still queued: it ends the request that sends those bytes, once that request is ready.
   private queuedSeal: Sealing | undefined;
+  // Unanswered pings of the current connection (see roundTrip).
+  private readonly pings = new Map<string, () => void>();
 
   /** Connection settings for a new request; `id` is its request/task identifier. */
   protected abstract connection(id: string): { url: string; headers: Record<string, string> };
@@ -70,6 +72,20 @@ export abstract class DomesticStreamingSTT extends EventEmitter {
   protected abstract received(data: Buffer): void;
   protected abstract audio(data: Buffer): void;
   protected abstract finish(): void;
+  /**
+   * Resolves when the service answers a ping sent after all audio received so far: that audio has
+   * arrived there, and every result sent before the answer has arrived here. Undefined while
+   * connecting, ending or holding unsent audio; never resolves without an answer on this connection.
+   */
+  protected roundTrip(): Promise<void> | undefined {
+    const socket = this.socket;
+    if (!this.enabled || !socket || !this.ready || this.finishing || this.drain || this.queuedBytes) return undefined;
+    const id = randomUUID();
+    return new Promise<void>((resolve, reject) => {
+      this.pings.set(id, resolve);
+      socket.ping(id, undefined, error => { if (error && this.pings.delete(id)) reject(error); });
+    });
+  }
   /** The current request/task identifier: every transcript of the connection carries it as `scope`. */
   protected scope(): string { return this.current; }
 
@@ -146,7 +162,8 @@ export abstract class DomesticStreamingSTT extends EventEmitter {
    * with the later one.
    *
    * Only the microphone lane is sealed. The interviewer's request keeps running, so a question
-   * still being asked at the action keeps its revisions (collection takes them in its tail window).
+   * still being asked at the action keeps its revisions (collection takes them in its tail window,
+   * which for Doubao ends early once the text stops changing: see confirmReceived).
    * Accepted trade-off: a seal still ending when the meeting ends gets only FINALIZE_SEAL_WAIT_MS.
    */
   seal(_cutoffAt: number, channel?: SttChannel): SttSeal | undefined {
@@ -300,6 +317,12 @@ export abstract class DomesticStreamingSTT extends EventEmitter {
         try { this.received(Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data as ArrayBuffer)); }
         catch { this.failed(false); }
       });
+      ws.on('pong', data => {
+        if (this.socket !== ws) return;
+        const id = String(data), answered = this.pings.get(id);
+        this.pings.delete(id);
+        answered?.();
+      });
       ws.on('unexpected-response', (_request, response) => {
         if (this.socket !== ws) return;
         response.resume();
@@ -338,6 +361,7 @@ export abstract class DomesticStreamingSTT extends EventEmitter {
   private release(error?: Error): void {
     const retired = this.socket;
     this.socket = undefined;
+    this.pings.clear();
     this.ready = false;
     this.finishing = false;
     this.sentAudio = false;
