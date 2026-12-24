@@ -70,6 +70,7 @@ export function writtenOutputFormat(message: string, saved: CodeOutputFormat): C
 
 export function writtenOutputPrompt(prompt: string, format: CodeOutputFormat): string {
     return (format === 'plain' ? prompt.replace('- Use markdown. Fenced code blocks with language tags for code.', '- Use plain text; preserve indentation and newlines. No Markdown fences.')
+        .replace('- Math: $...$ inline, $$...$$ block.', '- Write math and complexity as plain text, e.g. O(n) or 10^5. No LaTeX and no $ delimiters.')
         .replace('in a fenced code block with the language tag', 'as plain text preserving indentation and newlines') : prompt)
         + '\nFor visible multiple-choice questions, give the option letters first and brief reasons. If no question is visible, say so; do not invent one.\n'
         + (format === 'plain' ? 'Preferred code format: plain text, without Markdown fences.' : 'Preferred code format: Markdown fenced code with a language tag.')

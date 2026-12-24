@@ -52,6 +52,8 @@ export class DoubaoStreamingSTT extends DomesticStreamingSTT {
   // Definite utterances already emitted, by start_time (else text), so a repeated one is not a new sentence.
   private readonly finals = new Map<string, { id: string; text: string }>();
   constructor(private readonly key: string, private readonly options: DoubaoSttOptions = {}) { super(); }
+  /** Doubao revises the open sentence while it is spoken, but may leave it interim until the next one starts. */
+  confirmReceived(): Promise<void> | undefined { return this.roundTrip(); }
   protected connection(id: string) {
     const resource = this.options.resourceId === undefined ? 'volc.seedasr.sauc.duration' : this.options.resourceId;
     if (!this.key.trim() || !['volc.seedasr.sauc.duration', 'volc.seedasr.sauc.concurrent'].includes(resource)) {

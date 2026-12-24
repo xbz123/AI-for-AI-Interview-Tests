@@ -76,7 +76,7 @@ export interface SttSeal {
   pending?: boolean;
   done: Promise<'complete' | 'no-pending' | 'unknown' | 'failed'>;
 }
-export type FreezeReason = 'complete' | 'deadline' | 'failed' | 'absent';
+export type FreezeReason = 'complete' | 'quiet' | 'deadline' | 'failed' | 'absent';
 export interface FrozenSegment {
   key: string;
   channel: SttChannel;
@@ -145,6 +145,14 @@ export interface ManagedSttProvider extends EventEmitter {
    * channel) stay unknown. `channel` is the lane the provider serves.
    */
   seal?(cutoffAt: number, channel: SttChannel): SttSeal | undefined;
+  /**
+   * For a provider that revises interim text while words are being said: resolves once the service
+   * confirmed receiving everything sent so far, after every result it sent before that. Asked
+   * repeatedly while one action collects. An interviewer lane without a seal may then end once its
+   * text stops changing. Undefined, rejected or never resolved means unknown (connecting, unsent
+   * audio, a stalled network).
+   */
+  confirmReceived?(): Promise<void> | undefined;
   write(chunk: Buffer): void;
   setSampleRate?(rate: number): void;
   setAudioChannelCount?(count: number): void;
@@ -166,6 +174,11 @@ interface Binding<P> {
 export const RECEIPT_WINDOW_MS = 750;
 export const PENDING_TAIL_MS = 3000;
 export const SETTLED_TAIL_MS = 1000;
+/** An unsealed interviewer lane with confirmed audio ends after this long without a change of its text. */
+export const QUIET_TAIL_MS = 1000;
+/** How often such a lane checks its connection, and the slowest answer that still counts as no delay. */
+const CHECK_INTERVAL_MS = 250;
+const SLOW_ANSWER_MS = 300;
 const SNAPSHOT_WINDOW_MS = 180_000;
 /** An interim live at the mark and updated at most this long before it is speech just said, dictated without a later update. */
 const DICTATION_FRESH_INTERIM_MS = 5000;
@@ -364,8 +377,9 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
    * Collects both channels for one manual action without finishing provider tasks. Records first
    * seen by the cutoff (or produced from audio a seal scoped to it) are eligible; their revisions
    * are taken until the channel ends: pending or unknown channels wait at most 3 s and settled
-   * finals 1 s after the receipt window, scoped completion ends a channel early, and the generation
-   * deadline caps both. The result is copied once and never changes.
+   * finals 1 s after the receipt window, scoped completion ends a channel early, an interviewer
+   * channel whose connection keeps answering (confirmReceived) ends once its text has not changed
+   * for 1 s, and the generation deadline caps them all. The result is copied once and never changes.
    * Accepted trade-off: when a sealed request's last result takes 2.5 s or more and actions follow in
    * quick succession, the seal chain can outlast this wait and the round's dictation can be empty.
    */
@@ -425,7 +439,8 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
     const lanes = (['user', 'interviewer'] as const).map(channel => {
       const lane = { channel, scopes: new Set<string>(), pending: undefined as boolean | undefined,
         history: new Map<string, SegmentRecord[]>(), outcome: undefined as string | undefined,
-        earlyAt: Infinity, earlyReason: 'complete' as FreezeReason, closed: false };
+        earlyAt: Infinity, earlyReason: 'complete' as FreezeReason, closed: false,
+        confirm: undefined as (() => Promise<void> | undefined) | undefined, checkAt: Infinity, quietFrom: Infinity, changes: 0, changedAt: -Infinity };
       const provider = sessionId && !this.draining ? this.get(channel) : null;
       if (!provider) { lane.earlyAt = Math.min(Date.now(), maximumEnd); lane.earlyReason = 'absent'; return lane; }
       try {
@@ -436,6 +451,9 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
           if (channel === 'user') this.rememberEnded(seal.scopes, cutoffAt);
           seal.done.then(outcome => { if (!stopped) { lane.outcome = outcome; update(); } },
             () => { if (!stopped) { lane.outcome = 'failed'; update(); } });
+        } else if (channel === 'interviewer' && provider.confirmReceived) {
+          lane.confirm = () => provider.confirmReceived!();
+          lane.checkAt = Date.now();
         }
       } catch { lane.earlyAt = Math.min(Date.now(), maximumEnd); lane.earlyReason = 'failed'; }
       return lane;
@@ -443,6 +461,28 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
     type Lane = typeof lanes[number];
     const recordsAt = (lane: Lane, at: number) => [...lane.history.values()]
       .map(versions => versions.findLast(record => record.updatedAt <= at)).filter((record): record is SegmentRecord => !!record);
+    // When the lane may end for being quiet, if its connection still answers then. A lane without text stays unknown.
+    const quietDue = (lane: Lane) => lane.history.size
+      ? Math.max(stage1End, lane.quietFrom, lane.changedAt) + QUIET_TAIL_MS : Infinity;
+    // Checks the interviewer connection for as long as the lane is open. An answer follows every result
+    // sent before it, so the lane ends only on a prompt answer to a check made when it was due and with
+    // nothing new since: text still held by the network, or unread while the process was blocked, is
+    // taken first. A slow answer, or a check the blocked process made late, means such a delay just
+    // ended, and the quiet time starts again (one of about half a second can go unnoticed). No answer, or no connection to ask, leaves the lane to its usual tail.
+    const check = (lane: Lane) => {
+      const plannedAt = lane.checkAt, askedAt = Date.now(), due = quietDue(lane), changes = lane.changes;
+      lane.checkAt = Infinity;
+      let answer: Promise<void> | undefined;
+      try { answer = lane.confirm?.(); } catch { /* unknown */ }
+      answer?.then(() => {
+        if (stopped || lane.closed) return;
+        const now = Date.now();
+        if (lane.quietFrom === Infinity || now - plannedAt > SLOW_ANSWER_MS) lane.quietFrom = now;
+        else if (askedAt >= due && lane.changes === changes && now <= ending(lane)) { lane.earlyAt = now; lane.earlyReason = 'quiet'; }
+        lane.checkAt = Math.min(now + CHECK_INTERVAL_MS, Math.max(now, quietDue(lane)));
+        update();
+      }, () => {});
+    };
     const ending = (lane: Lane) => {
       const atReceipt = [...lane.history.values()].map(versions => versions.findLast(record => record.updatedAt <= stage1End) ?? versions[0]);
       const settled = receiptKnown && lane.pending === false && atReceipt.length > 0
@@ -511,6 +551,8 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
       }
       versions.push({ ...record, media: record.media && { ...record.media } });
       lane.history.set(record.key, versions);
+      lane.changes++;
+      lane.changedAt = Math.max(lane.changedAt, record.updatedAt);
     };
     const update = () => {
       if (stopped) return;
@@ -529,7 +571,8 @@ export class MeetingSttSession<P extends ManagedSttProvider = ManagedSttProvider
         settle(result);
         return;
       }
-      const due = Math.min(...lanes.map(ending).filter(end => end > now));
+      for (const lane of lanes) if (!lane.closed && lane.checkAt <= now) check(lane);
+      const due = Math.min(...lanes.map(ending).filter(end => end > now), ...lanes.filter(lane => !lane.closed).map(lane => lane.checkAt));
       clearTimeout(timer);
       timer = setTimeout(update, Math.max(0, due - now));
     };
