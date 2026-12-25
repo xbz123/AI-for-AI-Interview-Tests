@@ -1088,12 +1088,13 @@ export class OpenAIStreamingSTT extends EventEmitter {
         // Reset safety-net timer to prevent double-flush
         this._startRestTimer();
 
-        // Sealed batches go first; a too-short one is not empty, so it stays unknown and waits.
+        // Sealed batches go first. One too short to hold a word (at most 125 ms) joins the next upload,
+        // whose new scope is outside its seal, so the action that sealed it has nothing to wait for.
         let batch: RestBatch | undefined = this.restBatches.next();
         if (batch && batch.bytes < minBytes) {
             this.restChunks = [...batch.chunks, ...this.restChunks];
             this.restTotalBytes += batch.bytes;
-            this.restBatches.finish(batch, 'unknown', false);
+            this.restBatches.finish(batch, 'no-pending', false);
             return this._restFlushAndUpload();
         }
         if (!batch) {
