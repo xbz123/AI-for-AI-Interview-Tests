@@ -344,10 +344,11 @@ export class RestSTT extends EventEmitter {
         // Sealed batches go first; otherwise grab current buffer and reset
         let batch: RestBatch | undefined = this.batches.next();
         if (batch && batch.bytes < minBytes) {
-            // Too short to send alone: not empty, so its result stays unknown and the audio waits.
+            // Too short to hold a word (at most 125 ms). Its audio joins the next upload, whose new scope
+            // is outside this seal, so the action that sealed it has nothing to wait for.
             this.chunks = [...batch.chunks, ...this.chunks];
             this.totalBufferedBytes += batch.bytes;
-            this.batches.finish(batch, 'unknown', false);
+            this.batches.finish(batch, 'no-pending', false);
             return this.flushAndUpload();
         }
         if (!batch) {

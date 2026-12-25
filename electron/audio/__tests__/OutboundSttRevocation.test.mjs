@@ -198,11 +198,11 @@ for (const [name, args, flush, upload, chunks, bytes] of [
     stt.stop(false);
   });
 
-  test(`S42-03 ${name}: short is unknown, quiet is no-pending, errors fail visibly and stop prevents queued uploads`, async () => {
+  test(`S42-03 ${name}: short waits for the next upload and quiet is dropped, both no-pending, errors fail visibly and stop prevents queued uploads`, async () => {
     let { stt, uploads, errors } = setup();
     assert.equal(await stt.seal(Date.now()).done, 'no-pending', 'nothing received: fast empty');
     stt.write(Buffer.alloc(100, 1));
-    assert.equal(await stt.seal(Date.now()).done, 'unknown', 'a too-short batch is not empty');
+    assert.equal(await stt.seal(Date.now()).done, 'no-pending', 'no result of a too-short batch can reach this seal');
     assert.equal(stt[bytes], 100, 'its audio is kept for the next upload');
     stt.isSilent = stt._isSilent = () => true;
     stt.write(Buffer.alloc(8000, 1));
@@ -223,6 +223,35 @@ for (const [name, args, flush, upload, chunks, bytes] of [
     assert.equal(await queued.done, 'unknown');
     uploads[0].resolve(''); await settle();
     assert.equal(uploads.length, 1, 'stop prevents the queued upload');
+  });
+
+  test(`${name}: an answer clicked with under 4000 bytes left ends with the upload in flight, not at the 3 s cap`, async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: 1000 });
+    const { Class: MeetingSttSession } = subject('MeetingSttSession');
+    const { stt, uploads } = setup(), session = new MeetingSttSession({ onTranscript() {}, onError() {} });
+    t.after(() => stt.stop(false));
+    session.begin('meeting'); session.set('interviewer', stt);
+    const click = () => {
+      const collector = session.collect({ cutoffAt: Date.now(), deadline: Date.now() + 8000, signal: new AbortController().signal });
+      const state = {}; void collector.frozen.then(value => { state.frozen = value; });
+      collector.setStage1End(Date.now());
+      return state;
+    };
+    stt.write(Buffer.alloc(8000, 1)); void stt[flush]();
+    t.mock.timers.tick(20); stt.write(Buffer.alloc(3200, 2));
+    const first = click();
+    t.mock.timers.tick(400); await settle();
+    assert.equal(first.frozen, undefined, 'the question itself is still uploading');
+    uploads[0].resolve('the question'); await settle();
+    assert.deepEqual(Array.from(first.frozen?.channels.interviewer.segments ?? [], row => row.text), ['the question']);
+    assert.equal(first.frozen.channels.interviewer.reason, 'complete');
+
+    t.mock.timers.tick(20);
+    const second = click(); await settle();
+    assert.ok(second.frozen, 'nothing in flight: ends at once');
+    t.mock.timers.tick(20); stt.write(Buffer.alloc(8000, 3)); void stt[flush]();
+    assert.equal(uploads[1].wav.length, 44 + 11200, 'the short audio opens the next upload');
+    uploads[1].resolve('later words'); await settle();
   });
 
   test(`S42-03 ${name}: a delayed begin seals only pre-cut ingress, not audio already buffered after the click`, async t => {
