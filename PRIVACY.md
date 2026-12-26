@@ -88,6 +88,11 @@ provider, device, keychain and adversarial security acceptance are separate from
 synthetic tests and source inspection. See [SECURITY](SECURITY.md) for reports.
 
 Window protection and application disguise are not an assurance of invisibility
-or a substitute for consent. Receiver-side screen-sharing compatibility has not
-been verified for this repository. Mouse passthrough only changes interaction with
-the assistant window; it does not establish capture protection or process hiding.
+or a substitute for consent. Receiver-side whole-screen sharing has been tested
+on Windows 11 (x64, build 26200) with Zoom, Tencent Meeting, and Feishu, and on
+macOS with Chrome; on macOS, WeMeet has been tested and confirmed ineffective,
+newer ScreenCaptureKit-based apps can capture protected windows, and other
+combinations remain untested (see
+[README](README.md#screen-sharing-protection)). Mouse passthrough only changes
+interaction with the assistant window; it does not establish capture protection
+or process hiding.
