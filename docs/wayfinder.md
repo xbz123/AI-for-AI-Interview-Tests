@@ -2,13 +2,12 @@
 
 **Project outcome:** 在 AGPL 基线 `a786910e` 上交付符合 [产品 Spec](product.md) 的 Margin（macOS arm64 与 Windows x64），不引入后期上游内容。执行规则与门禁见 [PLAN](margin/PLAN.md)。
 
-**Current answer:** 只有一条主线 `main`，唯一公开仓库是 `xbz123/AI-for-AI-Interview-Tests`（私有备份见 [PLAN R15](margin/PLAN.md#测试包与发布)）。2026-12-26 已完成阶段 6、双平台核心与人工交互实测、练习模式彩排和国内代理签收（Win11 上 Zoom / 腾讯会议 / 飞书整屏共享实测通过；macOS 上 Chrome 浏览器共享实测通过，沿用原 Natively 保护说明并注明 WeMeet 实测无效与 ScreenCaptureKit 限制）。同日以继承版本 `2.7.0` 首次跑通双平台正式发布工作流后，用户决定改用 Margin 独立版本号 **`1.0.0`** 重发正式版。
+**Current answer:** 只有一条主线 `main`，唯一公开仓库是 `xbz123/AI-for-AI-Interview-Tests`（私有备份见 [PLAN R15](margin/PLAN.md#测试包与发布)）。2026-12-26 已完成阶段 6、双平台核心与人工交互实测、练习模式彩排和国内代理签收（Win11 上 Zoom / 腾讯会议 / 飞书整屏共享实测通过；macOS 上 Chrome 浏览器共享实测通过，沿用原 Natively 保护说明并注明 WeMeet 实测无效与 ScreenCaptureKit 限制），并基于 `4b801d16` 正式公开双平台未签名 **Margin 1.0.0**（`margin-v1.0.0-macos` 与 `margin-v1.0.0-windows`）；先前用于首次验证流程的 `2.7.0` 正式 Release 与标签已删除。
 
-**Current focus:** 分支 `agy/release-v1.0.0-prep` 将版本号改为 `1.0.0` 并同步签收记录与共享保护说明（且 `main` 已于 `5265b267` 合入 Help 页文案与 `Answer / Stop` 标签修复，CI `51914320818` 通过）。合回 `main` 并通过 `Margin gates` 与 `Windows compile` 后，按 R13 正式发布 `margin-v1.0.0-macos` 与 `margin-v1.0.0-windows`（并由用户决定是否删掉先前的 `2.7.0` Release）。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
+**Current focus:** **Margin 1.0.0** 双平台正式发布已完成，主线 `main` 保持干净。当前无进行中开发任务，下一步待用户从首发后排期中选择（优先候选：`ANSWER-CONTRACT` 转写失败/断线防误答上一题的方案 B，或按既定顺序推进 `REF-08` 等架构重构票）。test.10–test.30 见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)。
 
 ## Waiting
 
-- **Margin 1.0.0 正式发布** — 分支 `agy/release-v1.0.0-prep` 就绪；next：经用户授权合回 `main`、跑主线 `Margin gates` 与 `Windows compile`，再按 R13 先推 `margin-v1.0.0-macos` 后推 `margin-v1.0.0-windows`；resume：[PLAN R13](margin/PLAN.md#测试包与发布)。
 - **面试回答规则跨入口一致（首发后遗留）** — `e12f4c7f`（Groq / OpenAI REST 短尾段修复）已随 test.38 实测通过（Groq 短尾等待降至 210–273ms，豆包语音与笔试纯文本回归通过）。未处理项：2026-12-25 Codex 只读离线复现确认，Groq / OpenAI REST 429 与豆包断线/重连/麦克风 Stop 收尾断线均可能静默误用 U8 重复回答上一题；next：确认方案 B 规格细节、更新 [product.md](product.md) 并开分支实现；resume：[PLAN ANSWER-CONTRACT](margin/PLAN.md#未完成的-ticket)。
 - **架构审计与重构票** — REF-10 与 REF-09 第 1–3 批全部完成。现行首发后顺序：REF-08 → REF-12 → REF-13 → REF-11 → REF-05 → REF-01 → REF-07 → REF-03 → REF-02 → REF-04 → REF-06。12C 与 12 月审查其余各项见 [PLAN 未完成的 ticket](margin/PLAN.md#未完成的-ticket) 与[复审记录](margin/evidence/refactor-reaudit/audit.md#12-月审查复核)。
 
@@ -21,7 +20,7 @@
 
 ## Done (rolling)
 
+- **Margin 1.0.0 双平台正式发布**（2026-12-26，基于 `4b801d16`）：版本号切换为 `1.0.0` 并更新许可锁文件哈希，主线公开 CI `Margin gates`（`51935578308`）与 `Windows compile`（`51935581116`）通过后，按 [PLAN R13](margin/PLAN.md#测试包与发布) 依次正式公开 `margin-v1.0.0-macos`（运行 `51936938830`，Release `498312898`）与 `margin-v1.0.0-windows`（运行 `51959570749`，Release `498493499`）；随后删除先前用于首次验证流程的 `2.7.0` 正式 Release 与标签（[AG-62](margin/evidence/AG-62-RUNTIME/)、[预检证据](margin/evidence/test-release-preflight/README.md)）。
 - **阶段 6、双平台实机、练习模式与国内代理签收**（2026-12-26）：用户确认完成 Mac/Windows 实机验证、练习模式彩排及国内代理实测；Windows 11（build 26200）整屏共享下 Zoom、腾讯会议、飞书实测通过；macOS 上 Chrome 浏览器共享实测通过，同时记录 WeMeet 实测无效与 ScreenCaptureKit 限制（[阶段 6 清单](margin/STAGE6-CHECKLIST.md)、[Windows 清单](margin/WINDOWS-TEST-CHECKLIST.md)）。
 - **Help 页与快捷键标签对齐**（2026-12-26，合并提交 `5265b267`）：从 Help 回答模型移除 Groq，补 DeepSeek/兼容网关与阿里云/豆包转写说明，Recap 改 2 分钟，统一 `Answer / Stop`，公开 CI `Margin gates` 通过（`51914320818`）。
-- **Margin 2.7.0 首次正式发布工作流验证**（2026-12-26，基于 `e12f4c7f`）：按 [PLAN R13](margin/PLAN.md#测试包与发布) 跑通先 macOS（`51891216074`，经 `Margin gates` `51817561001`）后 Windows（`51897809988`，另经 `Windows compile` `51891215508`）正式身份打包、独立目录启动冒烟与公开发布（[AG-62](margin/evidence/AG-62-RUNTIME/)、[预检证据](margin/evidence/test-release-preflight/README.md)）；随后用户决定改用独立版本号 `1.0.0`。
 - 更早的完成记录（含 test.38 实测、REF-09c、网关“支持图片”默认开启等）见 [2026-11–12 归档](margin/archive/wayfinder-2026-12.md)、[更早归档](margin/archive/wayfinder-2026-11.md#done-rolling) 和[归档 PLAN](margin/archive/PLAN-2026-10.md)。
