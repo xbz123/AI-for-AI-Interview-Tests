@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Candidate notice inventory, not an actual app package or legal-compliance verdict. Native vendored dependencies and copyleft obligations require the documented package review.",
-  "packageLockSHA256": "1b8cb81300809bbdac328ea09b372dcc2936732f75de0c0dd314e28fde7a4fc9",
+  "packageLockSHA256": "ac001ff9531c3a4e83bfecd006ce07bfc429ba85e84d3031a35d1935e7201b49",
   "cargoLockSHA256": "6cad1864b56bf18bc9ba3d8ec263fcdb7f31862f0642c4094bf3f7a137dc2ad2",
   "sourceConfigSHA256": "066cf486622b2d420027747f564673c30f41b580c8eeb9a68bc8566be9193314",
   "electronVersion": "43.1.0",
