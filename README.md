@@ -128,13 +128,14 @@ speech continues the same sentence.
 ### Platform and sharing status
 
 All development happens on the single mainline `main`, where the macOS and
-Windows lines have already been merged; it is not a signed-off distributable
-release. macOS is the first release target and Windows follows. The default
-build identity is `temp`.
+Windows lines have already been merged; the `main` branch itself is active
+development, while formal unsigned releases are published per platform on the
+[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
+(starting with v2.7.0, macOS first and Windows second). The default local build
+identity is `temp`.
 The formal `Margin` identity (`io.github.xbz123.margin`) is built only in
 GitHub Actions; a package built there runs on users' machines with its own
-`Margin` data directory. No formal release has been published yet, and each
-release still needs its own approval.
+`Margin` data directory. Each formal release still needs its own approval.
 The separately approved `local` test identity uses `Natively Local` /
 `local.natively.desktop` and a fresh `Natively Local` data directory, not the
 legacy `natively-local` or `Margin` directory. On macOS arm64,
@@ -189,10 +190,11 @@ Cancellation cannot retract data already received by a provider. See
 Margin packages are **unsigned and not notarized**: there is no Apple Developer
 ID signature, no Apple notarization and no Windows code signature. Do not
 present them as signed. Your system will warn you the first time you open one.
-The packages currently offered on this repository's
+This repository's
 [Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
-are unsigned test pre-releases built with the `temp` identity; no formal
-Release has been published yet (what each kind carries is defined in PLAN
+offers both unsigned formal Releases built with the `Margin` identity and
+unsigned test pre-releases built with the `temp` identity (what each kind
+carries is defined in PLAN
 [R13 and R14](docs/margin/PLAN.md#测试包与发布)). Only bypass the warning for a
 package you downloaded from there.
 
