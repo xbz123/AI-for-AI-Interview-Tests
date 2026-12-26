@@ -98,11 +98,11 @@ flowchart LR
 
 1. **面试演示**（已实现）：`ScenarioStore`、`ScriptedSttProvider`、`ScriptedAnswerSource`、练习会话种类和界面标记，加上会议表的练习标记。验收：不配置任何 Key、不授予任何权限就能从开始会议走到会后回顾；所有面试控件可用；一整场演示出站请求为零；现有门禁全部通过。
 2. **笔试演示**（已实现）：剧本图片接入手动截图和自动捕获。验收：笔试和面试切换、自动捕获、代码输出格式在演示中可用，不截取用户屏幕。
-3. **彩排**（已实现）：用系统语音朗读面试官台词，其余用真实配置；开始前的费用提示和设备检查。验收：在一台真机上用真实服务走完全流程，记录服务、次数和费用（按 PLAN R7 逐次授权）。Windows 上两场真实服务彩排（test.26、test.27）通过；Mac 上还没用真实服务走过彩排，是否能收到面试官声音未确认。
+3. **彩排**（已实现）：用系统语音朗读面试官台词，其余用真实配置；开始前的费用提示和设备检查。验收：在一台真机上用真实服务走完全流程，记录服务、次数和费用（按 PLAN R7 逐次授权）。Windows（test.26、test.27）与 Mac 彩排均已由用户确认完成签收（2026-12-26）。
 4. **测试收拢**（不做）：原设想让回答回归测试改用剧本播放器，逐步删除只为测试存在的 `test-inject-transcript` 和 `MARGIN_DEV_*` 钩子；PLAN PRACTICE 已定第 4 步不做，这些钩子保留。
 
 ## 待决事项
 
 仅列会直接影响系统结构或交付形态的未决问题，详见[产品规格的 Open questions](product.md#open-questions)及[执行计划未完成的 ticket](margin/PLAN.md#未完成的-ticket)：
 
-- **AG-74（正式发布）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定），发布工作流已于 2026-12-26 首次运行并发布 Margin 2.7.0（先 macOS 后 Windows）；每次后续正式发布仍需用户逐次授权。正式发布 `.github/workflows/margin-release.yml` 与测试包 `.github/workflows/margin-test-release.yml` 共用两个脚本：`scripts/margin/release-preflight.mjs` 负责预检，`scripts/margin/release-publish.mjs` 负责交付。依赖方向单向：`release-publish.mjs` 导入 `release-preflight.mjs`，反之不行。完整流程见 [PLAN R13](margin/PLAN.md#测试包与发布)。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。
+- **AG-74（正式发布）**：正式 Release 发在本仓库 `xbz123/AI-for-AI-Interview-Tests`（已定），发布工作流已于 2026-12-26 首次运行并发布 Margin 2.7.0（先 macOS 后 Windows），随后用户决定改用 Margin 独立版本号 `1.0.0`；每次后续正式发布仍需用户逐次授权。正式发布 `.github/workflows/margin-release.yml` 与测试包 `.github/workflows/margin-test-release.yml` 共用两个脚本：`scripts/margin/release-preflight.mjs` 负责预检，`scripts/margin/release-publish.mjs` 负责交付。依赖方向单向：`release-publish.mjs` 导入 `release-preflight.mjs`，反之不行。完整流程见 [PLAN R13](margin/PLAN.md#测试包与发布)。首发不签名（D6 已定），正式身份只在 CI 构建、可在用户电脑上运行（AG-62 已关闭）。

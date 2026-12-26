@@ -131,7 +131,8 @@ All development happens on the single mainline `main`, where the macOS and
 Windows lines have already been merged; the `main` branch itself is active
 development, while formal unsigned releases are published per platform on the
 [Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
-(starting with v2.7.0, macOS first and Windows second). The default local build
+(macOS first and Windows second; Margin uses independent `1.0.0` versioning
+instead of inheriting upstream Natively's `2.7.0`). The default local build
 identity is `temp`.
 The formal `Margin` identity (`io.github.xbz123.margin`) is built only in
 GitHub Actions; a package built there runs on users' machines with its own
@@ -148,12 +149,30 @@ on a single Windows 11 machine (Windows 11 Enterprise x64, build 26200).
 Windows 10 has not been tested, and no minimum Windows version or build is
 verified or promised.
 
-**No real screen-sharing application/OS-version combination has been verified
-for this repository.** In particular, whole-screen sharing through Chrome, Zoom,
-Tencent Meeting and Feishu still needs receiver-side testing. A protection switch
-or successful API call is not proof of invisibility, and a black replacement
-rectangle is not an acceptable result. Verified combinations will be recorded
-here with OS version, application version, sharing mode and observed result.
+**Screen-sharing protection status.** A protection switch or successful API call
+is not by itself proof of invisibility, and a black replacement rectangle is not
+an acceptable result:
+
+- **Windows 11 (x64, build 26200).** Whole-screen sharing has been verified on
+  Windows 11 with **Zoom**, **Tencent Meeting**, and **Feishu**; the assistant
+  window was not visible to the receiver and no black rectangle appeared.
+  Windows 10 has not been tested.
+- **macOS (Apple Silicon).** Margin retains the same window-protection
+  implementation inherited from Natively (`setContentProtection` /
+  `NSWindowSharingNone` with non-activating panels, intended to hide windows
+  from screen capture where supported by macOS and the sharing application).
+  - **Chrome (macOS):** Whole-screen sharing in Chrome has been verified with no
+    issue (the assistant window was not visible to the receiver and no black
+    rectangle appeared).
+  - **Known limitations on macOS:**
+    - **WeMeet** on macOS has been tested and confirmed **ineffective** (window
+      protection does not hide the window in WeMeet on macOS).
+    - **ScreenCaptureKit limitation:** On newer macOS versions, screen-sharing
+      and capture applications built on Apple's ScreenCaptureKit can capture
+      windows even when `NSWindowSharingNone` / `setContentProtection` is set,
+      so invisibility on macOS cannot be guaranteed across sharing applications
+      or macOS versions. Other macOS sharing applications have not been
+      separately receiver-tested on this repository's builds.
 
 **Quitting on Windows while window protection is on.** Closing the launcher
 (the title-bar button or `Alt+F4`) only hides it; the app keeps running. With
