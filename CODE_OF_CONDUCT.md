@@ -59,8 +59,10 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-evinjohnignatious@gmail.com.
+reported primarily through this repository's
+[GitHub Issues](https://github.com/xbz123/AI-for-AI-Interview-Tests/issues)
+(please avoid posting sensitive personal details in a public issue; you may
+open a non-sensitive issue to request a private channel first).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

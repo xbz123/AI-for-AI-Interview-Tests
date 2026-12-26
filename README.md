@@ -1,272 +1,190 @@
+<div align="center">
+
+<img src="assets/icons/png/icon_128x128.png" width="88" height="88" alt="Margin" />
+
 # Margin
 
-Margin is a desktop meeting assistant derived from the documented AGPLv3 Natively
-baseline. It uses your configured providers for answers and transcription; it is
-not a hosted service operated by this repository. The exact upstream baseline and
-source boundaries are recorded in [BASELINE](docs/margin/BASELINE.md) and
-[PROVENANCE](docs/margin/PROVENANCE.md).
+**Open-source, bring-your-own-key desktop assistant for software engineering interviews & written coding exams.**
 
-The [product spec](docs/product.md) owns current expectations; the
-[plan](docs/margin/PLAN.md) owns execution and acceptance records, and
-[Wayfinder](docs/wayfinder.md) records current progress. Expectations are not
-claims that implementation or real-world acceptance is complete.
+No subscription · No managed backend · No telemetry · macOS (Apple Silicon) & Windows (x64)
 
-## Current implementation
+**English** | [简体中文](README.zh-CN.md)
 
-### Intended interview scope
+[Download v1.0.0 (macOS)](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases/tag/margin-v1.0.0-macos) ·
+[Download v1.0.0 (Windows)](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases/tag/margin-v1.0.0-windows) ·
+[All Releases](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases) ·
+[5-Min Overview (中文)](docs/overview.md)
 
-Interview mode is intended only for **software engineering interviews**:
-technical fundamentals, project and behavioral questions, system design,
-coding and debugging. Its concise English system instructions do not require
-English answers; the configured answer language and explicit user requests
-still apply. It does not add sales, negotiation or general-meeting guidance.
-Written-question practice remains a separate mode.
+</div>
 
-面试模式仅用于软件开发工程师面试，包括基础知识、项目与行为问题、系统设计、
-编程和调试。英文系统提示词不限制回答语言；不附加销售、谈判或通用会议规则。
-笔试练习仍是独立模式。
+---
 
-For coding questions in interview mode (typed, spoken or in a screenshot,
-including simple warm-up questions), the default answer is complete, runnable
-**Python 3** code first, not pseudocode. To prefer another language or form
-(for example Java, or only the approach), open **Settings → Context & Skills**,
-and under **Prompt Skills and additional instructions** set **Scenario** to
-**Interview**, write the preference in **Additional instructions**, then
-**Save**. Additional instructions are appended to the default instructions;
-they do not replace them.
+**Margin** (published in this repository, `AI-for-AI-Interview-Tests`) is a desktop assistant built on the documented AGPL-3.0 Natively baseline for two focused workflows: **written-question practice** and **real-time software engineering interview assistance**. You bring your own LLM and speech-to-text API keys; Margin talks directly to the providers you configure and stores your settings, encrypted credentials, and meeting logs locally.
 
-面试模式中的编程题（打字、语音或截图里的，包括简单的热身题）默认先给完整、可运行的
-**Python 3** 代码，而不是伪代码。想要别的语言或形式（例如 Java、只要思路），打开
-**设置 → 上下文与技能**，在 **提示词 Skills 与附加指令** 中把 **场景** 选为 **面试**，
-在 **附加指令** 里写明偏好后 **保存**。附加指令追加在默认提示词之后，不会替换默认提示词。
+> **New here?** You can try the full interview workflow in 10 seconds with **Practice → Demo** — no API keys and zero network requests required.
 
-### Features
+## Highlights
 
-- Written-question practice and manual real-time meeting assistance, using text,
-  screenshots, microphone speech and system-audio transcription.
-- Timed screenshots in written-exam mode: when you turn on auto-capture, Margin
-  takes a screenshot at a fixed interval (20 s by default, 5-300 s) during a
-  written-exam session and answers it. It stays off until you enable it.
-- Practice mode: **Demo** plays a built-in script with no configuration and no
-  outbound requests; **Rehearsal** has Margin act as the interviewer while using
-  your real configuration, so you can check devices and services before a real
-  interview.
-- Separate **What to answer**, **Answer / Stop** and text-send entry points;
-  Clarify, Recap and Follow Up Question remain available (Brainstorm was
-  removed). Stop finishes the current dictation for sending, not the meeting;
-  ending a meeting is separate.
-  - **What to answer** takes the interviewer's most recent words as the question,
-    including a sentence still being spoken, and shows them above the answer.
-  - **Answer / Stop** takes what you say into the microphone between the two
-    presses as the question. A sentence you had already begun when you pressed
-    Answer is included whole; a sentence that had been idle for more than five
-    seconds is not. If you say nothing and the interviewer spoke between fifteen
-    seconds before Answer and Stop, Stop answers the interviewer's words instead
-    of reporting that no speech was detected.
-  - Pressing Answer or Stop again starts a new question and replaces the previous
-    round, including an answer that is still streaming.
-- Streamed answers, configurable deadlines and a retry of the current failed
-  question. Retry retains the original input/context but uses current model and
-  credential settings. Partial output stays separate from the retry answer;
-  starting another question releases the old retry snapshot.
-- OpenAI Chat/Responses, Anthropic Messages and Gemini answer protocols, including
-  configured compatible endpoints. Cloud STT choices are **OpenAI, Soniox, Groq,
-  Alibaba Cloud Bailian and Doubao**. There is no automatic answering or Judge.
-- Full-text Local Context and prompt-only Skills configured before use. Context
-  imports accept UTF-8 `.md`, `.markdown` and `.txt`, not PDF/DOCX. Skills append
-  instructions; they do not run tools or scripts.
-- Local meeting transcript and answer-usage records, with list/detail/copy. No
-  automatic post-meeting summary, generated title or unfinished-meeting recovery.
-- Network proxy settings: follow the system proxy (default), set an HTTP,
-  HTTPS or SOCKS5 proxy manually, or use none. Local and private addresses and some
-  services always connect directly; see the product spec for details.
-- English/Simplified Chinese interface, independent recognition/answer language
-  settings, configurable shortcuts, window protection, mouse passthrough and
-  application disguise. Disguise does not hide a process from other software.
-- Recognition and answer languages are Auto (Chinese & English), English or
-  Chinese. A value saved by an older build is read as English (any English
-  accent) or Auto (any other removed language); the settings file is not rewritten.
+- **Bring Your Own Key (BYOK), zero subscription, zero telemetry** — No hosted account, no cloud sync, no hidden proxy, and no automatic updater. Unconfigured providers never receive data.
+- **Purpose-built for software engineering interviews** — Dual-channel live transcription (microphone + system audio) with explicit manual triggers (**What to answer**, **Answer / Stop**, typed input, plus **Clarify**, **Recap**, **Follow Up**, and **Get Code Hint**). Coding questions default to complete, runnable **Python 3** code first (customizable in Settings).
+- **Dedicated Written Exam mode** — Full-screen or selective region screenshots, optional timed auto-capture (20 s default, 5–300 s), complete submittable ACM / LeetCode code, and plain-text math formatting when Markdown rendering is turned off.
+- **Broad global & China provider support** — Supports **OpenAI (Chat & Responses)**, **Anthropic**, **Gemini**, **DeepSeek**, and custom compatible gateways for answers; **Doubao**, **Alibaba Cloud Bailian**, **Groq**, **OpenAI**, and **Soniox** for speech-to-text, with built-in HTTP/HTTPS/SOCKS5/system proxy settings and automatic direct routing for domestic services and local addresses.
+- **Built-in Practice Mode** — **Demo** plays a built-in script offline with zero setup; **Rehearsal** has Margin play the interviewer using your real microphone, audio, and provider configuration so you can test everything before a real interview.
+- **Honest privacy & window-protection boundaries** — Granular outbound data-scope toggles (transcript, screenshots, history), local Markdown/text context & prompt-only Skills, and clearly documented real-device sharing results without exaggerated "100% undetectable" claims.
 
-### Configure before use
+## Quick Start
 
-Choose an answer provider/model in **Settings → AI Providers** and save its
-configuration. Choose a speech provider and input devices under **Audio** when
-using voice. For Bailian, Workspace ID is optional: blank selects the configured
-generic Beijing endpoint; a supplied ID selects the dedicated workspace endpoint.
-For Doubao, select the hourly or concurrent resource matching your account; the
-application does not guess or silently switch billing resources.
+### 1. Download Margin 1.0.0
 
-Grant only the microphone/screen permissions needed for the workflow. Add optional
-context and Skills under **Context & Skills**. Adding Local Context means it can
-be sent in full to the chosen answer provider; review sensitive text first.
-Configuration indicators do not prove account access, image support, device
-operation or service connectivity. Connection tests are explicit user actions
-and can send synthetic input to a provider; they are not automatic setup checks.
+- **macOS (Apple Silicon / arm64):** Download `.dmg` or `.zip` from [Margin 1.0.0 (macOS)](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases/tag/margin-v1.0.0-macos).
+- **Windows (x64):** Download `Margin-1.0.0-windows-x64-setup.exe` from [Margin 1.0.0 (Windows)](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases/tag/margin-v1.0.0-windows).
 
-Primary and backup models are selected together. Reasoning is set once as
-**Default reasoning** next to the primary model and can be changed per meeting in
-the overlay (**Reasoning for this meeting**). Gateway options describe protocol fields, not
-verified server support, and rejected settings are not silently downgraded.
-Context-window figures are reference information only; custom gateways allow an
-optional note. Requests are not rejected by a local model-capacity estimate, while
-privacy, withdrawal, attachment and memory limits still apply. A provider may
-reject an oversized request.
+> Release builds are **unsigned and not notarized**. On first launch, macOS Gatekeeper or Windows SmartScreen will show a warning — see [Unsigned packages](#unsigned-packages) below for step-by-step instructions.
 
-Default budgets are 10 seconds to the first **visible answer text** and 60 seconds
-overall for interview answers; written answers have a 180-second total budget
-without the interview first-text limit. These values are configurable deadlines,
-not measured speed or accuracy guarantees. Timing begins with the action, Stop
-or text submission and includes speech tail collection where applicable. Speech
-actions collect both channels within the bounded window. With Doubao or Alibaba
-Cloud Bailian, each action ends the microphone channel's current request and
-continues on a new one; the system-audio channel keeps its connection. Late
-revisions may update the transcript, not an answer already sent. With Doubao, a
-sentence followed by silence is finalized only when speech resumes or the request
-ends, so words spoken just before Answer can join the next question when new
-speech continues the same sentence.
+### 2. Try Demo or Configure Your Providers
 
-### Platform and sharing status
+- **Try offline first:** Open Margin and start **Practice → Demo** to walk through a full session with zero setup.
+- **Configure real services:**
+  1. Open **Settings → AI Providers**, choose a primary model (and optional backup model), save your API key, and run **Test**.
+  2. Open **Settings → Audio**, choose a cloud speech-to-text provider and input devices, and save your credentials.
+  3. *(Optional)* Open **Settings → Context & Skills** to import UTF-8 `.md`/`.txt` background notes (e.g. resume/project notes) or customize interview/written-exam instructions.
+  4. *(Optional)* Open **Settings → Network & Proxy** if your LLM or STT endpoint needs a proxy (follows system proxy by default).
 
-All development happens on the single mainline `main`, where the macOS and
-Windows lines have already been merged; the `main` branch itself is active
-development, while formal unsigned releases are published per platform on the
-[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
-(macOS first and Windows second; Margin uses independent `1.0.0` versioning
-instead of inheriting upstream Natively's `2.7.0`). The default local build
-identity is `temp`.
-The formal `Margin` identity (`io.github.xbz123.margin`) is built only in
-GitHub Actions; a package built there runs on users' machines with its own
-`Margin` data directory. Each formal release still needs its own approval.
-The separately approved `local` test identity uses `Natively Local` /
-`local.natively.desktop` and a fresh `Natively Local` data directory, not the
-legacy `natively-local` or `Margin` directory. On macOS arm64,
-`MARGIN_APP_VARIANT=local node scripts/build-local.cjs` packages committed source
-using existing verified native binaries without rebuilding them. It does not
-install, migrate data or publish the package automatically.
+### 3. Essential Shortcuts
 
-**Windows versions.** Windows support is x64 only. The project has been tested
-on a single Windows 11 machine (Windows 11 Enterprise x64, build 26200).
-Windows 10 has not been tested, and no minimum Windows version or build is
-verified or promised.
+All global shortcuts can be customized in **Settings → Shortcuts** (`Cmd` on macOS, `Ctrl` on Windows):
 
-**Screen-sharing protection status.** A protection switch or successful API call
-is not by itself proof of invisibility, and a black replacement rectangle is not
-an acceptable result:
+| Shortcut | Action |
+| --- | --- |
+| `Cmd/Ctrl + B` | Show / hide window |
+| `Cmd/Ctrl + Shift + B` | Toggle mouse passthrough |
+| `Cmd/Ctrl + 1` | **What to Answer** (answer the interviewer's latest question) |
+| `Cmd/Ctrl + 2` / `3` / `4` | **Clarify** / **Recap** (last 2 min) / **Follow Up** |
+| `Cmd/Ctrl + 5` | **Answer / Stop** (start / finish microphone dictation) |
+| `Cmd/Ctrl + 6` | **Get Code Hint** |
+| `Cmd/Ctrl + H` / `Shift + H` | Full-screen / selective screenshot |
+| `Cmd/Ctrl + Enter` / `Shift + Enter` | Send screenshots / capture screen & ask AI |
+| `Cmd/Ctrl + Shift + Space` | Focus stealth input box |
+| `Cmd/Ctrl + R` | Cancel current answer generation |
+| `Cmd/Ctrl + ↑/↓` · `Alt + ←/→` | Scroll answer vertically / scroll code block horizontally |
+| `Cmd/Ctrl + Shift + Arrows` | Move window |
 
-- **Windows 11 (x64, build 26200).** Whole-screen sharing has been verified on
-  Windows 11 with **Zoom**, **Tencent Meeting**, and **Feishu**; the assistant
-  window was not visible to the receiver and no black rectangle appeared.
-  Windows 10 has not been tested.
-- **macOS (Apple Silicon).** Margin retains the same window-protection
-  implementation inherited from Natively (`setContentProtection` /
-  `NSWindowSharingNone` with non-activating panels, intended to hide windows
-  from screen capture where supported by macOS and the sharing application).
-  - **Chrome (macOS):** Whole-screen sharing in Chrome has been verified with no
-    issue (the assistant window was not visible to the receiver and no black
-    rectangle appeared).
-  - **Known limitations on macOS:**
-    - **WeMeet** on macOS has been tested and confirmed **ineffective** (window
-      protection does not hide the window in WeMeet on macOS).
-    - **ScreenCaptureKit limitation:** On newer macOS versions, screen-sharing
-      and capture applications built on Apple's ScreenCaptureKit can capture
-      windows even when `NSWindowSharingNone` / `setContentProtection` is set,
-      so invisibility on macOS cannot be guaranteed across sharing applications
-      or macOS versions. Other macOS sharing applications have not been
-      separately receiver-tested on this repository's builds.
+## Supported Providers & Protocols
 
-**Quitting on Windows while window protection is on.** Closing the launcher
-(the title-bar button or `Alt+F4`) only hides it; the app keeps running. With
-protection on there is no tray icon and, once the launcher is hidden, no taskbar
-button either, so the only in-app way to quit is **Settings → Quit**. To reach
-it, bring the window back with the show/hide shortcut (`Ctrl+B` by default) or
-by starting the app again, click the window once to focus it, then open
-Settings. During a meeting, end the meeting first to return to the launcher.
-With protection off, the tray menu also offers Quit. There is no quit shortcut,
-and Windows shutdown or sign-out is not handled: end the meeting before
-shutting down, or its record may be lost.
+| Category | Supported Options | Notes |
+| --- | --- | --- |
+| **Answer Providers** | **Gemini**, **OpenAI** (Chat & Responses), **Anthropic**, **DeepSeek**, custom compatible gateways | Primary + backup model selection; per-meeting reasoning level; Groq is not an answer provider |
+| **Speech-to-Text (STT)** | **Doubao**, **Alibaba Cloud Bailian**, **Groq**, **OpenAI**, **Soniox** | Dual-channel capture (mic + system audio); Bailian Workspace ID optional; Doubao supports hourly/concurrent resources |
+| **Network & Proxy** | System proxy (default), manual HTTP / HTTPS / SOCKS5, or Direct | Local/private IPs, Bailian, Doubao STT, and DeepSeek always connect directly |
+| **Context & Skills** | UTF-8 `.md` / `.markdown` / `.txt` Local Context; prompt-only Skills & Additional Instructions | No PDF/DOCX import; Skills append prompt text only and never execute tools/scripts |
+| **Interface & Languages** | English & Simplified Chinese UI; recognition & answer language: Auto (ZH & EN), English, or Chinese | Explicit language requests in the conversation take priority |
 
-**An interview answer needs the overlay to draw.** In interview mode the
-first-token deadline (10 s by default) stops only when the overlay has actually
-drawn the first answer text. If the overlay draws no frame until the deadline,
-for example because the screen is locked or the display sleeps right after
-asking, or because macOS stops drawing a hidden or fully covered overlay, the
-answer fails with `timeout:first-token` even when the model replied in time. The
-text received so far stays as partial output and Retry is offered. Keep the
-overlay on screen until the first answer text appears. When macOS stops drawing
-a window has not been measured on real hardware; CI virtual machines keep
-drawing in every one of these states.
+## Platform Support & Screen-Sharing Protection
 
-Tests use synthetic data and loopback transports. Local/macOS CI checks do not
-establish real-device, real-provider, Windows/Linux, keychain or adversarial
-security acceptance. This repository has no local model downloads, managed API,
-paid activation, telemetry or automatic updater. Scope settings remain enforced
-at the covered outbound boundary; remote Markdown images are not loaded.
-Cancellation cannot retract data already received by a provider. See
-[PRIVACY](PRIVACY.md) and [OUTBOUND](docs/margin/OUTBOUND.md) for precise boundaries.
+### Platform support
 
-#### Unsigned packages
+| Platform | Status | Notes |
+| --- | --- | --- |
+| **macOS (Apple Silicon / arm64)** | Formal release (`v1.0.0`) | Unsigned & not notarized (ad hoc only); Intel Macs are not targeted by release builds |
+| **Windows 11 (x64)** | Formal release (`v1.0.0`) | Tested on Windows 11 Enterprise x64 (build 26200); unsigned NSIS installer |
+| **Windows 10 (x64)** | Untested | Not verified; no minimum Windows build is promised |
+| **Linux** | Not packaged | No formal release package |
 
-Margin packages are **unsigned and not notarized**: there is no Apple Developer
-ID signature, no Apple notarization and no Windows code signature. Do not
-present them as signed. Your system will warn you the first time you open one.
-This repository's
-[Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases)
-offers both unsigned formal Releases built with the `Margin` identity and
-unsigned test pre-releases built with the `temp` identity (what each kind
-carries is defined in PLAN
-[R13 and R14](docs/margin/PLAN.md#测试包与发布)). Only bypass the warning for a
-package you downloaded from there.
+### Screen-sharing protection
 
-- **macOS (Apple Silicon).** Gatekeeper refuses to open the app on the first
-  attempt and says that Apple cannot verify it; the exact wording depends on the
-  macOS version. Close that dialog, open **System Settings → Privacy &
-  Security**, scroll to the security section, click **Open Anyway** next to the
-  message about Margin, and confirm (macOS may ask for your login password).
-  Recent macOS versions no longer let Control-click → **Open** bypass this
-  check. Advanced alternative, after moving the app to Applications: run
-  `xattr -dr com.apple.quarantine /Applications/Margin.app` in Terminal, which
-  removes the download quarantine flag so Gatekeeper no longer checks the app.
-- **Windows x64.** Microsoft Defender SmartScreen shows "Windows protected your
-  PC" when you run the installer. Click **More info**, check the file name, then
-  click **Run anyway**.
+A toggle state or OS API call is not proof of invisibility, and a black replacement box is not an acceptable result. Current real-device findings:
 
-## Development and checks
+| Platform | Sharing App | Mode | Result | Notes |
+| --- | --- | --- | --- | --- |
+| **Windows 11 (build 26200)** | **Zoom** | Whole screen | **Verified** | Invisible to receiver, no black rectangle |
+| **Windows 11 (build 26200)** | **Tencent Meeting** | Whole screen | **Verified** | Invisible to receiver, no black rectangle |
+| **Windows 11 (build 26200)** | **Feishu** | Whole screen | **Verified** | Invisible to receiver, no black rectangle |
+| **macOS (Apple Silicon)** | **Chrome** | Whole screen | **Verified** | Invisible to receiver, no black rectangle |
+| **macOS (Apple Silicon)** | **WeMeet** | Whole screen | **Ineffective** | Tested and confirmed visible on macOS |
+| **macOS (Apple Silicon)** | Other apps / newer macOS | — | **Limited / Untested** | Retains Natively's `setContentProtection` / `NSWindowSharingNone` panel implementation, but Apple's **ScreenCaptureKit** can capture protected windows; other apps are not separately receiver-tested |
 
-The source includes Node/Electron, React/TypeScript and a Rust native module.
-Use the exact versions in `package-lock.json` and `native-module/Cargo.lock`.
-Install dependencies without package lifecycle scripts. Clean installation and
-native builds are separate checks, not consequences of a successful JS build.
+> **Application disguise** changes window/icon appearance only and does **not** hide the process from OS monitors or other software. **Mouse passthrough** only changes pointer interaction.
+
+## Unsigned packages
+
+Margin packages are **unsigned and not notarized**: there is no Apple Developer ID signature, no Apple notarization, and no Windows code signature. Do not present them as signed. Your OS will warn you the first time you open a package. Only bypass the warning for a package downloaded directly from this repository's [Releases page](https://github.com/xbz123/AI-for-AI-Interview-Tests/releases) (which hosts both unsigned formal `Margin` releases and unsigned `temp` test pre-releases; see [PLAN R13 & R14](docs/margin/PLAN.md#测试包与发布)).
+
+- **macOS (Apple Silicon):**
+  1. Drag `Margin.app` to `/Applications` and attempt to open it. Gatekeeper will refuse and show a warning.
+  2. Close the dialog, open **System Settings → Privacy & Security**, scroll to the Security section, click **Open Anyway** next to Margin, and confirm (macOS may ask for your login password). Recent macOS versions no longer allow Control-click → Open to bypass this check.
+  3. *Terminal alternative* (after moving the app to `/Applications`):
+     ```sh
+     xattr -dr com.apple.quarantine /Applications/Margin.app
+     ```
+- **Windows (x64):**
+  1. Run `Margin-1.0.0-windows-x64-setup.exe`. Microsoft Defender SmartScreen shows **"Windows protected your PC"**.
+  2. Click **More info**, verify the file name, and click **Run anyway**.
+
+## Usage Notes & Boundaries
+
+<details>
+<summary><strong>Interview scope & customizing coding language</strong></summary>
+
+- Interview mode is tailored specifically for **software engineering interviews** (fundamentals, projects/behavioral, system design, coding, and debugging). It does not add sales, negotiation, or general-meeting coaching.
+- Coding questions in interview mode (typed, spoken, or screenshot — including warm-up questions) default to complete, runnable **Python 3** code first, not pseudocode.
+- To prefer another language or format (e.g., Java, or approach-only), open **Settings → Context & Skills**, set **Scenario** to **Interview** under **Prompt Skills and additional instructions**, enter your preference in **Additional instructions**, and click **Save** (appended to default instructions).
+
+</details>
+
+<details>
+<summary><strong>How answer triggers, speech tail collection, budgets, and retries work</strong></summary>
+
+- **What to answer** answers the interviewer's most recent words (including an in-progress sentence) and displays them above the answer.
+- **Answer / Stop** captures what you dictate between the two presses (including a sentence already started when pressing Answer unless idle > 5 s). If you stay silent and the interviewer spoke between 15 s before Answer and Stop, Stop answers the interviewer's words instead of reporting no speech. Pressing Answer or Stop again starts a new round and replaces any streaming answer.
+- **No automatic answering or Judge:** Answers are always manually triggered (except optional timed screenshots in Written Exam mode, which is off by default).
+- **Budgets & Retry:** Defaults are 10 s to first visible answer text and 60 s total for interview mode, and 180 s total for written-exam mode (configurable deadlines, not speed guarantees). Retry keeps the original input/context while using your current model/credential settings.
+- **Overlay visibility on first token:** In interview mode, the first-token timer stops only when the overlay actually draws the first answer text. Locking the screen or completely hiding/covering the overlay right after asking can cause `timeout:first-token` even if the model replied in time; keep the overlay visible until text starts streaming.
+- **STT specifics:** With Doubao or Bailian, each speech action finalizes the mic request and starts a fresh one while keeping system audio connected. With Doubao, a sentence followed by silence finalizes when speech resumes or the request ends. Connection tests are explicit user actions and send synthetic input.
+- **Local records:** Meetings store transcripts and AI usage records locally with list/detail/copy and PDF export. There is no automatic post-meeting summary, generated title, or cross-restart recovery.
+
+</details>
+
+<details>
+<summary><strong>Quitting on Windows while window protection is enabled</strong></summary>
+
+Closing the launcher (title-bar `×` or `Alt+F4`) only hides it. With window protection enabled on Windows, there is no tray icon and, once hidden, no taskbar button. To quit:
+1. Bring the window back with `Ctrl+B` (default) or by launching Margin again.
+2. Click the window once to focus it, then open **Settings → Quit** (end any active meeting first to return to the launcher).
+
+With window protection off, the tray menu also includes **Quit**. End any active meeting before shutting down or signing out of Windows so the meeting record is saved.
+
+</details>
+
+- **What Margin intentionally does NOT include:** Local model downloads, managed API, paid activation, telemetry, automatic updates, web search, OCR, local STT, or automatic interview answering. See [Product Spec (Non-goals)](docs/product.md#non-goals).
+- **Privacy & security boundaries:** Local Context is sent in full with answer requests when added; review sensitive text first. Remote Markdown images are not loaded; cancellation cannot retract data already sent to a provider. Full details in [PRIVACY.md](PRIVACY.md), [OUTBOUND.md](docs/margin/OUTBOUND.md), and [SECURITY.md](SECURITY.md).
+
+## Development & Documentation
+
+All development happens on the single mainline `main`. The default local build identity is `temp`; the formal `Margin` identity (`io.github.xbz123.margin`) is built only in GitHub Actions so local dev builds never touch a user's `Margin` data directory (see [PLAN R10 / R13 / R14](docs/margin/PLAN.md#执行规则)).
+
+The source uses Node/Electron, React/TypeScript, and a Rust native module. Install locked dependencies without lifecycle scripts:
 
 ```sh
 npm ci --ignore-scripts
 node scripts/build-electron.js
 npx vite build
-# Before the Electron regression suite: install the Electron binary and build
-# native dependencies (not done by --ignore-scripts).
+# Install the Electron binary and build native modules once before running Electron tests:
 npm run setup:native
 node scripts/margin/isolation/run-node.mjs --allow-exec Electron \
   --test --test-timeout=180000 tests/margin/answer-regression.test.mjs
 ```
 
-The example test uses a temporary profile, mock keychain, fake credentials and
-synthetic screenshots. The isolation guard blocks real provider traffic and
-device access. Native rebuilds require the appropriate toolchain; on macOS some
-dependencies require full Xcode, not only CommandLineTools. Do not launch an
-unverified build against a personal profile. Packaging and inspection use
-separate development and release identities; configuration alone does not prove
-that a distributable artifact passed review. See [CONTRIBUTING](CONTRIBUTING.md).
+Automated tests run under the isolation guard with a temporary profile, mock keychain, fake credentials, synthetic screenshots, and loopback transports. On macOS, native rebuilds may require full Xcode rather than CommandLineTools alone.
 
-## License and notices
+- **Product specification:** [docs/product.md](docs/product.md)
+- **5-minute overview (中文):** [docs/overview.md](docs/overview.md)
+- **Architecture:** [docs/architecture.md](docs/architecture.md)
+- **Execution plan & gates:** [docs/margin/PLAN.md](docs/margin/PLAN.md)
+- **Current status:** [docs/wayfinder.md](docs/wayfinder.md)
+- **Contributing guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The application source is **AGPL-3.0-only**; the full text is in [LICENSE](LICENSE).
-Preserve copyright and license notices. Distribution of modified copies and
-remote interaction with a modified program have the source availability
-requirements specified in the AGPL; this description does not replace its terms.
+## License & Provenance
 
-[NOTICE](NOTICE) records Natively provenance, free-cluely attribution and changes.
-Third-party code, fonts and icons retain their own licenses. [licenses](licenses/README.md)
-contains original texts and a versioned candidate inventory. Large Electron/
-Chromium notices are copied from the fixed distribution during packaging and
-hash-checked in Resources. Candidate coverage is not an actual-package or legal
-verdict: unresolved texts, native vendored notices and copyleft corresponding-
-source/relinking obligations must be closed before distribution.
+Application source code is licensed under **AGPL-3.0-only**; see [LICENSE](LICENSE). Distribution of modified copies and remote network interaction with a modified version carry the corresponding-source obligations defined in the AGPL.
+
+Margin derives from the documented AGPLv3 Natively baseline recorded in [BASELINE.md](docs/margin/BASELINE.md) and [PROVENANCE.md](docs/margin/PROVENANCE.md). [NOTICE](NOTICE) records Natively provenance, `free-cluely` attribution, and changes. Third-party packages, fonts, and icons retain their own licenses (see [licenses/README.md](licenses/README.md)); Electron and Chromium notices are bundled and hash-verified during packaging.
