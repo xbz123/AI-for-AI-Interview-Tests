@@ -585,8 +585,8 @@ test('AG60 mounted help, meeting history and a visible error fallback switch lan
       await page.getByRole('button', { name: title, exact: true }).click();
     }
     const help = await page.locator('body').innerText();
-    for (const text of ['支持五家语音识别服务商', '连接测试会向所选语音服务商发送合成静音', '新请求使用该模型', '其转写及会中的问答保存在本机', '真实屏幕共享中的不可见性尚未验证', '系统设计面试', '通过 LPU 进行 Whisper 转写', '为什么购物车会话', '我们需要有序集合']) assert.ok(help.includes(text), text);
-    for (const text of ['When an active session concludes', 'Fast Response applies', 'The process completely disguises', '7+ providers']) assert.ok(!help.includes(text), text);
+    for (const text of ['支持五家语音识别服务商', '连接测试会向所选语音服务商发送合成静音', '新请求使用该模型', '兼容网关', 'DeepSeek', '最近 2 分钟', '回答 / 停止', '其转写及会中的问答保存在本机', '真实屏幕共享中的不可见性尚未验证', '系统设计面试', '通过 LPU 进行 Whisper 转写', '为什么购物车会话', '我们需要有序集合']) assert.ok(help.includes(text), text);
+    for (const text of ['When an active session concludes', 'Fast Response applies', 'The process completely disguises', '7+ providers', 'llama-3.3-70b-versatile', '最近 5 分钟', '立即回答']) assert.ok(!help.includes(text), text);
 
     await page.evaluate(() => { window.changeLanguage('en'); window.show('error'); });
     await page.getByRole('button', { name: 'Try to recover', exact: true }).waitFor();

@@ -1726,7 +1726,7 @@ const SettingsOverlay: React.FC<SettingsOverlayProps> = ({ isOpen, onClose, init
                                             { id: 'clarify', label: 'Clarify', icon: MessageSquare },
                                             { id: 'followUp', label: 'Follow Up', icon: MessageSquare },
                                             { id: 'dynamicAction4', label: 'Recap', icon: RefreshCw },
-                                            { id: 'answer', label: 'Answer / Record', icon: Mic },
+                                            { id: 'answer', label: 'Answer / Stop', icon: Mic },
                                             { id: 'codeHint', label: 'Get Code Hint', icon: Zap },
                                             { id: 'scrollUp', label: 'Scroll Up', icon: ArrowUp },
                                             { id: 'scrollDown', label: 'Scroll Down', icon: ArrowDown },

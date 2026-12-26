@@ -724,11 +724,11 @@ const SetupGuide = () => {
         },
         {
             title: 'Set Up Audio',
-            desc: t('Open Settings → Speech & Audio and paste a key for a cloud transcription provider such as Groq, Soniox or OpenAI.'),
+            desc: t('Open Settings → Speech & Audio and configure a cloud transcription provider such as Doubao, Alibaba Cloud, Groq, Soniox or OpenAI.'),
         },
         {
             title: 'Connect an AI Model',
-            desc: t('Open Settings → AI Providers, add a key for a cloud provider such as Gemini, Groq, OpenAI, Claude or DeepSeek, and choose the active model.'),
+            desc: t('Open Settings → AI Providers, add a key for Gemini, OpenAI, Anthropic, DeepSeek or a compatible gateway, and choose the active model.'),
         },
         {
             title: 'Personalize (Optional)',
@@ -955,6 +955,20 @@ export const HelpSettings: React.FC = () => {
                                      {t('Use an API key from the Soniox dashboard for speech recognition.')}
                                  </p>
                             </div>
+
+                            <div className="p-4 rounded-xl border bg-bg-item-surface border-border-subtle space-y-2">
+                                <h5 className="font-semibold text-sm text-text-primary">4. {t('Alibaba Cloud Bailian')}</h5>
+                                <p className="text-xs opacity-90 leading-relaxed text-text-secondary">
+                                    {t('Paste a DashScope API key. Workspace ID is optional: leave it blank for the generic Beijing endpoint, or enter your workspace ID for its dedicated endpoint.')}
+                                </p>
+                            </div>
+
+                            <div className="p-4 rounded-xl border bg-bg-item-surface border-border-subtle space-y-2">
+                                <h5 className="font-semibold text-sm text-text-primary">5. {t('Doubao')}</h5>
+                                <p className="text-xs opacity-90 leading-relaxed text-text-secondary">
+                                    {t('Choose the hourly or concurrent billing resource matching your Volcengine account, then enter your credentials.')}
+                                </p>
+                            </div>
                         </div>
 
                     </div>
@@ -971,12 +985,12 @@ export const HelpSettings: React.FC = () => {
                                 <div className="p-3 rounded-xl border bg-bg-item-surface border-border-subtle hover:border-border-muted transition-colors">
                                     <h5 className="font-semibold text-sm text-text-primary flex justify-between items-center mb-1">
                                         <span className="flex items-center gap-2">
-                                            <Zap className="w-3.5 h-3.5 text-orange-500" /> Groq
+                                            <SiGoogle className="w-3.5 h-3.5 text-blue-500" /> Google Gemini
                                         </span>
-                                        <button data-external-url="https://console.groq.com/keys" onClick={() => { (window as any).electronAPI?.openExternal('https://console.groq.com/keys') }} className="text-accent-primary hover:underline text-[10px] flex items-center gap-1"><ExternalLink size={10} /> {t('Get Key')}</button>
+                                        <button data-external-url="https://aistudio.google.com/app/apikey" onClick={() => { (window as any).electronAPI?.openExternal('https://aistudio.google.com/app/apikey') }} className="text-accent-primary hover:underline text-[10px] flex items-center gap-1"><ExternalLink size={10} /> {t('Get Key')}</button>
                                     </h5>
-                                    <p className="text-[11px] opacity-80 mb-2">{withParts(t('Ultra-fast inference using LPU hardware. Default model: {model}.'), { model: <strong>llama-3.3-70b-versatile</strong> })}</p>
-                                    <span className={kbdClass}>gsk_...</span>
+                                    <p className="text-[11px] opacity-80 mb-2">{withParts(t('Immense contextual window. Default model: {model}.'), { model: <strong>gemini-3.1-flash-lite</strong> })}</p>
+                                    <span className={kbdClass}>AIzaSy...</span>
                                 </div>
                                 <div className="p-3 rounded-xl border bg-bg-item-surface border-border-subtle hover:border-border-muted transition-colors">
                                     <h5 className="font-semibold text-sm text-text-primary flex justify-between items-center mb-1">
@@ -1001,19 +1015,19 @@ export const HelpSettings: React.FC = () => {
                                 <div className="p-3 rounded-xl border bg-bg-item-surface border-border-subtle hover:border-border-muted transition-colors">
                                     <h5 className="font-semibold text-sm text-text-primary flex justify-between items-center mb-1">
                                         <span className="flex items-center gap-2">
-                                            <SiGoogle className="w-3.5 h-3.5 text-blue-500" /> Google Gemini
+                                            <Cpu className="w-3.5 h-3.5 text-sky-500" /> DeepSeek
                                         </span>
-                                        <button data-external-url="https://aistudio.google.com/app/apikey" onClick={() => { (window as any).electronAPI?.openExternal('https://aistudio.google.com/app/apikey') }} className="text-accent-primary hover:underline text-[10px] flex items-center gap-1"><ExternalLink size={10} /> {t('Get Key')}</button>
+                                        <button data-external-url="https://platform.deepseek.com/api_keys" onClick={() => { (window as any).electronAPI?.openExternal('https://platform.deepseek.com/api_keys') }} className="text-accent-primary hover:underline text-[10px] flex items-center gap-1"><ExternalLink size={10} /> {t('Get Key')}</button>
                                     </h5>
-                                    <p className="text-[11px] opacity-80 mb-2">{withParts(t('Immense contextual window. Default model: {model}.'), { model: <strong>gemini-3.1-flash-lite</strong> })}</p>
-                                    <span className={kbdClass}>AIzaSy...</span>
+                                    <p className="text-[11px] opacity-80 mb-2">{withParts(t('Direct-connect reasoning and chat API. Default model: {model}.'), { model: <strong>deepseek-v4-flash</strong> })}</p>
+                                    <span className={kbdClass}>sk-...</span>
                                 </div>
                             </div>
 
                             <div className="p-4 mt-2 rounded-xl border border-border-subtle bg-bg-item-surface">
                                 <h5 className="font-semibold text-[13px] text-text-primary mb-1">{t('Configuring the Active Model Engine')}</h5>
                                 <p className="text-[11px] text-text-secondary leading-relaxed">
-                                    {withParts(t('Choose your {activeModel} under Settings → AI Providers or from the model selector in the meeting overlay. New requests use that model; a backup model is used only if you select one explicitly. Screenshots you allow go directly to the selected model.'), { activeModel: <strong>{t('Active Model')}</strong> })}
+                                    {withParts(t('Choose your {activeModel} under Settings → AI Providers or from the model selector in the meeting overlay. You can also add compatible gateways (OpenAI Chat/Responses, Anthropic Messages or Gemini protocols) alongside official providers. New requests use that model; a backup model is used only if you select one explicitly. Screenshots you allow go directly to the selected model.'), { activeModel: <strong>{t('Active Model')}</strong> })}
                                 </p>
                             </div>
                         </div>
@@ -1041,12 +1055,12 @@ export const HelpSettings: React.FC = () => {
                             {([
                                 { Icon: Pencil, color: 'blue', title: 'What to Answer?', badge: null, bc: '', kbd: ['⌘', '1'], desc: 'Reads the active transcript and screen, then streams a precise response to read aloud.' },
                                 { Icon: HelpCircle, color: 'teal', title: 'Follow Up', badge: null, bc: '', kbd: ['⌘', '4'], desc: 'Suggests the next logical question to keep conversation flowing gracefully.' },
-                                { Icon: Zap, color: 'emerald', title: 'Answer Now', badge: null, bc: '', kbd: ['⌘', '5'], desc: 'Records your mic + screen context and fires an immediate AI query.' },
+                                { Icon: Zap, color: 'emerald', title: 'Answer / Stop', badge: null, bc: '', kbd: ['⌘', '5'], desc: 'Press Answer to dictate your question, then Stop to send it (falls back to recent interviewer speech if silent).' },
                                 { Icon: MessageSquare, color: 'indigo', title: 'Clarify', badge: null, bc: '', kbd: ['⌘', '2'], desc: 'Generates sharp probing questions from latent audio when a topic is unclear.' },
-                                { Icon: RefreshCw, color: 'amber', title: 'Recap', badge: null, bc: '', kbd: ['⌘', '3'], desc: 'Condenses the last 5 minutes into bullet points when you lose the thread.' },
-                                { Icon: Sparkles, color: 'sky', title: 'Code Hint', badge: null, bc: '', kbd: ['⌘', '6'], desc: 'Reads your screen and nudges you toward the correct code implementation.' },
-                                { Icon: Monitor, color: 'rose', title: 'Screenshot & Ask', badge: null, bc: '', kbd: ['⌘', '⇧', '↵'], desc: 'Forces a full-screen capture and immediately processes it through the LLM.' },
-                                { Icon: EyeOff, color: 'slate', title: 'Stealth Execute', badge: null, bc: '', kbd: ['⌘', '↵'], desc: 'Processes context in the background without ever revealing the interface.' },
+                                { Icon: RefreshCw, color: 'amber', title: 'Recap', badge: null, bc: '', kbd: ['⌘', '3'], desc: 'Condenses the last 2 minutes into bullet points when you lose the thread.' },
+                                { Icon: Sparkles, color: 'sky', title: 'Get Code Hint', badge: null, bc: '', kbd: ['⌘', '6'], desc: 'Reads your screen and nudges you toward the correct code implementation.' },
+                                { Icon: Monitor, color: 'rose', title: 'Capture Screen & Ask AI', badge: null, bc: '', kbd: ['⌘', '⇧', '↵'], desc: 'Forces a full-screen capture and immediately processes it through the LLM.' },
+                                { Icon: EyeOff, color: 'slate', title: 'Process Screenshots', badge: null, bc: '', kbd: ['⌘', '↵'], desc: 'Processes captured screenshots and text context without leaving the overlay.' },
                             ] as Array<{ Icon: React.ElementType; color: 'blue' | 'violet' | 'teal' | 'emerald' | 'indigo' | 'amber' | 'sky' | 'rose' | 'slate'; title: string; badge: string | null; bc: string; kbd: string[]; desc: string }>).map(({ Icon, color, title, badge, bc, kbd, desc }) => {
                                 const resolvedKbd = kbd.map(k =>
                                     k === '⌘' ? getModifierSymbol('cmd')
@@ -1269,7 +1283,7 @@ export const HelpSettings: React.FC = () => {
                                             name: APP_NAME,
                                             move: <strong>{isMac ? 'Cmd' : 'Ctrl'}+Shift+{t('Arrows')}</strong>,
                                             hide: <strong>{isMac ? 'Cmd' : 'Ctrl'}+B</strong>,
-                                            actions: <strong>{isMac ? 'Cmd' : 'Ctrl'}+1-7</strong>,
+                                            actions: <strong>{isMac ? 'Cmd' : 'Ctrl'}+1-6</strong>,
                                         })}
                                     </p>
                                 </div>
